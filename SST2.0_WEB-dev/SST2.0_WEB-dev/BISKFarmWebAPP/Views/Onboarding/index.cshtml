@@ -1,0 +1,315 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+<style>
+
+    div.dataTables_length,
+    div.dataTables_filter,
+    div.dataTables_filter {
+        display: none !important;
+    }
+
+    div.dataTables_paginate {
+        text-align: right !important;
+        margin-top: 10px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        float: right;
+        margin-top: 10px;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        float: left;
+        margin-top: 10px;
+        font-size: 0.9rem;
+    }
+
+    .search_bar {
+        position: relative;
+    }
+
+        .search_bar input {
+            padding-left: 35px !important;
+        }
+
+        .search_bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.5;
+        }
+
+        .search_bar input:focus {
+            transform: none;
+            border-color: #f69503;
+        }
+</style>
+<div>
+
+
+    <div>
+       
+        <div class="navbar">
+            <div class="navbar-left">
+                <span class="breadcrumb"><i class="fas fa-home"></i> <a asp-controller="Home" asp-action="Index" class="text-decoration-none">Home</a> / Distributor Onboarding</span>
+            </div>
+        </div>
+
+
+        <div class="page-header-div">
+            <div class="page-header">
+                <div class="page-header-text">
+                    <h1>RDS / Super Onboarding List</h1>
+                    <p>Manage distributor onboarding applications</p>
+                </div>
+            </div>
+        </div>
+        <div class="create-onboarding-div">
+            <div class="row align-items-center g-3">
+                <div class="col-auto me-auto">
+                    <h4>*** For New RDS / Super onboarding, please click here:</h4>
+                </div>
+                <div class="col-auto">
+                    <a asp-controller="Onboarding" asp-action="OnboardingCreate" class="btn btn-blue create-onboarding-btn"><i class="fas fa-plus"></i> Create</a>
+                </div>
+            </div>
+        </div>
+
+        @*       <section class="onboarding-filters card section-custom">
+                <div class="row align-items-center g-3 mb-0">
+                    <div class="col-auto">
+                        <div class="filter-group ">
+
+                            <label for="showEntries">Show</label>
+                            <select id="showEntries" class="custom-select">
+                                <option value="10">10 entries</option>
+                                <option value="25">25 entries</option>
+                                <option value="50">50 entries</option>
+                            </select>
+                            <!-- <span>entries</span> -->
+                        </div>
+                    </div>
+                    <div class="col-auto me-auto">
+                        <select name="" id="" class="custom-select">
+                            <option value="1">All Status</option>
+                            <option value="2">Pending</option>
+                            <option value="3">Approved</option>
+                            <option value="4">Rejected</option>
+                        </select>
+                    </div>
+                    <!-- <button class="filter-btn">All Status <i class="fas fa-chevron-down"></i></button> -->
+                    <div class="col-auto">
+                        <input type="text" class="search-input" placeholder="Search Here:">
+                    </div>
+                </div>
+            </section> *@
+        <section class="onboarding-filters card section-custom new-sec">
+            <div class="row align-items-center g-3 mb-0">
+                <div class="col-auto">
+                    <div class="filter-group">
+                        <label for="showEntries">Show</label>
+                        <select id="showEntries" class="custom-select">
+                           @*  <option value="5">5 entries</option> *@
+                            <option value="10">10 entries</option>
+                            <option value="25">25 entries</option>
+                            <option value="50">50 entries</option>
+                            <option value="100">100 entries</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="col-auto me-auto">
+              
+                    <select  id="ddlstatusFilter" class="custom-select">
+                        <option value="All">All</option>
+                        <option value="Pending" selected="">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                  @*   <select id="statusFilter" class="custom-select">
+                        <option value="">All Status</option>
+                        <option value="WAITING FOR BM`S APPROVAL">Waiting for BM's Approval</option>
+                        <option value="BM REJECTED">BM Rejected</option>
+                        <option value="WAITING FOR HOS APPROVAL">Waiting for HOS Approval</option>
+                        <option value="HOS REJECTED">HOS Rejected</option>
+                        <option value="HOS ACCEPTED">HOS Accepted</option>
+                        <option value="NOT COMPLETED">Not Completed</option>
+                    </select> *@
+                </div>
+                <div class="col-auto">
+                    <div class="search_bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search Here:">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="onboarding-list card">
+            <h2>RDS Records</h2>
+            <div class="table-wrapper">
+                <div class="scrollable-table table-responsive">
+                    <table id="rdsTable" class="display" style="width:100%">
+
+                        <thead>
+                            <tr>
+                                <th>BM Name</th>
+                                <th>SO Name</th>
+                                <th width="210px">RDS / Super Profile Name</th>
+                                <th>Date of Entry</th>
+                                <th width="210px">Status</th>
+                                <th width="">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div> <!-- scrollable-table -->
+            </div> <!-- table-wrapper -->
+        </section>
+        @*       <section class="onboarding-list card">
+                <h2>RDS Records (50)</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BM Name <i class="fas fa-sort"></i></th>
+                                <th>SO Name <i class="fas fa-sort"></i></th>
+                                <th>RDS / Super Profile Name <i class="fas fa-sort"></i></th>
+                                <th>Date of Entry <i class="fas fa-sort"></i></th>
+                                <th>Status <i class="fas fa-sort"></i></th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Priya Sharma</td>
+                                <td>Suresh Shah</td>
+                                <td>District Sales Center 1</td>
+                                <td>14/05/2025</td>
+                                <td><span class="status-tag rejected">Rejected</span></td>
+                                <td>
+                                    <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn upload-btn"><i class="fas fa-upload"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Vikram Singh</td>
+                                <td>Kavita Gupta</td>
+                                <td>Regional Sales Point 2</td>
+                                <td>08/04/2025</td>
+                                <td><span class="status-tag approved">Approved</span></td>
+                                <td>
+                                    <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn upload-btn"><i class="fas fa-upload"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Rajesh Kumar</td>
+                                <td>Suresh Shah</td>
+                                <td>District Sales Center 3</td>
+                                <td>05/05/2025</td>
+                                <td><span class="status-tag rejected">Rejected</span></td>
+                                <td>
+                                    <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn upload-btn"><i class="fas fa-upload"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Amit Patel</td>
+                                <td>Suresh Shah</td>
+                                <td>Super Distributor A 4</td>
+                                <td>04/06/2025</td>
+                                <td><span class="status-tag pending">Pending</span></td>
+                                <td>
+                                    <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn upload-btn"><i class="fas fa-upload"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Meera Verma</td>
+                                <td>Meera Gupta</td>
+                                <td>Metro Distribution Hub 5</td>
+                                <td>12/05/2025</td>
+                                <td><span class="status-tag pending">Pending</span></td>
+                                <td>
+                                    <button class="action-btn view-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn edit-btn"><i class="fas fa-edit"></i></button>
+                                    <button class="action-btn upload-btn"><i class="fas fa-upload"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pagination">
+                    <button class="prev-btn" disabled>Previous</button>
+                    <button class="page-num active">1</button>
+                    <button class="page-num">2</button>
+                    <button class="page-num">3</button>
+                    <button class="next-btn">Next</button>
+                </div>
+            </section> *@
+
+    </div>
+</div>
+
+<div class="uplao-pop-up">
+    <div class="pop-up-content">
+        <button class="btn btn-pop-up-close"><i class="fas fa-times"></i></button>
+        <div class="pop-up-scroll">
+            <div class="container">
+                <div class="header">
+                    <h1>File Upload</h1>
+                    <p>Drag & drop files or click to browse</p>
+                </div>
+
+                <div class="dropbox" id="dropbox">
+                    <div class="dropbox-icon">📁</div>
+                    <div class="dropbox-text">Drop files here</div>
+                    <div class="dropbox-subtext">Supported formats: JPEG, PNG, PDF (Max 5MB)</div>
+                    <button class="browse-btn">Browse Files</button>
+                    <input type="file" id="fileInput" multiple hidden>
+                </div>
+
+                <div class="upload-stats" id="uploadStats">
+                    <div class="stats-header">
+                        <div class="stats-title">Upload Summary</div>
+                    </div>
+                    <div class="stats-info">
+                        <div class="stat-item">
+                            <div class="stat-value" id="fileCount">0</div>
+                            <div class="stat-label">Files</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalSize">0 KB</div>
+                            <div class="stat-label">Total Size</div>
+                        </div>
+                    </div>
+                    <div class="progress-bar" style="margin-top: 15px;">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="empty-state" id="emptyState">
+                    No files uploaded yet
+                </div>
+
+                <div class="file-previews" id="filePreviews"></div>
+            </div>
+
+            <div class="upload-notification" id="notification">
+                <span id="notificationText">File uploaded successfully!</span>
+                <div class="notification-progress"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/js/onboarding/onboarding.js"></script>
+
+
+

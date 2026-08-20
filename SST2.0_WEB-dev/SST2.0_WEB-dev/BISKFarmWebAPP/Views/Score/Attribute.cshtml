@@ -1,0 +1,152 @@
+﻿<link href="~/css/department/department.css" rel="stylesheet" />
+<script src="~/js/new-dropdown.js"></script>
+<script src="~/js/Score/Attribute.js"></script>
+<div>
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Attibute Management</span>
+        </div>
+    </div>
+
+    <div class="page-header-div">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto col-lg-6 me-auto">
+                <div class="page-header-text">
+                    <h1>Attribute Master</h1>
+                    <p>Manage Attribute</p>
+                </div>
+            </div>
+            <div class="col-auto">
+                <button id="CreateAttribute" class="btn btn-primary create-user-btn text-decoration-none"><i class="fas fa-plus"></i> Create Attribute</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-custom new-sec">
+        <div class="row g-3 align-items-center mb-0">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="search_bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input form-control" id="AttributeSearch" autocomplete="off" placeholder="Search ...">
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6 me-auto">
+                <div>
+                    <select name="" id="filter_status" class="custom-select">
+                        <option value="1">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="InActive">InActive</option>
+                    </select>
+                </div>
+            </div>
+            <!-- <button class="filter-btn">All Status <i class="fas fa-chevron-down"></i></button>
+            <button class="filter-btn">All Roles <i class="fas fa-chevron-down"></i></button> -->
+            <div class="col-auto">
+                <!-- <button class="btn btn-outline export-btn w-full" id="exportExcel"><i class="fas fa-file-excel"></i> Export Excel</button> -->
+                <div class="new-dropdown">
+                    <button class="new-dropdown-btn">
+                        <i class="fa-solid fa-download"></i> Export<span class="new-selected-text">Format</span> <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="new-dropdown-content">
+                        <a href="#" data-value="excel" class="exportDropdown" id="exportExcel"><i class="fa-solid fa-file-excel" style="color:#1d6f42;"></i> Export to Excel</a>
+                        <a href="#" data-value="csv" class="exportDropdown" id="exportCsv"><i class="fa-solid fa-file-csv" style="color:#0d6efd;"></i> Export to CSV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="user-list section-custom">
+        <h3 class="fw-normal"><i class="fas fa-users "></i> Attribute </h3>
+        <div class="table-responsive">
+            <table id="attributeTable">
+                <thead>
+                    <tr>
+                       
+                        <th>Attr ID</th>
+                        <th>Segment</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Created On</th>
+                        <th>Last Updated</th>
+                        <th width="110px">Status </th>
+                        <th width="210px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        @* <div class="pagination">
+            <button class="prev-btn" disabled>Previous</button>
+            <button class="page-num active">1</button>
+            <button class="page-num">2</button>
+            <button class="page-num">3</button>
+            <button class="next-btn">Next</button>
+        </div> *@
+    </section>
+</div>
+
+<!--  edit Department Modal -->
+<div class="dp_create_modal_bg" id="edit_attribute">
+    <div class="dp_create_modal section-custom">
+        <div class="dp_create_modal_header">
+            <div class="row g-3">
+                <div class="col-10 me-auto">
+                    <h4><span id="currentEdit"></span></h4>
+                </div>
+                <div class="col-2 text-end">
+                    <button class="btn btn-modal-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+           
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="attributeSegmentDropdown">Attribute Segment </label>
+                    <select id="attributeSegmentDropdown" class="custom-select">
+                        <option value="">Select Segment</option>
+                        <option value="Primary Sales">Primary Sales</option>
+                        <option value="Secondary Sales">Secondary Sales</option>
+                        <option value="Market Coverage">Market Coverage</option>
+                        <option value="Merchandising">Merchandising</option>
+                    </select>
+                    <div class="invalid-feedback" id="attributeSegmentDropdown-error"></div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="Name">Attribute Name *</label>
+                    <input type="text" class="form-control" id="Name" name="Name" placeholder="Enter the Name" required>
+                    <div class="invalid-feedback" id="Name-error"></div>
+                </div>
+            </div>
+           
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="Description">Attribute Description *</label>
+                    <input type="text" class="form-control" id="Description" name="Description" placeholder="Enter Description" required>
+                    <div class="invalid-feedback" id="Description-error"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="IsActive">Is Active</label>
+                    <select id="IsActive" name="IsActive" class="custom-select">
+                        <option value="1">Active</option>
+                        <option value="0">InActive</option>
+                    </select>
+                    <div class="invalid-feedback" id="IsActive-error"></div>
+                </div>
+            </div>
+          
+            <input type="hidden" id="hdnAttributeId" />
+        </div>
+        <div class="dp_create_modal_footer mt-4">
+            <button class="btn btn-outline btn-cancel">Cancel</button>
+            <button class="btn btn-primary" type="button" id="attributesaveBtn">Save</button>
+        </div>
+    </div>
+</div>

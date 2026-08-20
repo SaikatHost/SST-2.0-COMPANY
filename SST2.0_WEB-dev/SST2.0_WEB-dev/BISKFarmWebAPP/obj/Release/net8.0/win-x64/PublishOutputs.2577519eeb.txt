@@ -1,0 +1,7 @@
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.exe
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\appsettings.Development.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\appsettings.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.deps.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.runtimeconfig.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.pdb

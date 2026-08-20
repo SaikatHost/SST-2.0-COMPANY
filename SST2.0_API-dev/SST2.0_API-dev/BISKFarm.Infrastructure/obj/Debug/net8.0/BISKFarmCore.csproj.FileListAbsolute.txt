@@ -1,0 +1,11 @@
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\bin\Debug\net8.0\BISKFarmCore.deps.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\bin\Debug\net8.0\BISKFarmCore.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\bin\Debug\net8.0\BISKFarmCore.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\BISKFarmCore.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\BISKFarmCore.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\BISKFarmCore.AssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\BISKFarmCore.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\BISKFarmCore.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\refint\BISKFarmCore.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\BISKFarmCore.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarmCore\obj\Debug\net8.0\ref\BISKFarmCore.dll

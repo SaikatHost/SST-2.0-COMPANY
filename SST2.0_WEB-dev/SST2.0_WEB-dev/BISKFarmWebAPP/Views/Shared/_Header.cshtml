@@ -1,0 +1,60 @@
+﻿<header class="navbar-top">
+    <div class="navbar-top-left">
+        <button class="sidebar-toggle">
+            <!-- <i class="fas fa-bars"></i> -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panel-left" data-lov-id="src\components\ui\sidebar.tsx:279:6" data-lov-name="PanelLeft" data-component-path="src\components\ui\sidebar.tsx" data-component-line="279" data-component-file="sidebar.tsx" data-component-name="PanelLeft" data-component-content="%7B%7D">
+                    <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                    <path d="M9 3v18"></path>
+                </svg>
+        </button>
+        <h3 class="breadcrumb">Sales Management Portal</h3>
+    </div>
+    <div class="navbar-top-right">
+        <div class="user-profile pointer">
+            <i class="fas fa-user"></i>
+            <div class="user-profile-text">
+                <span class="headerprofileName pointer"></span>
+               @*  <small>System Administrator</small> *@
+            </div>
+        </div>
+        <div id="user-dropdown-container">
+            <div id="user-dropdown" style="position: absolute; top: 60px; right: 0px; background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px; border-radius: 5px; width: 260px; font-family: sans-serif; z-index: 999;">
+                <div style="padding: 15px; border-bottom: 1px solid #eee;">
+                    <strong style="font-size: 16px;"><span id="profileUserName"></span></strong>
+                    <div style="font-size: 14px; color: #888;    padding-top: 10px;
+    font-weight: bold;"><span id="profileUser"></span></div>
+                   @*  <div style="margin-top: 0px;">
+                        <span style="
+              background: #eef2f7;
+              color: #333;
+              padding: 4px 10px;
+              font-size: 12px;
+              border-radius: 12px;
+              display: inline-block;
+            "></span>
+
+                    </div> *@
+                </div>
+                <div style="padding: 12px 15px; border-bottom: 1px solid #eee;">
+                    <a href="#" id="backtoDepartmentList" style="text-decoration: none; color: #333; font-size: 14px;width:100%;display:block;">
+                        <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Back to Department List
+                    </a>
+                </div>
+                <div style="padding: 12px 15px;">
+                    <button id="btnlogout" style="
+            background: none;
+            border: none;
+            color: #e60023;
+            font-size: 14px;
+            cursor: pointer;
+            width:100%;
+            display: flex;
+            align-items: center;
+          ">
+                        <i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

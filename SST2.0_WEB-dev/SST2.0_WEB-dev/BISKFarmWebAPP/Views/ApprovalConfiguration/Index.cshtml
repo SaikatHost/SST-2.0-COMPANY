@@ -1,0 +1,88 @@
+﻿@* ApprovalConfiguration CRUD page, styled and structured like CompanyAnnouncement, but only for ApprovalRoleId (dropdown, required) and Status *@
+<link href="~/css/department/department.css" rel="stylesheet" />
+<script src="~/js/new-dropdown.js"></script>
+<script src="~/js/ApprovalConfiguration/ApprovalConfiguration.js"></script>
+<div>
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Approval Configuration</span>
+        </div>
+    </div>
+    <div class="page-header-div">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto col-lg-6 me-auto">
+                <div class="page-header-text">
+                    <h1>Approval Configuration</h1>
+                    <p>Manage Approval Configuration</p>
+                </div>
+            </div>
+            <div class="col-auto">
+                <button id="CreateApprovalConfiguration" class="btn btn-primary create-user-btn text-decoration-none"><i class="fas fa-plus"></i> Create</button>
+            </div>
+        </div>
+    </div>
+    <section class="section-custom new-sec">
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="search_bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input form-control" id="ApprovalConfigurationSearch_" autocomplete="off" placeholder="Search--">
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="user-list section-custom">
+        <h3 class="fw-normal"><i class="fas fa-users "></i> Approval Configuration </h3>
+        <div class="table-responsive">
+            <table id="ApprovalConfigurationTbl">
+                <thead>
+                    <tr>
+                        <th>Approval Role Code</th>
+                        <th>Approval Level</th>
+                        <th width="210px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<!--  edit Mapping Modal -->
+<div class="dp_create_modal_bg" id="edit_mapping">
+    <div class="dp_create_modal section-custom">
+        <div class="dp_create_modal_header">
+            <div class="row g-3">
+                <div class="col-10 me-auto">
+                    <h4><span id="currentEdit"></span></h4>
+                </div>
+                <div class="col-2 text-end">
+                    <button class="btn btn-modal-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="ApprovalRoleId">Approval Role *</label>
+                    <select id="ApprovalRoleId" class="custom-select" required></select>
+                    <div class="invalid-feedback" id="ApprovalRoleId-error"></div>
+                </div>
+            </div>
+
+            <input type="hidden" id="hdnApprovalConfigurationId" />
+
+        </div>
+        <div class="dp_create_modal_footer mt-4">
+            <button class="btn btn-outline btn-cancel">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="SaveApprovalConfiguration">Update</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .swal2-container {
+        z-index: 99999 !important;
+    }
+</style>

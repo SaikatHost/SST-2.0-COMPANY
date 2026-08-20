@@ -1,0 +1,6 @@
+@BISKFarmWebAPI_HostAddress = http://localhost:5177
+
+GET {{BISKFarmWebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

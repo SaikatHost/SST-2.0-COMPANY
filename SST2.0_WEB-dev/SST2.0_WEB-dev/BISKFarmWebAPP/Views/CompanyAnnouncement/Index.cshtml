@@ -1,0 +1,186 @@
+﻿<link href="~/css/department/department.css" rel="stylesheet" />
+<script src="~/js/new-dropdown.js"></script>
+<script src="~/js/companyannouncement/companyannouncement.js"></script>
+<div>
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Company Announcement</span>
+        </div>
+    </div>
+    <div class="page-header-div">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto col-lg-6 me-auto">
+                <div class="page-header-text">
+                    <h1>Company Announcement</h1>
+                    <p>Manage Company Announcement</p>
+                </div>
+            </div>
+            <div class="col-auto">
+                <button id="CreateCompanyAnnouncement" class="btn btn-primary create-user-btn text-decoration-none"><i class="fas fa-plus"></i> Create</button>
+            </div>
+        </div>
+    </div>
+    <section class="section-custom new-sec">
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="search_bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input form-control" id="CompanyAnnouncementSearch_" autocomplete="off" placeholder="Search by Title or Description">
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div>
+                    <select name="" id="filter_status_" class="custom-select">
+                        <option value="">All Status</option>
+                        <option value="1">Active</option>
+                        <option value="0">InActive</option>
+                    </select>
+                </div>
+            </div>
+
+
+
+
+
+
+        </div>
+        <div class="row g-3 align-items-end mb-0">
+
+
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="form-group">
+                    <label for="fromdate" class="me-2 mb-1" style="white-space: nowrap;">From Published Date :</label>
+                    <input type="date" class="form-control" id="fromdate" name="fromdate" placeholder="Enter from date" style="/* max-width: 200px; */">
+                </div>
+            </div>
+
+
+
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="form-group">
+                    <label for="todate" class="me-2 mb-1" style="white-space: nowrap;">To Published Date :</label>
+                    <input type="date" class="form-control" id="todate" name="todate" placeholder="Enter from date" style="/* max-width: 200px; */">
+                </div>
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-outline" id="btnsearch"> <i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+    <section class="user-list section-custom">
+        <h3 class="fw-normal"><i class="fas fa-users "></i> Company Announcement </h3>
+        <div class="table-responsive">
+            <table id="CompanyAnnouncementTbl">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Published Date Time</th>
+                        <th>Status </th>
+                        <th width="210px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<!--  edit Mapping Modal -->
+<div class="dp_create_modal_bg" id="edit_mapping">
+    <div class="dp_create_modal section-custom">
+        <div class="dp_create_modal_header">
+            <div class="row g-3">
+                <div class="col-10 me-auto">
+                    <h4><span id="currentEdit"></span></h4>
+                </div>
+                <div class="col-2 text-end">
+                    <button class="btn btn-modal-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="Title">Title *</label>
+                    <input type="text" class="form-control" id="Title" name="Title" placeholder="Enter Title" required>
+                    <div class="invalid-feedback" id="Title-error"></div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="Description">Description *</label>
+                    <textarea class="form-control"
+                              id="Description"
+                              name="Description"
+                              rows="5"
+                              placeholder="Enter Description"
+                              required
+                            ></textarea>
+                    <div class="invalid-feedback" id="Description-error"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="PublishedDateTime">Published DateTime *</label>
+                    <input type="datetime-local" class="form-control" id="PublishedDateTime" name="PublishedDateTime" required>
+                    <div class="invalid-feedback" id="PublishedDateTime-error"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div>
+                    <label for="dp_status">Status *</label>
+                    <select name="" id="dp_status" class="custom-select">
+                        <option value="">--Select Status---</option>
+                        <option value="1">Active</option>
+                        <option value="0">In Active</option>
+                    </select>
+                    <div class="invalid-feedback" id="dp_status-error"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="images">Upload Image  <button class="btn " type="button" id="viewImages"><i class="fas fa-eye"></i>View Uploaded Images</button> </label>
+                <input type="file" id="images" name="images" multiple accept="image/*">
+               
+                
+            </div>
+            <div id="preview"></div>
+            <input type="hidden" id="hdnCompanyAnnouncementId" />
+        </div>
+        <div class="dp_create_modal_footer mt-4">
+            <button class="btn btn-outline btn-cancel">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="SaveCompanyAnnouncement">Update</button>
+        </div>
+    </div>
+</div>
+<!-- Image Preview Popup -->
+<div class="dp_create_modal_bg" id="imagePreviewModal">
+    <div class="dp_create_modal section-custom text-center">
+        <div class="dp_create_modal_header">
+            <div class="row g-3">
+                <div class="col-10 me-auto">
+                    <h4>Announcement Images</h4>
+                </div>
+                <div class="col-2 text-end">
+                    <button class="btn" id="closeImagePreview"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="dp_create_modal_body mt-3">
+            <img id="currentImage" src="" alt="Announcement Image"
+                 style="max-width:100%; max-height:400px; border-radius:10px;" />
+            <div id="imageCaption" class="mt-2 text-muted"></div>
+        </div>
+        <div class="dp_create_modal_footer mt-3">
+            <button class="btn btn-outline" id="prevImage"><i class="fas fa-arrow-left"></i> Prev</button>
+            <button class="btn btn-outline" id="nextImage">Next <i class="fas fa-arrow-right"></i></button>
+            <button class="btn btn-danger" id="deleteImage"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .swal2-container {
+        z-index: 99999 !important;
+    }
+</style>

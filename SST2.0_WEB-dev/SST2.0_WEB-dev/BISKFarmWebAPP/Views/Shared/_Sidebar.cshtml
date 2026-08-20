@@ -1,0 +1,234 @@
+﻿<style>
+    .sidebar-search {
+        padding: 15px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+        .sidebar-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+            .sidebar-search input:focus {
+                outline: none;
+                border-color: #007bff;
+                box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+            }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .sidebar-section.hidden-section {
+        display: none;
+    }
+    .dropdown{
+        cursor: pointer;
+    }
+
+    ::marker {
+
+        display:none;
+        color:white;
+      
+    }
+</style>
+<aside class="sidebar">
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+        <img src="~/assets/biskfarm_logo.png" alt="Biskfarm Logo" class="sidebar-logo" />
+        <div class="sidebar-header-text">
+            <h2>Biskfarm</h2>
+            <p>Sales Portal</p>
+        </div>
+    </div>
+    <!-- Search Box -->
+    <div class="sidebar-search">
+        <input type="text" id="menuSearch" placeholder="Search menus...">
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav">
+      
+
+
+
+        <!-- Reports -->
+    @* <div class="sidebar-section" id="reportSection" style="display:none;">
+        <h3>Reports</h3>
+        <ul id="reportMenu"></ul>
+    </div>
+        <div class="sidebar-section" id="targetSection" style="display:none;">
+            <h3>Targets</h3>
+            <ul id="targetMenu"></ul>
+        </div> *@
+    </nav>
+    <!-- Sidebar Navigation -->
+    @* <nav class="sidebar-nav">
+        <!-- Main Menu -->
+        <h3 class="sidebar-section-title">Main Menu</h3>
+        <ul>
+            <li>
+                <a asp-controller="Home" asp-action="Index">
+                    <img src="~/assets/icons/dashboard.svg" alt="Dashboard" />
+                    <span class="sidebar_text">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="User" asp-action="Index">
+                    <img src="~/assets/icons/users.svg" alt="User Management" />
+                    <span class="sidebar_text">User Management</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Department" asp-action="Index">
+                    <img src="~/assets/icons/puzzle.svg" alt="Department Management" />
+                    <span class="sidebar_text" title="Department Management">Department Management</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="Role" asp-action="Index">
+                    <img src="~/assets/icons/cog.svg" alt="Role & Permissions" />
+                    <span class="sidebar_text">Role & Permissions</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="UserDepartmentRoleMapping" asp-action="Index">
+                    <img src="~/assets/icons/package.svg" alt="User Department Role Mapping" />
+                    <span class="sidebar_text" title="User Department Role Mapping">User Department Role Mapping</span>
+                </a>
+            </li>
+            <li>
+                <a asp-controller="FeaturePage" asp-action="Index">
+                    <img src="~/assets/icons/package.svg" alt="User Department Role Mapping" />
+                    <span class="sidebar_text" title="User Department Role Mapping">Feature </span>
+                </a>
+            </li>
+         
+            <li>
+                <a asp-controller="Onboarding" asp-action="Index">
+                    <img src="~/assets/icons/user_plus.svg" alt="RDS Onboarding" />
+                    <span class="sidebar_text">RDS Onboarding</span>
+                </a>
+            </li>
+        </ul>
+
+        <!-- Reports -->
+        <div class="sidebar-section">
+            <h3>Reports</h3>
+            <ul>
+                <li>
+                    <a asp-controller="Report" asp-action="ReportPanel" asp-route-ReportType="UOL" asp-route-ReportTitle="Outlet Wise">
+                        <img src="~/assets/icons/location.svg" alt="Outlet Wise" />
+                        <span class="sidebar_text">Outlet Wise</span>
+                    </a>
+                </li>
+
+              
+
+                <li>
+                    <a asp-controller="Report" asp-action="ReportPanel" asp-route-ReportType="USK" asp-route-ReportTitle="Sub-stockiest">
+                        <img src="~/assets/icons/users.svg" alt="Sub-stockiest" />
+                        <span class="sidebar_text">Sub-stockiest</span>
+                    </a>
+                </li>
+
+             
+            </ul>
+        </div>
+    </nav> *@
+</aside>
+
+<script>
+// $(document).ready(function() {
+//     Restore search term from localStorage
+//     var savedSearch = localStorage.getItem('sidebarSearchTerm');
+//     if (savedSearch) {
+//         $('#menuSearch').val(savedSearch);
+//         performSearch(savedSearch);
+//     }
+    
+//     Add search functionality
+//     $('#menuSearch').on('input', function() {
+//         var searchTerm = $(this).val().toLowerCase().trim();
+        
+//         Save search term to localStorage
+//         if (searchTerm) {
+//             localStorage.setItem('sidebarSearchTerm', searchTerm);
+//         } else {
+//             localStorage.removeItem('sidebarSearchTerm');
+//         }
+        
+//         performSearch(searchTerm);
+//     });
+    
+//     Clear search on escape key
+//     $('#menuSearch').on('keydown', function(e) {
+//         if (e.key === 'Escape') {
+//             $(this).val('');
+//             localStorage.removeItem('sidebarSearchTerm');
+//             performSearch('');
+//         }
+//     });
+    
+//     Function to perform search
+//     function performSearch(searchTerm) {
+//         if (searchTerm === '') {
+//             Show all items if search is empty
+//             $('.sidebar-nav li').removeClass('hidden');
+//             $('.sidebar-section').removeClass('hidden-section');
+//             $('.sidebar-section-title').removeClass('hidden');
+//             return;
+//         }
+        
+//         Search through all menu items
+//         var foundItems = false;
+//         var foundReports = false;
+        
+//         Search in main menu
+//         $('#mainMenu li').each(function() {
+//             var menuText = $(this).find('.sidebar_text').text().toLowerCase();
+//             if (menuText.includes(searchTerm)) {
+//                 $(this).removeClass('hidden');
+//                 foundItems = true;
+//             } else {
+//                 $(this).addClass('hidden');
+//             }
+//         });
+        
+//         Search in reports menu
+//         $('.reportMenu li').each(function() {
+//             var menuText = $(this).find('.sidebar_text').text().toLowerCase();
+//             if (menuText.includes(searchTerm)) {
+//                 $(this).removeClass('hidden');
+//                 foundReports = true;
+//             } else {
+//                 $(this).addClass('hidden');
+//             }
+//         });
+        
+//         Show/hide section titles based on search results
+//         if (foundItems) {
+//             $('.sidebar-section-title').removeClass('hidden');
+//         } else {
+//             $('.sidebar-section-title').addClass('hidden');
+//         }
+        
+//         if (foundReports) {
+//             $('#reportSection').removeClass('hidden-section');
+//         } else {
+//             $('#reportSection').addClass('hidden-section');
+//         }
+//     }
+    
+//     Optional: Clear search when clicking on a menu item (if you want fresh start)
+//     $('.sidebar-nav a').on('click', function() {
+//         If you want to clear search when navigating, uncomment below:
+//         localStorage.removeItem('sidebarSearchTerm');
+//         $('#menuSearch').val('');
+//         performSearch('');
+//     });
+// });
+</script>

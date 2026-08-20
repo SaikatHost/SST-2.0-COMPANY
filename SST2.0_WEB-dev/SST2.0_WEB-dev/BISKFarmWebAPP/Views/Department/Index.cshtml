@@ -1,0 +1,149 @@
+﻿<script src="~/js/crudmanager.js"></script>
+<link href="~/css/department/department.css" rel="stylesheet" />
+<script src="~/js/new-dropdown.js"></script>
+<script src="~/js/department/department.js"></script>
+<div>
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Deparment Management</span>
+        </div>
+    </div>
+
+    <div class="page-header-div">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto col-lg-6 me-auto">
+                <div class="page-header-text">
+                    <h1>Department Management</h1>
+                    <p>Manage Department, Pages, and permissions</p>
+                </div>
+            </div>
+            <div class="col-auto">
+                <button id="CreateDepartment" class="btn btn-primary create-user-btn text-decoration-none"><i class="fas fa-plus"></i> Create Department</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-custom new-sec">
+        <div class="row g-3 align-items-center mb-0">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="search_bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input form-control" id="deptSearch" autocomplete="off" placeholder="Search...">
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6 me-auto">
+                <div>
+                    <select name="" id="filter_status" class="custom-select">
+                        <option value="1">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="InActive">InActive</option>
+                    </select>
+                </div>
+            </div>
+            <!-- <button class="filter-btn">All Status <i class="fas fa-chevron-down"></i></button>
+            <button class="filter-btn">All Roles <i class="fas fa-chevron-down"></i></button> -->
+            <div class="col-auto">
+                <!-- <button class="btn btn-outline export-btn w-full" id="exportExcel"><i class="fas fa-file-excel"></i> Export Excel</button> -->
+                <div class="new-dropdown">
+                    <button class="new-dropdown-btn">
+                        <i class="fa-solid fa-download"></i> Export<span class="new-selected-text">Format</span> <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="new-dropdown-content">
+                        <a href="#" data-value="excel" class="exportDropdown" id="exportExcel"><i class="fa-solid fa-file-excel" style="color:#1d6f42;"></i> Export to Excel</a>
+                        <a href="#" data-value="csv" class="exportDropdown" id="exportCsv"><i class="fa-solid fa-file-csv" style="color:#0d6efd;"></i> Export to CSV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="user-list section-custom">
+        <h3 class="fw-normal"><i class="fas fa-users "></i> Department </h3>
+        <div class="table-responsive">
+            <table id="deptTable">
+                <thead>
+                    <tr>
+                        <th>Name </th>
+                        @* <th>Title </th> *@
+                        <th>Description </th>
+                        <th>Status </th>
+                        <th width="210px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+        @* <div class="pagination">
+            <button class="prev-btn" disabled>Previous</button>
+            <button class="page-num active">1</button>
+            <button class="page-num">2</button>
+            <button class="page-num">3</button>
+            <button class="next-btn">Next</button>
+        </div> *@
+    </section>
+</div>
+
+<!--  edit Department Modal -->
+<div class="dp_create_modal_bg" id="edit_deparment">
+    <div class="dp_create_modal section-custom">
+        <div class="dp_create_modal_header">
+            <div class="row g-3">
+
+                <div class="col-10 me-auto">
+                    <h4><span id="currentEdit"></span></h4>
+                </div>
+                <div class="col-2 text-end">
+                    <button class="btn btn-modal-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="DeptName">Department Name *</label>
+                    <input type="text" class="form-control" id="DeptName" autocomplete="off" name="DeptName" placeholder="Enter Department name" required>
+                    <div class="invalid-feedback" id="DeptName-error"></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="dp_status">Status</label>
+                    <select name="" id="dp_status" class="custom-select">
+                        <option value="1">Active</option>
+                        <option value="0">InActive</option>
+                    </select>
+                </div>
+            </div>
+            @* <div class="col-md-6">
+                <div class="form-group">
+                    <label for="Title">Title</label>
+                    <input type="text" class="form-control" id="Title" autocomplete="off" placeholder="Enter Title">
+                </div>
+            </div> *@
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="dp_des">Description</label>
+                    <input type="text" class="form-control" id="Description" autocomplete="off" placeholder="Enter department description">
+                </div>
+            </div>
+           
+            <input type="hidden" id="hdnDepartmentid" />
+            <!-- Assign Roles Section (uses grid and spacing like screenshot) -->
+            <div class="col-md-12">
+                <label class="fw-bold mb-1 d-block">Assign Feature</label>
+
+                <div class="row g-1 " id="featureList">
+                    <!-- checkboxes will be appended here dynamically -->
+                </div>
+            </div>
+
+
+
+        </div>
+        <div class="dp_create_modal_footer mt-4">
+            <button class="btn btn-outline btn-cancel">Cancel</button>
+            <button class="btn btn-primary" type="button" id="departmentsaveBtn">Update User</button>
+        </div>
+    </div>
+</div>

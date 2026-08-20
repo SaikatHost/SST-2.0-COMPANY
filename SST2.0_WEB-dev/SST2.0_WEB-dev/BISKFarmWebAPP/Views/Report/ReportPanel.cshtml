@@ -1,0 +1,694 @@
+﻿@{
+    var ReportType = (TempData["ReportType"] != null) ? TempData["ReportType"]?.ToString() : "UOL";
+    var ReportTitle = (TempData["ReportTitle"] != null) ? TempData["ReportTitle"]?.ToString() : "Outlet Wise";
+}
+@Html.Hidden("ReportType", ReportType)
+@Html.Hidden("ReportTitle", ReportTitle)
+
+<script src="~/js/new-dropdown.js"></script>
+<script src="~/js/excel-columns.js"></script>
+<script src="~/js/report/ReportPanel.js"></script>
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="navbar">
+    <div class="navbar-left">
+        <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Reports / @ReportTitle</span>
+    </div>
+</div>
+
+<div class="page-header-div">
+    <div class="row g-2 align-items-center">
+        <div class="col-auto me-auto">
+            <div class="page-header">
+                <i class="fas fa-map-marker-alt"></i>
+                <div class="page-header-text">
+                    <h1>@ReportTitle</h1>
+                    <p>Generate and view detailed sales reports</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="col-auto">
+            <select id="exportDropdown">
+                <option value="">-- Select Export Format --</option>
+                <option value="excel">Export to Excel</option>
+              @*   <option value="pdf">Export to PDF</option> *@
+                <option value="csv">Export to CSV</option>
+             @*    <option value="copy">Copy to Clipboard</option>
+                <option value="print">Print Table</option> *@
+            </select>
+           @*  <button class="btn btn-success" id="btnExport"><i class="fas fa-download"></i><span>Export to Excel</span></button> *@
+        </div> -->
+
+        <div class="col-auto" style="display:none">
+            <div class="new-dropdown">
+                <button class="new-dropdown-btn">
+                    <i class="fa-solid fa-download"></i> Export<span class="new-selected-text">Format</span> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="new-dropdown-content">
+                    <a href="#" data-value="excel" class="exportDropdown"><i class="fa-solid fa-file-excel" style="color:#1d6f42;"></i> Export to Excel</a>
+                    <a href="#" data-value="csv" class="exportDropdown"><i class="fa-solid fa-file-csv" style="color:#0d6efd;"></i> Export to CSV</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<section class="section-custom">
+    <div class="row g-2 align-items-center">
+        <div class="col-auto me-auto">
+            <h4><i class="fas fa-filter"></i> Report Filters</h4>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-outline btn-collapse"><i class="fas fa-chevron-up"></i></button>
+        </div>
+    </div>
+    <div class="section-custom-body">
+        <div class="row g-3">
+            @* <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                <label for="rsm" class="required"> RSM </label>
+                <div class="custom-multiple-select-container">
+                    <select id="rsm" multiple="multiple" class="custom-multiple-select">
+                    </select>
+                </div>
+            </div> *@
+            <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                <label for="regions" > Region</label>
+                <div class="custom-multiple-select-container">
+                    <select id="regions" multiple="multiple" class="custom-multiple-select">
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                <label for="states" >State</label>
+                <div class="custom-multiple-select-container">
+                    <select id="states" multiple="multiple" class="custom-multiple-select">
+                    </select>
+                </div>
+            </div>
+
+            @* <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                <label for="business-manager" class="required">Business Manager</label>
+                <div class="custom-multiple-select-container">
+                    <select id="business-manager" multiple="multiple" class="custom-multiple-select">
+                    </select>
+                </div>
+            </div> *@
+            <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                <label for="asm" >ASM</label>
+                <div class="custom-multiple-select-container">
+                    <select id="asm" multiple="multiple" class="custom-multiple-select">
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                <label for="sales-officer" >Sales Officer</label>
+                <div class="custom-multiple-select-container">
+                    <select id="sales-officer" multiple="multiple" class="custom-multiple-select">
+                    </select>
+                </div>
+            </div>
+            @{
+                string[] rdsoView = { "RDSO" };
+                string? rdsoViewName = rdsoView.FirstOrDefault(obj => obj==ReportType);
+                if (rdsoViewName!="RDSO")
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="rds" >RDS</label>
+                        <div class="custom-multiple-select-container">
+                            <select id="rds" multiple="multiple" class="custom-multiple-select">
+                            </select>
+                        </div>
+                    </div>
+                }
+
+
+                
+            }
+           
+            @{
+                string[] skuView = { "SKU" };
+                string? skuViewName = skuView.FirstOrDefault(obj => obj==ReportType);
+                if (skuViewName!="" && skuViewName != null)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="brand_type" class="required">Brand Type</label>
+                            <select class="custom-select" id="brand_type">
+                                <option selected="selected" value="All">All Brand Type</option>
+                                <option value="Top 5 Brand">Top 5 Brand</option>
+                                <option value="Top Developing Brand">Top Developing Brand</option>
+                                <option value="New Product">NPD Brand</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="channel_type" class="required">Channel Type</label>
+                        <div class="custom-multiple-select-container">
+                            <select multiple="multiple" class="custom-multiple-select" id="channel_type">
+                                <option selected="selected" value="GENERAL TRADE">GENERAL TRADE</option>
+                                <option selected="selected" value="MODERN TRADE">MODERN TRADE</option>
+                                <option selected="selected" value="SSO">SSO</option>
+                                <option selected="selected" value="Sub Stockist">Sub Stockist</option>
+                                <option selected="selected" value="WHOLESALE">WHOLESALE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="key_outlet" class="required">Key Outlet Types</label>
+                            <select class="custom-select" id="key_outlet">
+                                <option selected="selected" value="All">All</option>
+                                <option value="1">Key Outlets</option>
+                                <option value="0">Non- key Outlets</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="sale_type" class="required">Type</label>
+                        <div class="custom-multiple-select-container">
+                            <select multiple="multiple" class="custom-multiple-select" id="sale_type">
+                                <option  value="SKU_WISE">SKU Wise</option>
+                                <option  value="OUTLET_WISE">Outlet Wise</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="sku_period" class="required">Period</label>
+                            <select class="custom-select" id="sku_period">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                                <option value="101">Last One Month (From Today)</option>
+                                <option value="103">Last 3 Months (From Today)</option>
+                                <option value="106">Last 6 Months (From Today)</option>
+                                <option value="109">Custom Date Range</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div  class="col-lg-4 col-md-6 col-sm-12 col-xxl-3 sku-year">
+                        <div class="form-group">
+                            <label for="Year" class="required">Year</label>
+                            <select class="custom-select" id="Year">
+                                <option value="">Select Year</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display:none;" class="col-lg-8 col-md-12 col-sm-12 sku-period-dates-selection">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="sku-from-date" class="required">From Date</label>
+                                    <input type="text" class="form-control" id="sku-from-date" autocomplete="off" placeholder="Enter From Date">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="sku-to-date" class="required">To Date</label>
+                                    <input type="text" autocomplete="off" class="form-control" id="sku-to-date" placeholder="Enter To Date">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="sourcedata" class="required"> Source Data</label>
+                        <select id="sourcedata" class="custom-select">
+                            <option value=""> --Select Source Data ---</option>
+                            <option value="D">DMS (Botree DMS Data)</option>
+                            <option value="N">Non - DMS(Derived Secondary)</option>
+                            <option value="S">SFA (Mobile Application)</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="item_brand">Item Brand * <span style="color:red">(Limit: 20 items per SKU/Outlet wise)</span></label>
+                        <div class="custom-multiple-select-container">
+                            <select multiple="multiple" class="custom-multiple-select" id="item_brand">
+                               
+                            </select>
+                        </div>
+                    </div>
+                }
+            }
+            
+            @{
+                string[] masterView = { "UFSO" };
+                string? viewName = masterView.FirstOrDefault(obj => obj==ReportType);
+                if (viewName!="" && viewName!=null)
+                {
+
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="month" class="required">Month</label>
+                            <select class="custom-select" id="Month">
+                                <option value="">Select Month</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="Year" class="required">Year</label>
+                            <select class="custom-select" id="Year">
+                                <option value="">Select Year</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                    </div>
+
+                }
+            }
+            @{
+                string[] sfaView = { "SFA","UOL" };
+                string? sfaViewName = sfaView.FirstOrDefault(obj => obj==ReportType);
+                if (sfaViewName!="" && sfaViewName != null)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="outlet-name" class="required">Period</label>
+                            <select class="custom-select" id="outlet-period">
+                                <option value=""> --Select Period ---</option>
+                                <option value="1"> Last One Month</option>
+                                <option value="3">Last 3 Months</option>
+                                <option value="6">Last 6 Months</option>
+                                <option value="9">Custom</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display:none;" class="col-lg-8 col-md-12 col-sm-12 custom-dates-selection">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="outlet-from-date" class="required">From Date</label>
+                                    <input type="text" class="form-control" id="outlet-from-date" autocomplete="off" placeholder="Enter From Date">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="outlet-to-date" class="required">To Date</label>
+                                    <input type="text" autocomplete="off" class="form-control" id="outlet-to-date" placeholder="Enter To Date">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                }
+            }
+
+            @if (sfaViewName!="" && sfaViewName != null && sfaViewName!="UOL")
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="data_source" class="required"> Data Source</label>
+                        <select id="data_source" class="custom-select">
+                            <option value=""> --Select Data Source ---</option>
+                            <option value="B"> Botree Application</option>
+
+                        </select>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="data_type" class="required"> Data Type</label>
+                        <select id="data_type" class="custom-select">
+                            <option value=""> --Select Data Type ---</option>
+                            <option value="S">Summary View</option>
+                            <option value="D">Detailed</option>
+                            <option value="C">Compliance View</option>
+
+                        </select>
+                    </div>
+            }
+            @{
+                string[] uolView = { "UOL" };
+                string? uolViewName = uolView.FirstOrDefault(obj => obj==ReportType);
+                if ((viewName!="" && viewName != null) || (uolViewName!="" && uolViewName!=null))
+                {
+
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="filter" class="required"> Filter</label>
+                        <div class="custom-multiple-select-container">
+                            <select id="filter" multiple="multiple" class="custom-multiple-select">
+                                <option value="B"> Billed</option>
+                                <option value="U"> Un-billed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="sourcedata" class="required"> Source Data</label>
+                        <select id="sourcedata" class="custom-select">
+                            <option value=""> --Select Source Data ---</option>
+                            <option value="D"> DMS (CDMS/ Purnam Data)</option>
+                            <option value="S"> SFA (Mobile Application)</option>
+                        </select>
+                    </div>
+
+                 }
+             }
+            
+            <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                <label for="filter" class="required">Select Column For Export</label>
+                <div class="custom-multiple-select-container">
+                    <select id="ColumnSelectForExport" multiple="multiple" class="custom-multiple-select">
+                        
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="section-custom-footer">
+            <div class="row justify-content-end g-2 mb-0">
+                <div class="col-auto">
+                    <button class="btn btn-outline" id="clearAll">Clear All</button>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-primary" id="applyfilters">
+                        <i class="fas fa-downlaod"></i>
+                        <span>Download Data</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* <section class="section-custom">
+    <div class="row g-2 align-items-center mb-0">
+        <div class="col-auto me-auto">
+            <h4><i class="fas fa-file-alt"></i> Report Data</h4>
+        </div>
+      
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-report" id="masterReportTable">
+            <thead>
+                
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+    </div>
+    <div id="datatable-top-controls" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;">
+        <div id="external-info"></div>
+        <div id="external-length"></div>
+        <div id="external-search"></div>
+        <div id="external-pagination"></div>
+    </div>
+
+</section> *@
+
+
+
+<style>
+    .dataTables_length {
+        display: block;
+    }
+
+    label.required::after {
+        content: " *";
+        color: red;
+        font-weight: bold;
+    }
+
+    .dataTables_length {
+        display: flex !important;
+        align-items: center;
+        flex-wrap: wrap; /* Responsive on smaller screens */
+        gap: 5px;
+    }
+
+        .dataTables_length label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 0;
+            white-space: nowrap;
+            padding-left: 100px;
+            padding-left: 40px;
+            font-weight: 100;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .dataTables_length select {
+            display: inline-block;
+            width: auto;
+        }
+
+</style>
+<style>
+    /* Base pagination container */
+    #external-pagination .dataTables_paginate {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Style each page button */
+    #external-pagination .paginate_button {
+        padding: 8px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: .25rem;
+        /* color: #007bff; */
+        background-color: #fff;
+        font-weight: 400;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        margin: 2px;
+        font-size: 12px;
+    }
+
+        /* Hover effect */
+        #external-pagination .paginate_button:hover {
+            background-color: #facc15;
+            color: black;
+        }
+
+        /* Active page */
+        #external-pagination .paginate_button.current {
+            background-color: #facc15;
+            color: black;
+            /*  border-color: black; */
+        }
+
+        /* Disabled state (Previous/Next at edge) */
+        #external-pagination .paginate_button.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+    /* Make the calendar align properly */
+    .daterangepicker {
+        width: auto !important;
+        min-width: 560px; /* Adjust as per your design */
+    }
+
+        /* Ensure it matches input width */
+        .daterangepicker .drp-calendar {
+            min-width: 360px;
+        }
+</style>
+
+<style>
+
+    #datatable-top-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: space-between;
+        /* margin-bottom: 15px; */
+    }
+
+
+    #external-controls {
+        margin-bottom: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+    }
+
+    #external-pagination {
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    table.dataTable {
+        width: 100% !important;
+    }
+</style>
+<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+<script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+
+<!-- Buttons JS -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+
+<!-- JSZip for Excel export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- pdfmake for PDF export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+
+<!-- Buttons HTML5 export -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+
+<!-- Buttons Print export -->
+<script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
+
+
+
+@section Scripts {
+
+    <script>
+        // Section Collapse
+        $(document).on('click', '.section-custom .btn-collapse', function () {
+            const section = $(this).closest('.section-custom');
+            $(this).addClass('active');
+            $(this).html('<i class="fas fa-chevron-down"></i>');
+            const body = section.find('.section-custom-body');
+            body.slideUp();
+        });
+        $(document).on('click', '.section-custom .btn-collapse.active', function () {
+            const section = $(this).closest('.section-custom');
+            $(this).removeClass('active');
+            $(this).html('<i class="fas fa-chevron-up"></i>');
+            const body = section.find('.section-custom-body');
+            body.slideDown();
+        });
+        //Multi select Js
+        $('#filter').multipleSelect({
+            placeholder: `<i class="fa fa-search"></i> Search options...`,
+            filter: true,
+            selectAll: true,
+        });
+    </script>
+}
+
+
+
+<script>
+    //     $(function() {
+    //     // Attach single range picker to both inputs
+    //     $('#outlet-from-date, #outlet-to-date').daterangepicker({
+    //        autoUpdateInput: false,
+    //        locale: { cancelLabel: 'Clear' },
+    //        minDate: moment().subtract(ReportMaxRangeDays, 'days'), // 10 days ago
+    //        maxDate: moment() // today
+    //     });
+
+    //     // On apply, fill both inputs
+    //     $('#outlet-from-date, #outlet-to-date').on('apply.daterangepicker', function(ev, picker) {
+    //         $('#outlet-from-date').val(picker.startDate.format('DD-MM-YYYY'));
+    //         $('#outlet-to-date').val(picker.endDate.format('DD-MM-YYYY'));
+    //     });
+    //        $('#outlet-from-date, #outlet-to-date').on('show.daterangepicker', function(ev, picker) {
+    //     picker.setStartDate(picker.startDate.format('DD-MM-YYYY'));
+    //     picker.setEndDate(picker.endDate.format('DD-MM-YYYY'));
+    // });
+
+    //     // Clear both inputs on cancel
+    //     $('#outlet-from-date, #outlet-to-date').on('cancel.daterangepicker', function(ev, picker) {
+    //         $('#outlet-from-date').val('');
+    //         $('#outlet-to-date').val('');
+    //     });
+    // });
+
+</script>
+@* <script>
+    $(function() {
+        var sharedRange = {
+            startDate: moment().subtract(ReportMaxRangeDays, 'days'), // initial start
+            endDate: moment() // initial end
+        };
+
+        // Attach single daterangepicker to both inputs
+        $('#outlet-from-date, #outlet-to-date').daterangepicker({
+            autoUpdateInput: false,
+            locale: { cancelLabel: 'Clear', format: 'DD-MM-YYYY' },
+            minDate: moment().subtract(ReportMaxRangeDays, 'days'),
+            maxDate: moment(),
+            startDate: sharedRange.startDate,
+            endDate: sharedRange.endDate
+        });
+
+        // On apply, fill both inputs and update shared range
+        $('#outlet-from-date, #outlet-to-date').on('apply.daterangepicker', function(ev, picker) {
+            sharedRange.startDate = picker.startDate;
+            sharedRange.endDate = picker.endDate;
+
+            $('#outlet-from-date').val(picker.startDate.format('DD-MM-YYYY'));
+            $('#outlet-to-date').val(picker.endDate.format('DD-MM-YYYY'));
+        });
+
+        // On show, sync picker with shared range
+        $('#outlet-from-date, #outlet-to-date').on('show.daterangepicker', function(ev, picker) {
+            picker.setStartDate(sharedRange.startDate);
+            picker.setEndDate(sharedRange.endDate);
+        });
+
+        // Clear both inputs on cancel
+        $('#outlet-from-date, #outlet-to-date').on('cancel.daterangepicker', function(ev, picker) {
+            $('#outlet-from-date').val('');
+            $('#outlet-to-date').val('');
+            sharedRange.startDate = null;
+            sharedRange.endDate = null;
+        });
+
+        // Set initial values
+        $('#outlet-from-date').val(sharedRange.startDate.format('DD-MM-YYYY'));
+        $('#outlet-to-date').val(sharedRange.endDate.format('DD-MM-YYYY'));
+    });
+</script> *@
+
+
+<script>
+
+</script>
+
+
+
+
+

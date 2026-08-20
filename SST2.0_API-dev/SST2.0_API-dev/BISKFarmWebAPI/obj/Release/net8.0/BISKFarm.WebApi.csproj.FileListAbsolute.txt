@@ -1,0 +1,626 @@
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.Development.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\RdsBussinessProposalForm.default.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.staticwebassets.endpoints.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.exe
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.deps.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.runtimeconfig.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Core.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Identity.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.Cryptography.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.SqlServer.Server.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.ClientModel.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Configuration.ConfigurationManager.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Formats.Asn1.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Memory.Data.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Json.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\cs\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\pl\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\tr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rpswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rjimswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rjsmrazor.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rjsmcshtml.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\scopedcss\bundle\BISKFarm.WebApi.styles.css
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.development.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.endpoints.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.upToDateCheck.txt
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.2262350A.Up2Date
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\refint\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.genruntimeconfig.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\ref\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.Development.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\RdsBussinessProposalForm.default.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.exe
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.deps.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.runtimeconfig.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Core.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Identity.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.Cryptography.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Data.SqlClient.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.SqlServer.Server.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.ClientModel.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Configuration.ConfigurationManager.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.EventLog.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Formats.Asn1.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Memory.Data.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Json.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\cs\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\pl\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\tr\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.development.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.BISKFarm.WebApi.Microsoft.AspNetCore.StaticWebAssets.props
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.build.BISKFarm.WebApi.props
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.buildMultiTargeting.BISKFarm.WebApi.props
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.buildTransitive.BISKFarm.WebApi.props
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.pack.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\scopedcss\bundle\BISKFarm.WebApi.styles.css
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.2262350A.Up2Date
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\refint\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.genruntimeconfig.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-03-09-2025-vicky\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\ref\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.Development.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\RdsBussinessProposalForm.default.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.staticwebassets.endpoints.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.exe
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.deps.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.runtimeconfig.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Core.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Identity.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.Cryptography.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.SqlServer.Server.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.ClientModel.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Configuration.ConfigurationManager.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Formats.Asn1.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Memory.Data.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Json.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\cs\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\pl\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\tr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rpswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rjimswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rjsmrazor.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\rjsmcshtml.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\scopedcss\bundle\BISKFarm.WebApi.styles.css
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.development.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.endpoints.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.upToDateCheck.txt
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.2262350A.Up2Date
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\refint\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.genruntimeconfig.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarmWebAPI\obj\Release\net8.0\ref\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\appsettings.Development.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\appsettings.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\RdsBussinessProposalForm.default.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.staticwebassets.endpoints.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.exe
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.deps.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.runtimeconfig.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Azure.Core.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Azure.Identity.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.Cryptography.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.SqlServer.Server.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.ClientModel.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Configuration.ConfigurationManager.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Formats.Asn1.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Memory.Data.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Json.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\cs\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\pl\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\tr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\rpswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\rjimswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\rjsmrazor.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\rjsmcshtml.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\scopedcss\bundle\BISKFarm.WebApi.styles.css
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.development.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.endpoints.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.upToDateCheck.txt
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.2262350A.Up2Date
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\refint\BISKFarm.WebApi.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.genruntimeconfig.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarmWebAPI\obj\Release\net8.0\ref\BISKFarm.WebApi.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.Development.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\RdsBussinessProposalForm.default.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.staticwebassets.endpoints.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.exe
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.deps.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.runtimeconfig.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Core.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Identity.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.Cryptography.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.SqlServer.Server.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.ClientModel.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Configuration.ConfigurationManager.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Formats.Asn1.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Memory.Data.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Json.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\cs\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\pl\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\tr\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.AssemblyReference.cache
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\rpswa.dswa.cache.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfoInputs.cache
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfo.cs
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cs
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cache
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.sourcelink.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\rjimswa.dswa.cache.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\rjsmrazor.dswa.cache.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\rjsmcshtml.dswa.cache.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\scopedcss\bundle\BISKFarm.WebApi.styles.css
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json.cache
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.development.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.endpoints.json
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.upToDateCheck.txt
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.2262350A.Up2Date
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\refint\BISKFarm.WebApi.dll
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.genruntimeconfig.cache
+D:\BISKFARM\BitbucketAPI\BISKFarmWebAPI\obj\Release\net8.0\ref\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.Development.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\appsettings.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\RdsBussinessProposalForm.default.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.exe
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.deps.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.runtimeconfig.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.WebApi.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Core.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Azure.Identity.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.AsyncInterfaces.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Bcl.Cryptography.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Data.SqlClient.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.Relational.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.EntityFrameworkCore.SqlServer.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Abstractions.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Caching.Memory.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Configuration.Abstractions.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Logging.Abstractions.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Options.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Extensions.Primitives.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.Identity.Client.Extensions.Msal.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Abstractions.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.JsonWebTokens.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Logging.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.IdentityModel.Tokens.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.OpenApi.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Microsoft.SqlServer.Server.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.ClientModel.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Configuration.ConfigurationManager.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.DiagnosticSource.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Diagnostics.EventLog.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Formats.Asn1.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IdentityModel.Tokens.Jwt.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.IO.Pipelines.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Memory.Data.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Security.Cryptography.ProtectedData.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Encodings.Web.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\System.Text.Json.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\cs\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\de\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\es\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\fr\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\it\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\ja\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\ko\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\pl\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\pt-BR\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\ru\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\tr\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.AssemblyInfo.cs
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cs
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.MvcApplicationPartsAssemblyInfo.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.sourcelink.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.build.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.development.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.BISKFarm.WebApi.Microsoft.AspNetCore.StaticWebAssets.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.build.BISKFarm.WebApi.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.buildMultiTargeting.BISKFarm.WebApi.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets\msbuild.buildTransitive.BISKFarm.WebApi.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\staticwebassets.pack.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\scopedcss\bundle\BISKFarm.WebApi.styles.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.2262350A.Up2Date
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\refint\BISKFarm.WebApi.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\BISKFarm.WebApi.genruntimeconfig.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarmWebAPI\obj\Release\net8.0\ref\BISKFarm.WebApi.dll

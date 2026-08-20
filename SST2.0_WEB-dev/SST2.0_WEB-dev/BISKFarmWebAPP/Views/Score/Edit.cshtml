@@ -1,0 +1,441 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/rdsbusinessproposal.css" rel="stylesheet" />
+
+<div>
+
+
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Update Score Card </span>
+        </div>
+    </div>
+
+    <div class="page-header-div">
+        <div class="row g-2 align-items-center">
+            <div class="col-auto me-auto">
+                <div class="page-header">
+                    @*  <i class="">
+                        <button class="btn btn-outline" style="padding: 10px; margin: 0;border: none;" onclick="window.history.back()">
+                            <span class="fas fa-arrow-left"></span>
+                        </button>
+                    </i> *@
+                    <div class="page-header-text ms-4">
+                        <h1>Update Score Matrix</h1>
+                        <p>Define targets and weightage for a specific position and year.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 col-xxl-12">
+            <div class="section-custom section-form">
+                <h4 class="form-section-title">
+                    <i class="fas fa-calendar-alt  "></i> <span>
+                        Basic Information
+                    </span>
+                </h4>
+                <p class="mt-2">Select the period and position for this matrix.</p>
+
+                <form action="" class="form-custom-1 form-common" style="display: block;">
+                    <input type="hidden" id="matrixId"  />
+                    <div class="row g-3 align-items-center">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label for="financialYearId" class="form-label">Financial Year</label>
+                                <select name="financial_year" id="financialYearId" class="custom-select" data-required="true">
+                                    <option value="">Select Year</option>
+                                    <option value="24">FY 2023-24</option>
+                                    <option value="25">FY 2024-25</option>
+                                    <option value="26">FY 2025-26</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label for="regionId" class="form-label">Region</label>
+                                <select name="region_id" id="regionId" class="custom-select" data-required="true">
+                                    <option value="">Select Region</option>
+                                    <option value="EAST">EAST</option>
+                                    <option value="NBS">NBS</option>
+                                    <option value="NEC">NEC</option>
+                                    <option value="NORTH-CENTRAL">NORTH-CENTRAL</option>
+                                    <option value="SOUTH">SOUTH</option>
+                                    <option value="WEST">WEST</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label for="positionCodeId" class="form-label">Position Code</label>
+                                <select name="position_code" id="positionCodeId" class="custom-select" data-required="true">
+                                    <option value="">Select Position</option>
+                                    <option value="RSM">RSM</option>
+                                    <option value="RBM">RBM</option>
+                                    <option value="BM">BM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="flag">Status</label>
+                                <select id="flag" name="flag" class="custom-select">
+                                    <option value="1">Active</option>
+                                    <option value="0">InActive</option>
+                                </select>
+                                <div class="invalid-feedback" id="flag-error"></div>
+                            </div>
+                        </div>
+                     
+
+
+
+                    </div>
+                    <div class="d-flex justify-content-between align-items-end mb-2">
+                        <div>
+                            <h4 class="form-section-title">
+                                <span>
+                                    Attributes & Weightage
+                                </span>
+                            </h4>
+                            <p class="mt-2">Add parameters and assign their relative importance.</p>
+                        </div>
+                        <button type="button" class="btn btn-success btn-sm" id="btnAddRow">
+                            <i class="fas fa-plus"></i> Add Attribute
+                        </button>
+                    </div>
+
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered dist-performance-table text-center align-middle" id="attributeTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 20%;">Attribute</th>
+                                    <th style="width: 20%;">Department</th>
+                                    <th>Weight (%)</th>
+                                    <th>Floor Value</th>
+                                    <th>Target Value</th>
+                                    <th>Remark</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attributeBody">
+                                
+                            </tbody>
+                            <tfoot>
+                                <tr class="table-dark">
+                                    <td class="text-end">Total Weight:</td>
+                                    <td id="totalWeightDisplay">0%</td>
+                                    <td colspan="3"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="row g-3 form-nav-buttons">
+                        <div class="col-auto me-auto">
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-primary">
+                                Save<i class="fa fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+
+
+
+
+            </div>
+
+
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+        $(document).ready(function () {
+         let availableAttributes = [];
+         let availableDepartments = [];
+         let scoreRegions=[];
+         let scoreDepartments=[];
+         let userId = '';
+         userId = localStorage.getItem('UserId');
+
+        // --- INITIALIZATION ---
+        async function initPage() {
+            // 1. Fetch master attributes first
+            await fetchMasterAttributes();
+            await getScoreDepartments();
+            // 2. Check if we are in 'Edit' mode (e.g., if there is an ID in the URL)
+            const urlParams = new URLSearchParams(window.location.search);
+            const matrixId = urlParams.get('matrixId');
+
+            if (matrixId) {
+                loadMatrixData(matrixId);
+            }
+        }
+
+        async function fetchMasterAttributes() {
+                    secureApiCall(`Score/getAttributesByFlag?userId=${userId}&flag=1`, "GET")
+                    .then(response => {
+
+                        if (response.isValid) {
+                            availableAttributes=response.lastCallData;
+                        } else {
+                            alert(response.errorMsg || 'Something went wrong');
+                        }
+                    })
+                    .catch(error => {
+                        console.error("API Error:", error);
+                    });
+        }
+
+        // --- EDIT MODE: FETCH & FILL ---
+        function loadMatrixData(id) {
+            secureApiCall(`Score/getScoreMatrixById?userId=${userId}&matrixId=${id}`, "GET")
+                    .then(response => {
+
+                        if (response.isValid) {
+                            let data=response.lastCallData;
+                            $('#matrixId').val(data.id);
+                            $('#financialYearId').val(data.financiaL_YEAR);
+
+                            // $('#regionId').val(data.regioN_ID);
+                            $('#positionCodeId').val(data.positioN_CODE);
+                            console.log(data);
+                            $('#flag').val(data.flag);
+                            // Trigger change if you have dependent dropdowns (like Department)
+                            // $('#departmentId').val(data.departmenT_ID).trigger('change');
+                            // getScoreDepartments(data.departmenT_ID);
+                            getScoreRegions(data.regioN_ID);
+                            // 2. Fill Table Rows
+                            $('#attributeBody').empty(); // Clear existing
+                            data.matrixAttributes.forEach(item => {
+                                renderRow(item);
+                            });
+
+                            calculateTotalWeight();
+                        } else {
+                            alert(response.errorMsg || 'Something went wrong');
+                        }
+                    })
+                    .catch(error => {
+                        console.error("API Error:", error);
+                    });
+           
+        }
+
+        // --- ROW RENDERING ---
+        function renderRow(savedItem = null) {
+            const rowId = Date.now() + Math.floor(Math.random() * 100);
+            let attributeDrop = '<option value="">Select Attribute</option>';
+            let departmentDrop = '<option value="">Select Department</option>';
+
+            availableAttributes.forEach(attr => {
+                const selected = (savedItem && attr.id == savedItem.attributE_ID) ? 'selected' : '';
+                attributeDrop += `<option value="${attr.id}" ${selected}>${attr.name}</option>`;
+            });
+            availableDepartments.forEach(depart => {
+                const selected = (savedItem && depart.id == savedItem.departmenT_ID) ? 'selected' : '';
+                departmentDrop += `<option value="${depart.id}" ${selected}>${depart.name}</option>`;
+            });
+            const newRow = `
+                <tr id="row_${rowId}" class="attribute-row">
+                    <td>
+                    <input type="hidden" name="id" 
+                        value="${savedItem ? savedItem.id : ''}" >
+                        <select name="attribute_id" class="custom-select select-attribute" required>
+                            ${attributeDrop}
+                        </select>
+                    </td>
+                    <td>
+                        <select name="department_id" class="custom-select select-department" required>
+                            ${departmentDrop}
+                        </select>
+                    </td>
+                    <td><input type="number" name="weight_percent" class="form-control weight-input"
+                        value="${savedItem ? savedItem.weighT_PERCENT : ''}" required></td>
+                    <td><input type="text" pattern="[^A-Za-z]*" name="floor_value" class="form-control"
+                        value="${savedItem ? savedItem.flooR_VALUE : ''}"></td>
+                    <td><input type="text" pattern="[^A-Za-z]*" name="target_value" class="form-control"
+                        value="${savedItem ? savedItem.targeT_VALUE : ''}"></td>
+                    <td><input type="text" name="remark" class="form-control"
+                        value="${savedItem ? (savedItem.remark || '') : ''}"></td>
+                    <td>
+                        <button type="button" class="btn btn-outline-danger btn-sm btnRemoveRow">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>`;
+
+            $('#attributeBody').append(newRow);
+        }
+
+        // --- EVENTS ---
+        $('#btnAddRow').click(() => renderRow());
+
+        $(document).on('click', '.btnRemoveRow', function () {
+            $(this).closest('tr').remove();
+            calculateTotalWeight();
+        });
+
+        $(document).on('input', '.weight-input', calculateTotalWeight);
+
+        function calculateTotalWeight() {
+            let total = 0;
+            $('.weight-input').each(function () {
+                total += parseFloat($(this).val()) || 0;
+            });
+            $('#totalWeightDisplay').text(total + '%');
+            $('#totalWeightDisplay').toggleClass('text-danger', total !== 100);
+            return total;
+        }
+         async function getScoreDepartments() {
+
+            secureApiCall("Score/getScoreDepartments?userId="+userId, "GET")
+                .then(response => {
+                    if (response.isValid) {
+                        availableDepartments=response.lastCallData;
+                        // populateDropdown(response.lastCallData,'#departmentId','Select Department',selectedValue);
+                    } else {
+                        alert(response.errorMsg || 'Something went wrong');
+                    }
+                })
+                .catch(error => {
+                    console.error("API Error:", error);
+                });
+
+
+        }
+    
+    function getScoreRegions(selectedValue) {
+
+        secureApiCall("Score/getScoreRegions?userId="+userId, "GET")
+            .then(response => {
+
+                if (response.isValid) {
+                    populateDropdown(response.lastCallData,'#regionId','Select Attribute',selectedValue);
+                } else {
+                    alert(response.errorMsg || 'Something went wrong');
+                }
+            })
+            .catch(error => {
+                console.error("API Error:", error);
+            });
+
+    }
+        function populateDropdown(data, id, firstoption, selectedValue = '') {
+           const $dropdown = $(id);
+           $dropdown.empty();
+          $dropdown.append('<option value="">' + firstoption + '</option>');
+
+            data.forEach(item => {
+                const value = item.id || item.name;
+                const text = item.name;
+                const selected = (selectedValue && selectedValue.toString() === value.toString()) ? 'selected' : '';
+                $dropdown.append(`<option value="${value}" ${selected}>${text}</option>`);
+            });
+        }
+        initPage();
+        document.querySelector(".form-common").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            // --- Validation ---
+            const financialYear = document.getElementById("financialYearId").value;
+            const position = document.getElementById("positionCodeId").value;
+            const flag = document.getElementById("flag").value;
+            const regionId = document.getElementById("regionId").value;
+            const matrixIdentityId = document.getElementById("matrixId").value;
+            const totalWeight = calculateTotalWeight();
+
+            if (!financialYear || !position) {
+                alert("Please fill in Basic Information.");
+                return;
+            }
+
+            if (totalWeight !== 100) {
+                alert("Total Weight must equal exactly 100%. Current: " + totalWeight + "%");
+                return;
+            }
+
+            // Check if all rows have attributes selected
+            let rowValid = true;
+            const rowsData = [];
+
+            document.querySelectorAll(".attribute-row").forEach(row => {
+                const attributeMatrixId = row.querySelector("[name='id']").value;
+                const attr = row.querySelector("[name='attribute_id']").value;
+                const department = row.querySelector("[name='department_id']").value;
+                const weight = row.querySelector("[name='weight_percent']").value;
+                const floor = row.querySelector("[name='floor_value']").value;
+                const target = row.querySelector("[name='target_value']").value;
+                const remark = row.querySelector("[name='remark']").value;
+
+                if (!attr || !weight || !floor || !target || !department) {
+                    rowValid = false;
+                }
+
+                rowsData.push({
+                    id:Number(attributeMatrixId),
+                    user_id:userId,
+                    attribute_id: attr,
+                    department_id:department,
+                    weight_percent: parseFloat(weight),
+                    floor_value: floor,
+                    target_value: target,
+                    remark:remark
+                });
+            });
+
+            if (!rowValid) {
+                alert("Please fill all fields in the Attributes table.");
+                return;
+            }
+            // --- Form Data ---
+            const formData = {
+                id:matrixIdentityId,
+                user_id:userId,
+                region_id:regionId,
+                financial_year: financialYear,
+                position_code: position,
+                total_weight:totalWeight,
+                flag:flag,
+                ScoreMatrixAttribute: rowsData
+            };
+           
+            // --- AJAX Post ---
+             secureApiCall(`Score/updateScoreMatrix`, "POST", JSON.stringify(formData))
+                .then(response => {
+                    if (response.isValid) {
+
+                        let alertmsg = 'The record has been saved successfully.';
+
+                        iziToast.success({
+                            title: 'Success',
+                            message: alertmsg,
+                            position: 'bottomRight',
+                            timeout: 2000,
+                            close: true,
+                            onClosed: function () {
+                                window.location.href = '/Score/Index';
+                            }
+                        });
+                    } else {
+                        alert(response.errorMsg || 'Something went wrong');
+                    }
+                })
+                .catch(error => {
+                    console.error("API Error:", error);
+                });
+
+        });
+    });
+    
+</script>
+

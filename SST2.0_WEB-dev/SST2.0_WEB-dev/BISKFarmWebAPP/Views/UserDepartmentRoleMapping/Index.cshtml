@@ -1,0 +1,127 @@
+﻿<link href="~/css/department/department.css" rel="stylesheet" />
+<script src="~/js/new-dropdown.js"></script>
+<script src="~/js/userdepartmentrolemapping/userdepartmentrolemapping.js"></script>
+<div>
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / User Department Role Mapping</span>
+        </div>
+    </div>
+    <div class="page-header-div">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto col-lg-6 me-auto">
+                <div class="page-header-text">
+                    <h1>User Department Role Mapping</h1>
+                    <p>Manage User, Department, Role, and permissions</p>
+                </div>
+            </div>
+            <div class="col-auto">
+                <button id="CreateMapping" class="btn btn-primary create-user-btn text-decoration-none"><i class="fas fa-plus"></i> Create Mapping</button>
+            </div>
+        </div>
+    </div>
+    <section class="section-custom new-sec">
+        <div class="row g-3 align-items-center mb-0">
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="search_bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input form-control" id="mappingSearch" autocomplete="off" placeholder="Search...">
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 col-sm-6 me-auto">
+                <div>
+                    <select name="" id="filter_status" class="custom-select">
+                        <option value="1">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="InActive">InActive</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-auto">
+                <!-- <button class="btn btn-outline export-btn w-full" id="exportExcel"><i class="fas fa-file-excel"></i> Export Excel</button> -->
+                <div class="new-dropdown">
+                    <button class="new-dropdown-btn">
+                        <i class="fa-solid fa-download"></i> Export<span class="new-selected-text">Format</span> <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="new-dropdown-content">
+                        <a href="#" data-value="excel" class="exportDropdown" id="exportExcel"><i class="fa-solid fa-file-excel" style="color:#1d6f42;"></i> Export to Excel</a>
+                        <a href="#" data-value="csv" class="exportDropdown" id="exportCsv"><i class="fa-solid fa-file-csv" style="color:#0d6efd;"></i> Export to CSV</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="user-list section-custom">
+        <h3 class="fw-normal"><i class="fas fa-users "></i> User Department Role Mapping </h3>
+        <div class="table-responsive">
+            <table id="mappingTable">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Full Name</th>
+                        <th>Dept Name</th>
+                        <th>Role Name</th>
+                        <th>Status </th>
+                        <th width="210px">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<!--  edit Mapping Modal -->
+<div class="dp_create_modal_bg" id="edit_mapping">
+    <div class="dp_create_modal section-custom">
+        <div class="dp_create_modal_header">
+            <div class="row g-3">
+                <div class="col-10 me-auto">
+                    <h4><span id="currentEdit"></span></h4>
+                </div>
+                <div class="col-2 text-end">
+                    <button class="btn btn-modal-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="userDropdown">User *</label>
+                <select name="" id="userDropdown" class="custom-select" required>
+                    <option value="">--Select User---</option>
+                </select>
+                <div class="invalid-feedback" id="userDropdown-error"></div>
+            </div>
+            <div class="col-md-6">
+                <label for="departmentDropdown">Department *</label>
+                <select name="" id="departmentDropdown" class="custom-select" required>
+                    <option value="">--Select Department---</option>
+                </select>
+                <div class="invalid-feedback" id="departmentDropdown-error"></div>
+            </div>
+            <div class="col-md-6">
+                <label for="roleDropdown">Role *</label>
+                <select name="" id="roleDropdown" class="custom-select" required>
+                    <option value="">--Select Role---</option>
+                </select>
+                <div class="invalid-feedback" id="roleDropdown-error"></div>
+            </div>
+            <div class="col-md-6">
+                <div>
+                    <label for="dp_status">Status *</label>
+                    <select name="" id="dp_status" class="custom-select">
+                        <option value="">--Select Status---</option>
+                        <option value="1">Active</option>
+                        <option value="0">In Active</option>
+                    </select>
+                </div>
+            </div>
+            <input type="hidden" id="hdnMappingId" />
+        </div>
+        <div class="dp_create_modal_footer mt-4">
+            <button class="btn btn-outline btn-cancel">Cancel</button>
+            <button class="btn btn-primary" type="submit" id="mappingsaveBtn">Update</button>
+        </div>
+    </div>
+</div>
+

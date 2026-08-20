@@ -1,0 +1,819 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+
+<link rel="stylesheet" href="~/css/ds-onboarding.css" asp-append-version="true" />
+
+<link href="~/css/dsonboarding/DsOnboardingcreate.css" rel="stylesheet" />
+
+<body class="ds-app">
+
+    <!-- ============================================================
+         TOP BAR
+    ============================================================= -->
+    @* <header class="ds-topbar">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-3">
+                <div class="ds-brand-icon"><i class="fa-solid fa-route"></i></div>
+                <div>
+                    <h1>DS Onboarding</h1>
+                    <p class="ds-subtitle">Distributor Salesman Setup &middot; Sales &amp; Distribution System</p>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="ds-app-id d-none d-md-inline">Application ID: <strong id="dsAppId">DS-2026-00842</strong></span>
+                <button type="button" class="btn-ds-topbar" data-ds-toggle="offcanvas" data-ds-target="#approvalOffcanvas">
+                    <i class="fa-solid fa-list-check"></i> Previous Approvals
+                </button>
+            </div>
+        </div>
+    </header> *@
+
+    <div class="page-header-div ds-page-header-div">
+        <div class="page-header ds-page-header">
+            <!-- Left: icon + title -->
+            <div class="ds-page-title">
+                <i class="fa-solid fa-route"></i>
+                <div>
+                    <h1>DS Onboarding</h1>
+                    <p>Distributor Salesman Setup &middot; Sales &amp; Distribution System</p>
+                </div>
+            </div>
+
+            <!-- Right-side action buttons -->
+            <div class="ds-page-actions">
+                <button type="button" class="btn ds-header-action"
+                        data-ds-toggle="offcanvas" data-ds-target="#draftListOffcanvas"
+                        title="View saved drafts">
+                    <i class="fa-solid fa-file-lines ds-draft-icon"></i> Draft List
+                </button>
+
+                <button type="button" class="btn ds-header-action"
+                        data-ds-toggle="offcanvas" data-ds-target="#approvalOffcanvas"
+                        title="View previous approvals">
+                    <i class="fa-solid fa-list-check ds-approval-icon"></i> Previous Approvals
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="ds-container">
+
+        <!-- ============================================================
+             BOX STEPPER
+        ============================================================= -->
+        <div class="ds-box-stepper-wrap">
+            <div class="ds-box-stepper" id="dsBoxStepper">
+                <div class="ds-step-box ds-box-active" data-step="1">
+                    <span class="ds-box-num">01</span>
+                    <div class="ds-box-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <div class="ds-box-text">
+                        <div class="ds-box-title">Assignment &amp; Type</div>
+                        <div class="ds-box-caption" id="dsCaption1">BM &rarr; State &rarr; ASM &rarr; SO &rarr; RDS</div>
+                    </div>
+                </div>
+                <div class="ds-box-connector"><i class="fa-solid fa-chevron-right"></i></div>
+
+                <div class="ds-step-box" data-step="2">
+                    <span class="ds-box-num">02</span>
+                    <div class="ds-box-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <div class="ds-box-text">
+                        <div class="ds-box-title">DS Information</div>
+                        <div class="ds-box-caption" id="dsCaption2">Select type first</div>
+                    </div>
+                </div>
+                <div class="ds-box-connector"><i class="fa-solid fa-chevron-right"></i></div>
+
+                <div class="ds-step-box" data-step="3">
+                    <span class="ds-box-num">03</span>
+                    <div class="ds-box-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="ds-box-text">
+                        <div class="ds-box-title">Route Master</div>
+                        <div class="ds-box-caption" id="dsCaption3">No routes added</div>
+                    </div>
+                </div>
+                <div class="ds-box-connector"><i class="fa-solid fa-chevron-right"></i></div>
+
+                <div class="ds-step-box" data-step="4">
+                    <span class="ds-box-num">04</span>
+                    <div class="ds-box-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="ds-box-text">
+                        <div class="ds-box-title">Route Visit Entry</div>
+                        <div class="ds-box-caption" id="dsCaption4">Final step</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ds-progress-rail"><div class="ds-progress-fill" id="dsProgressFill" style="width:25%;"></div></div>
+            <div class="ds-progress-caption">
+                <span>Onboarding progress</span>
+                <span><strong id="dsProgressPct">25%</strong> complete &middot; Step <strong id="dsStepCurrent">1</strong> of 4</span>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             WIZARD CARD
+        ============================================================= -->
+        <form id="dsOnboardingForm" novalidate>
+            <div class="ds-card">
+
+                <!-- ==================================================
+                     STEP 1 — ASSIGNMENT & TYPE (cascading chain)
+                =================================================== -->
+                <div class="ds-step-pane ds-pane-active" data-pane="1">
+                    <div class="ds-card-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="ds-header-icon"><i class="fa-solid fa-sitemap"></i></div>
+                            <div>
+                                <p class="ds-eyebrow">Step 01 of 04</p>
+                                <h2>Assignment &amp; Type</h2>
+                                <p>Locate this DS in the reporting hierarchy, then choose the onboarding type</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ds-card-body">
+                        <div class="ds-chain-wrap ds-chain-horizontal">
+                            <div class="ds-chain-item" id="chainBM">
+                                <label class="form-label">Business Manager (BM) <span class="text-danger">*</span></label>
+                                <select class="form-select ds-select2" id="selBM" required>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="ds-chain-item" id="chainState">
+                                <label class="form-label">State <span class="text-danger">*</span></label>
+                                <select class="form-select ds-select2" id="selState" required disabled>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="ds-chain-item" id="chainASM">
+                                <label class="form-label">Area Sales Manager (ASM) <span class="text-danger">*</span></label>
+                                <select class="form-select ds-select2" id="selASM" required disabled>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="ds-chain-item" id="chainSO">
+                                <label class="form-label">Sales Officer (SO) <span class="text-danger">*</span></label>
+                                <select class="form-select ds-select2" id="selSO" required disabled>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="ds-chain-item" id="chainRDS">
+                                <label class="form-label">RDS (Rural Distributor Salesman Route) <span class="text-danger">*</span></label>
+                                <select class="form-select ds-select2" id="selRDS" required disabled>
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="ds-chain-item ds-chain-last ds-chain-type-row" id="chainType">
+                            <label class="form-label">Onboarding Type <span class="text-danger">*</span></label>
+                            <div class="ds-type-switch" id="dsTypeSwitch">
+                                <input type="radio" name="OnboardType" id="typeOld" value="Old" disabled>
+                                <label for="typeOld">
+                                    <div class="ds-type-icon"><i class="fa-solid fa-user-pen"></i></div>
+                                    <div>
+                                        <div class="ds-type-name">Old DS</div>
+                                        <div class="ds-type-desc">Update an existing DS record</div>
+                                    </div>
+                                </label>
+                                <input type="radio" name="OnboardType" id="typeNew" value="New" disabled>
+                                <label for="typeNew">
+                                    <div class="ds-type-icon"><i class="fa-solid fa-user-plus"></i></div>
+                                    <div>
+                                        <div class="ds-type-name">New DS</div>
+                                        <div class="ds-type-desc">Onboard a brand-new DS</div>
+                                    </div>
+                                </label>
+                                <input type="radio" name="OnboardType" id="typeReplace" value="Replace" disabled>
+                                <label for="typeReplace">
+                                    <div class="ds-type-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                                    <div>
+                                        <div class="ds-type-name">New Replace DS</div>
+                                        <div class="ds-type-desc">Replace an existing DS with a new person</div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="form-text" id="dsTypeHint"><i class="fa-solid fa-circle-info"></i> Select an RDS above to enable this option.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================
+                     STEP 2 — DS INFORMATION (Old / New / Replace)
+                =================================================== -->
+                <div class="ds-step-pane" data-pane="2">
+                    <div class="ds-card-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="ds-header-icon"><i class="fa-solid fa-id-card"></i></div>
+                            <div>
+                                <p class="ds-eyebrow">Step 02 of 04</p>
+                                <h2>DS Information</h2>
+                                <p>Personal, bank and document details of the Distributor Salesman</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ds-status-pill ds-status-inprogress" id="dsTypeBadge">Type: —</span>
+                            <button type="button" class="btn btn-ds-ghost btn-sm-ds" id="btnChangeType"><i class="fa-solid fa-rotate-left"></i> Change</button>
+                        </div>
+                    </div>
+                    <div class="ds-card-body">
+
+                        <!-- OLD DS PANEL -->
+                        <div class="ds-type-panel" id="panelOldDs">
+
+                            <!-- List section -->
+                            <div id="oldDsListSection">
+                                <div class="ds-table-toolbar">
+                                    <p class="ds-fieldset-title mb-0">
+                                        <i class="fa-solid fa-list"></i> Existing DS under this RDS
+                                        <span class="ds-count-badge" id="oldDsCount"></span>
+                                    </p>
+                                    <div class="ds-search-wrap">
+                                        <i class="fa-solid fa-magnifying-glass ds-search-icon"></i>
+                                        <input type="text" id="oldDsSearch" class="ds-search-input"
+                                               placeholder="Search by name…" autocomplete="off">
+                                    </div>
+                                </div>
+
+                                <div class="ds-fixed-table-wrap">
+                                    <table class="ds-simple-table" id="oldDsTable">
+                                        <thead>
+                                            <tr>
+                                                <th style="width:5%;">#</th>
+                                                <th style="width:8%;">DS ID</th>
+                                                <th style="width:16%;">DS Name</th>
+                                                <th style="width:11%;">Mobile</th>
+                                                <th style="width:14%;">Bank A/C No.</th>
+                                                <th style="width:10%;">IFSC</th>
+                                                <th style="width:9%;">Town</th>
+                                                <th style="width:8%;">Active</th>
+                                                <th style="width:11%;">Status</th>
+                                                <th style="width:8%;" class="text-end">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="oldDsTableBody">
+                                            <tr>
+                                                <td colspan="10">
+                                                    <div class="ds-empty-state">
+                                                        <i class="fa-regular fa-folder-open"></i>
+                                                        <h6>Select an RDS first</h6>
+                                                        <p>DS records will load automatically once you choose Old DS type.</p>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Form section (hidden until Update/Edit is clicked) -->
+                            <div id="oldDsFormSection" style="display:none;">
+                                <div class="ds-form-section-header">
+                                    <button type="button" class="btn btn-ds-ghost btn-sm-ds" id="btnBackToDsList">
+                                        <i class="fa-solid fa-arrow-left"></i> Back to list
+                                    </button>
+                                    <span class="ds-form-section-title" id="oldDsFormTitle">Update DS</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- REPLACE DS PANEL -->
+                        <div class="ds-type-panel" id="panelReplaceDs">
+                            <p class="ds-fieldset-title"><i class="fa-solid fa-arrow-right-arrow-left"></i> Select DS to Replace</p>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Old DS (to be replaced) <span class="text-danger">*</span></label>
+                                    <select class="form-select ds-select2" id="selReplaceOldDs" style="max-width: 420px;">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="ds-replace-ref-card" id="replaceRefCard">
+                                <h6><i class="fa-solid fa-clock-rotate-left"></i> Replacing this DS</h6>
+                                <dl class="ds-replace-ref-grid" id="replaceRefGrid"></dl>
+                            </div>
+                        </div>
+
+                        <!-- SHARED DS DETAIL FORM (used by New DS, Old DS after "Update", and Replace DS) -->
+                        <div id="dsDetailFormWrap" style="display:none;">
+
+                            <!-- ── Personal Details ─────────────────────────────── -->
+                            <div class="ds-fieldset">
+                                <p class="ds-fieldset-title"><i class="fa-solid fa-user"></i> Personal Details</p>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="DsFullName" id="DsFullName" placeholder="As per PAN">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">
+                                            Mobile Number <span class="text-danger">*</span>
+                                        </label>
+
+                                        <div class="input-group">
+                                            <span class="input-group-text">+91</span>
+                                            <input type="text"
+                                                   class="form-control ds-mono-input"
+                                                   name="DsMobile"
+                                                   id="DsMobile"
+                                                   placeholder="98xxxxxxxx"
+                                                   maxlength="10"
+                                                   inputmode="numeric">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4 ds-phone-field">
+
+                                        <div class="ds-phone-field-header">
+                                            <label class="form-label mb-1">
+                                                WhatsApp Number <span class="text-danger">*</span>
+                                            </label>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input"
+                                                       type="checkbox"
+                                                       id="chkSameMobile">
+
+                                                <label class="form-check-label" for="chkSameMobile">
+                                                    Same as Mobile
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="input-group">
+                                            <span class="input-group-text">+91</span>
+                                            <input type="text"
+                                                   class="form-control ds-mono-input"
+                                                   name="WhMobile"
+                                                   id="WhMobile"
+                                                   placeholder="98xxxxxxxx"
+                                                   maxlength="10"
+                                                   inputmode="numeric">
+                                        </div>
+
+                                    </div>
+
+                                    @* <div class="col-md-4">
+                                        <label class="form-label">Email Address <span class="ds-optional">(optional)</span></label>
+                                        <input type="email" class="form-control" name="DsEmail" id="DsEmail" placeholder="name@example.com">
+                                    </div> *@
+                                    @* <div class="col-md-4">
+                                        <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" name="DsDob" id="DsDob">
+                                    </div> *@
+                                    <div class="col-md-4">
+                                        <label class="form-label">Date of Joining <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" name="DoJ" id="DoJ">
+                                    </div>
+
+                                    <!-- Town search dropdown -->
+                                    <div class="col-md-4 ds-select-field">
+                                        <label class="form-label">Town <span class="text-danger">*</span></label>
+                                        <select class="form-select ds-select2" name="DsTown" id="DsTown">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Town Class -->
+                                    <div class="col-md-4 ds-select-field">
+                                        <label class="form-label">Town Class <span class="text-danger">*</span></label>
+                                        <select class="form-select ds-select2" name="DsTownClass" id="DsTownClass">
+                                            <option value=""></option>
+                                            <option value="Metro">Metro</option>
+                                            <option value="Urban">Urban</option>
+                                            <option value="Semi-Urban">Semi-Urban</option>
+                                            <option value="Rural">Rural</option>
+                                            <option value="Remote">Remote</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Owner works as DS -->
+                                    <div class="col-md-4">
+                                        <label class="form-label d-block">Owner works as DS <span class="text-danger">*</span></label>
+                                        <div class="ds-yn-group">
+                                            <label class="ds-yn-option">
+                                                <input type="radio" name="OwnerAsDs" id="ownerAsDsYes" value="Yes">
+                                                <span>Yes</span>
+                                            </label>
+                                            <label class="ds-yn-option">
+                                                <input type="radio" name="OwnerAsDs" id="ownerAsDsNo" value="No" checked>
+                                                <span>No</span>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Subsidy -->
+                                    <div class="col-md-4">
+                                        <label class="form-label d-block">Get Subsidy</label>
+                                        <label class="ds-toggle-label">
+                                            <input type="checkbox" id="chkSubsidy" name="GetSubsidy">
+                                            <span class="ds-toggle-track"><span class="ds-toggle-thumb"></span></span>
+                                            <span class="ds-toggle-text">Receives subsidy</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-md-4 ds-subsidy-amount-wrap" id="subsidyAmountWrap" style="display:none;">
+                                        <label class="form-label">Subsidy Amount <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">&#8377;</span>
+                                            <input type="number" class="form-control" name="SubsidyAmt" id="SubsidyAmt" min="0" placeholder="0.00">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">DS Salary Proposed <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">&#8377;</span>
+                                            <input type="number" class="form-control" name="DsSalary" id="DsSalary" min="0" step="0.01" placeholder="0.00">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ── PAN Details ──────────────────────────────────── -->
+                            <div class="ds-fieldset">
+                                <p class="ds-fieldset-title"><i class="fa-solid fa-id-card"></i> PAN Details</p>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Name as per PAN Card <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control text-uppercase" name="NameAsPerPan" id="NameAsPerPan" placeholder="Exact name on PAN">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">PAN Number <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control ds-mono-input text-uppercase" name="DsPan" id="DsPan" placeholder="ABCDE1234F" maxlength="10">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">PAN Card Document <span class="text-danger">*</span></label>
+                                        <div class="ds-file-slot" id="panFileSlot" data-slot="pan">
+                                            <i class="fa-solid fa-file-arrow-up"></i>
+                                            <span>Click or drag to upload</span>
+                                            <small>PDF / JPG / PNG &middot; Max 5 MB</small>
+                                            <input type="file" class="ds-slot-input" id="panFileInput" accept=".pdf,.jpg,.jpeg,.png">
+                                        </div>
+                                        <div class="ds-slot-preview" id="panFilePreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ── Bank Details ─────────────────────────────────── -->
+                            <div class="ds-fieldset">
+                                <p class="ds-fieldset-title"><i class="fa-solid fa-building-columns"></i> Bank Details</p>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Account Holder Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="AcHolderName" id="AcHolderName">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Account Number <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control ds-mono-input" name="AcNumber" id="AcNumber" maxlength="18">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">IFSC Code <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control ds-mono-input text-uppercase" name="IFSC" id="IFSC" placeholder="SBIN0001234" maxlength="11">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Bank Branch Code <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="BranchName" id="BranchName">
+                                    </div>
+
+                                    <!-- Bank Document Type -->
+                                    <div class="col-md-4 ds-select-field">
+                                        <label class="form-label">Bank Document Type <span class="text-danger">*</span></label>
+                                        <select class="form-select ds-select2" name="BankDocType" id="BankDocType">
+                                            <option value=""></option>
+                                            <option value="Bank Cheque Book">Bank Cheque Book</option>
+                                            <option value="Bank Passbook">Bank PassBook</option>
+                                            <option value="Bank Statement">Bank Statement</option>
+                                            <option value="Account Opening Letter">Account Opening Letter</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Bank Document Upload -->
+                                    <div class="col-md-6">
+                                        <label class="form-label">Bank Document <span class="text-danger">*</span></label>
+                                        <div class="ds-file-slot" id="bankDocSlot" data-slot="bankDoc">
+                                            <i class="fa-solid fa-file-arrow-up"></i>
+                                            <span>Click or drag to upload</span>
+                                            <small>PDF / JPG / PNG &middot; Max 5 MB</small>
+                                            <input type="file" class="ds-slot-input" id="bankDocInput" accept=".pdf,.jpg,.jpeg,.png">
+                                        </div>
+                                        <div class="ds-slot-preview" id="bankDocPreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ── DS Photo ─────────────────────────────────────── -->
+                            <div class="ds-fieldset">
+                                <p class="ds-fieldset-title"><i class="fa-solid fa-camera"></i> DS Photo</p>
+                                <div class="row g-3">
+                                    <div class="col-md-4 ds-photo-field">
+                                        <label class="form-label">DS Own Image <span class="text-danger">*</span></label>
+                                        <div class="ds-file-slot ds-photo-slot" id="dsPhotoSlot" data-slot="dsPhoto">
+                                            <div class="ds-photo-preview-wrap" id="dsPhotoPreviewWrap">
+                                                <i class="fa-solid fa-user-circle ds-photo-placeholder"></i>
+                                            </div>
+                                            <div class="ds-photo-hint">
+                                                <span>Click or drag photo here</span>
+                                                <small>JPG / PNG &middot; Max 5 MB</small>
+                                            </div>
+                                            <input type="file" class="ds-slot-input" id="dsPhotoInput" accept=".jpg,.jpeg,.png">
+                                        </div>
+                                        <div class="ds-slot-preview" id="dsPhotoPreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ── Form action buttons ──────────────────────────── -->
+                            <div class="d-flex justify-content-end align-items-center gap-2 mt-3" id="dsDetailFormActions">
+                                <button type="button" class="btn btn-ds-outline" id="btnSaveDsDetailDraft">
+                                    <i class="fa-solid fa-floppy-disk" style="color:#ca8a04;"></i> Save Draft
+                                </button>
+                                <button type="button" class="btn btn-ds-success" id="btnSaveDsDetail">
+                                    <i class="fa-solid fa-check"></i> <span id="btnSaveDsDetailLabel">Save DS</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================================================
+                     STEP 3 — ROUTE MASTER (bulk grid)
+                =================================================== -->
+                <div class="ds-step-pane" data-pane="3">
+                    <div class="ds-card-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="ds-header-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <div>
+                                <p class="ds-eyebrow">Step 03 of 04</p>
+                                <h2>Route Master</h2>
+                                <p>Add multiple routes at once — a new blank row appears automatically as you fill the last one</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ds-card-body">
+                        <div class="ds-toolbar">
+                            <span class="ds-summary-pill"><i class="fa-solid fa-route"></i> <span id="dsRouteCount">0</span> routes added</span>
+                            <div class="ds-grid-bulk-toolbar mb-0">
+                                @*   <button type="button" class="btn btn-ds-outline btn-sm-ds" id="btnAdd5Rows"><i class="fa-solid fa-plus"></i> Add Route</button> *@
+                                <button type="button" class="btn btn-ds-primary btn-sm-ds" id="btnOpenAddDsRouteModal"><i class="fa-solid fa-circle-plus"></i> Add New DS Route</button>
+                            </div>
+                        </div>
+                        <div class="ds-route-grid-wrap">
+                            <table class="ds-route-grid">
+                                <thead>
+                                    <tr>
+                                        <th style="width:62%;">Route Name</th>
+                                        <th style="width:22%;">Route Code</th>
+                                        <th style="width:4%;">Pin Code</th>
+                                        <th style="width:22%;">Start Date</th>
+                                        <th style="width:4%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dsRouteGridBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="d-flex justify-content-end align-items-center gap-2 mt-3">
+                            <button type="button" class="btn btn-ds-primary btn-sm-ds" id="btnSaveRoutes"><i class="fa-solid fa-floppy-disk"></i> Save All Routes</button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ==================================================
+                     STEP 4 — ROUTE VISIT ENTRY (final)
+                =================================================== -->
+                <div class="ds-step-pane" data-pane="4">
+                    <div class="ds-card-header">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="ds-header-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <div>
+                                <p class="ds-eyebrow">Step 04 of 04 &middot; Final</p>
+                                <h2>Route Visit Entry</h2>
+                                <p>Sequence the markets separately for delivery-date and order-date visit order</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ds-card-body">
+                        <div class="ds-visit-panels">
+                            <div class="ds-visit-panel ds-panel-order">
+                                <div class="ds-visit-panel-head">
+                                    <div class="ds-visit-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                                    <div>
+                                        <h6>Market as per Order Date</h6>
+                                        <span>Order in which routes are booked for orders</span>
+                                    </div>
+                                </div>
+                                <div class="ds-visit-panel-body" id="orderSeqBody"></div>
+                            </div>
+                            <div class="ds-visit-panel ds-panel-delivery">
+                                <div class="ds-visit-panel-head">
+                                    <div class="ds-visit-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                                    <div>
+                                        <h6>Market as per Delivery Date</h6>
+                                        <span>Order in which routes are physically delivered</span>
+                                    </div>
+                                </div>
+                                <div class="ds-visit-panel-body" id="deliverySeqBody"></div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="ds-visit-summary">
+                            <div class="ds-visit-stat">
+                                <div class="ds-stat-value" id="dsDeliveryMapped">0</div>
+                                <div class="ds-stat-label">Delivery Slots Mapped</div>
+                            </div>
+                            <div class="ds-visit-stat">
+                                <div class="ds-stat-value" id="dsOrderMapped">0</div>
+                                <div class="ds-stat-label">Order Slots Mapped</div>
+                            </div>
+                            <div class="ds-visit-stat">
+                                <div class="ds-stat-value" id="dsRoutesAvailable">0</div>
+                                <div class="ds-stat-label">Routes Available</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-3">
+                            <button type="button" class="btn btn-ds-primary" id="btnSaveRouteVisitPlan">
+                                <i class="fa-solid fa-floppy-disk"></i> Save Route Visit Plan
+                            </button>
+                        </div>
+
+                        <div class="ds-consent-box" style="background:var(--ds-blue-50); border:1px solid #C9DCF3; border-radius:12px; padding:16px 18px; margin-top:22px;">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="dsConsent">
+                                <label class="form-check-label small" for="dsConsent">
+                                    I confirm that the assignment, DS, route, and visit-plan details provided are accurate and ready for approval.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WIZARD FOOTER -->
+                <div class="ds-wizard-footer">
+                    <button type="button" class="btn btn-ds-outline" id="btnPrevStep" disabled>
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <div class="ds-footer-right d-flex gap-2">
+                        <button type="button" class="btn btn-ds-primary" id="btnNextStep">
+                            Next <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" class="btn btn-ds-success d-none" id="btnSubmitForm">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Onboarding
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- ============================================================
+         OFFCANVAS: DRAFT LIST
+    ============================================================= -->
+    <div class="offcanvas offcanvas-end ds-offcanvas" tabindex="-1" id="draftListOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">
+                <i class="fa-solid fa-file-lines me-2" style="color:#ca8a04;"></i>Draft List
+            </h5>
+            <button type="button" class="btn-close" data-ds-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <!-- Filter bar -->
+            <div class="ds-approval-filter-bar">
+                <select id="draftRdsFilter" class="form-select form-select-sm">
+                    <option value="">All RDS</option>
+                </select>
+                <select class="form-select ds-filter-select" id="draftTypeFilter">
+                    <option value="">All Types</option>
+                    <option value="Old">Old DS</option>
+                    <option value="New">New DS</option>
+                    <option value="Replace">New Replace DS</option>
+                </select>
+                <button type="button" class="btn btn-ds-outline btn-sm-ds" id="btnRefreshDrafts">
+                    <i class="fa-solid fa-rotate-right"></i> Refresh
+                </button>
+            </div>
+
+            <!-- Table -->
+            <div class="ds-picker-table-wrap">
+                <table class="ds-simple-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            @* <th>RDS Name</th> *@
+                            <th>DS Name</th>
+                            <th>Type</th>
+                            <th>DS Information</th>
+                            <th>Route Master</th>
+                            <th>Route Visit</th>
+                            <th class="text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="draftTableBody">
+                        <tr>
+                            <td colspan="7">
+                                <div class="ds-empty-state">
+                                    <i class="fa-regular fa-folder-open"></i>
+                                    <h6>No drafts yet</h6>
+                                    <p>Drafts saved during onboarding will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         OFFCANVAS: PREVIOUS APPROVAL LIST (custom panel, no Bootstrap JS)
+    ============================================================= -->
+    <div class="ds-offcanvas-backdrop" id="dsOffcanvasBackdrop"></div>
+    <div class="offcanvas offcanvas-end ds-offcanvas" tabindex="-1" id="approvalOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title"><i class="fa-solid fa-list-check text-primary me-2"></i>Previous Approvals</h5>
+            <button type="button" class="btn-close" data-ds-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="ds-approval-filter-bar">
+                <select id="approvalRdsFilter" class="form-select ds-filter-selec">
+                    <option value="">All RDS</option>
+                </select>
+                <select class="form-select ds-filter-select" id="approvalStatusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+                <select class="form-select ds-filter-select" id="approvalTypeFilter">
+                    <option value="">All Types</option>
+                    <option value="Old">Old DS</option>
+                    <option value="New">New DS</option>
+                    <option value="Replace">New Replace DS</option>
+                </select>
+            </div>
+            <div class="ds-picker-table-wrap">
+                <table class="ds-simple-table">
+                    <thead>
+                        <tr>
+                            <th>DS ID</th>
+                            <th>DS Name</th>
+                            <th>Type</th>
+                            <th>Onboarding</th>
+                            <th>Route Tag</th>
+                            <th>Route Visit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approvalTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+
+   
+
+
+    <!-- ============================================================
+         MODAL: ADD ROUTE TO CURRENT DS
+    ============================================================= -->
+    <div class="ds-modal-backdrop" id="addDsRouteModal" aria-hidden="true">
+        <div class="ds-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="addDsRouteModalTitle">
+            <div class="ds-modal-header">
+                <div>
+                    <p class="ds-eyebrow mb-1">Route Master</p>
+                    <h5 id="addDsRouteModalTitle">Add New DS Route</h5>
+                </div>
+                <button type="button" class="btn-close" id="btnCloseAddDsRouteModal" aria-label="Close"></button>
+            </div>
+            <div class="ds-modal-body">
+                <div class="mb-3">
+                    <label class="form-label" for="modalDsRouteCode">Route Code</label>
+                    <input type="text" class="form-control" id="modalDsRouteCode" maxlength="3" autocomplete="off">
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label" for="modalDsRouteName">Route Name</label><input type="text" class="form-control" id="modalDsRouteName" autocomplete="off"></div>
+                    <div class="col-md-6"><label class="form-label" for="modalDsRoutePin">Pin Code</label><input type="text" class="form-control" id="modalDsRoutePin" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+                    <div class="col-md-6"><label class="form-label" for="modalDsRouteStartDate">Start Date</label><input type="date" class="form-control" id="modalDsRouteStartDate"></div>
+                </div>
+            </div>
+            <div class="ds-modal-footer">
+                <button type="button" class="btn btn-ds-outline btn-sm-ds" id="btnCancelAddDsRouteModal">Cancel</button>
+                <button type="button" class="btn btn-ds-primary btn-sm-ds" id="btnSaveAddDsRoute"><i class="fa-solid fa-floppy-disk"></i> Save Route</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/onboarding/dsonboarding/dsonboardingcreate.js" asp-append-version="true"></script>
+    
+</body>

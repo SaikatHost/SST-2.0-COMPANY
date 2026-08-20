@@ -1,0 +1,851 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\report\\reportpanel.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\report\\reportpanel.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\report\\reportpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\report\\reportpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\report\\masterpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\report\\masterpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\sidebar.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\sidebar.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\shared\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\shared\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\report\\master\\masterpanel.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\report\\master\\masterpanel.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\score\\segment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\score\\segment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Lenovo\\Downloads\\Web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\score\\scorecard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\score\\scorecard.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\subsidy\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\subsidy\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\subsidy\\preview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\subsidy\\preview.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\subsidy\\subsidy.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\subsidy\\subsidy.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\subsidycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\subsidycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\onboarding\\onboarding.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\onboarding\\onboarding.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\onboardingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\onboardingcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\score\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\score\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\score\\scorematrix.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\score\\scorematrix.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\score\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\score\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\score\\attribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\score\\attribute.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\scorecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\scorecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\departmentcardmanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\departmentcardmanagementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\companyannouncementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\companyannouncementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\approvalconfigurationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\approvalconfigurationcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\score\\attribute.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\score\\attribute.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\score\\viewscorecard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\score\\viewscorecard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\score\\scorecardattribute.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\score\\scorecardattribute.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\score\\card.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\score\\card.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\target\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\target\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\user\\user.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\user\\user.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\onboarding\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\onboarding\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\product\\product.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\product\\product.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\onboarding\\rdsbusinessproposal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\onboarding\\rdsbusinessproposal.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\onboarding\\onboardingcreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\onboarding\\onboardingcreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\departmentcardmanagement\\departmentcardmanagement.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\departmentcardmanagement\\departmentcardmanagement.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\crudmanager.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\crudmanager.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\role\\role.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\role\\role.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\featurepage\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\featurepage\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\featurepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\featurepagecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\featurepage\\featurepage.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\featurepage\\featurepage.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\department\\department.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\department\\department.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\role\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\role\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\controllers\\targetcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\controllers\\targetcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\departmentcardmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\departmentcardmanagement\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\login\\login-auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\login\\login-auth.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\home\\companyannouncementfeed.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\home\\companyannouncementfeed.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\biskfarmit\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\companyannouncement\\companyannouncement.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\companyannouncement\\companyannouncement.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ReportPanel.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Report\\ReportPanel.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Report\\ReportPanel.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Report\\ReportPanel.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Report\\ReportPanel.js",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAD4v5cAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-05-07T11:21:03.605Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Sidebar.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Shared\\_Sidebar.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Shared\\_Sidebar.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Shared\\_Sidebar.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Shared\\_Sidebar.cshtml",
+              "ViewState": "AgIAACkAAAAAAAAAAAAmwDsAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-22T05:57:40.19Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "sidebar.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\sidebar.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\sidebar.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\sidebar.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\sidebar.js",
+              "ViewState": "AgIAAKMAAAAAAAAAAAAMwLAAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-06T12:07:19.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ReportPanel.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Report\\ReportPanel.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Report\\ReportPanel.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Report\\ReportPanel.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Report\\ReportPanel.cshtml",
+              "ViewState": "AgIAAA0BAAAAAAAAAAD4vx8BAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-23T06:22:23.228Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MasterPanel.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Report\\master\\MasterPanel.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Report\\master\\MasterPanel.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Report\\master\\MasterPanel.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Report\\master\\MasterPanel.js",
+              "ViewState": "AgIAALUBAAAAAAAAAAD4v78BAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-04-16T10:34:40.17Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ScoreCard.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCard.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCard.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCard.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCard.js",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAWwKkAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-17T20:22:43.603Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Preview.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Subsidy\\Preview.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Subsidy\\Preview.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Subsidy\\Preview.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Subsidy\\Preview.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-11T13:05:29.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\appsettings.json",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\appsettings.json",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\appsettings.json",
+              "RelativeToolTip": "BISKFarmWebAPP\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-28T19:45:24.776Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MasterPanel.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Report\\MasterPanel.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Report\\MasterPanel.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Report\\MasterPanel.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Report\\MasterPanel.cshtml",
+              "ViewState": "AgIAAJYBAAAAAAAAAAD4v6ABAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-19T11:21:58.608Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SubsidyController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\SubsidyController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\SubsidyController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\SubsidyController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\SubsidyController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-11T06:38:49.715Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Segment.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Segment.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Score\\Segment.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Segment.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Score\\Segment.cshtml",
+              "ViewState": "AgIAADQAAAAAAAAAAAAmwDsAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-18T07:02:12.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Downloads\\Web.config",
+              "ToolTip": "C:\\Users\\Lenovo\\Downloads\\Web.config",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADEAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-04-17T09:43:03.199Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "ScoreMatrix.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreMatrix.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreMatrix.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreMatrix.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreMatrix.js",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAWwKkAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-06T06:07:19.551Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Subsidy\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Subsidy\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Subsidy\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Subsidy\\Index.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABYAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-11T06:39:03.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Edit.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Score\\Edit.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Edit.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Score\\Edit.cshtml",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAQwM8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-10T08:24:39.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Subsidy.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Subsidy\\Subsidy.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Subsidy\\Subsidy.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Subsidy\\Subsidy.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Subsidy\\Subsidy.js",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAmwKQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-03-11T07:16:31.545Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Onboarding.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\Onboarding.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\Onboarding.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\Onboarding.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\Onboarding.js",
+              "ViewState": "AgIAAFgAAAAAAAAAAAAkwGcAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-03-11T10:39:02.846Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Create.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Score\\Create.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Create.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Score\\Create.cshtml",
+              "ViewState": "AgIAAHsAAAAAAAAAAAAWwIYAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-06T11:39:14.269Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Attribute.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Attribute.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Score\\Attribute.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Attribute.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Score\\Attribute.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-06T06:26:45.513Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ScoreController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\ScoreController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\ScoreController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\ScoreController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\ScoreController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T06:25:51.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "OnboardingController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\OnboardingController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\OnboardingController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\OnboardingController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\OnboardingController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T12:07:32.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DepartmentCardManagementController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\DepartmentCardManagementController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\DepartmentCardManagementController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\DepartmentCardManagementController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\DepartmentCardManagementController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-10T11:30:43.564Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Card.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Card.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Score\\Card.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\Card.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Score\\Card.cshtml",
+              "ViewState": "AgIAAEQAAAAAAAAAAADwv0gAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-10T09:04:27.187Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "LoginController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\LoginController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\LoginController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\LoginController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\LoginController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T11:22:06.15Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "ApprovalConfigurationController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\ApprovalConfigurationController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\ApprovalConfigurationController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\ApprovalConfigurationController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\ApprovalConfigurationController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T12:12:13.132Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "CompanyAnnouncementController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\CompanyAnnouncementController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\CompanyAnnouncementController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\CompanyAnnouncementController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\CompanyAnnouncementController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T12:12:14.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Attribute.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\Attribute.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Score\\Attribute.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\Attribute.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Score\\Attribute.js",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAMwJ4AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-06T06:07:01.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "ScoreCardAttribute.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCardAttribute.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCardAttribute.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCardAttribute.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Score\\ScoreCardAttribute.js",
+              "ViewState": "AgIAAHEAAAAAAAAAAAA3wH0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-10T13:44:31.336Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "ViewScoreCard.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\ViewScoreCard.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Score\\ViewScoreCard.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Score\\ViewScoreCard.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Score\\ViewScoreCard.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAAAAADUAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-10T11:20:48.496Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Program.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Program.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Program.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABIAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T19:44:00.351Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "User.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\User\\User.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\User\\User.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\User\\User.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\User\\User.js",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAUwFMAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-06T06:11:18.46Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Target\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Target\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Target\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Target\\Index.cshtml",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAAHMAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-28T18:48:35.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Onboarding\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Onboarding\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Onboarding\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Onboarding\\Index.cshtml",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAAAEoAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-06T12:07:31.123Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Product.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Product\\Product.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Product\\Product.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Product\\Product.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Product\\Product.js",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAEwEgAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-02T12:14:37.733Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "RDSBusinessProposal.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Onboarding\\RDSBusinessProposal.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Onboarding\\RDSBusinessProposal.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Onboarding\\RDSBusinessProposal.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Onboarding\\RDSBusinessProposal.cshtml",
+              "ViewState": "AgIAADUDAAAAAAAAAAAiwEYDAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-06T11:37:26.636Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "OnboardingCreate.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Onboarding\\OnboardingCreate.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Onboarding\\OnboardingCreate.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Onboarding\\OnboardingCreate.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Onboarding\\OnboardingCreate.cshtml",
+              "ViewState": "AgIAAHQEAAAAAAAAAAAiwIoEAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T05:25:30.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "DepartmentCardManagement.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\DepartmentCardManagement\\DepartmentCardManagement.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\DepartmentCardManagement\\DepartmentCardManagement.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\DepartmentCardManagement\\DepartmentCardManagement.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\DepartmentCardManagement\\DepartmentCardManagement.js",
+              "ViewState": "AgIAABgAAAAAAAAAAAASwCMAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-10T11:31:37.161Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Role.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Role\\Role.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Role\\Role.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Role\\Role.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Role\\Role.js",
+              "ViewState": "AgIAAA8AAAAAAAAAAAASwBoAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-30T07:17:51.935Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "CrudManager.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\CrudManager.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\CrudManager.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\CrudManager.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\CrudManager.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-06T07:22:43.578Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\FeaturePage\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\FeaturePage\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\FeaturePage\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\FeaturePage\\Index.cshtml",
+              "ViewState": "AgIAAI4AAAAAAAAAAAAUwLMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-29T10:29:13.375Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "FeaturePageController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\FeaturePageController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\FeaturePageController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\FeaturePageController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\FeaturePageController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-06T06:25:08.768Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "FeaturePage.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\FeaturePage\\FeaturePage.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\FeaturePage\\FeaturePage.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\FeaturePage\\FeaturePage.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\FeaturePage\\FeaturePage.js",
+              "ViewState": "AgIAAE0BAAAAAAAAAAAiwGMBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-29T09:56:15.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Department.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Department\\Department.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Department\\Department.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Department\\Department.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Department\\Department.js",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAAAF0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-06T06:09:42.386Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-02T06:49:56.943Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Product\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAAAKkAAAB6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-02T06:50:25.053Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Role\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Role\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Role\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Role\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T07:17:44.215Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\DepartmentCardManagement\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\DepartmentCardManagement\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\DepartmentCardManagement\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\DepartmentCardManagement\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-10T11:31:03.308Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "TargetController.cs",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\TargetController.cs",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Controllers\\TargetController.cs",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Controllers\\TargetController.cs",
+              "RelativeToolTip": "BISKFarmWebAPP\\Controllers\\TargetController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwA4AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-28T13:11:26.485Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "login-auth.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Login\\login-auth.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Login\\login-auth.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Login\\login-auth.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Login\\login-auth.js",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAgwFkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-12T09:02:11.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Login\\Index.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Login\\Index.cshtml",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\Views\\Login\\Index.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Login\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-13T07:25:05.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "CompanyAnnouncementFeed.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Home\\CompanyAnnouncementFeed.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Home\\CompanyAnnouncementFeed.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\Home\\CompanyAnnouncementFeed.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Home\\CompanyAnnouncementFeed.js",
+              "ViewState": "AgIAAAoAAAAAAAAAAIBJwA0AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-01-10T11:34:17.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "CompanyAnnouncement.js",
+              "DocumentMoniker": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\CompanyAnnouncement\\CompanyAnnouncement.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\CompanyAnnouncement\\CompanyAnnouncement.js",
+              "ToolTip": "D:\\BiskfarmIT\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\wwwroot\\js\\CompanyAnnouncement\\CompanyAnnouncement.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\CompanyAnnouncement\\CompanyAnnouncement.js",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAhwEwBAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-12-12T09:04:05.481Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

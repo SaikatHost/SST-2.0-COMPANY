@@ -1,0 +1,71 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\PROJECT\\SST 2.0 Develop\\SST2.0_WEB-dev\\SST2.0_WEB-dev\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\project\\sst 2.0 develop\\sst2.0_web-dev\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\js\\onboarding\\dsonboarding\\dsonboardingcreate.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\js\\onboarding\\dsonboarding\\dsonboardingcreate.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\project\\sst 2.0 develop\\sst2.0_web-dev\\sst2.0_web-dev\\biskfarmwebapp\\views\\onboarding\\dsonboardingcreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\views\\onboarding\\dsonboardingcreate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|d:\\project\\sst 2.0 develop\\sst2.0_web-dev\\sst2.0_web-dev\\biskfarmwebapp\\wwwroot\\css\\dsonboarding\\dsonboardingcreate.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{BBEA922A-D7B2-4116-8CF5-648E853761D0}|BISKFarmWebAPP\\BISKFarmWebAPP.csproj|solutionrelative:biskfarmwebapp\\wwwroot\\css\\dsonboarding\\dsonboardingcreate.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DsOnboardingCreate.cshtml",
+              "DocumentMoniker": "D:\\PROJECT\\SST 2.0 Develop\\SST2.0_WEB-dev\\SST2.0_WEB-dev\\BISKFarmWebAPP\\Views\\Onboarding\\DsOnboardingCreate.cshtml",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\Views\\Onboarding\\DsOnboardingCreate.cshtml",
+              "ToolTip": "D:\\PROJECT\\SST 2.0 Develop\\SST2.0_WEB-dev\\SST2.0_WEB-dev\\BISKFarmWebAPP\\Views\\Onboarding\\DsOnboardingCreate.cshtml",
+              "RelativeToolTip": "BISKFarmWebAPP\\Views\\Onboarding\\DsOnboardingCreate.cshtml",
+              "ViewState": "AgIAACIAAAAAAAAAAAAIwDIAAABXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-10T05:12:48.047Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DsOnboardingCreate.css",
+              "DocumentMoniker": "D:\\PROJECT\\SST 2.0 Develop\\SST2.0_WEB-dev\\SST2.0_WEB-dev\\BISKFarmWebAPP\\wwwroot\\css\\DsOnboarding\\DsOnboardingCreate.css",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\css\\DsOnboarding\\DsOnboardingCreate.css",
+              "ToolTip": "D:\\PROJECT\\SST 2.0 Develop\\SST2.0_WEB-dev\\SST2.0_WEB-dev\\BISKFarmWebAPP\\wwwroot\\css\\DsOnboarding\\DsOnboardingCreate.css",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\css\\DsOnboarding\\DsOnboardingCreate.css",
+              "ViewState": "AgIAAIUCAAAAAAAAAAAswJwCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-08-07T13:02:09.622Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DsOnboardingCreate.js",
+              "DocumentMoniker": "D:\\PROJECT\\SST 2.0 Develop\\SST2.0_WEB-dev\\SST2.0_WEB-dev\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\DsOnboarding\\DsOnboardingCreate.js",
+              "RelativeDocumentMoniker": "BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\DsOnboarding\\DsOnboardingCreate.js",
+              "ToolTip": "D:\\PROJECT\\SST 2.0 Develop\\SST2.0_WEB-dev\\SST2.0_WEB-dev\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\DsOnboarding\\DsOnboardingCreate.js",
+              "RelativeToolTip": "BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\DsOnboarding\\DsOnboardingCreate.js",
+              "ViewState": "AgIAAG0PAAAAAAAAAAAqwH4PAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-08-06T05:16:58.133Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

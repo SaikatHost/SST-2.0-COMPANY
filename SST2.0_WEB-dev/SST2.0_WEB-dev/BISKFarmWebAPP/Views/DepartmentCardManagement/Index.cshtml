@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Department Management - Biskfarm Sales Nexus";
+    Layout = "_LayoutCard";
+
+}
+<section class="login-section department-page new-look">
+    <div class="dp_mg_header">
+        <div class="container">
+            <div class="row align-items-center g-3">
+                <div class="col-auto me-auto">
+                    <div class="dp_mg_left">
+                        <img src="/assets/Biskfarm_logo.png" alt="" class="img-fluid">
+                        <div class="dp_mg_cont">
+                            <h3>Department Management</h3>
+                            <p>Welcome back, <span class="headerprofileName"></span></p>
+                        </div>
+                    </div>
+                </div>
+                @* <div class="col-auto me-auto">
+                    <a role="button" href="dashboard.html" class="btn btn-primary text-decoration-none"><i class="fas fa-tachometer-alt"></i> <span class="d-none d-lg-inline">View Dashboard</span></a>
+                </div> *@
+                <div class="col-auto">
+                    <div class="navbar-top-right">
+                        <div class="user-profile pointer">
+                            <i class="fas fa-user"></i>
+                            <div class="user-profile-text">
+                                <span class="headerprofileName"></span>
+                                @* <small>System Administrator</small> *@
+                            </div>
+                        </div>
+                        <div id="user-dropdown-container">
+                            <div id="user-dropdown" style="position: absolute; top: 60px; right: 0px; background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px; border-radius: 5px; width: 260px; font-family: sans-serif; z-index: 999;">
+                                <div style="padding: 15px; border-bottom: 1px solid #eee;">
+                                    <strong style="font-size: 16px;"<span id="profileUserName"></span></strong>
+                                    <div style="font-size: 14px; color: #888;padding-top: 10px;
+    font-weight: bold;"><span id="profileUser"></span></div>
+                                    @* <div style="margin-top: 0px;">
+                                        <span style="
+              background: #eef2f7;
+              color: #333;
+              padding: 4px 10px;
+              font-size: 12px;
+              border-radius: 12px;
+              display: inline-block;
+            "></span>
+                                    </div> *@
+                                </div>
+                                @*   <div style="padding: 12px 15px; border-bottom: 1px solid #eee;">
+                    <a href="#" style="text-decoration: none; color: #333; font-size: 14px;width:100%;display:block;">
+                        <i class="fas fa-cog" style="margin-right: 8px;"></i> Profile Settings
+                    </a>
+                </div> *@
+                                <div style="padding: 12px 15px;">
+                                    <button id="btnlogout" style="
+            background: none;
+            border: none;
+            color: #e60023;
+            font-size: 14px;
+            cursor: pointer;
+            width:100%;
+            display: flex;
+            align-items: center;
+          ">
+                                        <i class="fas fa-sign-out-alt" style="margin-right: 8px;"></i> Logout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="dp_card_sec">
+        <div class="container">
+            <div class="dp_card_sec_header">
+                <h3>Manage Your Department</h3>
+                <p>Choose a department to manage its modules and reports</p>
+            </div>
+            <div class="row g-4 justify-content-center" id="departmentCards">
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="~/js/departmentcardmanagement/departmentcardmanagement.js"></script>
+
+ <style>
+  .dp_card {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* ensures equal height card */
+}
+
+.dp_card_body {
+    flex: 1 1 auto; /* takes up remaining space */
+}
+
+.dp_card_footer {
+    margin-top: auto; /* pushes footer to bottom */
+}
+  </style>

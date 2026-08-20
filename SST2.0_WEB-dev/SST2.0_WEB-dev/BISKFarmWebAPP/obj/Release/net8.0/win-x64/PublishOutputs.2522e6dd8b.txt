@@ -1,0 +1,7 @@
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.exe
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\appsettings.Development.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\appsettings.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.dll
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.deps.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.runtimeconfig.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\PubTmp\Out\BISKFarmWebAPP.pdb

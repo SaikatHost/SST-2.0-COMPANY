@@ -1,0 +1,417 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\obj\\Release\\net8.0\\win-x64\\scopedcss\\projectbundle\\BISKFarmWebAPP.bundle.scp.css",
+      "PackagePath": "staticwebassets\\BISKFarmWebAPP.bundle.scp.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\Biskfarm_logo.png",
+      "PackagePath": "staticwebassets\\assets\\Biskfarm_logo.png"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\No-Image-Placeholder.PNG",
+      "PackagePath": "staticwebassets\\assets\\No-Image-Placeholder.PNG"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\biskfarm_logo.jpg",
+      "PackagePath": "staticwebassets\\assets\\biskfarm_logo.jpg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\cog.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\cog.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\dashboard.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\dashboard.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\location.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\location.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\package.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\package.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\plus.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\plus.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\puzzle.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\puzzle.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\user_plus.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\user_plus.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\icons\\users.svg",
+      "PackagePath": "staticwebassets\\assets\\icons\\users.svg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\assets\\login-bg.jpg",
+      "PackagePath": "staticwebassets\\assets\\login-bg.jpg"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\css\\Department\\Department.css",
+      "PackagePath": "staticwebassets\\css\\Department\\Department.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\css\\RDSBusinessProposal.css",
+      "PackagePath": "staticwebassets\\css\\RDSBusinessProposal.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\css\\custom.css",
+      "PackagePath": "staticwebassets\\css\\custom.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\css\\feed.css",
+      "PackagePath": "staticwebassets\\css\\feed.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\css\\pop-up.css",
+      "PackagePath": "staticwebassets\\css\\pop-up.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\css\\style.css",
+      "PackagePath": "staticwebassets\\css\\style.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\CompanyAnnouncement\\CompanyAnnouncement.js",
+      "PackagePath": "staticwebassets\\js\\CompanyAnnouncement\\CompanyAnnouncement.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\CrudManager.js",
+      "PackagePath": "staticwebassets\\js\\CrudManager.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\DepartmentCardManagement\\DepartmentCardManagement.js",
+      "PackagePath": "staticwebassets\\js\\DepartmentCardManagement\\DepartmentCardManagement.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Department\\Department.js",
+      "PackagePath": "staticwebassets\\js\\Department\\Department.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\FeaturePage\\FeaturePage.js",
+      "PackagePath": "staticwebassets\\js\\FeaturePage\\FeaturePage.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Home\\CompanyAnnouncementFeed.js",
+      "PackagePath": "staticwebassets\\js\\Home\\CompanyAnnouncementFeed.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Login\\login-auth.js",
+      "PackagePath": "staticwebassets\\js\\Login\\login-auth.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\Onboarding.js",
+      "PackagePath": "staticwebassets\\js\\Onboarding\\Onboarding.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\RDSBusinessProposal.js",
+      "PackagePath": "staticwebassets\\js\\Onboarding\\RDSBusinessProposal.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\RDSBusinessProposalCalculation.js",
+      "PackagePath": "staticwebassets\\js\\Onboarding\\RDSBusinessProposalCalculation.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Onboarding\\RDSSuperProfile.js",
+      "PackagePath": "staticwebassets\\js\\Onboarding\\RDSSuperProfile.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Report\\ReportPanel.js",
+      "PackagePath": "staticwebassets\\js\\Report\\ReportPanel.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\Role\\Role.js",
+      "PackagePath": "staticwebassets\\js\\Role\\Role.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\UserDepartmentRoleMapping\\UserDepartmentRoleMapping.js",
+      "PackagePath": "staticwebassets\\js\\UserDepartmentRoleMapping\\UserDepartmentRoleMapping.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\User\\User.js",
+      "PackagePath": "staticwebassets\\js\\User\\User.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\custom.js",
+      "PackagePath": "staticwebassets\\js\\custom.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\new-dropdown.js",
+      "PackagePath": "staticwebassets\\js\\new-dropdown.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\pagination.js",
+      "PackagePath": "staticwebassets\\js\\pagination.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\script.js",
+      "PackagePath": "staticwebassets\\js\\script.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\sidebar.js",
+      "PackagePath": "staticwebassets\\js\\sidebar.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\js\\site.js",
+      "PackagePath": "staticwebassets\\js\\site.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "PackagePath": "staticwebassets\\lib\\bootstrap"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
+    },
+    {
+      "Id": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.BISKFarmWebAPP.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.build.BISKFarmWebAPP.props",
+      "PackagePath": "build\\BISKFarmWebAPP.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.buildMultiTargeting.BISKFarmWebAPP.props",
+      "PackagePath": "buildMultiTargeting\\BISKFarmWebAPP.props"
+    },
+    {
+      "Id": "obj\\Release\\net8.0\\win-x64\\staticwebassets\\msbuild.buildTransitive.BISKFarmWebAPP.props",
+      "PackagePath": "buildTransitive\\BISKFarmWebAPP.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

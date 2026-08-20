@@ -1,0 +1,72 @@
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\appsettings.Development.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\appsettings.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.staticwebassets.runtime.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.staticwebassets.endpoints.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.exe
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.deps.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.runtimeconfig.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.dll
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.pdb
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\rpswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.MvcApplicationPartsAssemblyInfo.cache
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.RazorAssemblyInfo.cache
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.RazorAssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.sourcelink.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\rjimswa.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\rjsmrazor.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\rjsmcshtml.dswa.cache.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_Header.cshtml.rz.scp.css
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_LayoutCard.cshtml.rz.scp.css
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_PlainLayout.cshtml.rz.scp.css
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_Sidebar.cshtml.rz.scp.css
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\bundle\BISKFarmWebAPP.styles.css
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\projectbundle\BISKFarmWebAPP.bundle.scp.css
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.build.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.build.json.cache
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.development.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.build.endpoints.json
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.upToDateCheck.txt
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.dll
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\refint\BISKFarmWebAPP.dll
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.pdb
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.genruntimeconfig.cache
+D:\BISKFARM\BISKFarmWebAPP_07_07_2025\Bitbucket\BISKFarmWebAPP\obj\Release\net8.0\win-x64\ref\BISKFarmWebAPP.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\appsettings.Development.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\appsettings.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.staticwebassets.runtime.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.exe
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.deps.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.runtimeconfig.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\bin\Release\net8.0\win-x64\BISKFarmWebAPP.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.AssemblyInfo.cs
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.MvcApplicationPartsAssemblyInfo.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.RazorAssemblyInfo.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.RazorAssemblyInfo.cs
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.build.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.development.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets\msbuild.BISKFarmWebAPP.Microsoft.AspNetCore.StaticWebAssets.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets\msbuild.build.BISKFarmWebAPP.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets\msbuild.buildMultiTargeting.BISKFarmWebAPP.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets\msbuild.buildTransitive.BISKFarmWebAPP.props
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\staticwebassets.pack.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_Header.cshtml.rz.scp.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_LayoutCard.cshtml.rz.scp.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_PlainLayout.cshtml.rz.scp.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\Views\Shared\_Sidebar.cshtml.rz.scp.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\bundle\BISKFarmWebAPP.styles.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\scopedcss\projectbundle\BISKFarmWebAPP.bundle.scp.css
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\refint\BISKFarmWebAPP.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\BISKFarmWebAPP.genruntimeconfig.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\obj\Release\net8.0\win-x64\ref\BISKFarmWebAPP.dll

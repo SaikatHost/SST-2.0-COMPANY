@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <MvcRazorCompileOnPublish>false</MvcRazorCompileOnPublish>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="Views\Onboarding\Draft.cshtml" />
+    <Content Remove="Views\Onboarding\DraftEdit.cshtml" />
+    <Content Remove="Views\SubOnboarding\create.cshtml" />
+    <Content Remove="Views\SubOnboarding\Update.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Views\Onboarding\Draft.cshtml" />
+    <None Include="Views\Onboarding\DraftEdit.cshtml" />
+    <None Include="Views\SubOnboarding\Create.cshtml" />
+    <None Include="Views\SubOnboarding\Update.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="8.0.11" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
+  </ItemGroup>
+
+</Project>

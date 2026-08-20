@@ -1,0 +1,1083 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/rdsbusinessproposal.css" rel="stylesheet" />
+<div>
+
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb">
+                <i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Distributor Onboarding
+                
+            </span>
+        </div>
+    </div>
+
+    <div class="page-header-div">
+        <div class="row g-2 align-items-center">
+            <div class="col-md-12 me-auto">
+                <div class="page-header">
+                    <div class="page-header-text">
+                        <h1>RDS / Super Profile</h1>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" id="rdsSuperProfileform">
+        <div class="col-lg-12 col-xxl-12">
+            <div class="section-custom section-progress mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <span class="step-badge">Step 1 of 7</span>
+                        <h5 class="step-title mt-2">Company & Contact Information</h5>
+                    </div>
+
+                    <div class="text-end">
+                        <div class="step-progress-text">14%</div>
+                        <small>Completed</small>
+                    </div>
+                </div>
+
+                <div class="preogress-bar">
+                    <div class="progress" style="width:14%"></div>
+                </div>
+            </div>
+            <div class="section-custom section-form">
+
+                <form id="mainRdsForm" action="" method="POST">
+
+          
+
+                    <div class="form-custom" style="display: block;">
+                        <div class="row g-3">
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="principalCo" class="form-label">Principal Company Name <span>*</span></label>
+                                    <input type="text" class="form-control" name="principalCo" id="principalCo" placeholder="Enter here" value="SAJ FOOD PRODUCTS PRIVATE LIMITED" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="rdsSuperName" class="form-label">Name of RDS / Super Stockist <span>*</span></label>
+                                    <input type="text" class="form-control" name="rdsSuperName" id="rdsSuperName" placeholder="Enter here" value="" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="dateOfEntry" class="form-label">Date <span>*</span></label>
+                                    <input type="date" class="form-control" name="dateOfEntry" id="dateOfEntry" data-required="true">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="nameOfProp1" class="form-label">Name of Proprietor/Partner/Director 1 <span>*</span></label>
+                                    <input type="text" class="form-control" name="nameOfProp1" id="nameOfProp1" placeholder="Enter here" value="" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="nameOfProp2" class="form-label">Name of Proprietor/Partner/Director 2</label>
+                                    <input type="text" class="form-control" name="nameOfProp2" id="nameOfProp2" placeholder="Enter here" value="">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="residenceAddress1" class="form-label">Residence Address 1 <span>*</span></label>
+                                    <textarea name="residenceAddress1" id="residenceAddress1" class="form-control" rows="1" placeholder="Enter Residence Address" data-required="true"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="residenceAddress2" class="form-label">Residence Address 2</label>
+                                    <textarea name="residenceAddress2" id="residenceAddress2" class="form-control" rows="1" placeholder="Enter Residence Address"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="contactNo1" class="form-label">Contact Number 1 <span>*</span></label>
+                                    <input type="number" class="form-control" name="contactNo1" id="contactNo1" placeholder="Enter Contact Number" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="contactNo2" class="form-label">Contact Number 2</label>
+                                    <input type="number" class="form-control" name="contactNo2" id="contactNo2" placeholder="Enter Contact Number">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="emailAddress" class="form-label">Email Address <span>*</span></label>
+                                    <input type="email" class="form-control" name="emailAddress" id="emailAddress" placeholder="Enter Email Address" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="closingDayId" class="form-label">Closing Day <span>*</span></label>
+                                    <select name="closingDayId" id="closingDayId" class="custom-select" data-required="true">
+                                        <option value="1" selected>Sunday</option>
+                                        <option value="2">Monday</option>
+                                        <option value="3">Tuesday</option>
+                                        <option value="4">Wednesay</option>
+                                        <option value="5">Thursdayday</option>
+                                        <option value="6">Friday</option>
+                                        <option value="7">Saturday</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="officeAddress" class="form-label">Office Address <span>*</span></label>
+                                    <textarea name="officeAddress" id="officeAddress" class="form-control" rows="3" placeholder="Enter Office Address" data-required="true"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="pinCode" class="form-label">Pincode <span>*</span></label>
+                                    <input type="number" class="form-control" name="pinCode" id="pinCode" placeholder="Enter Pincode" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="townCode" class="form-label">Location <span>*</span></label>
+                                    <select name="townCode" id="townCode" class="custom-select" data-required="true">
+                                        <option value="">Select Location</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="district" class="form-label">District <span>*</span></label>
+                                    <input type="text" class="form-control" name="district" id="district" placeholder="Enter District" data-required="true" disabled>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="state" class="form-label">State <span>*</span></label>
+                                    <input type="text" class="form-control" name="state" id="state" placeholder="Enter State" data-required="true" disabled>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="region" class="form-label">Region <span>*</span></label>
+                                    <input type="text" class="form-control" name="region" id="region" placeholder="Enter Region" data-required="true" disabled>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="town" class="form-label">Census Town  <span>*</span></label>
+                                    <div class="custom-multiple-select-container">
+                                        <select id="town" name="town" class="custom-multiple-select" data-required="true">
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="soHeadQuarterId" class="form-label">SO Head Quarter  <span>*</span></label>
+                                    <select name="soHeadQuarterId" id="soHeadQuarterId" class="custom-select" data-required="true">
+                                        <option value="">Select SO Head Quarter</option>
+                                        <option value="1">kolkata</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="channel_Type" class="form-label">RDS/Super Channel Type <span>*</span></label>
+                                    <select name="channel_Type" id="channel_Type" class="custom-select" data-required="true">
+                                        <option value="0" selected>Select</option>
+                                        <option value="1">Super-Stockist</option>
+                                        <option value="2">RDS</option>
+                                        <option value="3">MT</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step Navigation Buttons (Step 1) -->
+                        <div class="step-navigation mt-4 pt-3 border-top d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary btn-prev-step" style="display: none;">
+                                <i class="fa fa-arrow-left"></i> Previous
+                            </button>
+                            <div>
+                                <button type="button" class="btn btn-warning text-dark btn-save-draft btndraft me-2">
+                                    <i class="fa fa-save"></i> Save Draft
+                                </button>
+                                <button type="button" class="btn btn-primary btn-next-step">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+             
+                    <div class="form-custom-2" style="display: none;">
+                        <h2>Application for RDS / Super Stockist</h2>
+                        <div class="mb-4">
+                            <a href="https://censusindia.gov.in/census.website/data/data-visualizations/PopulationSearch_PCA_Indicators" target="_blank" rel="noreferrer">Town Population Checking Link</a>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="reasonForAppointment" class="form-label">Reason for Appointment <span>*</span></label>
+                                    <select name="reasonForAppointment" id="reasonForAppointment" class="custom-select" data-required="true">
+                                        <option value="0">--Select--</option>
+                                        <option value="1">Replacement</option>
+                                        <option value="2">New Town - Route Planning</option>
+                                        <option value="3">GST Change</option>
+                                        <option value="4">Firm Name Change</option>
+                                        <option value="5">Area Realignment (No Exit Form)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6" id="replacementRDSWrapper" style="display:none;">
+                                <div class="form-group">
+                                    <label for="replacementRDSId" class="form-label">
+                                        <span class="viewLabel">Select RDS</span>
+                                        <a id="viewRDSExistForm" class="viewDocument_1">View RDS Exit FORM</a>
+                                    </label>
+                                    <div class="custom-multiple-select-container">
+                                        <select id="replacementRDSId" name="replacementRDSId" multiple="multiple" class="custom-multiple-select"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="populationOfTown" class="form-label">Population of Town <span>*</span></label>
+                                    <input type="number" class="form-control" name="populationOfTown" id="populationOfTown" placeholder="Population of Town" data-required="true" />
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="townClass" class="form-label">Town Classification <span>*</span></label>
+                                    <input type="text" class="form-control" name="townClass" id="townClass" placeholder="Town Classification" data-required="true" readonly />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="expectedMonthlyBusiness" class="form-label">Expected Monthly Business (₹) <span>*</span></label>
+                                    <input type="number" class="form-control" name="expectedMonthlyBusiness" id="expectedMonthlyBusiness" placeholder="Expected Monthly Business (₹)" data-required="true" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="nofMarketsLocalTown" class="form-label">Local Town (%)</label>
+                                    <input type="number" class="form-control" name="nofMarketsLocalTown" id="nofMarketsLocalTown" placeholder="Local Town Percentage" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="nofExTown" class="form-label">Ex-Town/Upcountry/Rural (%)</label>
+                                    <input type="number" class="form-control" name="nofExTown" id="nofExTown" placeholder="Ex-Town/Upcountry/Rural (%)" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="totNofRoutes" class="form-label">Total Calculation (%)</label>
+                                    <input type="number" class="form-control" name="totNofRoutes" id="totNofRoutes" placeholder="Total Calculation (%)" value="0" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="nofRoutesLocalTown" class="form-label">Local Town Routes</label>
+                                    <input type="number" class="form-control" name="nofRoutesLocalTown" id="nofRoutesLocalTown" placeholder="Local Town Routes" value="0" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="nofRoutesExTown" class="form-label">Ex-Town/Upcountry/Rural Routes</label>
+                                    <input type="number" class="form-control" name="nofRoutesExTown" id="nofRoutesExTown" placeholder="Number of Ex-Town Routes" />
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="totNofMarkets" class="form-label">Total Routes Calculation</label>
+                                    <input type="number" class="form-control" name="totNofMarkets" id="totNofMarkets" placeholder="Total Routes Calculation" />
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="POP_GROUP" name="POP_GROUP" />
+                        <input type="hidden" id="SALESMAN_SALARY" name="SALESMAN_SALARY" />
+
+                        <div class="step-navigation mt-4 pt-3 border-top d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary btn-prev-step">
+                                <i class="fa fa-arrow-left"></i> Previous
+                            </button>
+                            <div>
+                                <button type="button" class="btn btn-warning text-dark btn-save-draft btndraft me-2">
+                                    <i class="fa fa-save"></i> Save Draft
+                                </button>
+                                <button type="button" class="btn btn-primary btn-next-step">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-custom-3" style="display: none;">
+                        <h2>CURRENT INFRASTRUCTURE DETAILS</h2>
+                        <div class="row g-3 mt-2">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="godownAddress" class="form-label">Godown Address <span>*</span> </label>
+                                    <textarea name="godownAddress" id="godownAddress" class="form-control" rows="3" placeholder="Enter Godown Address" data-required="true"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="areaOfGodown" class="form-label">Area of Godown Space Provided (1 sqft for every 3 Cases of Stock Stored)<span>*</span> </label>
+                                    <input type="text" class="form-control" name="areaOfGodown" id="areaOfGodown" placeholder="Area of Godown Space" value="">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="nofDeliveryUnit" class="form-label">Number of Delivery Units <span>*</span></label>
+                                    <input type="number" class="form-control" name="nofDeliveryUnit" id="nofDeliveryUnit" placeholder="Number of Delivery Units" value="" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="unitDetails" class="form-label">Unit Detail<span>*</span></label>
+                                    <input type="text" class="form-control" name="unitDetails" id="unitDetails" data-required="true" placeholder="Unit Detail (e.g, Trucks 1, Bikes 2, etc.) ">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="secondaryOrderBillingSytem" class="form-label">Secondary Order Billing System (Computerised / Manual)<span>*</span></label>
+                                    <select name="secondaryOrderBillingSytem" id="secondaryOrderBillingSytem" class="custom-select" data-required="true">
+                                        <option value="">Select Billing System</option>
+                                        <option value="1">Computerised</option>
+                                        <option value="2">Manual</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="dms" class="form-label">Distributor Management System  <span>*</span></label>
+                                    <input type="text" class="form-control" name="dms" id="dms" placeholder="Distributor Management System" data-required="true">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="step-navigation mt-4 pt-3 border-top d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary btn-prev-step">
+                                <i class="fa fa-arrow-left"></i> Previous
+                            </button>
+                            <div>
+                                <button type="button" class="btn btn-warning text-dark btn-save-draft btndraft me-2">
+                                    <i class="fa fa-save"></i> Save Draft
+                                </button>
+                                <button type="button" class="btn btn-primary btn-next-step">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                  
+                    <div class="form-custom-4" style="display: none;">
+                        <div class="current_distributor_details">
+                            <div class="current_dist_header">
+                                <div class="row g-3 align-items-center">
+                                    <div class="col-auto me-auto">
+                                        <h6>Current Distributor Companies</h6>
+                                    </div>
+                                    <div class="col-auto">
+                                        <button type="button" class="btn btn-blue btn-add-distributor"><i class="fa fa-plus"></i>Add Distributor</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="current_dist_body">
+                            <p class="no-distributor-text">No distributor companies added yet. Click "Add Company" to add your current business details.</p>
+                            <div class="comapny_lists"></div>
+                        </div>
+
+                        <!-- Step Navigation Buttons (Step 4) -->
+                        <div class="step-navigation mt-4 pt-3 border-top d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary btn-prev-step">
+                                <i class="fa fa-arrow-left"></i> Previous
+                            </button>
+                            <div>
+                                <button type="button" class="btn btn-warning text-dark btn-save-draft btndraft me-2">
+                                    <i class="fa fa-save"></i> Save Draft
+                                </button>
+                                <button type="button" class="btn btn-primary btn-next-step">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-custom-5" style="display: none;">
+                        <h2>BUSINESS PROPOSAL</h2>
+                        <div class="row g-3 mt-2">
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="scheduleDayOfPrimaryInvoicing" class="form-label">Primary Invoicing Day <span>*</span> </label>
+                                    <div class="custom-multiple-select-container">
+                                        <select id="scheduleDayOfPrimaryInvoicing" name="scheduleDayOfPrimaryInvoicing" multiple="multiple" class="custom-multiple-select" data-required="true">
+                                            <option value="1">Monday</option>
+                                            <option value="2">Tuesday</option>
+                                            <option value="3">Wednesday</option>
+                                            <option value="4">Thursday</option>
+                                            <option value="5">Friday</option>
+                                            <option value="6">Saturday</option>
+                                            <option value="7">Sunday</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="expectedNofInvoices" class="form-label">Expected Primary Invoices (per month) <span>*</span> </label>
+                                    <input type="number" class="form-control" name="expectedNofInvoices" id="expectedNofInvoices" placeholder="Expected Primary Invoices" value="" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="valuePerOrder" class="form-label">Value per Order (₹) <span>*</span></label>
+                                    <input type="number" class="form-control" name="valuePerOrder" id="valuePerOrder" placeholder="Value per Order" value="" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="cbbPerOrder" class="form-label">CBB per Order<span>*</span></label>
+                                    <input type="text" class="form-control" name="cbbPerOrder" id="cbbPerOrder" data-required="true" placeholder="CBB per Order">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="inventoryNormPlan" class="form-label">Inventory Norm Plan (days)<span>*</span></label>
+                                    <input type="number" class="form-control" name="inventoryNormPlan" id="inventoryNormPlan" data-required="true" placeholder="Inventory Norm Plan">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="marketCreditPlan" class="form-label">Market Credit Plan (days)<span>*</span></label>
+                                    <input type="number" class="form-control" name="marketCreditPlan" id="marketCreditPlan" data-required="true" placeholder="Market Credit Plan">
+                                </div>
+                            </div>
+                            <div class="col-lg-8">
+                                <div class="form-group">
+                                    <label for="areaOfOp" class="form-label">Area of Operation <span>*</span></label>
+                                    <textarea name="areaOfOp" id="areaOfOp" class="form-control" rows="3" placeholder="Enter Area of Operation" data-required="true"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="rdIvst" class="form-label">Investment proposed and agreed</label>
+                                    <div class="row g-3">
+                                        <div class="col-auto">
+                                            <div class="radio_flex">
+                                                <input type="radio" id="rdIvst-yes" name="rdIvst" value="yes" checked>
+                                                <label for="rdIvst-yes">Yes</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="radio_flex">
+                                                <input type="radio" id="rdIvst-no" name="rdIvst" value="no">
+                                                <label for="rdIvst-no">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="rdsSubsidyReq" class="form-label">RDS Subsidy Required</label>
+                                    <div class="row g-3">
+                                        <div class="col-auto">
+                                            <div class="radio_flex">
+                                                <input type="radio" id="rdsSubsidyReq-yes" name="rdsSubsidyReq" value="yes" checked>
+                                                <label for="rdsSubsidyReq-yes">Yes</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="radio_flex">
+                                                <input type="radio" id="rdsSubsidyReq-no" name="rdsSubsidyReq" value="no">
+                                                <label for="rdsSubsidyReq-no">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="nofDSIRSPlanned" class="form-label">DS/ISR Planned <span>*</span></label>
+                                    <input type="number" class="form-control" name="nofDSIRSPlanned" id="nofDSIRSPlanned" placeholder="DS/ISR Planned" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="form-group">
+                                    <label for="nofMandays" class="form-label">Mandays per Month <span>*</span></label>
+                                    <input type="text" class="form-control" name="nofMandays" id="nofMandays" placeholder="Mandays per Month" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="asmComment" class="form-label">ASM Comment</label>
+                                    <textarea name="asmComment" id="asmComment" class="form-control" rows="3" placeholder="ASM Comment"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label for="bmFeedback" class="form-label">BM Feedback</label>
+                                    <textarea name="bmFeedback" id="bmFeedback" class="form-control" rows="3" placeholder="BM Feedback"></textarea>
+                                </div>
+                            </div>
+                            <div class="current_distributor_details">
+                                <div class="current_dist_header">
+                                    <div class="row g-3 align-items-center">
+                                        <div class="col-auto me-auto">
+                                            <h6 id="routeHeader">RDS Route Details /SUPER STOCKIST ROUTE DETAILS</h6>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="RDS-Route-Details">
+                                <div class="card-body table-responsive p-0">
+                                    <table class="table table-hover text-nowrap table-striped" id="tblRDSRoute" name="tblRDSRoute">
+                                        <thead>
+                                            <tr>
+                                                <th id="thRdsId">RDS ID</th>
+                                                <th id="thRouteId">ROUTE ID</th>
+                                                <th id="thRouteName">Name of RDS Route</th>
+                                                <th>Frequency of visit</th>
+                                                <th>Distance from RDS / Super</th>
+                                                <th>Expected Business</th>
+                                                <th># Outlets</th>
+                                                <th>Route Type</th>
+                                                <th>
+                                                    <button type="button" class="btn btn-sm btn-success btn-add-rdsRoute">+</button>
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyRDSRoutes">
+                                            <tr class="clsDistributor">
+                                                <td><input type="text" class="form-control" name="rds_id" placeholder="RDS ID" readonly></td>
+                                                <td><input type="text" class="form-control" name="ROUTE_ID" placeholder="ROUTE ID" readonly></td>
+                                                <td><input type="text" class="form-control" name="nameOfRouteSubStockist" placeholder="Name of Routes"></td>
+                                                <td>
+                                                    <select name="freqOfVisit" class="form-control">
+                                                        <option value="0" selected>Select</option>
+                                                        <option value="1">Daily</option>
+                                                        <option value="2">Alternative Day</option>
+                                                        <option value="3">Weekly</option>
+                                                        <option value="4">Bi-Weekly</option>
+                                                        <option value="5">Fortnightly</option>
+                                                        <option value="6">Monthly</option>
+                                                        <option value="7">Bi-Monthly</option>
+                                                    </select>
+                                                </td>
+                                                <td><input type="text" class="form-control" name="distanceFromRDS" placeholder="Distance from RDS"></td>
+                                                <td><input type="number" class="form-control expectedBusiness" name="expectedBusiness" placeholder="Expected Business"></td>
+                                                <td><input type="number" class="form-control outlets" name="outlets" placeholder="# Outlets"></td>
+                                                <td><input type="text" class="form-control" value="New" name="routeType" placeholder="Route Type" readonly></td>
+                                                <td class="NoPrint">
+                                                    <button type="button" class="btn btn-sm btn-danger" onclick="BtnDel(this)">X</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    <div id="subStockistCountLabel" class="text-danger fw-bold mt-2">Total Sub Stockist Rows: 1</div>
+                                    <div id="subStockistSums" class="text-danger fw-bold mt-1">Expected Business Total: 0 &nbsp; | &nbsp; # Outlets Total: 0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step Navigation Buttons (Step 5) -->
+                        <div class="step-navigation mt-4 pt-3 border-top d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary btn-prev-step">
+                                <i class="fa fa-arrow-left"></i> Previous
+                            </button>
+                            <div>
+                                <button type="button" class="btn btn-warning text-dark btn-save-draft btndraft me-2">
+                                    <i class="fa fa-save"></i> Save Draft
+                                </button>
+                                <button type="button" class="btn btn-primary btn-next-step">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- STEP 6: Statutory & Commercial             -->
+                    <!-- ========================================== -->
+                    <div class="form-custom-6" style="display: none;">
+                        <h2>STATUTORY AND COMMERCIAL REQUIREMENT</h2>
+                        <div class="row g-3">
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="yearOfEstablishment" class="form-label">Years of Establishment <span>*</span></label>
+                                    <input type="number" class="form-control" name="yearOfEstablishment" id="yearOfEstablishment" placeholder="Enter Years of Establishment" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="typeOfOwnership" class="form-label">Proprietorship Type <span>*</span></label>
+                                    <select name="typeOfOwnership" id="typeOfOwnership" class="custom-select" data-required="true">
+                                        <option value="1">Propreitorship</option>
+                                        <option value="2">Partnership</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group has-file">
+                                    <label for="gst" class="form-label">
+                                        <span class="fl_text">GST Registration Number</span> <span>*</span>
+                                        <a id="v_GST" class="viewDocument">View GST</a>
+                                    </label>
+                                    <div class=" align-items-center gap-2">
+                                        <input type="text" class="form-control" name="gst" id="gst" placeholder="GST Registration Number" data-required="true" style="flex: 1;">
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" name="upldGST" id="upldGST" class="form-control-file" style="width: auto;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="personIncharge" class="form-label">Person in Charge  <span>*</span></label>
+                                    <input type="text" class="form-control" name="personIncharge" id="personIncharge" placeholder="Person in Charge" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group has-file">
+                                    <label for="panCard" class="form-label">
+                                        <span class="fl_text">PAN Card Number</span> <span>*</span>
+                                        <a id="v_PAN" class="viewDocument">View PAN</a>
+                                    </label>
+                                    <div class=" align-items-center gap-2">
+                                        <input type="text" class="form-control" name="panCard" id="panCard" placeholder="pan-card-number" data-required="true" style="flex: 1;">
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" name="upldPAN" id="upldPAN" class="form-control-file" style="width: auto;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="mobileNofPersonIncharge" class="form-label">Mobile (Person in Charge) <span>*</span></label>
+                                    <input type="number" class="form-control" name="mobileNofPersonIncharge" id="mobileNofPersonIncharge" placeholder="Mobile Number" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group has-file">
+                                    <label for="fssai" class="form-label">
+                                        <span class="fl_text">FSSAI Registration Number</span>
+                                        <a id="v_FSSAI" class="viewDocument">View FSSAI</a>
+                                    </label>
+                                    <div class=" align-items-center gap-2">
+                                        <input type="text" class="form-control" name="fssai" id="fssai" placeholder="FSSAI Registration Number" style="flex: 1;">
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" name="upldfssaiRegNo" id="upldfssaiRegNo" class="form-control-file" style="width: auto;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group">
+                                    <label for="sourceOfFund" class="form-label">Source of Finance to be invested in business:*</label>
+                                    <input type="text" class="form-control" name="sourceOfFund" id="sourceOfFund" placeholder="Source of Finance to be invested in business" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-12">
+                                <h3>Banking Details</h3>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group has-file">
+                                    <label for="bankName" class="form-label">
+                                        <span class="fl_text">Bank Name</span> <span>*</span>
+                                        <a id="v_DOC" class="viewDocument">View Doc</a>
+                                    </label>
+                                    <div class="align-items-center gap-2">
+                                        <input type="text" class="form-control" name="bankName" id="bankName" placeholder="Bank Name" data-required="true" style="flex: 1;">
+                                        <label for="upldDOC">Stamp signed Profile Copy </label>
+                                        <input type="file" accept=".xls,.xlsx" name="upldDOC" id="upldDOC">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group has-file">
+                                    <label for="accNo" class="form-label">
+                                        <span class="fl_text">Account Number</span> <span>*</span>
+                                        <a id="v_BANK" class="viewDocument">View BANK</a>
+                                    </label>
+                                    <div class=" align-items-center gap-2">
+                                        <input type="number" class="form-control" name="accNo" id="accNo" placeholder="Account Number" data-required="true" style="flex: 1;">
+                                        <input type="file" accept=".pdf,.jpg,.jpeg,.png" name="upldBankNo" id="upldBankNo" class="form-control-file" style="width: auto;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="branchName" class="form-label">Branch Name <span>*</span></label>
+                                    <input type="text" class="form-control" name="branchName" id="branchName" placeholder="Branch Name" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group">
+                                    <label for="ifsc" class="form-label">IFSC Code <span>*</span></label>
+                                    <input type="text" class="form-control" name="ifsc" id="ifsc" placeholder="IFSC Code" data-required="true">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="form-group">
+                                    <label for="branchAddress" class="form-label">Branch Address <span>*</span></label>
+                                    <textarea name="branchAddress" id="branchAddress" class="form-control" rows="3" placeholder="Branch Address" data-required="true"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="typeOfAC" class="form-label">Account Type  <span>*</span></label>
+                                    <select name="typeOfAC" id="typeOfAC" class="custom-select" data-required="true">
+                                        <option value="1">Cash</option>
+                                        <option value="2">Current</option>
+                                        <option value="3">Credit</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="paymentMode" class="form-label">Payment Mode  <span>*</span></label>
+                                    <select name="paymentMode" id="paymentMode" class="custom-select" data-required="true">
+                                        <option value="1">Cash</option>
+                                        <option value="2">Internet Banking</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6">
+                                <div class="form-group">
+                                    <label for="transitDay" class="form-label">Transit Day  <span>*</span></label>
+                                    <input type="number" class="form-control" name="transitDay" id="transitDay" placeholder="Transit Day" data-required="true">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step Navigation Buttons (Step 6) -->
+                        <div class="step-navigation mt-4 pt-3 border-top d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary btn-prev-step">
+                                <i class="fa fa-arrow-left"></i> Previous
+                            </button>
+                            <div>
+                                <button type="button" class="btn btn-warning text-dark btn-save-draft btndraft me-2">
+                                    <i class="fa fa-save"></i> Save Draft
+                                </button>
+                                <button type="button" class="btn btn-primary btn-next-step">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-custom-7" style="display: none;">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h3 class="mb-2">Terms and Conditions</h3>
+                                <div class="d-flex flex-column gap-3">
+                                    <div class="highlight-note">*I/We agree that the above proposal is just a plan and not abide by any law and subject to the approval of the organization ; can not be unused a document for reference and discussion (internally and externally).</div>
+                                    <div class="highlight-note">*I/We declare that all the above details / information has been planned with accurate information gathered from the RDS and the proposal are true and correct.</div>
+                                    <div class="highlight-note">*I/We agree that all the information has been given herewith is best of my knowledge, validated properly and confirmed by the RDS.</div>
+                                    <div class="highlight-note">*I/We agree that the above business proposal has been discussed and explained in detail with the RDS.</div>
+                                    <div class="highlight-note">*I/We agree that the above proposal has been planned considering the organization standard operating procedure and business norm.</div>
+                                    <div class="highlight-note">*I/We agree that the above proposal is an internal document and shall not be shared with anyone without the authorization of management team.</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="approval_div">
+                                    <div class="mb-3">
+                                        <h3 class="mb-2">Important Notice</h3>
+                                        <div class="highlight-note">Please note the above subsidy approval is valid for 06 (Six) month from the date & month of subsidy sanctioned or credited to the RDS by the organization; a fresh proposal to be made incase the subsidy needs to be continued with revised detail / information along with Distributor performance report ; Commercial is liable to pay the subsidy basis the approval of Senior management team on the propsoal and submission of neccesary documents and explanation.</div>
+                                        <div class="highlight-note">*** N.B.:- Please Submit Signed & Stamped Copy of the Form and other standard Documents to HO Commercial as per SOP and future records.</div>
+                                    </div>
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-sm-12">
+                                            <div class="form-group signature-div">
+                                                <label for="signature" class="form-label">Signature <span>*</span></label>
+                                                <input type="text" class="form-control" name="signature" id="signature" signature="Type your full name as signature" data-required="true">
+                                                <p>By typing your name above, you confirm that all information provided is accurate and agree to the terms and conditions.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2 mb-3 rdsBussinessProposalApprovalHistory">
+                                        <div class="col-sm-6 rdsBussinessProposalBMApprovalHistory">
+                                            <div class="mb-4 fw-bold">BM Approval History</div>
+                                            <div class="mb-2">
+                                                <label for="bmApprovalStatus" class="form-label mb-1">Approval Status</label>
+                                                <input type="text" class="form-control" id="bmApprovalStatus" name="bmApprovalStatus" readonly>
+                                            </div>
+                                            <div>
+                                                <label for="bmRemarks" class="form-label mb-1">Remarks</label>
+                                                <input type="text" class="form-control" id="bmRemarks" name="bmRemarks" placeholder="text entry" readonly>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 rdsBussinessProposalHOSApprovalHistory">
+                                            <div class="mb-4 fw-bold">HOS Approval History</div>
+                                            <div class="mb-2">
+                                                <label for="hosApprovalStatus" class="form-label mb-1">Approval Status</label>
+                                                <input type="text" class="form-control" id="hosApprovalStatus" name="hosApprovalStatus" readonly>
+                                            </div>
+                                            <div>
+                                                <label for="hosRemarks" class="form-label mb-1">Remarks</label>
+                                                <input type="text" class="form-control" id="hosRemarks" name="hosRemarks" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step Navigation Buttons (Last Step) -->
+                        <div class="step-navigation mt-4 pt-3 border-top d-flex justify-content-between">
+                            <button type="button" class="btn btn-secondary btn-prev-step">
+                                <i class="fa fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" id="btnSubmitForm" class="btn btn-success">
+                                <i class="fa fa-save"></i> Submit Application
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+
+            
+            </div>
+
+
+            <div id="approvalDivButtons" class="section-custom1" style="display:none; margin-top:20px;">
+                <div class="row g-3">
+                    <div class="col-auto me-auto">
+                        <button type="button" class="btn btn-outline" id="prevBtn"><i class="fa fa-arrow-left"></i> Previous</button>
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" class="btn btn-primary" id="nextBtn">Next <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div id="approveRejectSection" style="display:none; margin-top:20px;">
+                <textarea id="remarks" class="form-control" placeholder="Enter remarks"></textarea><br>
+                <button type="button" class="btn btn-success" id="approveBtn">Approve</button>
+                <button type="button" class="btn btn-danger" id="rejectBtn">Reject</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="PartialRDSExitForm">
+    <div class="uplao-pop-up" id="modalRDSExitForm">
+        <div class="pop-up-content">
+            <div class="pop-header mb-4">
+                <div class="row g-3 align-items-center">
+                    <div class="col-auto me-auto">
+                        <h3><i class="icon-refresh"></i> EXISTING BISKFARM RDS DETAILS</h3>
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" class="btn btn-tool btnExitFormPrint" id="btnheaderExitFormPrint">
+                            <i class="fa fa-print" style="font-size: 20px;"></i>
+                        </button>
+                    </div>
+                    <div class="col-auto">
+
+                        <button type="button" class="btn  RDSExitclose"><i class="fas fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pop-up-scroll section-custom">
+                <div class="">
+                    <form class="" id="formRDSExitDetails">
+                        <input type="hidden" id="txtRDSID" />
+                        <div class="section-custom-body">
+                            <div class="row g-3">
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label for="txtExistingRDSName" class="required">Existing RDS Name</label>
+                                        <input type="text" id="txtExistingRDSName" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtContactPersonName" class="required">Contact Person Name</label>
+                                        <input type="text" id="txtContactPersonName" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtContactNo" class="required">Contact No.</label>
+                                        <input type="text" id="txtContactNo" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtExistingRDSTown" class="required">Town</label>
+                                        <input type="text" id="txtExistingRDSTown" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtMonthYear" class="required">Month/Year with Bisk Farm</label>
+                                        <input type="text" id="txtMonthYear" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtRDSAppointmentDate" class="required">RDS Appointment Date</label>
+                                        <input type="date" id="txtRDSAppointmentDate" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtRDSLlastInvoiceDate" class="required">RDS Last Invoice Date</label>
+                                        <input type="date" id="txtRDSLlastInvoiceDate" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtRDSBusinessLY" class="required">YTD Business Value LY</label>
+                                        <input type="number" id="txtRDSBusinessLY" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtRDSBusniessCY" class="required">YTD Business Value CY</label>
+                                        <input type="number" id="txtRDSBusniessCY" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtRDSGrowthLYPerc" class="required">Growth over LY %</label>
+                                        <input type="number" id="txtRDSGrowthLYPerc" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtNoRoute" class="required">No. of Routes</label>
+                                        <input type="text" id="txtNoRoute" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtNoDS" class="required">No. of DS</label>
+                                        <input type="text" id="txtNoDS" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txNoOutlet" class="required">Total Outlet Under Coverage</label>
+                                        <input type="text" id="txNoOutlet" class="form-control" readonly />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtAvgBusiness" class="required">Total Avg. Monthly Business (YTD)</label>
+                                        <input type="number" id="txtAvgBusiness" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtRDSInventory" class="required">RDS Inventory as on date</label>
+                                        <input type="number" id="txtRDSInventory" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtRDSDamageValue">RDS Damage Value (if any)</label>
+                                        <input type="number" id="txtRDSDamageValue" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtAvgBusinessTown" class="required">Avg. Business of the Town</label>
+                                        <input type="number" id="txtAvgBusinessTown" class="form-control" />
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtnatureOfReplacement" class="required">Nature of Replacement</label>
+                                        <select id="txtnatureOfReplacement" class="form-control">
+                                            <option value="0">Select Nature of Replacement</option>
+                                            <option value="1">Involuntary</option>
+                                            <option value="2">Voluntary</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-md-12 col-sm-12">
+                                    <div class="form-group">
+                                        <label for="txtReasonOfReplacement" class="required">Reason for Replacement</label>
+                                        <textarea id="txtReasonOfReplacement" class="form-control"></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label class="required">NOC Received - Y/N</label>
+                                        <div class="d-flex gap-4 mt-2">
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="rdsNOC" id="rdRdsNOCYes" value="1" checked />
+                                                <label class="form-check-label" for="rdRdsNOCYes">Yes</label>
+                                            </div>
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input" type="radio" name="rdsNOC" id="rdRdsNOCNo" value="0" />
+                                                <label class="form-check-label" for="rdRdsNOCNo">No</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <div class="form-group">
+                                        <label for="txtCurrentSubsidy">Current Subsidy (if any)</label>
+                                        <input type="number" id="txtCurrentSubsidy" class="form-control" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="section-custom-footer">
+                            <div class="row justify-content-end g-2">
+                                <div class="col-auto">
+                                    <button type="button" class="btn btn-primary" id="btnExitFormSave">Done</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="button" class="btn btn-danger btnExitFormPrint" id="btnExitFormPrint">Print</button>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="button" class="btn btn-default RDSExitclose">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="fileViewerModal" class="fileViewerModal" style="display:none">
+    <div class="uplao-pop-up" id="modalviewDocuments">
+        <div class="pop-up-content">
+            <div class="File_viwer_header">
+                <h3>View Uploaded Doc</h3>
+                <button id="closeModal" class="close_modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="pop-up-scroll viewerscroll">
+                <div id="fileViewerContent"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" id="rdsSuperProfileId" />
+<script src="~/js/script.js"></script>
+<script src="~/js/onboarding/RDSSuperProfile.js"></script>
+
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+

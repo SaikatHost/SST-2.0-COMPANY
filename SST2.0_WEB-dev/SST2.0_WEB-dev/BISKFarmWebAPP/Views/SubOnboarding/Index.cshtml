@@ -1,0 +1,321 @@
+﻿
+
+<style>
+    .custom-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.65);
+        backdrop-filter: blur(4px);
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .custom-modal {
+        background: #ffffff;
+        width: 92%;
+        max-width: 520px;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        animation: modalSlide .3s ease-in-out;
+    }
+
+
+    .custom-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 22px;
+        background: linear-gradient(135deg,#FACC15,#FACC15);
+        color: white;
+    }
+
+        .custom-modal-header h4 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 600;
+        }
+
+    .custom-close {
+        background: rgba(255,255,255,.2);
+        border: none;
+        height: 34px;
+        width: 34px;
+        border-radius: 50%;
+        font-size: 22px;
+        color: white;
+        cursor: pointer;
+        transition: .3s;
+    }
+
+        .custom-close:hover {
+            background: white;
+            color: #2563eb;
+        }
+
+
+    .custom-modal-body {
+        padding: 25px;
+    }
+
+        .custom-modal-body h6 {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 5px;
+            margin-top: 15px;
+        }
+
+
+    .font-weight-bold {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: #1e293b;
+        margin-bottom: 10px;
+    }
+
+
+    .radio-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+
+    .radio-option {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+
+        .radio-option:hover {
+            background: #f1f5f9;
+        }
+
+
+        .radio-option input {
+            accent-color: #2563eb;
+        }
+
+
+    #divremarks label {
+        font-weight: 600;
+        color: #475569;
+    }
+
+
+    .custom-textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        resize: none;
+        margin-top: 8px;
+        font-size: 14px;
+    }
+
+
+        .custom-textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+        }
+
+
+    .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+
+    .btn-primary-custom,
+    .btn-secondary-custom {
+        padding: 11px 25px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: .25s;
+    }
+
+
+    .btn-primary-custom {
+        background: #2563eb;
+        color: white;
+    }
+
+
+        .btn-primary-custom:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+
+    .btn-secondary-custom {
+        background: #f1f5f9;
+        color: #334155;
+    }
+
+
+        .btn-secondary-custom:hover {
+            background: #e2e8f0;
+        }
+
+
+
+    .search_bar i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.5;
+    }
+
+    .search_bar {
+        position: relative;
+    }
+
+    .search-input {
+        padding-left: 35px !important;
+    }
+
+    .badge-success {
+        color: #fff;
+        background-color: #28a745;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: .25em .4em;
+        font-size: 75%;
+        font-weight: 700;
+        line-height: 1;
+        text-align: center;
+        white-space: nowrap;
+        vertical-align: baseline;
+        border-radius: .25rem;
+        transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+</style>
+
+<div>
+    <div class="navbar">
+        <div class="navbar-left">
+            <span class="breadcrumb"><i class="fas fa-home"></i> <a href="/Home/Index" class="text-decoration-none">Home</a> / Sub Stockist Onboarding List </span>
+        </div>
+        <div id="createSubStockistSection"></div>
+    </div>
+
+    <section class="user-list section-custom">
+        <div class="row g-3 align-items-center mb-0">
+            <section class="onboarding-filters card section-custom new-sec">
+                <div class="row align-items-center g-3 mb-0">
+                    <div class="col-auto">
+                        <div class="filter-group">
+                            <label for="showEntries">Show</label>
+                            <select id="showEntries" class="custom-select">
+                                <option value="10">10 entries</option>
+                                <option value="25">25 entries</option>
+                                <option value="50">50 entries</option>
+                                <option value="100">100 entries</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="search_bar">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="search-input" placeholder="Search Here:">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="table-responsive mt-3">
+            <table id="routeSales" class="table table-striped table-hover" style="font-size:14px">
+                <thead>
+                    <tr>
+                        <th>BM Name</th>
+                        <th>SO Name</th>
+                        <th>Super Name</th>
+                        <th>Sub Stockist Name</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+
+
+<div class="custom-modal-overlay" id="modalRDS">
+    <div class="custom-modal">
+        <div class="custom-modal-header">
+            <h4>Select and Tag RDS name from Dropdown</h4>
+            <button type="button" class="custom-close" onclick="closeRDSModal()">&times;</button>
+        </div>
+
+        <div class="custom-modal-body">
+            <h6><b>Super Name (as per Onboarding):</b></h6>
+            <p id="profile_Super_name" class="font-weight-bold"></p>
+
+            <h6><b>Sub Stockist Name (as per Onboarding):</b></h6>
+            <p id="profile_rds_name" class="font-weight-bold"></p>
+
+            <br />
+
+            <div class="form-group">
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="rdApproved" checked value="1"
+                               onclick="toggleRemarks(false)">
+                        Accept
+                    </label>
+
+                    <label class="radio-option">
+                        <input type="radio" name="rdApproved" value="0"
+                               onclick="toggleRemarks(true)">
+                        Reject
+                    </label>
+                </div>
+
+                <div class="form-group mt-2" id="divremarks" style="display:none;">
+                    <label>Remarks of Rejection</label>
+                    <textarea id="txtRemarks" rows="2" class="custom-textarea"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-primary-custom" id="btnRDSApprove">
+                    Submit
+                </button>
+                <button type="button" class="btn-secondary-custom"
+                        onclick="closeRDSModal()">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="~/js/SubOnboarding/SubOnboarding.js"></script>
+

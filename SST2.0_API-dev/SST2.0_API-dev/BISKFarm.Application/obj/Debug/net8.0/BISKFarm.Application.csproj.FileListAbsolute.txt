@@ -1,0 +1,274 @@
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI_16_07_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_29_08_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-29-08-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-01-09-2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI_02_09_2025\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-03-09-2025-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-09092025-latest-S\BISKFarmWebAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\API Project\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BISKFarmWebAPI-L-12-09-2025\BISKFarmWebAPI-L\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.sourcelink.json
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BISKFARM\BitbucketAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.sourcelink.json
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\BiskFarm\SST2.0_API-Dev\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll

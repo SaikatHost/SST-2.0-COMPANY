@@ -1,0 +1,872 @@
+[
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "DeleteCompanyAnnouncement",
+    "RelativePath": "api/Admin/DeleteCompanyAnnouncement",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "DeleteDepartment",
+    "RelativePath": "api/Admin/DeleteDepartment",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "DeptId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "DeleteFeaturePermission",
+    "RelativePath": "api/Admin/DeleteFeaturePermission",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "permissionId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "DeleteLoginUser",
+    "RelativePath": "api/Admin/DeleteLoginUser",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "UserId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "DeleteUserDepartmentRole",
+    "RelativePath": "api/Admin/DeleteUserDepartmentRole",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "MappingId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "DeleteUserRoles",
+    "RelativePath": "api/Admin/DeleteUserRoles",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "RoleId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "FilterLoginUserData",
+    "RelativePath": "api/Admin/FilterLoginUserData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FilterData",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.SPFilterEntityModelExtended",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "getAppUserPageAccess",
+    "RelativePath": "api/Admin/getAppUserPageAccess",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterDeptRoleAccessEntityModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetCompanyAnnouncementById",
+    "RelativePath": "api/Admin/GetCompanyAnnouncementById",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetCompanyAnnouncementList",
+    "RelativePath": "api/Admin/GetCompanyAnnouncementList",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "filter",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.SPFilterEntityModelBase",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetDepartmentById",
+    "RelativePath": "api/Admin/GetDepartmentById",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "DeptId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetDepartmentByUserId",
+    "RelativePath": "api/Admin/GetDepartmentByUserId",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "UserId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetDepartmentByUserIdForCard",
+    "RelativePath": "api/Admin/GetDepartmentByUserIdForCard",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "UserId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetDepartments",
+    "RelativePath": "api/Admin/GetDepartments",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FilterData",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.SPFilterEntityModelBase",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetFeaturePermissions",
+    "RelativePath": "api/Admin/GetFeaturePermissions",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FilterData",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.SPFilterEntityModelBase",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetFeaturePermissionsById",
+    "RelativePath": "api/Admin/GetFeaturePermissionsById",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetUserData",
+    "RelativePath": "api/Admin/GetUserData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "UserId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetUserDepartmentRoleById",
+    "RelativePath": "api/Admin/GetUserDepartmentRoleById",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "MappingId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetUserDepartmentRoleList",
+    "RelativePath": "api/Admin/GetUserDepartmentRoleList",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FilterData",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.SPFilterEntityModelBase",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetUserRoleById",
+    "RelativePath": "api/Admin/GetUserRoleById",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "RoleId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "GetUserRoles",
+    "RelativePath": "api/Admin/GetUserRoles",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FilterData",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.SPFilterEntityModelBase",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "SaveCompanyAnnouncement",
+    "RelativePath": "api/Admin/SaveCompanyAnnouncement",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "CompanyAnnouncementId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "Title",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Description",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PublishedDateTime",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsActive",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "Images",
+        "Type": "System.Collections.Generic.List\u00601[[Microsoft.AspNetCore.Http.IFormFile, Microsoft.AspNetCore.Http.Features, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "ModifiedBy",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "SaveDepartment",
+    "RelativePath": "api/Admin/SaveDepartment",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.SaveDepartmentRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "SaveFeaturePermission",
+    "RelativePath": "api/Admin/SaveFeaturePermission",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.SaveFeaturePermissionRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "SaveLoginUser",
+    "RelativePath": "api/Admin/SaveLoginUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.SaveUserRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "SaveUserDepartmentRole",
+    "RelativePath": "api/Admin/SaveUserDepartmentRole",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.SaveUserDepartmentRoleRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.AdminController",
+    "Method": "SaveUserRole",
+    "RelativePath": "api/Admin/SaveUserRole",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.SaveRoleRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.LoginController",
+    "Method": "ChangePasswordExternal",
+    "RelativePath": "api/Login/ChangePasswordExternal",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.LoginController",
+    "Method": "ForgotPasswordAction",
+    "RelativePath": "api/Login/ForgotPasswordAction",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.ForgotPasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.LoginController",
+    "Method": "GetDecryptedValue",
+    "RelativePath": "api/Login/GetDecryptedValue",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "text",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.LoginController",
+    "Method": "GetEncryptedValue",
+    "RelativePath": "api/Login/GetEncryptedValue",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "text",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.LoginController",
+    "Method": "LoginAction",
+    "RelativePath": "api/Login/LoginAction",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "DeleteExitFormData",
+    "RelativePath": "api/RDSOnboarding/DeleteExitFormData",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsSuperProfileId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getAllCensusTown",
+    "RelativePath": "api/RDSOnboarding/getAllCensusTown",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getAllRDSSuperProfileList",
+    "RelativePath": "api/RDSOnboarding/getAllRDSSuperProfileList",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "filterdata",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterSST2GetDataViewRdsSuperProfileEntityModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "GetBusinessProposalById",
+    "RelativePath": "api/RDSOnboarding/GetBusinessProposalById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getRDSListBySO_ID",
+    "RelativePath": "api/RDSOnboarding/getRDSListBySO_ID",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FilterReplacedRDSEntityModel",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterSST2ReplacedRDSEntityModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getRDSRouteSubStockistListBySO_IDAndRDS_ID",
+    "RelativePath": "api/RDSOnboarding/getRDSRouteSubStockistListBySO_IDAndRDS_ID",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "filterRDSRouteSubStockistInfoEntityModel",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterRDSRouteSubStockistInfoEntityModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getRDSSuperExitFormByRdsId",
+    "RelativePath": "api/RDSOnboarding/getRDSSuperExitFormByRdsId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getRDSSuperExitFormByrdsSuperProfileId",
+    "RelativePath": "api/RDSOnboarding/getRDSSuperExitFormByrdsSuperProfileId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsSuperProfileId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getRDSSuperProfileByrdsSuperProfileId",
+    "RelativePath": "api/RDSOnboarding/getRDSSuperProfileByrdsSuperProfileId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsSuperProfileId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getSOHeadQuarterListBySO_ID",
+    "RelativePath": "api/RDSOnboarding/getSOHeadQuarterListBySO_ID",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "SO_ID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "getTownClassificationBySO_IDAndSalesmanType",
+    "RelativePath": "api/RDSOnboarding/getTownClassificationBySO_IDAndSalesmanType",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "filterSST2GetRTMDataEntityModel",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterSST2GetRTMDataEntityModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "SaveBusinessProposalData",
+    "RelativePath": "api/RDSOnboarding/SaveBusinessProposalData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.RdsBussinessProposalForm",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "SaveExitFormData",
+    "RelativePath": "api/RDSOnboarding/SaveExitFormData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "Data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.RDSSuperExitFormRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "SaveRDSSuperProfileFormData",
+    "RelativePath": "api/RDSOnboarding/SaveRDSSuperProfileFormData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rDSSuperProfileFormRequest",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "PAN",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "FSSAI",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "GST",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "BANK",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "DOC",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "UpdateApproveRejectRdsBusinessProposal",
+    "RelativePath": "api/RDSOnboarding/UpdateApproveRejectRdsBusinessProposal",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterSST2ApproveRejectRdsBusinessProposal",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOnboardingController",
+    "Method": "UpdateApproveRejectRdsSuperProfile",
+    "RelativePath": "api/RDSOnboarding/UpdateApproveRejectRdsSuperProfile",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterSST2ApproveRejectRdsSuperProfile",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.ReportGenerationController",
+    "Method": "getAllReportFilterDropdownData",
+    "RelativePath": "api/ReportGeneration/getAllReportFilterDropdownData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.SPFilterEntityModelBase",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.ReportGenerationController",
+    "Method": "getAllReportGenerationData",
+    "RelativePath": "api/ReportGeneration/getAllReportGenerationData",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "data",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Common.FilterUnbilledOutletsEntityModel",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarmWebAPI.Controllers.WeatherForecastController",
+    "Method": "Get",
+    "RelativePath": "WeatherForecast",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[BISKFarmWebAPI.WeatherForecast, BISKFarm.WebApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

@@ -1,0 +1,123 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = BISKFarmWebAPP
+build_property.RootNamespace = BISKFarmWebAPP
+build_property.ProjectDir = D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = D:\Bisk Farm\Projects\Production Deployment\BiskFarmWebAPP\BISKFarmWebAPP
+build_property._RazorSourceGeneratorDebug = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/CompanyAnnouncement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcGFueUFubm91bmNlbWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/DepartmentCardManagement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVwYXJ0bWVudENhcmRNYW5hZ2VtZW50XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Department/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVwYXJ0bWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/FeaturePage/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmVhdHVyZVBhZ2VcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Home/Unauthorized.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxVbmF1dGhvcml6ZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Login/ChangePassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cQ2hhbmdlUGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Login/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cRm9yZ290UGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Login/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Onboarding/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Onboarding/OnboardingCreate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xPbmJvYXJkaW5nQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Onboarding/RDSBusinessProposal.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xSRFNCdXNpbmVzc1Byb3Bvc2FsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Report/ReportPanel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0XFJlcG9ydFBhbmVsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Role/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUm9sZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/UserDepartmentRoleMapping/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlckRlcGFydG1lbnRSb2xlTWFwcGluZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/User/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Shared/_Header.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9IZWFkZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-1q144h1d9d
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-cvt8dhtj6l
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Shared/_LayoutCard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRDYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-ouflm1b1tv
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Shared/_PlainLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9QbGFpbkxheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-pdegkl7hsa
+
+[D:/Bisk Farm/Projects/Production Deployment/BiskFarmWebAPP/BISKFarmWebAPP/Views/Shared/_Sidebar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9TaWRlYmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-bqbywucu6e

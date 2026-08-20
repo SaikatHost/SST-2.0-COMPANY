@@ -1,0 +1,190 @@
+﻿
+<style>
+
+    div.dataTables_length,
+    div.dataTables_filter,
+    div.dataTables_filter {
+        display: none !important;
+    }
+
+    div.dataTables_paginate {
+        text-align: right !important;
+        margin-top: 10px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        float: right;
+        margin-top: 10px;
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        float: left;
+        margin-top: 10px;
+        font-size: 0.9rem;
+    }
+
+    .search_bar {
+        position: relative;
+    }
+
+        .search_bar input {
+            padding-left: 35px !important;
+        }
+
+        .search_bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.5;
+        }
+
+        .search_bar input:focus {
+            transform: none;
+            border-color: #f69503;
+        }
+</style>
+<div>
+
+
+    <div>
+
+        <div class="navbar">
+            <div class="navbar-left">
+                <span class="breadcrumb"><i class="fas fa-home"></i> <a asp-controller="Home" asp-action="Index" class="text-decoration-none">Home</a> / Product Master</span>
+            </div>
+        </div>
+
+
+        <div class="page-header-div">
+            <div class="page-header">
+                <div class="page-header-text">
+                    <h1>Product List</h1>
+                    <p>Manage product applications</p>
+                </div>
+            </div>
+        </div>
+        <div class="create-onboarding-div">
+            <div class="row align-items-center g-3">
+                <div class="col-auto me-auto">
+                    <h4>*** For New Product, please click here:</h4>
+                </div>
+                <div class="col-auto">
+                    <a href="javascript:;" class="btn btn-blue create-onboarding-btn" data-type="target" id="UploadProduct"><i class="fas fa-upload"></i> Upload Target</a>
+                </div>
+                <div class="col-auto">
+                    <a href="javascript:;" class="btn btn-blue create-onboarding-btn" data-type="product" id="UploadProduct"><i class="fas fa-upload"></i> Create Product</a>
+                </div>
+            </div>
+        </div>
+
+        <section class="onboarding-filters card section-custom new-sec">
+            <div class="row align-items-center g-3 mb-0">
+                <div class="col-auto">
+                    <div class="filter-group">
+                        <label for="showEntries">Show</label>
+                        <select id="showEntries" class="custom-select">
+                            @*  <option value="5">5 entries</option> *@
+                            <option value="10">10 entries</option>
+                            <option value="25">25 entries</option>
+                            <option value="50">50 entries</option>
+                            <option value="100">100 entries</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="col-auto me-auto">
+
+                    @* <select id="ddlstatusFilter" class="custom-select">
+                        <option value="All">All</option>
+                        <option value="Pending" selected="">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select> *@
+                    @*   <select id="statusFilter" class="custom-select">
+                        <option value="">All Status</option>
+                        <option value="WAITING FOR BM`S APPROVAL">Waiting for BM's Approval</option>
+                        <option value="BM REJECTED">BM Rejected</option>
+                        <option value="WAITING FOR HOS APPROVAL">Waiting for HOS Approval</option>
+                        <option value="HOS REJECTED">HOS Rejected</option>
+                        <option value="HOS ACCEPTED">HOS Accepted</option>
+                        <option value="NOT COMPLETED">Not Completed</option>
+                    </select> *@
+                </div>
+                <div class="col-auto">
+                    <div class="search_bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" placeholder="Search Here:">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="onboarding-list card">
+            <h2>Product Records</h2>
+            <div class="table-wrapper">
+                <div class="scrollable-table table-responsive">
+                    <table id="rdsTable" class="display" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th>Item Id</th>
+                                <th>Item Code</th>
+                                <th width="210px">Item Desc</th>
+                                <th>Cat</th>
+                                <th>Brand</th>
+                                <th>Sub Cat</th>
+                                <th>Item Sub Cat Name</th>
+                                <th>Item Sub Cat Desc</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div> <!-- scrollable-table -->
+            </div> <!-- table-wrapper -->
+        </section>
+
+    </div>
+</div>
+<div class="dp_create_modal_bg" id="upload_product_target">
+    <div class="dp_create_modal section-custom">
+        <div class="dp_create_modal_header">
+            <div class="row g-3">
+                <div class="col-10 me-auto">
+                    <h4><span id="currentEdit"></span></h4>
+                </div>
+                <div class="col-2 text-end">
+                    <button class="btn btn-modal-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="IconsPath">File</label>
+                    <input type="file" class="form-control" id="IconsPath" name="IconsPath" accept=".csv, text/csv">
+                    <div class="invalid-feedback" id="IconsPath-error"></div>
+                    <a href="/excel-format/product-target.csv" download="product-target.csv" id="target_format" class="btn btn-warning ">
+                        <i class="bx bx-cloud-download mr-1"></i> Download Format
+                    </a>
+                    <a href="/excel-format/product.csv" download="product.csv" class="btn btn-warning " id="product_format">
+                        <i class="bx bx-cloud-download mr-1"></i> Download Format
+                    </a>
+                    <img id="IconsPreview" src="" alt="Preview" class="IconsPreview" style="display:none;" />
+                </div>
+            </div>
+            <input type="hidden" id="hdnFeatureId" />
+        </div>
+        <div class="dp_create_modal_footer mt-4">
+
+            <button class="btn btn-outline btn-cancel">Cancel</button>
+            <button class="btn btn-primary" type="button" id="targetUploadBtn">Save</button>
+            <button class="btn btn-primary" type="button" id="productUploadBtn">Save</button>
+        </div>
+    </div>
+</div>
+
+<link href="~/css/department/department.css" rel="stylesheet" />
+<script src="~/js/product/product.js"></script>
+
+
