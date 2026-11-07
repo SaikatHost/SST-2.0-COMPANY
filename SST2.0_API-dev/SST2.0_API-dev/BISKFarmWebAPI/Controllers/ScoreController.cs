@@ -38,6 +38,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -56,6 +57,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -77,6 +79,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -84,7 +87,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("getAttributesByFlag")]
         [Authorize]
-        public IActionResult getAttributesByFlag([FromQuery] long userId,long flag)
+        public IActionResult getAttributesByFlag([FromQuery] long userId, long flag)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -95,6 +98,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -113,11 +117,12 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
         }
-        
+
         [HttpPost]
         [Route("saveAttribute")]
         [Authorize]
@@ -170,6 +175,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -177,7 +183,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("getSegmentsByFlag")]
         [Authorize]
-        public IActionResult getSegmentsByFlag([FromQuery] long userId,long flag)
+        public IActionResult getSegmentsByFlag([FromQuery] long userId, long flag)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -188,6 +194,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -206,6 +213,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -261,6 +269,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -268,7 +277,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("getScoreMatrixById")]
         [Authorize]
-        public IActionResult getScoreMatrixById([FromQuery] long userId,long matrixId)
+        public IActionResult getScoreMatrixById([FromQuery] long userId, long matrixId)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -279,11 +288,12 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
         }
-        
+
         [HttpPost]
         [Route("saveScoreMatrix")]
         [Authorize]
@@ -326,7 +336,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("getScoreCards")]
         [Authorize]
-        public IActionResult getScoreCards([FromQuery] long userId,string positionCode)
+        public IActionResult getScoreCards([FromQuery] long userId, string? positionCode)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -337,6 +347,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -344,23 +355,24 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("getScoreCardDetails")]
         [Authorize]
-        public IActionResult getScoreCardDetails([FromQuery] long userId, long matrixId, long scoreUserId, string positionCode)
+        public IActionResult getScoreCardDetails([FromQuery] long userId, long matrixId, long scoreUserId, string? positionCode)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                ScoreCardResponseModel dataList = _iScoreService.GetScoreCardDetails(userId,matrixId, scoreUserId,positionCode);
+                ScoreCardResponseModel dataList = _iScoreService.GetScoreCardDetails(userId, matrixId, scoreUserId, positionCode);
                 result.LastCallData = dataList;
                 result.IsValid = true;
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
         }
         #endregion
-        
+
         /*Target*/
         [HttpPost]
         [Route("uploadTarget")]
@@ -379,7 +391,7 @@ namespace BISKFarm.WebApi.Controllers
                 targetFormRequest.SOURCE_ID=Data.SOURCE_ID;
                 targetFormRequest.csvData=csv.GetRecords<TargetCsvModel>().ToList();
 
-                
+
 
                 //result = _iScoreService.UploadTarget(targetFormRequest);
             }

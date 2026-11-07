@@ -161,13 +161,16 @@
                     }
                     }
                 
-            <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
-                <label for="filter" class="required">Select Column For Export</label>
-                <div class="custom-multiple-select-container">
-                    <select id="ColumnSelectForExport" multiple="multiple" class="custom-multiple-select">
-                    </select>
+            @if (ReportType != "INF")
+            {
+                <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                    <label for="filter" class="required">Select Column For Export</label>
+                    <div class="custom-multiple-select-container">
+                        <select id="ColumnSelectForExport" multiple="multiple" class="custom-multiple-select">
+                        </select>
+                    </div>
                 </div>
-            </div>
+            }
         </div>
         <div class="section-custom-footer">
             <div class="row justify-content-end g-2 mb-0">
@@ -477,6 +480,7 @@
             $('#outlet-to-date').val('');
             sharedRange.startDate = null;
             sharedRange.endDate = null;
+        });
         });
 
         // Set initial values

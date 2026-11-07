@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BISKFarmWebAPP.Controllers
 {
@@ -21,13 +21,37 @@ namespace BISKFarmWebAPP.Controllers
         {
             return View();
         }
-
-        public IActionResult DraftEdit()
+        public IActionResult DraftUpdate()
+        {
+            return View();
+        }
+        public IActionResult DsOnboardingCreate()
+        {
+            return View();
+        }
+        public IActionResult ISR_SIOnboardingCreate()
+        {
+            return View();
+        }
+        public IActionResult DsApproveUnapprovedMis()
+        {
+            return View();
+        }
+        public IActionResult DsApproveUnapprovedMDM()
         {
             return View();
         }
 
-        public IActionResult DsOnboardingCreate()
+        public IActionResult IsrSiApproveUnapprovedMIS()
+        {
+            return View();
+        }
+        public IActionResult IsrSiApproveUnapprovedMDM()
+        {
+            return View();
+        }
+
+        public IActionResult IsrSiRouteRequest()
         {
             return View();
         }

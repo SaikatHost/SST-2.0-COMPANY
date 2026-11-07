@@ -131,10 +131,20 @@
             <input type="hidden" id="hdnDepartmentid" />
             <!-- Assign Roles Section (uses grid and spacing like screenshot) -->
             <div class="col-md-12">
-                <label class="fw-bold mb-1 d-block">Assign Feature</label>
+                <div class="row g-2 align-items-end mb-2">
+                    <div class="col-md-6">
+                        <label class="fw-bold mb-1 d-block">Assign Feature</label>
+                    </div>
+                    <div class="col-md-4 ms-auto">
+                        <label for="featureModuleFilter" class="mb-1 d-block small">Filter by Module</label>
+                        <select id="featureModuleFilter" class="custom-select">
+                            <option value="">All Modules</option>
+                        </select>
+                    </div>
+                </div>
 
                 <div class="row g-1 " id="featureList">
-                    <!-- checkboxes will be appended here dynamically -->
+                    <!-- checkboxes will be appended here dynamically (grouped by module) -->
                 </div>
             </div>
 

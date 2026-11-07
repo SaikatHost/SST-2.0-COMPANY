@@ -422,14 +422,14 @@
                                         <label class="form-label">Subsidy Amount <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text">&#8377;</span>
-                                            <input type="number" class="form-control" name="SubsidyAmt" id="SubsidyAmt" min="0" placeholder="0.00">
+                                            <input type="number" class="form-control" name="SubsidyAmt" id="SubsidyAmt" min="1" max="100000" step="1.0" placeholder="0.00">
                                         </div>
                                     </div>
                                     <div class="col-md-4">
                                         <label class="form-label">DS Salary Proposed <span class="text-danger">*</span></label>
                                         <div class="input-group">
                                             <span class="input-group-text">&#8377;</span>
-                                            <input type="number" class="form-control" name="DsSalary" id="DsSalary" min="0" step="0.01" placeholder="0.00">
+                                            <input type="number" class="form-control" name="DsSalary" id="DsSalary" min="1" max="100000" step="1.0" placeholder="0.00">
                                         </div>
                                     </div>
                                 </div>
@@ -745,18 +745,23 @@
                 <select id="approvalRdsFilter" class="form-select ds-filter-selec">
                     <option value="">All RDS</option>
                 </select>
-                <select class="form-select ds-filter-select" id="approvalStatusFilter">
-                    <option value="">All Statuses</option>
-                    <option value="Approved">Approved</option>
-                    <option value="Pending">Pending</option>
-                    <option value="Rejected">Rejected</option>
-                </select>
                 <select class="form-select ds-filter-select" id="approvalTypeFilter">
                     <option value="">All Types</option>
                     <option value="Old">Old DS</option>
                     <option value="New">New DS</option>
                     <option value="Replace">New Replace DS</option>
                 </select>
+                <div class="d-flex align-items-center" style="gap:6px;">
+                    <label for="approvalFromDate" class="mb-0 small fw-semibold text-muted">From</label>
+                    <input type="date" class="form-control" id="approvalFromDate" style="width:150px;" title="From Date (Saved Date)" />
+                </div>
+                <div class="d-flex align-items-center" style="gap:6px;">
+                    <label for="approvalToDate" class="mb-0 small fw-semibold text-muted">To</label>
+                    <input type="date" class="form-control" id="approvalToDate" style="width:150px;" title="To Date (Saved Date)" />
+                </div>
+                <button type="button" class="btn btn-ds-outline btn-sm-ds" id="btnRouteDetails" title="Download ASM route details">
+                    <i class="fa-solid fa-route"></i> Route Details
+                </button>
             </div>
             <div class="ds-picker-table-wrap">
                 <table class="ds-simple-table">
@@ -768,6 +773,7 @@
                             <th>Onboarding</th>
                             <th>Route Tag</th>
                             <th>Route Visit</th>
+                            <th class="text-end">Action</th>
                         </tr>
                     </thead>
                     <tbody id="approvalTableBody"></tbody>
@@ -793,14 +799,14 @@
                 <button type="button" class="btn-close" id="btnCloseAddDsRouteModal" aria-label="Close"></button>
             </div>
             <div class="ds-modal-body">
-                <div class="mb-3">
+                @* <div class="mb-3">
                     <label class="form-label" for="modalDsRouteCode">Route Code</label>
                     <input type="text" class="form-control" id="modalDsRouteCode" maxlength="3" autocomplete="off">
-                </div>
+                </div> *@
                 <div class="row g-3">
                     <div class="col-md-6"><label class="form-label" for="modalDsRouteName">Route Name</label><input type="text" class="form-control" id="modalDsRouteName" autocomplete="off"></div>
                     <div class="col-md-6"><label class="form-label" for="modalDsRoutePin">Pin Code</label><input type="text" class="form-control" id="modalDsRoutePin" inputmode="numeric" maxlength="6" autocomplete="off"></div>
-                    <div class="col-md-6"><label class="form-label" for="modalDsRouteStartDate">Start Date</label><input type="date" class="form-control" id="modalDsRouteStartDate"></div>
+                   
                 </div>
             </div>
             <div class="ds-modal-footer">
@@ -809,6 +815,61 @@
             </div>
         </div>
     </div>
+
+   
+
+    
+    <!-- ============================================================
+       APPLICATION DETAILS      
+    ============================================================= -->
+
+    <div class="uplao-pop-up" id="approvalPopup">
+        <div class="pop-up-content">
+            <button class="btn-close" onclick="document.getElementById('approvalPopup').classList.remove('active')">✕</button>
+            <div class="pop-up-scroll">
+                <div class="container">
+                    <div class="header">
+                        <h1>Approval History</h1>
+
+                        <p>
+                            RDS Name:
+                            <strong id="rdsIdLabel">-</strong>
+
+                            &nbsp;|&nbsp;
+
+                            DS Name:
+                            <strong id="dsIdLabel">-</strong>
+                        </p>
+                    </div>
+
+                    <div class="approval-summary" id="summaryRow"></div>
+
+                    <div class="approval-timeline" id="timelineList"></div>
+
+                    <div class="empty-state" id="emptyState" style="display:none;">
+                        No approval history found.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ============================================================
+       Preview  DETAILS
+    ============================================================= -->
+        <div class="uplao-pop-up" id="dsFilePreviewModal">
+          @* SAIKAT MONDAL  START*@
+        @*  <div class="pop-up-content"  id="dsFilePreviewModal"> *@
+            <div class="ds-preview-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dsFilePreviewModalTitle">
+                <div class="ds-preview-modal-header">
+                    <h5 id="dsFilePreviewModalTitle">Document Preview</h5>
+                    <button type="button" class="btn-close" id="btnCloseDsFilePreview" aria-label="Close"></button>
+                </div>
+                <div class="ds-preview-modal-body" id="dsFilePreviewModalBody"></div>
+            </div>
+            @* </div> *@
+          @* SAIKAT MONDAL  END*@
+    </div>
+
 
     <!-- JS libraries -->
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

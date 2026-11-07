@@ -13,14 +13,18 @@ using BISKFarm.Infrastructure.DataAccess;
 using BISKFarm.Infrastructure.Service;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
+using Dapper;
+using Microsoft.Data.SqlClient;
 
 namespace BISKFarm.Infrastructure.Repository.Implementation
 {
@@ -29,10 +33,12 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         private readonly AppDbContext _context;
         private readonly IStoredProcedureExecutor _spExecutor;
 
-        public RoleBasedAccessControlRepository(AppDbContext context, IStoredProcedureExecutor spExecutor)
+        private readonly string _connectionString;
+        public RoleBasedAccessControlRepository(AppDbContext context, IStoredProcedureExecutor spExecutor, IConfiguration configuration)
         {
             _context = context;
             _spExecutor = spExecutor;
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
         }
         public string GetUserRoleIdsInString(int UserId)
         {
@@ -570,34 +576,93 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             return data ?? new DepartmentGetResponse();
         }
 
-        public List<UserDepartmentRoleListResponse> GetUserDepartmentRoleList(SPFilterEntityModelBase filter)
+        public ResponseEntityModel GetUserDepartmentRoleList(DataTableFilterRequest filter)
         {
-            var query = from mapping in _context.SST2_sysUserDepartmentRoleMapping
-                        join user in _context.SST2_sysLoginUsers on mapping.UserId equals user.UserId
-                        join dept in _context.SST2_sysDepartments on mapping.DeptId equals dept.DeptId
-                        join role in _context.SST2_sysUserRoles on mapping.RoleId equals role.RoleId
-                        where !mapping.IsDeleted && !user.IsDeleted && !dept.IsDeleted && !role.IsDeleted
-                        select new UserDepartmentRoleListResponse
-                        {
-                            MappingId = mapping.MappingId,
-                            UserId = user.UserId,
-                            UserName = user.UspUserId,
-                            FullName = $"{user.FirstName} {user.MiddleName} {user.LastName}".Trim(),
-                            DeptId = dept.DeptId,
-                            DeptName = dept.DeptName,
-                            RoleId = role.RoleId,
-                            RoleName = role.RoleName,
-                            IsActive = mapping.IsActive,
-                            IsDeleted = mapping.IsDeleted
-                        };
-            // Optional filtering
-            if (!string.IsNullOrEmpty(filter.SearchTextParam1))
-                query = query.Where(x => x.UserName.Contains(filter.SearchTextParam1) || x.DeptName.Contains(filter.SearchTextParam1) || x.RoleName.Contains(filter.SearchTextParam1));
-            if (filter.SearchNumParam1.HasValue)
-                query = query.Where(x => x.UserId == filter.SearchNumParam1.Value);
-            if (filter.SearchBoolParam1.HasValue)
-                query = query.Where(x => x.IsActive == filter.SearchBoolParam1.Value);
-            return query.ToList();
+            ResponseEntityModel response = new ResponseEntityModel();
+            try
+            {
+                var query = from mapping in _context.SST2_sysUserDepartmentRoleMapping
+                            join user in _context.SST2_sysLoginUsers on mapping.UserId equals user.UserId
+                            join dept in _context.SST2_sysDepartments on mapping.DeptId equals dept.DeptId
+                            join role in _context.SST2_sysUserRoles on mapping.RoleId equals role.RoleId
+                            where !mapping.IsDeleted && !user.IsDeleted && !dept.IsDeleted && !role.IsDeleted
+                            select new
+                            {
+                                mapping.MappingId,
+                                user.UserId,
+                                UserName = user.UspUserId,
+                                user.FirstName,
+                                user.MiddleName,
+                                user.LastName,
+                                dept.DeptId,
+                                dept.DeptName,
+                                role.RoleId,
+                                role.RoleName,
+                                mapping.IsActive,
+                                mapping.IsDeleted
+                            };
+
+                int totalRecords = query.Count();
+
+                if (!string.IsNullOrWhiteSpace(filter.SearchValue))
+                {
+                    var searchTerms = filter.SearchValue.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                    foreach (var term in searchTerms)
+                    {
+                        var word = term.Trim();
+                        query = query.Where(x =>
+                            (x.UserName != null && x.UserName.Contains(word)) ||
+                            (x.FirstName != null && x.FirstName.Contains(word)) ||
+                            (x.MiddleName != null && x.MiddleName.Contains(word)) ||
+                            (x.LastName != null && x.LastName.Contains(word)) ||
+                            (x.DeptName != null && x.DeptName.Contains(word)) ||
+                            (x.RoleName != null && x.RoleName.Contains(word))
+                        );
+                    }
+                }
+
+                if (filter.IsActive.HasValue)
+                {
+                    query = query.Where(x => x.IsActive == filter.IsActive.Value);
+                }
+
+                int filteredRecords = query.Count();
+
+                var data = query.OrderByDescending(x => x.MappingId)
+                                .Skip(filter.Start)
+                                .Take(filter.Length > 0 ? filter.Length : 10)
+                                .Select(x => new UserDepartmentRoleListResponse
+                                {
+                                    MappingId = x.MappingId,
+                                    UserId = x.UserId,
+                                    UserName = x.UserName,
+                                    FullName = ((x.FirstName ?? "") + " " + (x.MiddleName ?? "") + " " + (x.LastName ?? "")).Trim(),
+                                    DeptId = x.DeptId,
+                                    DeptName = x.DeptName,
+                                    RoleId = x.RoleId,
+                                    RoleName = x.RoleName,
+                                    IsActive = x.IsActive,
+                                    IsDeleted = x.IsDeleted
+                                })
+                                .ToList();
+
+                response.IsValid = true;
+                response.LastCallData = new DataTableResponse<UserDepartmentRoleListResponse>
+                {
+                    Draw = filter.Draw,
+                    RecordsTotal = totalRecords,
+                    RecordsFiltered = filteredRecords,
+                    Data = data
+                };
+            }
+            catch (Exception ex)
+            {
+                response.IsValid = false;
+                response.ErrorMsg = ex.Message;
+            }
+
+            return response;
         }
         public List<UserDepartmentRoleListResponse> GetUserDepartmentRoleById(int MappingId)
         {
@@ -845,6 +910,80 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
 
             return data;
           
+        }
+
+        public async Task<IEnumerable<dynamic>> GetUserRoleHierarchyIndex(
+          int userId,
+          int deptId)
+        {
+            using var connection =
+                new SqlConnection(_connectionString);
+
+            var parameters = new DynamicParameters();
+
+            parameters.Add("@UserId", userId);
+            parameters.Add("@DeptId", deptId);
+
+            var result = await connection.QueryAsync<dynamic>(
+                StoredProceduresName.SST2_USP_GetUserRoleHierarchyIndex,
+                parameters,
+                commandType: CommandType.StoredProcedure
+            );
+
+            return result;
+        }
+
+
+        public bool UpdateFeaturePagesOrder(List<MenuOrderItemDto> items)
+        {
+            try
+            {
+                if (items == null || items.Count == 0) return false;
+
+                using (var conn = _context.Database.GetDbConnection())
+                {
+                    if (conn.State != System.Data.ConnectionState.Open)
+                        conn.Open();
+
+                    using (var trans = conn.BeginTransaction())
+                    {
+                        using (var cmd = conn.CreateCommand())
+                        {
+                            cmd.Transaction = trans;
+                            var sb = new StringBuilder();
+                            int idx = 0;
+
+                            foreach (var item in items)
+                            {
+                                sb.AppendLine($"UPDATE SST2_sysFeaturePages SET DisplayOrder = @Order_{idx}, ModifiedOn = GETDATE() WHERE Id = @Id_{idx};");
+
+                                var pId = cmd.CreateParameter();
+                                pId.ParameterName = $"@Id_{idx}";
+                                pId.Value = item.Id;
+                                cmd.Parameters.Add(pId);
+
+                                var pOrder = cmd.CreateParameter();
+                                pOrder.ParameterName = $"@Order_{idx}";
+                                pOrder.Value = item.DisplayOrder;
+                                cmd.Parameters.Add(pOrder);
+
+                                idx++;
+                            }
+
+                            cmd.CommandText = sb.ToString();
+                            cmd.ExecuteNonQuery();
+                        }
+
+                        trans.Commit();
+                        return true;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("UpdateFeaturePagesOrder Error: " + ex.Message);
+                return false;
+            }
         }
 
     }

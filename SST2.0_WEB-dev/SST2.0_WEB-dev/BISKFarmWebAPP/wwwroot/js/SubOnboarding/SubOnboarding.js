@@ -49,26 +49,36 @@
 
             }
 
-    function loadSubStockistList() {
-        var userType = localStorage.getItem("UspUseridUserCode") || "SO";
+function loadSubStockistList() {
+    var storedType = localStorage.getItem("UspUseridUserCode");
     var userCode = localStorage.getItem("UspUserid") || "0";
 
-    var apiUrl = "RDSOnboarding/GetSubStockistList?userType=" + encodeURIComponent(userType) + "&userCode=" + encodeURIComponent(userCode);
+    var userType = localStorage.getItem("USP_GROUP_CODE");
 
-    secureApiCall(apiUrl, "GET", { })
-    .then(function(response) {
-                if (response.isValid && response.lastCallData) {
-        renderTable(response.lastCallData, userType);
-                } else {
+
+    if (!userType) {
+        console.warn("User type not found in localStorage");
         routeSalesTable.clear().draw();
-                }
-            })
-    .catch(function(error) {
-        console.error("API Error:", error);
-    routeSalesTable.clear().draw();
-            });
+        return;
     }
 
+    var params = new URLSearchParams({ userType: userType, userCode: userCode });
+    var apiUrl = "RDSOnboarding/GetSubStockistList?" + params.toString();
+
+    secureApiCall(apiUrl, "GET", {})
+        .then(function (response) {
+            if (response && response.isValid && response.lastCallData) {
+                renderTable(response.lastCallData, userType);
+            } else {
+                routeSalesTable.clear().draw();
+            }
+        })
+        .catch(function (error) {
+            console.error("GetSubStockistList failed:", error);
+            routeSalesTable.clear().draw();
+            // Optional: show a toast/alert so the user knows it failed
+        });
+}
     function renderTable(data, currentUserType) {
         var tableData = data.map(function(mdl) {
             return {
@@ -158,6 +168,9 @@ $("#btnRDSApprove").on("click", function () {
     var approved = document.querySelector('input[name="rdApproved"]:checked').value;
     var remarks = $("#txtRemarks").val();
 
+
+    debugger;
+
     if (approved == "0" && remarks.trim() === "") {
         alert("Please provide remarks for rejection.");
         return;
@@ -168,8 +181,9 @@ $("#btnRDSApprove").on("click", function () {
             subProfileId: subProfileId,
             _approved: parseInt(approved),
             _remarks: remarks,
-            userType: localStorage.getItem("UspUseridUserCode") || "SO",
-            userCode: localStorage.getItem("UspUserid") || "0"
+            userType: localStorage.getItem("USP_GROUP_CODE"),
+            USP_USER_ID: localStorage.getItem("USP_USER_ID"),
+            USP_USER_IDN: localStorage.getItem("UspUserid")
         };
 
         secureApiCall("RDSOnboarding/ApproveRejectSubStockist", "POST", JSON.stringify(payload))

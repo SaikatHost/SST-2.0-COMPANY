@@ -38,11 +38,12 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
         }
-    
+
 
         [HttpPost]
         [Route("SaveData")]
@@ -54,14 +55,15 @@ namespace BISKFarm.WebApi.Controllers
             try
             {
 
-                string rel = _iSubsidyService.SaveData(model);
+                string? rel = _iSubsidyService.SaveData(model);
 
 
                 result.LastCallData = rel;
-                result.IsValid = (rel.ToUpper() == "SUCESS");
+                result.IsValid = (rel?.ToUpper() == "SUCESS");
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -75,13 +77,14 @@ namespace BISKFarm.WebApi.Controllers
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string rel = _iSubsidyService.SaveData(model);
+                string? rel = _iSubsidyService.SaveData(model);
 
                 result.LastCallData = rel;
-                result.IsValid = (rel.ToUpper() == "SUCESS");
+                result.IsValid = (rel?.ToUpper() == "SUCESS");
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -152,11 +155,12 @@ namespace BISKFarm.WebApi.Controllers
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string responseMessage = _iSubsidyService.ProcessApproveReject(request);
+                string? responseMessage = _iSubsidyService.ProcessApproveReject(request);
 
                 result.LastCallData = responseMessage;
-                result.IsValid = responseMessage.ToUpper().Contains("SUCCESS") || responseMessage.ToUpper().Contains("OK");
-
+                result.IsValid = !string.IsNullOrWhiteSpace(responseMessage) &&
+                         (responseMessage.Contains("SUCCESS", StringComparison.OrdinalIgnoreCase) ||
+                          responseMessage.Contains("OK", StringComparison.OrdinalIgnoreCase));
                 if (!result.IsValid)
                 {
                     result.ErrorMsg = responseMessage;
@@ -179,7 +183,7 @@ namespace BISKFarm.WebApi.Controllers
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string soId = request.SO_ID ?? request.USER_CODE ?? "";
+                string? soId = request.SO_ID ?? request.USER_CODE ?? "";
                 int rdsId = request.RDS_ID;
 
                 List<RdsDropdownResponse> dataList = _iSubsidyService.GetRdsDropdownList(soId, rdsId);
@@ -205,7 +209,7 @@ namespace BISKFarm.WebApi.Controllers
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string soId = request.SO_ID ?? request.USER_CODE ?? "";
+                string? soId = request.SO_ID ?? request.USER_CODE ?? "";
                 int rdsId = request.RDS_ID;
 
                 List<RdsDetailsDto> dataList = _iSubsidyService.GetRdsDetails(soId, rdsId);

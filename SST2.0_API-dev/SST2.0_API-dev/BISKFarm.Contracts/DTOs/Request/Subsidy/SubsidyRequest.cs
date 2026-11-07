@@ -22,36 +22,36 @@ namespace BISKFarm.Contracts.DTOs.Request.Subsidy
     {
         public int _id { get; set; }
         public int _approved { get; set; }
-        public string _remarks { get; set; }
+        public string? _remarks { get; set; }
         public decimal _approveAmount { get; set; }
-        public string _role { get; set; }
+        public string? _role { get; set; }
         public int APPROVER_LEVEL { get; set; }
 
-        public string USER_CODE { get; set; }
-        public string USERTYPE { get; set; }
+        public string? USER_CODE { get; set; }
+        public string? USERTYPE { get; set; }
     }
 
     public class RtmRequest
     {
-        public string VIEW_TYPE { get; set; }
+        public string? VIEW_TYPE { get; set; }
         public int? POPULATION { get; set; }
-        public string REGION { get; set; }
-        public string SALESMAN_TYPE { get; set; }
+        public string? REGION { get; set; }
+        public string? SALESMAN_TYPE { get; set; }
         public int? RDS_ID { get; set; }
         public int? SO_ID { get; set; }
 
-        public string USP_USER_IDN { get; set; }
-        public string USP_GROUP_CODE { get; set; }
+        public string? USP_USER_IDN { get; set; }
+        public string? USP_GROUP_CODE { get; set; }
     }
 
     public class SubsidyManagementSys_Data
     {
         public int rds_id { get; set; }
         public DateTime? start_date { get; set; }
-        public string appointment_mnyr { get; set; }
-        public string town { get; set; }
-        public string district { get; set; }
-        public string state { get; set; }
+        public string? appointment_mnyr { get; set; }
+        public string? town { get; set; }
+        public string? district { get; set; }
+        public string? state { get; set; }
         public decimal? salesGenRetail { get; set; }
         public decimal? salesKeyOutlet { get; set; }
         public decimal? salesWholesale { get; set; }
@@ -100,17 +100,17 @@ namespace BISKFarm.Contracts.DTOs.Request.Subsidy
         public decimal? salesmanSalary { get; set; }
         public decimal? salesmanTA { get; set; }
         public decimal? godownAmount { get; set; }
-        public string godownRemarks { get; set; }
+        public string? godownRemarks { get; set; }
         public decimal? computerAmount { get; set; }
-        public string computerRemarks { get; set; }
+        public string? computerRemarks { get; set; }
         public decimal? officeAmount { get; set; }
-        public string officeRemarks { get; set; }
+        public string? officeRemarks { get; set; }
         public decimal? overheadAmount { get; set; }
-        public string overheadRemarks { get; set; }
+        public string? overheadRemarks { get; set; }
         public decimal? accountingAmount { get; set; }
-        public string accountingRemarks { get; set; }
+        public string? accountingRemarks { get; set; }
         public decimal? sundryAmount { get; set; }
-        public string sundryRemarks { get; set; }
+        public string? sundryRemarks { get; set; }
         public decimal? siVal { get; set; }
         public int? siDays { get; set; }
         public decimal? siNorm { get; set; }
@@ -123,9 +123,9 @@ namespace BISKFarm.Contracts.DTOs.Request.Subsidy
         public decimal? comCreditVal { get; set; }
         public decimal? roiPlanPercent { get; set; }
         public decimal? rdsSubsidyApproved { get; set; }
-        public string recommended { get; set; }
-        public string accepted { get; set; }
-        public string approved { get; set; }
+        public string? recommended { get; set; }
+        public string? accepted { get; set; }
+        public string? approved { get; set; }
         public decimal? rdsSubsidyProposed { get; set; }
         public decimal? salesTot { get; set; }
         public int? outletsTot { get; set; }
@@ -159,31 +159,31 @@ namespace BISKFarm.Contracts.DTOs.Request.Subsidy
         public decimal? netMarginPercent { get; set; }
         public decimal? roiCalculation { get; set; }
         public decimal? rdsSubsidyEstimated { get; set; }
-        public string tmsRemarks { get; set; }
-        public string marginRemarks { get; set; }
-        public string giRemarks { get; set; }
-        public string tmRemarks { get; set; }
+        public string? tmsRemarks { get; set; }
+        public string? marginRemarks { get; set; }
+        public string? giRemarks { get; set; }
+        public string? tmRemarks { get; set; }
         public int? replacementRDSId { get; set; }
-        public string rdApproved { get; set; }
-        public string replacementRDSNameId { get; set; }
-        public string pinCode { get; set; }
+        public string? rdApproved { get; set; }
+        public string? replacementRDSNameId { get; set; }
+        public string? pinCode { get; set; }
         public DateTime? FST_USER_ENTRY_DATETIME { get; set; }
-        public string SEC_USER_GROUP_CODE { get; set; }
-        public string SEC_USER_CODE { get; set; }
+        public string? SEC_USER_GROUP_CODE { get; set; }
+        public string? SEC_USER_CODE { get; set; }
         public DateTime? SEC_USER_ENTRY_DATETIME { get; set; }
         public int? SEC_USER_ENTRY_STATUS { get; set; }
 
-        public string SEC_USER_REMARKS { get; set; }
-        public string THRD_USER_GROUP_CODE { get; set; }
-        public string THRD_USER_CODE { get; set; }
+        public string? SEC_USER_REMARKS { get; set; }
+        public string? THRD_USER_GROUP_CODE { get; set; }
+        public string? THRD_USER_CODE { get; set; }
         public DateTime? THRD_USER_ENTRY_DATETIME { get; set; }
         public int? THRD_USER_ENTRY_STATUS { get; set; }
-        public string THRD_USER_REMARKS { get; set; }
+        public string? THRD_USER_REMARKS { get; set; }
         public int? town_Population { get; set; }
-        public string town_classification { get; set; }
-        public string pop_group { get; set; }
+        public string? town_classification { get; set; }
+        public string? pop_group { get; set; }
 
         // Additional properties for email/SMS
-        public string RDS_NAME { get; set; }
+        public string? RDS_NAME { get; set; }
     }
 }

@@ -20,6 +20,7 @@ const UspUserid = "UspUserid";
 const UspUseridUserCode = "UspUseridUserCode";
 const loginselectedDepartmentId = "loginselectedDepartmentId";
 const MenuListPerUser = "MenuListPerUser";
+const RoleHierarchyIndex = "RoleHierarchyIndex";
 
 /////////////////////////////////////////////////////////////////////
 function logoutClearLocalStorage() {
@@ -64,7 +65,35 @@ function isTokenValid(token) {
     }
 }
 
-function secureApiCall(url, method = "GET", data = null ) {
+// Sends the user to login, remembering the current page so login can bring them back
+function redirectToLogin() {
+    const current = window.location.pathname + window.location.search;
+    const isLoginPage = window.location.pathname.toLowerCase().indexOf('/login') === 0;
+    window.location.href = isLoginPage
+        ? '/Login/Index'
+        : '/Login/Index?returnUrl=' + encodeURIComponent(current);
+}
+
+// returnUrl (or Url) from the query string, only when it is a local path (blocks open redirects).
+// Everything after "Url=" is the target, so an unencoded link keeps its own params:
+// /Login/Index?Url=Onboarding/IsrSiRouteRequest?IS_ISR_SI=ISR&ASM_ID=10007
+function getSafeReturnUrl() {
+    const match = /[?&](?:returnUrl|Url)=(.*)$/i.exec(window.location.search);
+    if (!match || !match[1]) return null;
+    let value;
+    try {
+        value = decodeURIComponent(match[1].replace(/\+/g, ' ')).trim();
+    } catch (e) {
+        return null;
+    }
+    if (!value) return null;
+    if (value.charAt(0) !== '/') value = '/' + value;
+    if (value.charAt(0) !== '/' || value.indexOf('//') === 0 || value.indexOf('/\\') === 0) return null;
+    if (value.toLowerCase().indexOf('/login') === 0) return null;
+    return value;
+}
+
+function secureApiCall(url, method = "GET", data = null, suppressErrorAlert = false) {
     return new Promise((resolve, reject) => {
         const token = localStorage.getItem("userJWTTokenStorage");
 
@@ -77,10 +106,10 @@ function secureApiCall(url, method = "GET", data = null ) {
         if (!isTokenValid(token)) {
             alert("Session expired. Please login again.");
             reject("Expired token");
-            window.location.href = '/Login/Index';
+            redirectToLogin();
             return;
         }
-        
+
         $.ajax({
             url: API_BASE_URL+url,
             type: method,
@@ -90,7 +119,7 @@ function secureApiCall(url, method = "GET", data = null ) {
             },
             data: data ,
             beforeSend: function () {
-                showLoader(); 
+                showLoader();
             },
             success: function (response) {
                /* if (response.errorMsg != "No record found") {*/
@@ -101,7 +130,7 @@ function secureApiCall(url, method = "GET", data = null ) {
             error: function (xhr, status, error) {
                 if (xhr.status === 401) {
                     alert("Unauthorized: Invalid or expired token.");
-                } else {
+                } else if (!suppressErrorAlert) {
                     alert("API Error: " + error);
                 }
                 reject(xhr);
@@ -124,7 +153,7 @@ function callApiWithFiles(url, method, data) {
         if (!isTokenValid(token)) {
             alert("Session expired. Please login again.");
             reject("Expired token");
-            window.location.href = '/Login/Index';
+            redirectToLogin();
             return;
         }
 

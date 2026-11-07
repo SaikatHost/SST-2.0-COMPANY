@@ -74,15 +74,28 @@ $(document).ready(function () {
     
     
     
-    // KEYBOARD ACCESSIBILITY
-    
-    // Enter key handling for forms
-    $('input').on('keypress', function(e) {
-        if (e.which === 13) { // Enter key
+    // $('input').on('keypress', function(e) {
+    //     if (e.which === 13) {
+    //         const form = $(this).closest('form');
+    //         const submitBtn = form.find('button[type="submit"]');
+
+    //         if (!submitBtn.prop('disabled')) {
+    //             form.submit();
+    //         }
+    //     }
+    // });
+
+    $('input').on('keypress', function (e) {
+        if (e.which === 13) { 
             const form = $(this).closest('form');
+
+            if (form.attr('id') === 'mainRdsForm') {
+                $('#btnSubmitForm').click();
+                return;
+            }
+
             const submitBtn = form.find('button[type="submit"]');
-            
-            if (!submitBtn.prop('disabled')) {
+            if (submitBtn.length && !submitBtn.prop('disabled')) {
                 form.submit();
             }
         }

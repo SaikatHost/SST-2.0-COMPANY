@@ -10,12 +10,12 @@ namespace BISKFarm.Contracts.DTOs.Response
     {
         public int MappingId { get; set; }
         public int UserId { get; set; }
-        public string UserName { get; set; } = string.Empty;
-        public string FullName { get; set; } = string.Empty;
+        public string? UserName { get; set; } = string.Empty;
+        public string? FullName { get; set; } = string.Empty;
         public int DeptId { get; set; }
-        public string DeptName { get; set; } = string.Empty;
+        public string? DeptName { get; set; } = string.Empty;
         public int RoleId { get; set; }
-        public string RoleName { get; set; } = string.Empty;
+        public string? RoleName { get; set; } = string.Empty;
         public bool IsActive { get; set; }
         public bool IsDeleted { get; set; }
     }

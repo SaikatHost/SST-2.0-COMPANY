@@ -1,4 +1,4 @@
-﻿using BISKFarm.Application.Service.Interfaces;
+using BISKFarm.Application.Service.Interfaces;
 using BISKFarm.Application.Service.Interfaces.Core;
 using BISKFarm.Contracts.Constants;
 using BISKFarm.Contracts.DTOs.Common;
@@ -13,6 +13,7 @@ using BISKFarm.Domain.Interfaces.Repositories;
 
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -28,7 +29,7 @@ namespace BISKFarm.Application.Service.Implementation
         {
             _iRoleBasedAccessControlRepository = roleBasedAccessControlRepository;
         }
-        
+
         public string GetUserRoleIdsInString(int UserId)
         {
             return _iRoleBasedAccessControlRepository.GetUserRoleIdsInString(UserId);
@@ -88,7 +89,7 @@ namespace BISKFarm.Application.Service.Implementation
             responseData.IsValid = IsDeleted;
             return responseData;
         }
-        
+
         public ResponseEntityModel SaveDepartment(SaveDepartmentRequest Data)
         {
             ResponseEntityModel responseData = new ResponseEntityModel();
@@ -174,7 +175,7 @@ namespace BISKFarm.Application.Service.Implementation
             responseData.IsValid = IsDeleted;
             return responseData;
         }
-        
+
         public ResponseEntityModel SaveFeaturePermission(SaveFeaturePermissionRequest Data)
         {
             ResponseEntityModel responseData = new ResponseEntityModel();
@@ -203,7 +204,7 @@ namespace BISKFarm.Application.Service.Implementation
             responseData.IsValid = IsSaved;
             return responseData;
         }
-        
+
         public ResponseEntityModel GetFeaturePermission(SPFilterEntityModelBase data)
         {
             ResponseEntityModel responseData = new ResponseEntityModel();
@@ -253,21 +254,9 @@ namespace BISKFarm.Application.Service.Implementation
             }
             return responseData;
         }
-        public ResponseEntityModel GetUserDepartmentRoleList(SPFilterEntityModelBase filter)
+        public ResponseEntityModel GetUserDepartmentRoleList(DataTableFilterRequest filter)
         {
-            ResponseEntityModel responseData = new ResponseEntityModel();
-            var list = _iRoleBasedAccessControlRepository.GetUserDepartmentRoleList(filter);
-            if (list != null && list.Count > 0)
-            {
-                responseData.LastCallData = list;
-                responseData.IsValid = true;
-            }
-            else
-            {
-                responseData.IsValid = false;
-                responseData.ErrorMsg = SysMessage.NoRecordFound;
-            }
-            return responseData;
+            return _iRoleBasedAccessControlRepository.GetUserDepartmentRoleList(filter);
         }
         public ResponseEntityModel GetUserDepartmentRoleById(int MappingId)
         {
@@ -334,6 +323,10 @@ namespace BISKFarm.Application.Service.Implementation
             }
             return responseData;
         }
+
+
+
+
         public List<FeaturePageDto> getAppUserPageAccess(FilterDeptRoleAccessEntityModel data)
         {
             return _iRoleBasedAccessControlRepository.getAppUserPageAccess(data);
@@ -521,7 +514,7 @@ namespace BISKFarm.Application.Service.Implementation
             int totalCount = 0;
             var response = new ResponseEntityModel();
             var announcements = _iRoleBasedAccessControlRepository.GetCompanyAnnouncementsListForDashboard(out totalCount,pageNumber, pageSize);
-       
+
             if (announcements != null && announcements.Count > 0)
             {
                 var result = announcements.Select(a => new CompanyAnnouncementResponse
@@ -552,5 +545,59 @@ namespace BISKFarm.Application.Service.Implementation
             return response;
         }
 
+
+        public async Task<IEnumerable<dynamic>> GetUserRoleHierarchyIndex(
+         int userId,
+         int deptId)
+        {
+
+            return await _iRoleBasedAccessControlRepository.GetUserRoleHierarchyIndex(userId, deptId);
+
+        }
+
+
+        public ResponseEntityModel UpdateFeaturePagesOrder(UpdateMenuOrderRequest request)
+        {
+            var response = new ResponseEntityModel();
+            try
+            {
+                // STRICT SECURITY GUARD: Sirf BISKFARM ko access hai
+                if (request == null || string.IsNullOrWhiteSpace(request.UspUserId) ||
+                    !string.Equals(request.UspUserId.Trim(), "BISKFARM", StringComparison.OrdinalIgnoreCase))
+                {
+                    response.IsValid = false;
+                    response.ErrorMsg = "Unauthorized: Only BISKFARM user can change menu order.";
+                    return response;
+                }
+
+                if (request.MenuItems == null || !request.MenuItems.Any())
+                {
+                    response.IsValid = false;
+                    response.ErrorMsg = "No menu items provided.";
+                    return response;
+                }
+
+                bool isSuccess = _iRoleBasedAccessControlRepository.UpdateFeaturePagesOrder(request.MenuItems);
+
+                if (isSuccess)
+                {
+                    response.IsValid = true;
+                    response.SuccessMsg = "Menu order updated successfully.";
+                }
+                else
+                {
+                    response.IsValid = false;
+                    response.ErrorMsg = "Failed to update menu order in database.";
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                response.IsValid = false;
+                response.ErrorMsg = "Error: " + ex.Message;
+            }
+
+            return response;
+        }
     }
 }

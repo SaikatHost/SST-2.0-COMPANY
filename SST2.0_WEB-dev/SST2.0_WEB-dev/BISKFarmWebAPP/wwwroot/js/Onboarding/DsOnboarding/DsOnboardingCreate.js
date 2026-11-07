@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    DS Onboarding — Box Stepper behavior
    Requires: jQuery, Select2, jQuery Validation, SweetAlert2
    (No Bootstrap CSS or JS — offcanvas/select2 are handled natively below)
@@ -11,6 +11,8 @@
     const TOTAL_STEPS = 4;
     const MIN_ROUTE_COUNT = 1;
     const MAX_ROUTE_COUNT = 7;
+    // Saved routes required in Route Master before moving to the next step
+    const MIN_ROUTES_TO_PROCEED = 3;
     const TYPE_LABELS = { Old: "Old DS", New: "New DS", Replace: "New Replace DS" };
 
     /* ----------------------------------------------------------------------
@@ -24,6 +26,9 @@
     const DS_DRAFT_LIST_API = "DSOnboarding/ds-draft-list";
     const TAGGED_ROUTE_LIST_API = "DSOnboarding/get-tagged-route-list";
 
+    const USP_USER_IDN =localStorage.getItem("USP_USER_IDN");
+    const USP_GROUP_CODE =localStorage.getItem("USP_GROUP_CODE");
+
     /**
      * Calls Master/GetHierarchy and returns a Promise that resolves to
      * an array of { Id, Name } objects.
@@ -33,7 +38,7 @@
      * @param {string|null} state
      */
     function fetchHierarchy(action, parentId, stateName) {
-        const payload = { action: action };
+        const payload = { action: action,USP_USER_IDN :USP_USER_IDN,USP_USER_GROUP_CODE:USP_GROUP_CODE };
         if (parentId != null) payload.parentId = parentId;
         if (stateName != null) payload.state = stateName;
 
@@ -41,9 +46,43 @@
             .then(function (response) {
                 // API may return the array directly, or wrapped in a data/result property
                 if (Array.isArray(response)) return response;
-                if (response && Array.isArray(response.data))   return response.data;
+                if (response && Array.isArray(response.data)) return response.data;
                 if (response && Array.isArray(response.result)) return response.result;
                 return [];
+            });
+    }
+
+    /**
+     * Loads a hierarchy select2. When exactly one row comes back it is
+     * auto-selected and the select stays disabled so the user cannot change it;
+     * the change event is fired so the next level loads.
+     *
+     * @param {string} sel      – select selector, e.g. "#selState"
+     * @param {string} action   – "BM" | "STATE" | "ASM" | "SO" | "RDS"
+     * @param {number|null} parentId
+     * @param {string|null} stateName
+     */
+    function loadHierarchySelect(sel, action, parentId, stateName) {
+        const $sel = $(sel).empty().append('<option value="">Loading…</option>').prop("disabled", true);
+        $sel.trigger("change.select2");
+
+        fetchHierarchy(action, parentId, stateName)
+            .then(function (list) {
+                $sel.empty().append('<option value=""></option>');
+                list.forEach(function (item) {
+                    $sel.append('<option value="' + esc(item.Id) + '">' + esc(item.Name) + "</option>");
+                });
+
+                if (list.length === 1) {
+                    // Only one row: lock it in and cascade to the next level
+                    $sel.val($sel.find("option").eq(1).val()).prop("disabled", true).trigger("change");
+                } else {
+                    $sel.prop("disabled", false).trigger("change.select2");
+                }
+            })
+            .catch(function () {
+                $sel.empty().append('<option value="">Failed to load</option>').prop("disabled", true);
+                $sel.trigger("change.select2");
             });
     }
     function fatchDSRequestOnboardList(rdsId) {
@@ -63,6 +102,7 @@
     const dsMasterData = {};
 
     const approvalListData = [];
+    let approvalHistoryData = [];
 
     /* ----------------------------------------------------------------------
        APPLICATION STATE
@@ -85,6 +125,7 @@
         selectedOldDs: null,   // Old DS selected from the existing-DS list
         routeRows: [],         // grid rows (unsaved / saved)
         routes: [],            // committed routes (after Save All Routes) — used in Step 4
+        routesSaved: false,    // "Save All Routes" succeeded this session — required before leaving Step 3
         routesLoaded: false,
         routesLoading: false,
         routeLoadPromise: null,
@@ -121,6 +162,7 @@
         bindAddDsRouteModal();
         bindRouteVisitSave();
         initUploader();
+        bindFilePreviewModal();
         bindDsDetailSave();
         initApprovalOffcanvas();
         renderStep(1);
@@ -135,21 +177,7 @@
     ---------------------------------------------------------------------- */
 
     function populateBMOptions() {
-        const $bm = $("#selBM").empty().append('<option value="">Loading…</option>').prop("disabled", true);
-        $bm.trigger("change.select2");
-
-        fetchHierarchy("BM", null, null)
-            .then(function (list) {
-                $bm.empty().append('<option value=""></option>');
-                list.forEach(function (item) {
-                    $bm.append('<option value="' + esc(item.Id) + '">' + esc(item.Name) + "</option>");
-                });
-                $bm.prop("disabled", false).trigger("change.select2");
-            })
-            .catch(function () {
-                $bm.empty().append('<option value="">Failed to load</option>').prop("disabled", true);
-                $bm.trigger("change.select2");
-            });
+        loadHierarchySelect("#selBM", "BM", null, null);
     }
 
     function resetSelect(sel, placeholder) {
@@ -174,23 +202,8 @@
 
             if (!bmId) return;
 
-            // Load States for selected BM
-            const $state = $("#selState").empty().append('<option value="">Loading…</option>').prop("disabled", true);
-            $state.trigger("change.select2");
-
-            fetchHierarchy("STATE", parseInt(bmId, 10), null)
-                .then(function (list) {
-                    $state.empty().append('<option value=""></option>');
-                    list.forEach(function (item) {
-                        // For STATE, Id and Name are both the state string
-                        $state.append('<option value="' + esc(item.Id) + '">' + esc(item.Name) + "</option>");
-                    });
-                    $state.prop("disabled", false).trigger("change.select2");
-                })
-                .catch(function () {
-                    $state.empty().append('<option value="">Failed to load</option>');
-                    $state.trigger("change.select2");
-                });
+            // Load States for selected BM (for STATE, Id and Name are both the state string)
+            loadHierarchySelect("#selState", "STATE", parseInt(bmId, 10), null);
         });
 
         // ── State ────────────────────────────────────────────────────────────
@@ -208,21 +221,7 @@
             if (!stateVal || !state.selection.bm) return;
 
             // Load ASMs for selected BM + State
-            const $asm = $("#selASM").empty().append('<option value="">Loading…</option>').prop("disabled", true);
-            $asm.trigger("change.select2");
-
-            fetchHierarchy("ASM", parseInt(state.selection.bm, 10), stateVal)
-                .then(function (list) {
-                    $asm.empty().append('<option value=""></option>');
-                    list.forEach(function (item) {
-                        $asm.append('<option value="' + esc(item.Id) + '">' + esc(item.Name) + "</option>");
-                    });
-                    $asm.prop("disabled", false).trigger("change.select2");
-                })
-                .catch(function () {
-                    $asm.empty().append('<option value="">Failed to load</option>');
-                    $asm.trigger("change.select2");
-                });
+            loadHierarchySelect("#selASM", "ASM", parseInt(state.selection.bm, 10), stateVal);
         });
 
         // ── ASM ──────────────────────────────────────────────────────────────
@@ -239,21 +238,7 @@
             if (!asmId) return;
 
             // Load SOs for selected ASM
-            const $so = $("#selSO").empty().append('<option value="">Loading…</option>').prop("disabled", true);
-            $so.trigger("change.select2");
-
-            fetchHierarchy("SO", parseInt(asmId, 10), null)
-                .then(function (list) {
-                    $so.empty().append('<option value=""></option>');
-                    list.forEach(function (item) {
-                        $so.append('<option value="' + esc(item.Id) + '">' + esc(item.Name) + "</option>");
-                    });
-                    $so.prop("disabled", false).trigger("change.select2");
-                })
-                .catch(function () {
-                    $so.empty().append('<option value="">Failed to load</option>');
-                    $so.trigger("change.select2");
-                });
+            loadHierarchySelect("#selSO", "SO", parseInt(asmId, 10), null);
         });
 
         // ── SO ───────────────────────────────────────────────────────────────
@@ -269,26 +254,12 @@
             if (!soId) return;
 
             // Load RDS list for selected SO
-            const $rds = $("#selRDS").empty().append('<option value="">Loading…</option>').prop("disabled", true);
-            $rds.trigger("change.select2");
-
-            fetchHierarchy("RDS", parseInt(soId, 10), null)
-                .then(function (list) {
-                    $rds.empty().append('<option value=""></option>');
-                    list.forEach(function (item) {
-                        $rds.append('<option value="' + esc(item.Id) + '">' + esc(item.Name) + "</option>");
-                    });
-                    $rds.prop("disabled", false).trigger("change.select2");
-                })
-                .catch(function () {
-                    $rds.empty().append('<option value="">Failed to load</option>');
-                    $rds.trigger("change.select2");
-                });
+            loadHierarchySelect("#selRDS", "RDS", parseInt(soId, 10), null);
         });
 
         // ── RDS ──────────────────────────────────────────────────────────────
         $("#selRDS").on("change", function () {
-            const rdsId   = $(this).val();
+            const rdsId = $(this).val();
             const rdsName = $(this).find("option:selected").text();
             state.dsDraftId = null;
             state.replacementDs = null;
@@ -297,9 +268,9 @@
             state.taggedRoutesRdsId = null;
             state.taggedRoutesLoading = false;
             resetRouteData();
-            state.selection.rds     = rdsId   || null;
+            state.selection.rds = rdsId || null;
             // Store both the numeric ID (for future API use) and the display name
-            state.selection.rdsCode = rdsId   || null;
+            state.selection.rdsCode = rdsId || null;
             state.selection.rdsName = rdsName || null;
             markChain("chainRDS", !!rdsId);
             resetType();
@@ -398,24 +369,26 @@
         }
 
         secureApiCall(
-            DS_PERMISSIONS_LIST_API + "?RDS_ID=" + encodeURIComponent(rdsId),
+            DS_PERMISSIONS_LIST_API
+            + "?RDS_ID=" + encodeURIComponent(rdsId)
+            + "&USP_USER_IDN=" + encodeURIComponent(USP_USER_IDN),
             "GET"
         )
-        .then(function (response) {
-            // Ignore a slower response from a previously selected RDS.
-            if (String(state.selection.rds) !== String(rdsId)) return;
+            .then(function (response) {
+                // Ignore a slower response from a previously selected RDS.
+                if (String(state.selection.rds) !== String(rdsId)) return;
 
-            const records = Array.isArray(response) ? response :
-                (response && (response.data || response.result || response.lastCallData)) || [];
-            state.dsPermissions = Array.isArray(records) ? records : [];
-            setDsTypePermissions(state.dsPermissions, false);
-        })
-        .catch(function () {
-            if (String(state.selection.rds) !== String(rdsId)) return;
-            state.dsPermissions = [];
-            setDsTypePermissions([], false);
-            $("#dsTypeHint").html('<i class="fa-solid fa-circle-exclamation"></i> Could not load DS permissions for this RDS.').show();
-        });
+                const records = Array.isArray(response) ? response :
+                    (response && (response.data || response.result || response.lastCallData)) || [];
+                state.dsPermissions = Array.isArray(records) ? records : [];
+                setDsTypePermissions(state.dsPermissions, false);
+            })
+            .catch(function () {
+                if (String(state.selection.rds) !== String(rdsId)) return;
+                state.dsPermissions = [];
+                setDsTypePermissions([], false);
+                $("#dsTypeHint").html('<i class="fa-solid fa-circle-exclamation"></i> Could not load DS permissions for this RDS.').show();
+            });
     }
 
     function bindTypeSwitch() {
@@ -511,7 +484,9 @@
 
                     const $submitButton = $("#btnSubmitForm").prop("disabled", true);
                     const url = "DSOnboarding/final-ds-onboarding-submit?rdsId=" +
-                        encodeURIComponent(rdsId) + "&dsId=" + encodeURIComponent(dsId);
+                        encodeURIComponent(rdsId) + "&dsId=" + encodeURIComponent(dsId)
+                        + "&USP_USER_IDN=" + encodeURIComponent(USP_USER_IDN)
+                        + "&USP_GROUP_CODE=" + encodeURIComponent(USP_GROUP_CODE);
 
                     secureApiCall(url, "Post")
                         .then(function (response) {
@@ -621,7 +596,17 @@
                 return false;
             }
             if (state.routes.length === 0) {
-                toastWarn("No routes saved", 'Add at least one route and click "Save All Routes" before continuing.');
+                toastWarn("No routes saved", 'Add at least ' + MIN_ROUTES_TO_PROCEED + ' routes and click "Save All Routes" before continuing.');
+                return false;
+            }
+            if (state.routes.length < MIN_ROUTES_TO_PROCEED) {
+                toastWarn("Minimum " + MIN_ROUTES_TO_PROCEED + " routes required",
+                    "Only " + state.routes.length + " route(s) saved. Add at least " + MIN_ROUTES_TO_PROCEED +
+                    ' routes and click "Save All Routes" before continuing.');
+                return false;
+            }
+            if (!state.routesSaved && !isRouteGridReadOnly()) {
+                toastWarn("Routes not saved", 'Please click "Save All Routes" before continuing.');
                 return false;
             }
             return true;
@@ -687,7 +672,7 @@
             "&DS_ID=" + encodeURIComponent(state.dsDraftId) +
             "&ACTION=DS_INFO";
 
-        
+
 
         return secureApiCall(url, "GET")
             .then(function (response) {
@@ -730,132 +715,132 @@
             "DSOnboarding/get-existing-dS-List?DS_ID=" + encodeURIComponent(rdsId),
             "GET"
         )
-        .then(function (response) {
-            const raw = Array.isArray(response)        ? response :
-                        Array.isArray(response.data)   ? response.data :
+            .then(function (response) {
+                const raw = Array.isArray(response) ? response :
+                    Array.isArray(response.data) ? response.data :
                         Array.isArray(response.result) ? response.result : [];
 
-            // Cache on the panel so populateReplaceDropdown can reuse it
-            $("#panelOldDs").data("cachedDsList", raw);
+                // Cache on the panel so populateReplaceDropdown can reuse it
+                $("#panelOldDs").data("cachedDsList", raw);
 
-            $body.empty();
+                $body.empty();
 
-            if (raw.length === 0) {
-                $body.append(
+                if (raw.length === 0) {
+                    $body.append(
+                        '<tr><td colspan="10"><div class="ds-empty-state">' +
+                        '<i class="fa-regular fa-folder-open"></i>' +
+                        '<h6>No existing DS found</h6>' +
+                        '<p>There are no DS records under this RDS yet.</p>' +
+                        '</div></td></tr>'
+                    );
+                    return;
+                }
+
+                raw.forEach(function (ds, idx) {
+                    const isSubmitted = ds.is_submit === true;
+                    const isActive = ds.Active === true;
+
+                    // Status pill
+                    const statusUpper = (ds.STATUS || "").toUpperCase();
+                    let pillClass = "ds-status-pending";
+                    if (statusUpper.includes("APPROVED")) pillClass = "ds-status-approved";
+                    if (statusUpper === "REJECT" || statusUpper === "REJECTED") pillClass = "ds-status-rejected";
+
+                    // Active badge
+                    const activeBadge = isActive
+                        ? "<span class='ds-status-pill ds-status-approved'>Yes</span>"
+                        : "<span class='ds-status-pill ds-status-pending'>No</span>";
+
+                    // Action button — Edit (pencil only) if already submitted, Update otherwise
+                    const actionBtn = isSubmitted
+                        ? "<button type='button' class='btn btn-ds-outline btn-sm-ds ds-btn-update-old' title='Edit — record already submitted'>" +
+                        "<i class='fa-solid fa-pen-to-square'></i> Edit</button>"
+                        : "";
+
+                    const $row = $(
+                        "<tr" + (isSubmitted ? " class='ds-row-submitted'" : "") + ">" +
+                        "<td style='font-size:12px;color:#718096;'>" + ds.Sl_NO + "</td>" +
+                        "<td><span class='ds-mono-input' style='font-size:12px;'>" + esc(ds.DS_ID) + "</span></td>" +
+                        "<td><strong>" + esc(ds.DS_NAME) + "</strong></td>" +
+                        "<td class='ds-mono-input' style='font-size:12.5px;'>" + esc(ds.MOBILE_NO) + "</td>" +
+                        "<td class='ds-mono-input' style='font-size:12px;'>" + esc(ds.BANK_AC_NO) + "</td>" +
+                        "<td class='ds-mono-input' style='font-size:12px;'>" + esc(ds.IFSC_CODE) + "</td>" +
+                        "<td style='font-size:12.5px;'>" + esc(ds.TOWN_NAME) + "</td>" +
+                        "<td>" + activeBadge + "</td>" +
+                        "<td><span class='ds-status-pill " + pillClass + "'>" + esc(ds.STATUS) + "</span></td>" +
+                        "<td class='text-end'>" + actionBtn + "</td>" +
+                        "</tr>"
+                    );
+
+                    $row.find(".ds-btn-update-old").on("click", function () {
+                        $("#oldDsTableBody tr").removeClass("ds-row-selected");
+                        $row.addClass("ds-row-selected");
+
+                        // Route permissions are applicable only when an existing (Old) DS is selected.
+                        state.selection.type = "Old";
+                        state.dsMode = "old-update";
+                        state.dsDraftId = ds.DS_ID || ds.dS_ID || ds.dsId || null;
+
+                        state.selectedOldDs = ds;
+
+                        //loadTaggedRoutes();
+                        resetRouteData();
+
+                        if (hasDsPermission("ALLOW_DS_INFORMATION", ds)) {
+                            state.maxStepReached = Math.max(state.maxStepReached, 2);
+                            goToStep(2);
+                            $("#oldDsListSection").hide();
+                            $("#oldDsFormSection").show();
+                            $("#oldDsFormTitle").text("Edit DS — " + esc(ds.DS_NAME));
+                            openDsDetailForm("old-update", ds, isSubmitted);
+                            return;
+                        }
+
+                        if (hasDsPermission("ALLOW_EDIT_ROUTE")) {
+                            state.maxStepReached = Math.max(state.maxStepReached, 3);
+
+                            goToStep(3);
+                            return;
+                        }
+
+                        if (hasDsPermission("ALLOW_DS_VISIT")) {
+                            state.maxStepReached = Math.max(state.maxStepReached, 4);
+                            goToStep(4);
+                            return;
+                        }
+
+                        toastWarn("Access denied", "You do not have permission to edit routes or enter route visits for this Old DS.");
+                    });
+
+                    $body.append($row);
+                });
+
+                // Update record count badge
+                $("#oldDsCount").text(raw.length + " record" + (raw.length !== 1 ? "s" : ""));
+
+                // Live name search — filters visible rows without re-rendering
+                $("#oldDsSearch").off("input.dsSearch").on("input.dsSearch", function () {
+                    const term = $(this).val().trim().toLowerCase();
+                    $("#oldDsTableBody tr").each(function () {
+                        const name = $(this).find("td:nth-child(3)").text().toLowerCase();
+                        $(this).toggle(!term || name.includes(term));
+                    });
+                });
+            })
+            .catch(function () {
+                $body.html(
                     '<tr><td colspan="10"><div class="ds-empty-state">' +
-                    '<i class="fa-regular fa-folder-open"></i>' +
-                    '<h6>No existing DS found</h6>' +
-                    '<p>There are no DS records under this RDS yet.</p>' +
+                    '<i class="fa-solid fa-circle-exclamation"></i>' +
+                    '<h6>Failed to load</h6>' +
+                    '<p>Could not fetch DS records. Please try again.</p>' +
                     '</div></td></tr>'
                 );
-                return;
-            }
-
-            raw.forEach(function (ds, idx) {
-                const isSubmitted = ds.is_submit === true;
-                const isActive    = ds.Active === true;
-
-                // Status pill
-                const statusUpper = (ds.STATUS || "").toUpperCase();
-                let pillClass = "ds-status-pending";
-                if (statusUpper.includes("APPROVED"))  pillClass = "ds-status-approved";
-                if (statusUpper === "REJECT" || statusUpper === "REJECTED") pillClass = "ds-status-rejected";
-
-                // Active badge
-                const activeBadge = isActive
-                    ? "<span class='ds-status-pill ds-status-approved'>Yes</span>"
-                    : "<span class='ds-status-pill ds-status-pending'>No</span>";
-
-                // Action button — Edit (pencil only) if already submitted, Update otherwise
-                const actionBtn = isSubmitted
-                    ? "<button type='button' class='btn btn-ds-outline btn-sm-ds ds-btn-update-old' title='Edit — record already submitted'>" +
-                      "<i class='fa-solid fa-pen-to-square'></i> Edit</button>"
-                    : "";
-
-                const $row = $(
-                    "<tr" + (isSubmitted ? " class='ds-row-submitted'" : "") + ">" +
-                    "<td style='font-size:12px;color:#718096;'>" + ds.Sl_NO + "</td>" +
-                    "<td><span class='ds-mono-input' style='font-size:12px;'>" + esc(ds.DS_ID) + "</span></td>" +
-                    "<td><strong>" + esc(ds.DS_NAME) + "</strong></td>" +
-                    "<td class='ds-mono-input' style='font-size:12.5px;'>" + esc(ds.MOBILE_NO) + "</td>" +
-                    "<td class='ds-mono-input' style='font-size:12px;'>" + esc(ds.BANK_AC_NO) + "</td>" +
-                    "<td class='ds-mono-input' style='font-size:12px;'>" + esc(ds.IFSC_CODE) + "</td>" +
-                    "<td style='font-size:12.5px;'>" + esc(ds.TOWN_NAME) + "</td>" +
-                    "<td>" + activeBadge + "</td>" +
-                    "<td><span class='ds-status-pill " + pillClass + "'>" + esc(ds.STATUS) + "</span></td>" +
-                    "<td class='text-end'>" + actionBtn + "</td>" +
-                    "</tr>"
-                );
-
-                $row.find(".ds-btn-update-old").on("click", function () {
-                    $("#oldDsTableBody tr").removeClass("ds-row-selected");
-                    $row.addClass("ds-row-selected");
-
-                    // Route permissions are applicable only when an existing (Old) DS is selected.
-                    state.selection.type = "Old";
-                    state.dsMode = "old-update";
-                    state.dsDraftId = ds.DS_ID || ds.dS_ID || ds.dsId || null;
-                   
-                    state.selectedOldDs = ds;
-                    
-                    //loadTaggedRoutes();
-                    resetRouteData();
-
-                    if (hasDsPermission("ALLOW_DS_INFORMATION", ds)) {
-                        state.maxStepReached = Math.max(state.maxStepReached, 2);
-                        goToStep(2);
-                        $("#oldDsListSection").hide();
-                        $("#oldDsFormSection").show();
-                        $("#oldDsFormTitle").text("Edit DS — " + esc(ds.DS_NAME));
-                        openDsDetailForm("old-update", ds, isSubmitted);
-                        return;
-                    }
-
-                    if (hasDsPermission("ALLOW_EDIT_ROUTE")) {
-                        state.maxStepReached = Math.max(state.maxStepReached, 3);
-
-                        goToStep(3);
-                        return;
-                    }
-
-                    if (hasDsPermission("ALLOW_DS_VISIT")) {
-                        state.maxStepReached = Math.max(state.maxStepReached, 4);
-                        goToStep(4);
-                        return;
-                    }
-
-                    toastWarn("Access denied", "You do not have permission to edit routes or enter route visits for this Old DS.");
-                });
-
-                $body.append($row);
             });
-
-            // Update record count badge
-            $("#oldDsCount").text(raw.length + " record" + (raw.length !== 1 ? "s" : ""));
-
-            // Live name search — filters visible rows without re-rendering
-            $("#oldDsSearch").off("input.dsSearch").on("input.dsSearch", function () {
-                const term = $(this).val().trim().toLowerCase();
-                $("#oldDsTableBody tr").each(function () {
-                    const name = $(this).find("td:nth-child(3)").text().toLowerCase();
-                    $(this).toggle(!term || name.includes(term));
-                });
-            });
-        })
-        .catch(function () {
-            $body.html(
-                '<tr><td colspan="10"><div class="ds-empty-state">' +
-                '<i class="fa-solid fa-circle-exclamation"></i>' +
-                '<h6>Failed to load</h6>' +
-                '<p>Could not fetch DS records. Please try again.</p>' +
-                '</div></td></tr>'
-            );
-        });
     }
 
     function populateReplaceDropdown() {
-        const rdsId  = state.selection.rds;
-        const $sel   = $("#selReplaceOldDs");
+        const rdsId = state.selection.rds;
+        const $sel = $("#selReplaceOldDs");
         const $panel = $("#panelReplaceDs");
 
         // Try to reuse the list already fetched by renderOldDsTable (cached on #panelOldDs)
@@ -878,18 +863,18 @@
             "DSOnboarding/get-existing-dS-List?DS_ID=" + encodeURIComponent(rdsId),
             "GET"
         )
-        .then(function (response) {
-            const raw = Array.isArray(response)        ? response :
-                        Array.isArray(response.data)   ? response.data :
+            .then(function (response) {
+                const raw = Array.isArray(response) ? response :
+                    Array.isArray(response.data) ? response.data :
                         Array.isArray(response.result) ? response.result : [];
 
-            // Cache so future calls (and renderOldDsTable if triggered later) can reuse it
-            $("#panelOldDs").data("cachedDsList", raw);
-            _buildReplaceDropdown($sel, raw);
-        })
-        .catch(function () {
-            $sel.empty().append('<option value="">Failed to load</option>').prop("disabled", true).trigger("change.select2");
-        });
+                // Cache so future calls (and renderOldDsTable if triggered later) can reuse it
+                $("#panelOldDs").data("cachedDsList", raw);
+                _buildReplaceDropdown($sel, raw);
+            })
+            .catch(function () {
+                $sel.empty().append('<option value="">Failed to load</option>').prop("disabled", true).trigger("change.select2");
+            });
     }
 
     /**
@@ -944,16 +929,16 @@
 
         // Support both API (UPPER_SNAKE) and old mock (camelCase) shapes
         const fields = [
-            ["DS ID",          ds.DS_ID          || ds.dsId],
-            ["Name",           ds.DS_NAME         || ds.name],
-            ["Mobile",         ds.MOBILE_NO       || ds.mobile],
-            ["Bank A/C No.",   ds.BANK_AC_NO      || ds.acNumber],
-            ["IFSC Code",      ds.IFSC_CODE       || ds.ifsc],
-            ["Branch Code",    ds.BANK_BRANCH_CODE|| ds.branch],
-            ["PAN",            ds.PAN             || "—"],
-            ["Date of Joining",fmtDateInput(ds.CHARGE_TAKEN_DATE || ds.doj) || "—"],
-            ["Town",           ds.TOWN_NAME       || "—"],
-            ["Status",         ds.STATUS          || "—"]
+            ["DS ID", ds.DS_ID || ds.dsId],
+            ["Name", ds.DS_NAME || ds.name],
+            ["Mobile", ds.MOBILE_NO || ds.mobile],
+            ["Bank A/C No.", ds.BANK_AC_NO || ds.acNumber],
+            ["IFSC Code", ds.IFSC_CODE || ds.ifsc],
+            ["Branch Code", ds.BANK_BRANCH_CODE || ds.branch],
+            ["PAN", ds.PAN || "—"],
+            ["Date of Joining", fmtDateInput(ds.CHARGE_TAKEN_DATE || ds.doj) || "—"],
+            ["Town", ds.TOWN_NAME || "—"],
+            ["Status", ds.STATUS || "—"]
         ];
 
         fields.forEach(function (pair) {
@@ -998,19 +983,19 @@
 
         // ── Populate from data ────────────────────────────────────────────
         if (data) {
-            $("#DsFullName").val(   data.DS_NAME          || data.name        || "");
-            $("#DsMobile").val(     data.DS_MOB_NO         || data.MOBILE_NO   || data.mobile || "");
-            $("#WhMobile").val(     data.WhatsAppNo         || data.WH_NO   || data.WH || "");
+            $("#DsFullName").val(data.DS_NAME || data.name || "");
+            $("#DsMobile").val(data.DS_MOB_NO || data.MOBILE_NO || data.mobile || "");
+            $("#WhMobile").val(data.WhatsAppNo || data.WH_NO || data.WH || "");
             //$("#DsEmail").val(      data.EMAIL             || data.email       || "");
             // $("#DsDob").val(        fmtDateInput(data.CHARGE_TAKEN_DATE || data.dob) || "");
-            $("#DoJ").val(          fmtDateInput(data.CRG_TKN_DATE || data.CHARGE_TAKEN_DATE || data.doj) || "");
-            $("#AcHolderName").val( data.NAME_AS_PER_PAN   || data.bankHolder  || "");
-            $("#AcNumber").val(     data.BNK_AC_NO         || data.BANK_AC_NO  || data.acNumber || "");
-            $("#IFSC").val(         data.IFSC_CODE         || data.ifsc        || "");
-            $("#BranchName").val(   data.BNK_BRNCH_CODE    || data.BANK_BRANCH_CODE || data.branch || "");
-            $("#DsSalary").val(     data.DS_SALARY         || data.DSSalary    || data.dsSalary || "");
-            $("#NameAsPerPan").val( data.NAME_AS_PER_PAN   || "");
-            $("#DsPan").val(        data.PAN               || "");
+            $("#DoJ").val(fmtDateInput(data.CRG_TKN_DATE || data.CHARGE_TAKEN_DATE || data.doj) || "");
+            $("#AcHolderName").val(data.NAME_AS_PER_PAN || data.bankHolder || "");
+            $("#AcNumber").val(data.BNK_AC_NO || data.BANK_AC_NO || data.acNumber || "");
+            $("#IFSC").val(data.IFSC_CODE || data.ifsc || "");
+            $("#BranchName").val(data.BNK_BRNCH_CODE || data.BANK_BRANCH_CODE || data.branch || "");
+            $("#DsSalary").val(data.DS_SALARY || data.DSSalary || data.dsSalary || "");
+            $("#NameAsPerPan").val(data.NAME_AS_PER_PAN || "");
+            $("#DsPan").val(data.PAN || "");
 
             // Town — load from API, then preselect saved value
             const preselectedTown = (data.TOWN_NAME || data.town || "");
@@ -1072,9 +1057,9 @@
         }
 
         const labelMap = {
-            "new":        "Save New DS",
+            "new": "Save New DS",
             "old-update": lock ? "Close" : "Update DS",
-            "replace":    "Save Replacement DS"
+            "replace": "Save Replacement DS"
         };
         $("#btnSaveDsDetailLabel").text(labelMap[mode] || "Save DS");
         $("#btnSaveDsDetail").toggle(!lock);
@@ -1114,14 +1099,14 @@
 
         // ── Town dropdown — loaded once from API when form opens ──────────
         function loadTownDropdown(preselect) {
-            const rdsId     = state.selection.rds;
+            const rdsId = state.selection.rds;
             const zoneState = state.selection.state;
 
             if (!rdsId || !zoneState) return;
 
             const cacheKey = "townList_" + rdsId + "_" + zoneState;
-            const cached   = window[cacheKey];
-            const $sel     = $("#DsTown");
+            const cached = window[cacheKey];
+            const $sel = $("#DsTown");
 
             function buildOptions(list) {
                 $sel.empty().append('<option value=""></option>');
@@ -1143,25 +1128,25 @@
                 "&rdsID=" + encodeURIComponent(rdsId),
                 "GET"
             )
-            .then(function (response) {
-                const list = Array.isArray(response)        ? response :
-                             Array.isArray(response.data)   ? response.data :
-                             Array.isArray(response.result) ? response.result : [];
-                window[cacheKey] = list;
-                buildOptions(list);
-            })
-            .catch(function () {
-                $sel.empty().append('<option value="">Failed to load</option>')
-                    .prop("disabled", true).trigger("change");
-            });
+                .then(function (response) {
+                    const list = Array.isArray(response) ? response :
+                        Array.isArray(response.data) ? response.data :
+                            Array.isArray(response.result) ? response.result : [];
+                    window[cacheKey] = list;
+                    buildOptions(list);
+                })
+                .catch(function () {
+                    $sel.empty().append('<option value="">Failed to load</option>')
+                        .prop("disabled", true).trigger("change");
+                });
         }
 
         window._loadTownDropdown = loadTownDropdown;
 
         // ── File slots ────────────────────────────────────────────────────
-        initFileSlot("panFileSlot",   "panFileInput",   "panFilePreview",   false);
-        initFileSlot("bankDocSlot",   "bankDocInput",   "bankDocPreview",   false);
-        initFileSlot("dsPhotoSlot",   "dsPhotoInput",   "dsPhotoPreview",   true);
+        initFileSlot("panFileSlot", "panFileInput", "panFilePreview", false);
+        initFileSlot("bankDocSlot", "bankDocInput", "bankDocPreview", false);
+        initFileSlot("dsPhotoSlot", "dsPhotoInput", "dsPhotoPreview", true);
 
         // ── Save Draft — personal details only ────────────────────────────
         $("#btnSaveDsDetailDraft").on("click", function () {
@@ -1183,7 +1168,7 @@
     /** Personal Details only — used by Save Draft */
     function validatePersonalDetails() {
         let valid = true;
-        ["#DsFullName", "#DsMobile","#WhMobile" ,"#DoJ", "#DsTown", "#DsTownClass"].forEach(function (sel) {
+        ["#DsFullName", "#DsMobile", "#WhMobile", "#DoJ", "#DsTown", "#DsTownClass"].forEach(function (sel) {
             const empty = !$(sel).val();
             $(sel).toggleClass("is-invalid", empty);
             if (empty) valid = false;
@@ -1195,23 +1180,34 @@
     }
 
     /** All fields — used by Save DS button and Next */
+
+    $("#SubsidyAmt, #DsSalary").on("input", function () {
+
+        let value = Number($(this).val());
+
+        if (value > 100000) {
+            $(this).val(100000);
+        }
+
+    });
+
     function validateAllDsFields() {
         let valid = true;
-        ["#DsFullName", "#DsMobile",'#WhMobile', "#DoJ","#DsSalary",
-         "#DsTown","#DsTownClass",
-         "#NameAsPerPan","#DsPan",
-         "#AcHolderName","#AcNumber","#IFSC","#BranchName",
-         "#BankDocType"
+        ["#DsFullName", "#DsMobile", '#WhMobile', "#DoJ", "#DsSalary",
+            "#DsTown", "#DsTownClass",
+            "#NameAsPerPan", "#DsPan",
+            "#AcHolderName", "#AcNumber", "#IFSC", "#BranchName",
+            "#BankDocType"
         ].forEach(function (sel) {
             const empty = !$(sel).val();
             $(sel).toggleClass("is-invalid", empty);
             if (empty) valid = false;
         });
-        if (!/^[6-9][0-9]{9}$/.test($("#DsMobile").val()))                          { $("#DsMobile").addClass("is-invalid"); valid = false; }
-        if (!/^[6-9][0-9]{9}$/.test($("#WhMobile").val()))                          { $("#WhMobile").addClass("is-invalid"); valid = false; }
-        if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test($("#IFSC").val().toUpperCase()))         { $("#IFSC").addClass("is-invalid");    valid = false; }
-        if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test($("#DsPan").val().toUpperCase()))    { $("#DsPan").addClass("is-invalid");   valid = false; }
-        if ($("#chkSubsidy").is(":checked") && !$("#SubsidyAmt").val())              { $("#SubsidyAmt").addClass("is-invalid"); valid = false; }
+        if (!/^[6-9][0-9]{9}$/.test($("#DsMobile").val())) { $("#DsMobile").addClass("is-invalid"); valid = false; }
+        if (!/^[6-9][0-9]{9}$/.test($("#WhMobile").val())) { $("#WhMobile").addClass("is-invalid"); valid = false; }
+        if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test($("#IFSC").val().toUpperCase())) { $("#IFSC").addClass("is-invalid"); valid = false; }
+        if (!/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/.test($("#DsPan").val().toUpperCase())) { $("#DsPan").addClass("is-invalid"); valid = false; }
+        if ($("#chkSubsidy").is(":checked") && !$("#SubsidyAmt").val()) { $("#SubsidyAmt").addClass("is-invalid"); valid = false; }
         if (!valid) toastWarn("Missing or invalid fields", "Please check the highlighted fields and try again.");
         return valid;
     }
@@ -1221,59 +1217,62 @@
     ------------------------------------------------------------------ */
 
     function buildDsFormData(draftStatus) {
-        const s  = state.selection;
+        const s = state.selection;
         const fd = new FormData();
 
-        fd.append("RDSId", s.rds     || "");
-        fd.append("RDS",          "RDS");
+
+        fd.append("RDSId", s.rds || "");
+        fd.append("RDS", "RDS");
         // This field is part of the save-information-ds multipart contract.
         // It must be present even for a new record, where its value is blank.
-        fd.append("DSId_DRAFT",   state.dsDraftId || "");
-        fd.append("DraftStatus",  draftStatus);
+        fd.append("DSId_DRAFT", state.dsDraftId || "");
+        fd.append("DraftStatus", draftStatus);
         // An Old DS update targets the existing record through DSId_DRAFT.
         // For a replacement, OldDSCode contains the DS_ID of the old DS that
         // was selected in the Replace DS dropdown.
-        fd.append("OldDSCode",    state.dsMode === "replace" && state.replacementDs
-                                    ? (state.replacementDs.DS_ID || state.replacementDs.dsId || "") : "");
+        fd.append("OldDSCode", state.dsMode === "replace" && state.replacementDs
+            ? (state.replacementDs.DS_ID || state.replacementDs.dsId || "") : "");
         fd.append("IsReplaceDS", state.dsMode === "replace" ? "true" : "false");
         fd.append("Channel", "Urban");
         fd.append("Type", s.type);
-         console.log(s.type); //Old / New / Replase
+        console.log(s.type); //Old / New / Replase
         // Personal
-        fd.append("DSName",       $("#DsFullName").val().trim());
-        fd.append("MobileNo",     $("#DsMobile").val().trim());
-        fd.append("WhatsAppNo",   $("#WhMobile").val().trim());
-        fd.append("TownName",     $("#DsTown").val() || "");
-        fd.append("TownClass",    $("#DsTownClass").val() || "");
-        fd.append("PopStrata",    $("#DsTownClass").val() || "");
+        fd.append("DSName", $("#DsFullName").val().trim());
+        fd.append("MobileNo", $("#DsMobile").val().trim());
+        fd.append("WhatsAppNo", $("#WhMobile").val().trim());
+        fd.append("TownName", $("#DsTown").val() || "");
+        fd.append("TownClass", $("#DsTownClass").val() || "");
+        fd.append("PopStrata", $("#DsTownClass").val() || "");
         // API contract uses a numeric flag (the working API request sends 0),
         // not the UI labels "Yes" and "No".
-        fd.append("OwnerDS",      $("input[name='OwnerAsDs']:checked").val() === "Yes" ? "1" : "0");
-        fd.append("SubsidyAmount",$("#chkSubsidy").is(":checked") ? ($("#SubsidyAmt").val() || "0") : "0");
-        fd.append("DSSalary",     $("#DsSalary").val() || "");
+        fd.append("OwnerDS", $("input[name='OwnerAsDs']:checked").val() === "Yes" ? "1" : "0");
+        fd.append("SubsidyAmount", $("#chkSubsidy").is(":checked") ? ($("#SubsidyAmt").val() || "0") : "0");
+        fd.append("DSSalary", $("#DsSalary").val() || "");
 
         // PAN
         fd.append("NameAsPerPAN", $("#NameAsPerPan").val().trim());
-        fd.append("PAN",          $("#DsPan").val().trim().toUpperCase());
+        fd.append("PAN", $("#DsPan").val().trim().toUpperCase());
 
         // Bank
-        fd.append("BankAccountNo",  $("#AcNumber").val().trim());
-        fd.append("IFSCCode",       $("#IFSC").val().trim().toUpperCase());
+        fd.append("BankAccountNo", $("#AcNumber").val().trim());
+        fd.append("IFSCCode", $("#IFSC").val().trim().toUpperCase());
         fd.append("BankBranchCode", $("#BranchName").val().trim());
-        fd.append("DocType",        $("#BankDocType").val() || "");
+        fd.append("DocType", $("#BankDocType").val() || "");
 
         // Files
-        const panFile     = $("#panFileInput")[0].files[0];
+        const panFile = $("#panFileInput")[0].files[0];
         const bankDocFile = $("#bankDocInput")[0].files[0];
         const dsPhotoFile = $("#dsPhotoInput")[0].files[0];
         // Preserve the empty multipart fields used by the API's successful
         // request example, but only attach a file when the user selected one.
-        if (panFile)     fd.append("PANFile", panFile, panFile.name);
-        else             fd.append("PANFile", "");
+        if (panFile) fd.append("PANFile", panFile, panFile.name);
+        else fd.append("PANFile", "");
         if (bankDocFile) fd.append("BankDocument", bankDocFile, bankDocFile.name);
-        else             fd.append("BankDocument", "");
+        else fd.append("BankDocument", "");
         if (dsPhotoFile) fd.append("DSPhoto", dsPhotoFile, dsPhotoFile.name);
-        else             fd.append("DSPhoto", "");
+        else fd.append("DSPhoto", "");
+
+
 
         return fd;
     }
@@ -1295,10 +1294,10 @@
         callApiWithFiles("DSOnboarding/save-information-ds", "POST", formData)
             .then(function (response) {
                 const ok = !response ||
-                           response.isValid  === true  ||
-                           response.success  === true  ||
-                           response.status   === "success" ||
-                           Array.isArray(response);
+                    response.isValid === true ||
+                    response.success === true ||
+                    response.status === "success" ||
+                    Array.isArray(response);
 
                 if (!ok && response && response.message) {
                     toastWarn("Save failed", response.message);
@@ -1310,7 +1309,7 @@
                     state.dsDraftId = response.dS_ID || response.dsIdDraft || response.DSId_DRAFT;
                 }
 
-                state.dsSaved     = true;
+                state.dsSaved = true;
                 state.dsSavedName = $("#DsFullName").val().trim();
                 $("#dsCaption2").text(state.dsSavedName + " · " + (TYPE_LABELS[state.selection.type] || ""));
 
@@ -1344,12 +1343,12 @@
        photoMode=true shows an image preview circle instead of a name pill.
     ------------------------------------------------------------------ */
     const FILE_MAX_BYTES = 5 * 1024 * 1024;
-    const FILE_ACCEPT_ALL   = ["application/pdf", "image/jpeg", "image/png"];
+    const FILE_ACCEPT_ALL = ["application/pdf", "image/jpeg", "image/png"];
     const FILE_ACCEPT_IMAGE = ["image/jpeg", "image/png"];
 
     function initFileSlot(slotId, inputId, previewId, photoMode) {
-        const $slot    = $("#" + slotId);
-        const $input   = $("#" + inputId);
+        const $slot = $("#" + slotId);
+        const $input = $("#" + inputId);
         const $preview = $("#" + previewId);
 
         // Click on slot triggers file input
@@ -1375,9 +1374,9 @@
 
     function handleSlotFile(file, slotId, previewId, photoMode) {
         if (!file) return;
-        const $slot    = $("#" + slotId);
+        const $slot = $("#" + slotId);
         const $preview = $("#" + previewId);
-        const allowed  = photoMode ? FILE_ACCEPT_IMAGE : FILE_ACCEPT_ALL;
+        const allowed = photoMode ? FILE_ACCEPT_IMAGE : FILE_ACCEPT_ALL;
 
         if (!allowed.includes(file.type)) {
             $slot.addClass("ds-slot-error");
@@ -1397,19 +1396,23 @@
             const reader = new FileReader();
             reader.onload = function (ev) {
                 if (photoMode) {
-                    $("#dsPhotoPreviewWrap").html('<img src="' + ev.target.result + '" alt="DS Photo" class="ds-photo-img">');
+                    $("#dsPhotoPreviewWrap").html('<img src="' + ev.target.result + '" alt="DS Photo" class="ds-photo-img ds-preview-open" data-preview-url="' + ev.target.result + '" data-preview-kind="image" data-preview-title="DS Photo">');
                 } else {
-                    $preview.html('<img src="' + ev.target.result + '" class="ds-slot-img-thumb" alt="preview">');
+                    $preview.html('<img src="' + ev.target.result + '" class="ds-slot-img-thumb ds-preview-open" alt="preview" data-preview-url="' + ev.target.result + '" data-preview-kind="image" data-preview-title="Document Preview">');
                 }
             };
             reader.readAsDataURL(file);
         } else {
-            $preview.html(
-                '<div class="ds-slot-pill">' +
-                '<i class="fa-solid fa-file-pdf"></i> <span>' + esc(file.name) + '</span>' +
-                '<button type="button" class="ds-slot-remove" data-slot="' + slotId + '" data-preview="' + previewId + '" title="Remove">' +
-                '<i class="fa-solid fa-xmark"></i></button></div>'
-            );
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                $preview.html(
+                    '<div class="ds-slot-pill ds-preview-open" data-preview-url="' + ev.target.result + '" data-preview-kind="pdf" data-preview-title="' + esc(file.name) + '">' +
+                    '<i class="fa-solid fa-file-pdf"></i> <span>' + esc(file.name) + '</span>' +
+                    '<button type="button" class="ds-slot-remove" data-slot="' + slotId + '" data-preview="' + previewId + '" title="Remove">' +
+                    '<i class="fa-solid fa-xmark"></i></button></div>'
+                );
+            };
+            reader.readAsDataURL(file);
         }
 
         // Remove button
@@ -1419,9 +1422,11 @@
     }
 
     function clearFileSlot(slotKey) {
-        const map = { pan: ["panFileSlot","panFileInput","panFilePreview",false],
-                      bankDoc: ["bankDocSlot","bankDocInput","bankDocPreview",false],
-                      dsPhoto: ["dsPhotoSlot","dsPhotoInput","dsPhotoPreview",true] };
+        const map = {
+            pan: ["panFileSlot", "panFileInput", "panFilePreview", false],
+            bankDoc: ["bankDocSlot", "bankDocInput", "bankDocPreview", false],
+            dsPhoto: ["dsPhotoSlot", "dsPhotoInput", "dsPhotoPreview", true]
+        };
         const cfg = map[slotKey];
         if (!cfg) return;
         $("#" + cfg[0]).removeClass("ds-slot-filled ds-slot-error");
@@ -1448,32 +1453,123 @@
         $("#" + cfg[0]).removeClass("ds-slot-error").addClass("ds-slot-filled");
         if (cfg[2]) {
             $("#dsPhotoPreviewWrap").html(
-                '<img src="' + documentUrl + '" alt="DS Photo" class="ds-photo-img">'
+                '<img src="' + esc(documentUrl) + '" alt="DS Photo" class="ds-photo-img ds-preview-open" data-preview-url="' + esc(documentUrl) + '" data-preview-kind="image" data-preview-title="' + esc(fileName || "DS Photo") + '">'
             );
             return;
         }
 
-        const isImage = /\.(png|jpe?g|gif|webp)$/i.test(actualPath);
+        const isImage = /\.(png|jpe?g|gif|webp)$/i.test(actualPath || fileName || documentUrl);
         if (isImage) {
             $("#" + cfg[1]).html(
-                '<a href="' + documentUrl + '" target="_blank" rel="noopener noreferrer">' +
-                '<img src="' + documentUrl + '" class="ds-slot-img-thumb" alt="' + esc(fileName || "Document preview") + '"></a>'
+                '<a href="' + esc(documentUrl) + '" class="ds-preview-open" target="_blank" rel="noopener noreferrer" data-preview-url="' + esc(documentUrl) + '" data-preview-kind="image" data-preview-title="' + esc(fileName || "Document preview") + '">' +
+                '<img src="' + esc(documentUrl) + '" class="ds-slot-img-thumb" alt="' + esc(fileName || "Document preview") + '"></a>'
             );
         } else {
             $("#" + cfg[1]).html(
-                '<a class="ds-slot-pill" href="' + documentUrl + '" target="_blank" rel="noopener noreferrer">' +
+                '<a class="ds-slot-pill ds-preview-open" href="' + esc(documentUrl) + '" target="_blank" rel="noopener noreferrer" data-preview-url="' + esc(documentUrl) + '" data-preview-kind="pdf" data-preview-title="' + esc(fileName || "View document") + '">' +
                 '<i class="fa-solid fa-file"></i> <span>' + esc(fileName || "View document") + '</span></a>'
             );
         }
     }
 
-    function getDocumentUrl(actualPath) {
-        const documentRoot = "d:\\sst_document\\";
-        const normalizedPath = String(actualPath || "").replace(/\//g, "\\");
-        if (!normalizedPath.toLowerCase().startsWith(documentRoot)) return null;
+    function bindFilePreviewModal() {
+        $(document).on("click", ".ds-preview-open", function (event) {
+            if ($(event.target).closest(".ds-slot-remove").length) return;
+            event.preventDefault();
 
-        const relativePath = normalizedPath.slice(documentRoot.length);
-        return "/documents/" + relativePath.split("\\").map(encodeURIComponent).join("/");
+            const $preview = $(this);
+            const url = $preview.attr("data-preview-url");
+            const kind = $preview.attr("data-preview-kind") || "image";
+            const title = $preview.attr("data-preview-title") || "Document Preview";
+            if (!url) return;
+
+            $("#dsFilePreviewModalTitle").text(title);
+            $("#dsFilePreviewModalBody").html(kind === "pdf"
+                ? '<iframe src="' + url + '" title="' + esc(title) + '"></iframe>'
+                : '<img src="' + url + '" alt="' + esc(title) + '">');
+            $("#dsFilePreviewModal").addClass("active").attr("aria-hidden", "false");
+            $("body").css("overflow", "hidden");
+        });
+
+        function closeFilePreviewModal() {
+            $("#dsFilePreviewModal").removeClass("active").attr("aria-hidden", "true");
+            $("#dsFilePreviewModalBody").empty();
+            $("body").css("overflow", "");
+        }
+
+        $("#btnCloseDsFilePreview").on("click", closeFilePreviewModal);
+        $("#dsFilePreviewModal").on("click", function (event) {
+            if (event.target === this) closeFilePreviewModal();
+        });
+        $(document).on("keydown", function (event) {
+            if (event.key === "Escape" && $("#dsFilePreviewModal").hasClass("active")) {
+                closeFilePreviewModal();
+            }
+        });
+    }
+
+    function getDocumentUrl(actualPath) {
+        if (!actualPath) return null;
+
+        const pathStr = String(actualPath).trim();
+        if (!pathStr) return null;
+
+        // If it is already a full URL, protocol-relative, data URL or starts with /documents/
+        if (/^(https?:|\/\/|data:|\/documents\/)/i.test(pathStr)) {
+            return pathStr;
+        }
+
+        // Normalize backslashes to forward slashes
+        const normalized = pathStr.replace(/\\/g, "/");
+        const lowerNorm = normalized.toLowerCase();
+
+        // Possible document root prefixes (all lowercased with trailing slash)
+        const possibleRoots = [
+            "c:/bisk_farm_api_new/document/sst_document/",
+            "c:/bisk_farm_api_new/document/sst_document_isr_si/",
+            "c:/bisk_farm_api_new/document/"
+
+        ];
+
+        for (let i = 0; i < possibleRoots.length; i++) {
+            const root = possibleRoots[i];
+            if (lowerNorm.startsWith(root)) {
+                const relativePath = normalized.slice(root.length);
+                return "/documents/" + relativePath.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+            }
+            const idx = lowerNorm.indexOf(root);
+            if (idx !== -1) {
+                const relativePath = normalized.slice(idx + root.length);
+                return "/documents/" + relativePath.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+            }
+        }
+
+        // Subfolder matchers (e.g. PAN_DOCUMENT, BANK_DOCUMENT, DS_PHOTO)
+        const knownFolders = ["pan_document", "bank_document", "ds_photo", "isr_si_photo", "salary_document", "salary_documentt"];
+        for (let i = 0; i < knownFolders.length; i++) {
+            const folder = knownFolders[i];
+            const idx = lowerNorm.indexOf("/" + folder + "/");
+            if (idx !== -1) {
+                const relativePath = normalized.slice(idx + 1);
+                return "/documents/" + relativePath.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+            }
+            if (lowerNorm.startsWith(folder + "/")) {
+                return "/documents/" + normalized.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+            }
+        }
+
+        // If it does not start with a drive letter, treat as relative path
+        if (!/^[a-zA-Z]:\//.test(normalized)) {
+            return "/documents/" + normalized.replace(/^\/+/, "").split("/").filter(Boolean).map(encodeURIComponent).join("/");
+        }
+
+        // Fallback for full Windows path where specific root wasn't matched
+        const parts = normalized.split("/").filter(Boolean);
+        if (parts.length >= 2) {
+            return "/documents/" + parts.slice(-2).map(encodeURIComponent).join("/");
+        }
+
+        return "/documents/" + encodeURIComponent(parts[parts.length - 1] || "");
     }
 
     /* ----------------------------------------------------------------------
@@ -1499,6 +1595,7 @@
         state.routesLoading = false;
         state.routeLoadPromise = null;
         state.routes = [];
+        state.routesSaved = false;
         state.routeRows = createBlankRouteRows();
         state.deliverySeq = Array(7).fill("");
         state.orderSeq = Array(7).fill("");
@@ -1544,7 +1641,7 @@
     }
 
     function isRouteGridReadOnly() {
-        return state.selection.type === "Replace" && state.selection.type === "New" ;
+        return state.selection.type === "Replace" && state.selection.type === "New";
     }
 
     function canAddOrDeleteRouteRows() {
@@ -1568,9 +1665,9 @@
         //     encodeURIComponent(state.selection.rds) +
         //     "&DS_ID=" + encodeURIComponent(state.dsDraftId) +
         //     "&ACTION=DS_ROUTE";
-        
-        const url = "DSOnboarding/get-ds-route-by-asm?asId=" + encodeURIComponent(ASM_ID) +
-            "&rdsId=" + encodeURIComponent(state.selection.rds) + "&dsId="+encodeURIComponent(state.dsDraftId);
+
+        const url = "DSOnboarding/get-ds-route-by-asm?asId=" + encodeURIComponent(USP_USER_IDN) +
+            "&rdsId=" + encodeURIComponent(state.selection.rds) + "&dsId=" + encodeURIComponent(state.dsDraftId);
 
 
         state.routeLoadPromise = secureApiCall(url, "GET")
@@ -1641,7 +1738,7 @@
         // =========================================================
         state.routeRows.forEach(function (row, idx) {
 
-            
+
             const $tr = $(
                 '<tr data-row-id="' + row.id + '" class="' +
                 (row.saved ? "" : "ds-grid-row-new") +
@@ -1675,18 +1772,30 @@
             // =====================================================
             // PIN CODE - EDITABLE
             // =====================================================
-            $tr.append(
-                gridCell(
-                    '<input type="text" ' +
-                    'class="form-control" ' +
-                    'data-field="pincode" ' +
-                    'value="' + esc(row.pincode || "") + '" ' +
-                    'maxlength="6" ' +
-                    'inputmode="numeric" ' +
-                    'autocomplete="postal-code" />'
-                )
-            );
 
+            if (row.pincode.length < 6) {
+
+                $tr.append(
+                    gridCell(
+                        '<input type="text" ' +
+                        'class="form-control" ' +
+                        'data-field="pincode" ' +
+                        'value="' + esc(row.pincode || "") + '" ' +
+                        'maxlength="6" ' +
+                        'inputmode="numeric" ' +
+                        'autocomplete="postal-code" />'
+                    )
+                );
+            } else {
+                $tr.append(
+                    gridCell(
+                        readOnlyInputHtml(
+                            "pincode",
+                            row.pincode
+                        )
+                    )
+                );
+            }
             // =====================================================
             // START DATE - READ ONLY
             // =====================================================
@@ -2628,7 +2737,7 @@
                 const code = row.code.trim().toUpperCase();
                 const name = row.name.trim().toUpperCase();
                 const rowValid = code && code.length <= 3 && name && row.pincode.trim().length === 6 && row.startDate;
-                debugger;
+
                 $('#dsRouteGridBody tr[data-row-id="' + row.id + '"]').toggleClass("ds-grid-row-invalid", !rowValid);
                 if (!rowValid) valid = false;
                 if (codes.has(code) || names.has(name)) valid = false;
@@ -2676,57 +2785,67 @@
             const $button = $(this).prop("disabled", true);
             secureApiCall("DSOnboarding/insert-update-route-dS", "POST", JSON.stringify(payload))
                 .then(function (response) {
-                    
+
 
                     // Handle array response and check for PascalCase "Success"
                     // If response is an array, grab the first element
                     const res = Array.isArray(response) ? response[0] : response;
 
-                        if (res && res.Success === false) {
-                            toastWarn("Routes not saved", res.Message || "The API could not save the routes.");
-                            Swal.fire({
-                                icon: "error",
-                                title: "Error saving routes",
-                                // Display the actual database error message (e.g., "Minimum 3 routes are required...")
-                                text: res.Message || ("Failed to save " + state.routes.length + " route(s) to Route Master."),
-                                timer: 3000,
-                                showConfirmButton: true, // Recommended for errors so users can read it carefully
-                                customClass: { popup: "ds-swal" }
-                            });
-                            return;
-                        }
-
-                        filled.forEach(function (row) {
-                            row.saved = true;
-                            row.status = "Saved";
-                        });
-                        state.routes = filled.map(function (row) {
-                            return { code: row.code.trim().toUpperCase(), name: row.name.trim(), pincode: row.pincode.trim(), active: row.active, vanMarket: row.vanMarket, startDate: row.startDate };
-                        });
-                        renderRouteGrid();
-                        updateRouteCaption();
-
+                    if (res && res.Success === false) {
+                        toastWarn("Routes not saved", res.Message || "The API could not save the routes.");
                         Swal.fire({
-                            icon: "success",
-                            title: "Routes saved",
-                            text: state.routes.length + " route(s) saved to Route Master.",
-                            timer: 1600,
-                            showConfirmButton: false,
+                            icon: "error",
+                            title: "Error saving routes",
+                            // Display the actual database error message (e.g., "Minimum 3 routes are required...")
+                            text: res.Message || ("Failed to save " + state.routes.length + " route(s) to Route Master."),
+                            timer: 3000,
+                            showConfirmButton: true, // Recommended for errors so users can read it carefully
                             customClass: { popup: "ds-swal" }
                         });
-                    })
-                    .catch(function () { /* secureApiCall displays the API error */ })
-                    .then(function () { $button.prop("disabled", false); });
-            });
-        }
+                        return;
+                    }
+
+                    filled.forEach(function (row) {
+                        row.saved = true;
+                        row.status = "Saved";
+                    });
+                    state.routes = filled.map(function (row) {
+                        return { code: row.code.trim().toUpperCase(), name: row.name.trim(), pincode: row.pincode.trim(), active: row.active, vanMarket: row.vanMarket, startDate: row.startDate };
+                    });
+                    state.routesSaved = true;
+                    renderRouteGrid();
+                    updateRouteCaption();
+
+                    Swal.fire({
+                        icon: "success",
+                        title: "Routes saved",
+                        text: state.routes.length + " route(s) saved to Route Master.",
+                        timer: 1600,
+                        showConfirmButton: false,
+                        customClass: { popup: "ds-swal" }
+                    });
+                })
+                .catch(function () { /* secureApiCall displays the API error */ })
+                .then(function () { $button.prop("disabled", false); });
+        });
+    }
 
     function bindAddDsRouteModal() {
         const $modal = $("#addDsRouteModal");
         const $routeCode = $("#modalDsRouteCode");
+        //const $startDate = $("#modalDsRouteStartDate");
+
+        function getCurrentDate() {
+            const now = new Date();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+            return now.getFullYear() + "-" + month + "-" + day;
+        }
 
         function clearRouteForm() {
             $routeCode.val("");
-            $("#modalDsRouteName, #modalDsRoutePin, #modalDsRouteStartDate").val("");
+            $("#modalDsRouteName, #modalDsRoutePin").val("");
+            //$("#modalDsRouteStartDate").val(getCurrentDate());
         }
 
         function closeModal() {
@@ -2745,27 +2864,36 @@
             this.value = this.value.toUpperCase().replace(/[^A-Z]/g, "");
         });
 
+        // $startDate.on("click", function () {
+        //     if (typeof this.showPicker === "function") {
+        //         try {
+        //             this.showPicker();
+        //         } catch (error) {
+        //             // The browser will open the native picker from the click itself.
+        //         }
+        //     }
+        // });
+
         $("#btnCloseAddDsRouteModal, #btnCancelAddDsRouteModal").on("click", closeModal);
         $modal.on("click", function (event) { if (event.target === this) closeModal(); });
 
         $("#btnSaveAddDsRoute").on("click", function () {
 
-            debugger;
+
             if (!state.selection.rds || !state.selection.so || !state.dsDraftId) {
                 toastWarn("Missing DS details", "Save the DS information before saving a route.");
                 return;
             }
 
-            const routeCode = String($routeCode.val() || "").trim().toUpperCase();
             const routeName = String($("#modalDsRouteName").val() || "").trim();
             const pinNo = String($("#modalDsRoutePin").val() || "").trim();
-            const startDate = String($("#modalDsRouteStartDate").val() || "").trim();
+            // const startDate = String($("#modalDsRouteStartDate").val() || "").trim();
 
-            if (!routeCode || routeCode.length > 3 || !routeName || !/^\d{6}$/.test(pinNo) || !startDate) {
-                toastWarn("Invalid route", "Enter a Route Code (maximum 3 characters), Route Name, 6-digit Pin Code, and Start Date.");
+            if (!routeName || !/^\d{6}$/.test(pinNo)) {
+                toastWarn("Invalid route", "Enter a Route Name and 6-digit Pin Code.");
                 return;
             }
-            if (state.routeRows.some(function (row) { return row.code.trim().toUpperCase() === routeCode; })) {
+            if (state.routeRows.some(function (row) { return row.name.trim().toUpperCase() === routeName.toUpperCase(); })) {
                 toastWarn("Route already added", "This route is already assigned to the current DS.");
                 return;
             }
@@ -2777,7 +2905,8 @@
             const payload = {
                 rdsId: Number(state.selection.rds),
                 soId: Number(state.selection.so),
-                routes: [{ routeCode: routeCode, routeName: routeName, dsId: Number(state.dsDraftId), pinNo: pinNo, isActive: true, isVanMarket: false, startDate: startDate + "T00:00:00.000Z" }]
+                // Route Code is no longer entered here; send it empty
+                routes: [{ routeCode: "", routeName: routeName, dsId: Number(state.dsDraftId), pinNo: pinNo, isActive: true, isVanMarket: false }]
             };
             const $button = $(this).prop("disabled", true);
 
@@ -2799,13 +2928,9 @@
                     return loadTaggedRoutes().then(function () {
                         return loadRoutesOnFirstEntry();
                     }).then(function () {
-                        // Some route-save responses omit ROUTE_CODE on the immediate reload.
-                        // Keep the submitted value in the matching row so it remains visible and selected.
+                        // Find the saved route by name and pin code (no Route Code is submitted).
                         let savedRow = state.routeRows.find(function (item) {
-                            return item.code.trim().toUpperCase() === routeCode;
-                        }) || state.routeRows.find(function (item) {
-                            return !item.code.trim() &&
-                                item.name.trim().toUpperCase() === routeName.toUpperCase() &&
+                            return item.name.trim().toUpperCase() === routeName.toUpperCase() &&
                                 item.pincode.trim() === pinNo;
                         });
 
@@ -2818,18 +2943,17 @@
                             else state.routeRows.push(savedRow);
                         }
 
-                        savedRow.code = routeCode;
                         savedRow.name = routeName;
                         savedRow.pincode = pinNo;
-                        savedRow.startDate = startDate;
+
                         savedRow.saved = true;
                         savedRow.status = "Saved";
                         state.routes = state.routeRows.filter(function (item) { return item.saved && item.code.trim(); }).map(function (item) {
-                            return { code: item.code, name: item.name, pincode: item.pincode, active: item.active, vanMarket: item.vanMarket, startDate: item.startDate };
+                            return { code: item.code, name: item.name, pincode: item.pincode, active: item.active, vanMarket: item.vanMarket };
                         });
                         renderRouteGrid();
                         closeModal();
-                        Swal.fire({ icon: "success", title: "Route saved", text: routeCode + " was added to this DS.", timer: 1600, showConfirmButton: false, customClass: { popup: "ds-swal" } });
+                        Swal.fire({ icon: "success", title: "Route saved", text: routeName + " was added to this DS.", timer: 1600, showConfirmButton: false, customClass: { popup: "ds-swal" } });
                     });
                 })
                 .catch(function () { /* secureApiCall displays the API error */ })
@@ -2848,7 +2972,7 @@
 
     function prepareVisitEntry() {
 
-       
+
         $("#dsRoutesAvailable").text(state.routes.length);
 
         if (state.routes.length === 0) {
@@ -2878,7 +3002,7 @@
     }
 
     function loadRouteVisitPlan() {
-        debugger;
+
         state.visitPlanLoading = true;
         const loadingHtml = '<div class="ds-empty-state"><i class="fa-solid fa-spinner fa-spin"></i><h6>Loading visit plan</h6></div>';
         $("#deliverySeqBody, #orderSeqBody").html(loadingHtml);
@@ -2924,9 +3048,9 @@
             $row.append('<span class="ds-seq-badge">' + esc(state.visitDays[i]) + "</span>");
 
             const $select = $('<select class="form-select form-select-sm ds-seq-select" data-kind="' + kind + '" data-pos="' + i + '"><option value="">Select market / route</option></select>');
+            // The same route may be picked on several days of the week
             state.routes.forEach(r => {
-                const takenElsewhere = seqArray.includes(r.code) && seqArray[i] !== r.code;
-                $select.append('<option value="' + esc(r.code) + '" ' + (seqArray[i] === r.code ? "selected" : "") + (takenElsewhere ? " disabled" : "") + ">" + esc(r.code + " - " + r.name) + "</option>");
+                $select.append('<option value="' + esc(r.code) + '" ' + (seqArray[i] === r.code ? "selected" : "") + ">" + esc(r.code + " - " + r.name) + "</option>");
             });
             $row.append($select);
             $wrap.append($row);
@@ -2955,6 +3079,29 @@
             const dsId = Number(state.dsDraftId);
             if (!rdsId || !dsId) {
                 toastWarn("Missing visit-plan details", "RDS or DS ID is missing. Return to DS Information and save it again.");
+                return;
+            }
+
+            // A route may repeat across days, but every route must be used at least once in each plan
+            const missingIn = function (seq) {
+                return state.routes.filter(function (r) { return seq.indexOf(r.code) === -1; });
+            };
+            const missingOrder = missingIn(state.orderSeq);
+            const missingDelivery = missingIn(state.deliverySeq);
+            if (missingOrder.length || missingDelivery.length) {
+                const list = function (routes) {
+                    return "<ul style='text-align:left;margin:.25rem 0 .75rem'>" + routes.map(function (r) {
+                        return "<li>" + esc(r.code + " - " + r.name) + "</li>";
+                    }).join("") + "</ul>";
+                };
+                Swal.fire({
+                    icon: "warning",
+                    title: "Routes not mapped",
+                    html: "Every route must be selected at least once in the week." +
+                        (missingOrder.length ? "<div style='text-align:left;margin-top:.75rem'><b>Market as per Order Date</b></div>" + list(missingOrder) : "") +
+                        (missingDelivery.length ? "<div style='text-align:left'><b>Market as per Delivery Date</b></div>" + list(missingDelivery) : ""),
+                    customClass: { popup: "ds-swal" }
+                });
                 return;
             }
 
@@ -3192,9 +3339,69 @@
             $select.val(selectedValue);
         }
     }
+    /* ----------------------------------------------------------------------
+       ROUTE DETAILS — ASM DS route status report, downloaded as CSV
+       (same SheetJS approach as exportInExcelAndCsV in Report/ReportPanel.js)
+    ---------------------------------------------------------------------- */
+
+    const ROUTE_DETAILS_API = "DSOnboarding/get-asm-ds-route-status-report";
+    const ROUTE_DETAILS_COLUMNS = [
+        { title: "ASM ID", key: "ASM_ID" },
+        { title: "ASM Name", key: "ASM_NAME" },
+        { title: "SO ID", key: "SO_ID" },
+        { title: "SO Name", key: "SO_NAME" },
+        { title: "RDS ID", key: "RDS_ID" },
+        { title: "RDS Name", key: "RDS_NAME" },
+        { title: "DS ID", key: "DS_ID" },
+        { title: "DS Name", key: "DS_NAME" },
+        { title: "Route ID", key: "ROUTE_ID" },
+        { title: "Route Code", key: "ROUTE_CODE" },
+        { title: "Route Name", key: "ROUTE_NAME" },
+        { title: "Route Type", key: "ROUTE_TYPE" }
+    ];
+
+    function downloadRouteDetails() {
+        // Same ASM as the Previous Approvals list
+        const asmId = Number(USP_USER_IDN || state.selection.asm || 0);
+        if (!asmId) {
+            toastWarn("ASM required", "ASM ID not found. Please log in again or select an ASM.");
+            return;
+        }
+        if (typeof XLSX === "undefined") {
+            toastWarn("Download failed", "Excel library not loaded.");
+            return;
+        }
+
+        secureApiCall(ROUTE_DETAILS_API + "?ASM_ID=" + encodeURIComponent(asmId), "GET")
+                .then(function (response) {
+                    const list = Array.isArray(response) ? response :
+                        (response && (response.data || response.result)) || [];
+                    if (!list.length) {
+                        toastWarn("No data available", "No route details found for this ASM.");
+                        return;
+                    }
+
+                    const exportData = list.map(function (row) {
+                        const obj = {};
+                        ROUTE_DETAILS_COLUMNS.forEach(function (c) {
+                            const v = row[c.key];
+                            obj[c.title] = typeof v === "string" ? v.trim() : (v == null ? "" : v);
+                        });
+                        return obj;
+                    });
+
+                    const ws = XLSX.utils.json_to_sheet(exportData);
+                    const wb = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(wb, ws, "Route Details");
+
+                    XLSX.writeFile(wb, "DS Route Details - ASM " + asmId + ".csv", { bookType: "csv" });
+                })
+                .catch(function () { /* secureApiCall displays the API error */ });
+    }
+
     function loadApprovalList() {
 
-        const asmID = ASM_ID;
+        const asmID = USP_USER_IDN;
 
         if (!asmID) {
             renderApprovalTable([]);
@@ -3204,7 +3411,7 @@
         const $body = $("#approvalTableBody");
 
         $body.html(
-            '<tr><td colspan="6" class="text-center py-3">' +
+            '<tr><td colspan="7" class="text-center py-3">' +
             '<i class="fa-solid fa-spinner fa-spin me-2"></i>Loading…</td></tr>'
         );
 
@@ -3220,6 +3427,7 @@
                         Array.isArray(response.data) ? response.data :
                             Array.isArray(response.result) ? response.result :
                                 [];
+
 
                 const mapped = raw.map(function (item) {
 
@@ -3238,7 +3446,10 @@
                         // Status
                         onboarding: mapStatus(item.ON_BOARD_STATUS),
                         routeTag: mapStatus(item.RT_STATUS),
-                        routeVisit: mapStatus(item.VISIT_STATUS)
+                        routeVisit: mapStatus(item.VISIT_STATUS),
+
+                        // Saved date (yyyy-mm-dd) for the From/To filter
+                        savedDate: String(item.DataSaved_datetime ?? item.DATASAVED_DATETIME ?? "").slice(0, 10)
                     };
 
                 });
@@ -3253,7 +3464,7 @@
             .catch(function () {
 
                 $body.html(
-                    '<tr><td colspan="6">' +
+                    '<tr><td colspan="7">' +
                     '<div class="ds-empty-state">' +
                     '<i class="fa-solid fa-circle-exclamation"></i>' +
                     '<h6>Failed to load</h6>' +
@@ -3266,6 +3477,8 @@
     }
     function initApprovalOffcanvas() {
 
+        $("#btnRouteDetails").on("click", downloadRouteDetails);
+
         // Approval filters
         $("#approvalStatusFilter, #approvalTypeFilter, #approvalRdsFilter")
             .on("change", function () {
@@ -3275,6 +3488,22 @@
 
                 renderApprovalTable(cached);
             });
+
+        // Saved date range — From can't be after To
+        $("#approvalFromDate, #approvalToDate").on("change", function () {
+            const from = $("#approvalFromDate").val();
+            const to = $("#approvalToDate").val();
+
+            if (from && to && from > to) {
+                iziToast.warning({ title: "Invalid range", message: "From Date cannot be after To Date.", position: "topRight" });
+                $(this).val("");
+            }
+
+            $("#approvalToDate").attr("min", $("#approvalFromDate").val() || null);
+            $("#approvalFromDate").attr("max", $("#approvalToDate").val() || null);
+
+            renderApprovalTable($("#approvalOffcanvas").data("cachedList") || []);
+        });
 
         // Draft filters
         $("#draftTypeFilter, #draftRdsFilter").on("change", function () {
@@ -3289,8 +3518,232 @@
             loadDraftList();
         });
 
+        $(document).on("click", ".ds-view-approval-history", function () {
+            loadApprovalHistory(
+                $(this).data("rds-id"),
+                $(this).data("rds-name"),
+                $(this).data("ds-id"),
+                $(this).data("ds-name")
+            );
+        });
+
         bindOffcanvas();
     }
+
+    function iconClassFor(type) {
+        if (type === "DS") return "type-ds";
+        if (type === "ROUTE") return "type-route";
+        if (type === "VISIT") return "type-visit";
+        return "type-ds";
+    }
+
+    function iconLetterFor(type) {
+        if (type === "DS") return "D";
+        if (type === "ROUTE") return "R";
+        if (type === "VISIT") return "V";
+        return "?";
+    }
+
+    function statusClassFor(status) {
+        const normalized = String(status || "").toUpperCase();
+        if (normalized === "APPROVED" || normalized === "APPROVE") return "status-approved";
+        if (normalized === "REJECTED" || normalized === "REJECT") return "status-rejected";
+        return "status-pending";
+    }
+
+    function renderApprovalHistorySummary(data) {
+        const counts = data.reduce(function (result, item) {
+            result[item.APPROVAL_TYPE] = (result[item.APPROVAL_TYPE] || 0) + 1;
+            return result;
+        }, {});
+
+        $("#summaryRow").html(Object.keys(counts).map(function (type) {
+
+            const actualCount = Math.ceil(counts[type] / 2);
+
+            return '<div class="summary-chip">' +
+                '<div class="num">' + actualCount + '</div>' +
+                '<div class="lbl">' + esc(type) + '</div>' +
+                '</div>';
+
+        }).join(""));
+    }
+
+    function approvalStageName(item) {
+        const approvalName = String(item.APPROVAL_NAME || "");
+        const separatorIndex = approvalName.lastIndexOf(" - ");
+        return separatorIndex >= 0
+            ? approvalName.slice(separatorIndex + 3).replace(/\s+APPROVAL$/i, "")
+            : approvalName;
+    }
+
+    function approvalGroupStatus(items) {
+        const statuses = items.map(function (item) {
+            return String(item.APPROVAL_STATUS || "PENDING").toUpperCase();
+        });
+
+        if (statuses.some(function (status) { return status === "REJECTED" || status === "REJECT"; })) return "REJECTED";
+        if (statuses.length > 0 && statuses.every(function (status) {
+            return status === "APPROVED" || status === "APPROVE";
+        })) return "APPROVED";
+        return "PENDING";
+    }
+
+    function approvalGroupTitle(type) {
+        if (type === "DS") return "DS ONBOARDING";
+        if (type === "ROUTE") return "ROUTE";
+        if (type === "VISIT") return "ROUTE VISIT";
+        return type;
+    }
+
+    function aggregateApprovalStages(items) {
+        const stages = {
+            MIS: { statuses: [], dateTime: null },
+            MDM: { statuses: [], dateTime: null }
+        };
+
+        items.forEach(function (item) {
+            const stage = approvalStageName(item).toUpperCase();
+            const stageKey = stage === "MIS" || stage === "MDM" ? stage : null;
+            if (!stageKey) return;
+
+            stages[stageKey].statuses.push(String(item.APPROVAL_STATUS || "PENDING").toUpperCase());
+            if (item.APPROVAL_DATETIME) stages[stageKey].dateTime = item.APPROVAL_DATETIME;
+        });
+
+        return ["MIS", "MDM"].map(function (stage) {
+            const stageData = stages[stage];
+            let status = "PENDING";
+
+            if (stageData.statuses.some(function (value) {
+                return value === "REJECTED" || value === "REJECT";
+            })) {
+                status = "REJECTED";
+            } else if (stageData.statuses.some(function (value) {
+                return value === "APPROVED" || value === "APPROVE";
+            })) {
+                status = "APPROVED";
+            }
+
+            return {
+                stage: stage,
+                status: status,
+                dateTime: stageData.dateTime
+            };
+        });
+    }
+
+    function renderApprovalHistoryGroup(type, items) {
+        const groupStatus = approvalGroupStatus(items);
+        const rows = type === "ROUTE" || type === "VISIT"
+            ? aggregateApprovalStages(items)
+            : items.map(function (item) {
+                return {
+                    stage: approvalStageName(item),
+                    status: item.APPROVAL_STATUS || "PENDING",
+                    dateTime: item.APPROVAL_DATETIME
+                };
+            });
+
+        const subRows = rows.map(function (row) {
+            return '<div class="group-sub-item"><div class="sub-body"><p class="sub-name">' +
+                esc(row.stage) + '</p></div><span class="status-badge ' + statusClassFor(row.status) + '">' +
+                esc(row.status) + '</span><span class="approval-time">' +
+                esc(row.dateTime || "Awaiting date") + '</span></div>';
+        }).join("");
+
+        return '<div class="approval-group approval-group-' + type.toLowerCase() + '">' +
+            '<div class="group-header"><div class="approval-icon ' + iconClassFor(type) + '">' +
+            iconLetterFor(type) + '</div><div class="group-title-wrap"><p class="group-title">' +
+            approvalGroupTitle(type) + '</p><div class="group-subtitle">' + rows.length +
+            ' approval step' + (items.length !== 1 ? 's' : '') + '</div></div>' +
+            '<span class="status-badge ' + statusClassFor(groupStatus) + '">' +
+            esc(groupStatus) + '</span></div><div class="group-sub-list">' +
+            subRows + '</div></div>';
+    }
+
+    function renderApprovalHistory(data) {
+        const $timeline = $("#timelineList");
+        const $empty = $("#emptyState");
+
+        if (!data.length) {
+            $timeline.empty();
+            $empty.show();
+            return;
+        }
+
+        $empty.hide();
+        const groupOrder = ["DS", "ROUTE", "VISIT"];
+        $timeline.html(groupOrder.map(function (type) {
+            const items = data.filter(function (item) { return item.APPROVAL_TYPE === type; });
+            return items.length ? renderApprovalHistoryGroup(type, items) : "";
+        }).join(""));
+    }
+
+    function loadApprovalHistory(rdsId, rdsName, dsId, dsName) {
+
+        const $popup = $("#approvalPopup");
+
+        // RDS: Name (ID)
+        $("#rdsIdLabel").text(
+            (rdsName || "-") + " (" + (rdsId || "-") + ")"
+        );
+
+        // DS: Name (ID)
+        $("#dsIdLabel").text(
+            (dsName || "-") + " (" + (dsId || "-") + ")"
+        );
+
+        $("#summaryRow").empty();
+
+        $("#emptyState").hide();
+
+        $("#timelineList").html(
+            '<div class="text-center py-3">' +
+            '<i class="fa-solid fa-spinner fa-spin me-2"></i>' +
+            'Loading...' +
+            '</div>'
+        );
+
+        $popup.addClass("active");
+
+
+        secureApiCall(
+            "DSOnboarding/get-ds-previous-history?rdsId=" +
+            encodeURIComponent(rdsId) +
+            "&dsId=" +
+            encodeURIComponent(dsId),
+            "GET"
+        )
+            .then(function (response) {
+
+                const data =
+                    Array.isArray(response) ? response :
+                        Array.isArray(response.data) ? response.data :
+                            Array.isArray(response.result) ? response.result :
+                                [];
+
+                approvalHistoryData = data;
+
+                renderApprovalHistorySummary(data);
+
+                renderApprovalHistory(data);
+
+            })
+            .catch(function () {
+
+                approvalHistoryData = [];
+
+                $("#summaryRow").empty();
+
+                $("#timelineList").empty();
+
+                $("#emptyState")
+                    .text("Could not fetch approval history. Please try again.")
+                    .show();
+            });
+    }
+
     // function initApprovalOffcanvas() {
     //     // Approval filters — re-slice cached data without a new API call
     //     $("#approvalStatusFilter, #approvalTypeFilter").on("change", function () {
@@ -3373,7 +3826,8 @@
 
             // Reset filters and fetch fresh data every time the panel opens
             if ($panel.attr("id") === "approvalOffcanvas") {
-                $("#approvalStatusFilter, #approvalTypeFilter,#approvalRdsFilter").val("");
+                $("#approvalStatusFilter, #approvalTypeFilter,#approvalRdsFilter, #approvalFromDate, #approvalToDate").val("");
+                $("#approvalFromDate, #approvalToDate").removeAttr("min max");
                 loadApprovalList();
             }
 
@@ -3421,6 +3875,8 @@
         const statusFilter = $("#approvalStatusFilter").val();
         const typeFilter = $("#approvalTypeFilter").val();
         const rdsFilter = $("#approvalRdsFilter").val();
+        const fromDate = $("#approvalFromDate").val() || "";
+        const toDate = $("#approvalToDate").val() || "";
 
         const $body = $("#approvalTableBody").empty();
 
@@ -3444,16 +3900,22 @@
                 !rdsFilter ||
                 String(a.rdsId) === String(rdsFilter);
 
+            // savedDate and the date inputs are both yyyy-mm-dd, so string compare works
+            const matchDate =
+                (!fromDate || (a.savedDate && a.savedDate >= fromDate)) &&
+                (!toDate || (a.savedDate && a.savedDate <= toDate));
+
             return matchStatus &&
                 matchType &&
-                matchRds;
+                matchRds &&
+                matchDate;
         });
 
         if (filtered.length === 0) {
 
             $body.append(
                 '<tr>' +
-                '<td colspan="6">' +
+                '<td colspan="7">' +
                 '<div class="ds-empty-state">' +
                 '<i class="fa-regular fa-folder-open"></i>' +
                 '<h6>No matching records</h6>' +
@@ -3506,6 +3968,15 @@
 
                 "<td>" +
                 statusPill(a.routeVisit) +
+                "</td>" +
+
+                "<td class=\"text-end\">" +
+                "<button type=\"button\" class=\"btn btn-ds-outline btn-sm-ds ds-view-approval-history\"" +
+                " data-rds-id=\"" + esc(a.rdsId) + "\" data-ds-id=\"" + esc(a.dsId) + "\"" +
+                " data-rds-name=\"" + esc(a.rdsName) + "\" data-ds-name=\"" + esc(a.name) + "\"" +
+                " title=\"View approval history\">" +
+                "<i class=\"fa-solid fa-clock-rotate-left\"></i>" +
+                "</button>" +
                 "</td>" +
 
                 "</tr>"
@@ -3578,7 +4049,7 @@
             '<i class="fa-solid fa-spinner fa-spin me-2"></i>Loading…</td></tr>'
         );
 
-        const asmId = ASM_ID;
+        const asmId = USP_USER_IDN;
 
 
         secureApiCall(
@@ -4007,6 +4478,9 @@
 
             resetRouteData();
 
+            state.routesSaved =
+                routeStatus >= 2;
+
             state.visitPlanSaved =
                 visitStatus >= 2;
 
@@ -4126,7 +4600,7 @@
     //             "</tr>"
     //         );
     //     });
-         
+
     //     // Resume draft click
     //     $body.find(".ds-btn-resume-draft").on("click", function () {
     //         const $button = $(this);

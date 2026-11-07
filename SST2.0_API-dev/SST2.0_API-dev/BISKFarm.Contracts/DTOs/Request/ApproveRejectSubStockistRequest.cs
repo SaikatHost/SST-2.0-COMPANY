@@ -12,6 +12,7 @@ namespace BISKFarm.Contracts.DTOs.Request
         public int _approved { get; set; }
         public string _remarks { get; set; }
         public string userType { get; set; }
-        public string userCode { get; set; }
+        public string ?USP_USER_ID { get; set; }
+        public string? USP_USER_IDN { get; set; } = "0";
     }
 }

@@ -1,26 +1,37 @@
-﻿// Sidebar Collapse
-$(document).on('click', '.sidebar-toggle', function () {
+﻿$(document).on('click', '.sidebar-toggle', function () {
     $('.app-container.new-look').toggleClass('sidebar-collapsed');
     $(this).toggleClass('active');
 });
+
+
+
+function isBiskfarmSuperUser() {
+    var alpha = localStorage.getItem('UspUseridUserCode') || '';
+    var num = localStorage.getItem('UspUserid') || '';
+    var fullCode = (alpha + num).trim().toUpperCase();
+    var altCode = (localStorage.getItem('LoginUspUserId') || localStorage.getItem('UserId') || '').trim().toUpperCase();
+
+    return fullCode === 'BISKFARM' || altCode === 'BISKFARM';
+}
+
 $(document).ready(function () {
-    
     $('.sidebar-nav a').on('click', function () {
         $('.sidebar-nav a').removeClass('active');
         $(this).addClass('active');
     });
+
     let data = {
         userId: parseInt(getUserIdfromUserProfileDetails()),
         deptId: parseInt(localStorage.getItem('loginselectedDepartmentId'))
     };
-    
+
     let dataMenuListPerUser = localStorage.getItem('MenuListPerUser');
     if (!dataMenuListPerUser || dataMenuListPerUser.trim() === "" || dataMenuListPerUser == null) {
         secureApiCall("Admin/getAppUserPageAccess", "POST", JSON.stringify(data))
             .then(response => {
                 
                 if (response.isValid && response.lastCallData?.length) {
-                    localStorage[MenuListPerUser] = JSON.stringify(response.lastCallData);
+                    localStorage['MenuListPerUser'] = JSON.stringify(response.lastCallData);
                     buildSidebar(response.lastCallData);
                 } else {
                     GetCurrentPageValid();
@@ -29,65 +40,51 @@ $(document).ready(function () {
             .catch(error => {
                 console.error("API Error:", error);
             });
-
     } else {
-       GetCurrentPageValid();
+        GetCurrentPageValid();
     }
 });
 
 function GetCurrentPageValid() {
     if (isCurrentPageValid()) {
         buildSidebar(JSON.parse(localStorage.getItem('MenuListPerUser')));
-        console.log(" Current page is valid for this user");
     } else {
-        console.log(" Current page is NOT valid for this user");
-        // optional: redirect to error/unauthorized page
-        /*  window.location.href = "/Home/Unauthorized";*/  
-        /* window.location.href = '/Home/Index';*/
         let deptId = parseInt(localStorage.getItem('loginselectedDepartmentId')) || 0;
         document.body.innerHTML = "";
         if (deptId === 0) {
+            // Come back to this page once a department is selected
+            sessionStorage.setItem('pendingReturnUrl', window.location.pathname + window.location.search);
             Swal.fire({
                 title: "Access Restricted",
-                text: "You must select a department to proceed. Without a department, this page cannot be accessed.",
+                text: "You must select a department to proceed.",
                 icon: "warning",
-                showCancelButton: false,
                 confirmButtonColor: "#3085d6",
-                cancelButtonColor: "#d33",
                 confirmButtonText: "Ok!",
-                allowOutsideClick: false,
-                allowEscapeKey: false
+                allowOutsideClick: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.removeEventListener("beforeunload", function () { });
                     window.location.href = '/DepartmentCardManagement/Index';
                 }
             });
         } else {
             Swal.fire({
                 title: "Unauthorized Access",
-                text: "You don’t have permission to access this page. Please contact your administrator for assistance.",
+                text: "You don’t have permission to access this page.",
                 icon: "warning",
-                showCancelButton: false,
                 confirmButtonColor: "#3085d6",
-                cancelButtonColor: "#d33",
                 confirmButtonText: "Ok!",
-                allowOutsideClick: false,
-                allowEscapeKey: false
+                allowOutsideClick: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.removeEventListener("beforeunload", function () { });
                     window.location.href = '/DepartmentCardManagement/Index';
                 }
             });
         }
     }
 }
+
 function generateMenu(data, options = {}) {
-    const {
-        toUpperCase = true,
-        sortBy = "displayName"
-    } = options;
+    const { toUpperCase = true } = options;
 
     const grouped = data.reduce((acc, item) => {
         let menuName = item.module || "Others";
@@ -101,18 +98,27 @@ function generateMenu(data, options = {}) {
         }
 
         acc[menuName].push(item);
-
         return acc;
     }, {});
 
-    return Object.entries(grouped).map(([menu, items]) => ({
+    const menuGroups = Object.entries(grouped).map(([menu, items]) => ({
         menu,
         subMenu: items.sort((a, b) => {
-            const valA = (a[sortBy] || "").toString().toLowerCase();
-            const valB = (b[sortBy] || "").toString().toLowerCase();
-            return valA.localeCompare(valB);
+            const orderA = (a.displayOrder !== undefined && a.displayOrder !== null) ? a.displayOrder : (a.DisplayOrder !==
+                undefined && a.DisplayOrder !== null ? a.DisplayOrder : a.id);
+            const orderB = (b.displayOrder !== undefined && b.displayOrder !== null) ? b.displayOrder : (b.DisplayOrder !==
+                undefined && b.DisplayOrder !== null ? b.DisplayOrder : b.id);
+            return orderA - orderB;
         })
     }));
+
+    return menuGroups.sort((a, b) => {
+        const minA = a.subMenu.length > 0 ? (a.subMenu[0].displayOrder ?? a.subMenu[0].DisplayOrder ?? a.subMenu[0].id ?? 0) :
+            99999;
+        const minB = b.subMenu.length > 0 ? (b.subMenu[0].displayOrder ?? b.subMenu[0].DisplayOrder ?? b.subMenu[0].id ?? 0) :
+            99999;
+        return minA - minB;
+    });
 }
 
 function buildSidebar(menuItems) {
@@ -130,29 +136,29 @@ function buildSidebar(menuItems) {
     var currentFirstSegment = currentPath.split("/")[1] || "";
     let currentfullPath = window.location.pathname + window.location.search;
 
-    groupedMenus.sort((a, b) => a.menu.localeCompare(b.menu)).forEach(group => {
-
-        
+    groupedMenus.forEach(group => {
         const sectionId = group.menu.toLowerCase() + "Section";
 
         const $section = $(`
-            <div class="sidebar-section" id="${sectionId}">
-             <details class="dropdown">
-             <summary>
-                    <span>${group.menu}</span>
-                    <span class="arrow">▼</span>
-                </summary>
-             
-                <ul class="reportMenu"></ul>
-                </details>
-            </div>
-        `);
+<div class="sidebar-section" id="${sectionId}" data-module="${group.menu}">
+  <details class="dropdown">
+    <summary style="display: flex; align-items: center; justify-content: space-between;">
+      <span>${group.menu}</span>
+      <div style="display: flex; align-items: center; gap: 8px;">
+     
+        <span class="arrow">▼</span>
+      </div>
+    </summary>
+    <ul class="reportMenu"></ul>
+  </details>
+</div>
+`);
 
         const $ul = $section.find("ul");
         let isSectionActive = false;
+
         group.subMenu.forEach(item => {
             if (!item.permissionParentKey) {
-
                 var href = item.pageUrl ? ("/" + item.pageUrl) : "#";
                 var iconPath = item.iconsPath ? (API_BASE_URLUploadedFiles + item.iconsPath) : "";
 
@@ -160,17 +166,18 @@ function buildSidebar(menuItems) {
                 let params = new URLSearchParams(queryString);
                 let reportTitle = params.get("ReportTitle");
 
-                var $li = $("<li>");
+                var $li = $("<li>").attr("data-id", item.id);
+
                 var $a = $("<a>")
                     .attr("href", href)
                     .append(iconPath ? $("<img>").attr("src", iconPath) : "")
                     .append($("<span>").addClass("sidebar_text").text(item.displayName));
 
+
                 var parentFirstSegment = (item.pageUrl || "").split("/")[0]?.toLowerCase();
 
                 if (parentFirstSegment && parentFirstSegment === currentFirstSegment) {
                     if (currentFirstSegment === "report") {
-                        console.log(reportTitle);
                         if (currentfullPath.includes("ReportTitle=" + encodeURIComponent(reportTitle))) {
                             $a.addClass("active");
                             isSectionActive = true;
@@ -185,151 +192,76 @@ function buildSidebar(menuItems) {
                 $ul.append($li);
             }
         });
+
         if (isSectionActive) {
-            $section.find("details").attr("open", true); 
+            $section.find("details").attr("open", true);
         }
+
         if ($ul.children().length > 0) {
             $sidebar.append($section);
         }
     });
+
 }
-function buildSidebar1(menuItems) {
 
-    var $mainMenu = $("#mainMenu");
-    var $reportMenu = $("#reportMenu");
-    var $targetMenu = $("#targetMenu");
-    var hasReports = false;
-    var hasMainMenu = false;
-    var hasTarget = false;
+$(document).on('input keyup', '#menuSearch', function () {
+    const searchTerm = $(this).val().toLowerCase().trim();
 
-    $mainMenu.empty();
-    $reportMenu.empty();
-  
-    var currentPath = window.location.pathname.toLowerCase(); // e.g. /Onboarding/OnboardingCreate
-    var currentFirstSegment = currentPath.split("/")[1] || ""; // get first path part after "/"
-    let currentfullPath = window.location.pathname + window.location.search;
-    menuItems.sort((a, b) => a.displayName.localeCompare(b.displayName)).forEach(function (item) {
-        var href = item.pageUrl && item.pageUrl !== "" ? ("/" + item.pageUrl) : "#";
-        var iconPath = item.iconsPath ? (API_BASE_URLUploadedFiles + item.iconsPath) : "";
-        let queryString = href.split('?')[1]; 
-        let params = new URLSearchParams(queryString);
-        let reportTitle = params.get("ReportTitle");
-        if (!item.permissionParentKey) {
-            // Parent menu item
-            console.log(item.module);
-            var $li = $("<li>");
-            var $a = $("<a>")
-                .attr("href", href)
-                .append(iconPath ? $("<img>").attr("src", iconPath).attr("alt", item.displayName) : "")
-                .append($("<span>").addClass("sidebar_text").text(item.displayName));
-            //console.log(item);
-            // check if current url matches parent directly
-            //if ((href.split("?")[0] || "").toLowerCase() === currentPath) {
-            //    $a.addClass("active");
-            //}
+    $('.sidebar-nav .sidebar-section').each(function () {
+        const $section = $(this);
+        let hasMatch = false;
 
-            // check if first url segment matches parent pageUrl’s first segment
-            var parentFirstSegment = (item.pageUrl || "").split("/")[0]?.toLowerCase();
-            if (parentFirstSegment && parentFirstSegment === currentFirstSegment) {
-                if (currentFirstSegment == "report") {
-                    if (currentfullPath.includes("ReportTitle=" + encodeURIComponent(reportTitle))) {
-                        $a.addClass("active");
-                    }
+        $section.find('ul.reportMenu li').each(function () {
+            const menuText = $(this).find('.sidebar_text').text().toLowerCase();
 
-                } else if (currentFirstSegment=='target') {
-                    $a.addClass("active");
-                } else {
-                    $a.addClass("active");
-                }
-                
-            }
-
-            $li.append($a);
-
-            if (item.permissionKey && item.permissionKey.startsWith("REPORT")) {
-                $reportMenu.append($li);
-                hasReports = true;
-            } else if (item.permissionKey && item.permissionKey.startsWith("TARGET")) {
-                $targetMenu.append($li);
-                hasTarget = true;
+            if (searchTerm === '' || menuText.includes(searchTerm)) {
+                $(this).show();
+                hasMatch = true;
             } else {
-                $mainMenu.append($li);
-                hasMainMenu = true;
+                $(this).hide();
+            }
+        });
+
+        if (hasMatch) {
+            $section.show();
+            if (searchTerm !== '') {
+                $section.find('details').prop('open', true);
             }
         } else {
-            // Child menu item  don’t add, only highlight parent
-            var parentFirstSegment = (item.pageUrl || "").split("/")[0]?.toLowerCase();
-           
-            if (parentFirstSegment && parentFirstSegment === currentFirstSegment) {
-               
-                // Find parent <a> and add active
-                $("#mainMenu a, #reportMenu a").each(function () {
-                    var hrefValue = $(this).attr("href").toLowerCase();
-                    if (hrefValue.indexOf("/" + parentFirstSegment) === 0) {
-                        $(this).addClass("active");
-                    }
-                });
-            }
+            $section.hide();
         }
     });
 
-    if (hasReports) {
-        $("#reportSection").show();
+    if (searchTerm === '') {
+        $('.sidebar-nav .sidebar-section').each(function () {
+            const $details = $(this).find('details');
+            const hasActiveItem = $(this).find('a.active').length > 0;
+            $details.prop('open', hasActiveItem);
+        });
     }
-    if (hasMainMenu) {
-        $("#mainSection").show();
-    }
-    if (hasTarget) {
-        $("#targetSection").show();
-    }
-}
+});
 
 function isCurrentPageValid() {
     let menuData = localStorage.getItem("MenuListPerUser");
-    if (!menuData) {
-        return false; // No menu data found
-    }
+    if (!menuData) return false;
 
     try {
         let menuList = JSON.parse(menuData);
-
-        // Get current page URL (remove domain, query params, hash)
         var currentPage = window.location.pathname.replace(/^\/+/, "");
-        // e.g. "Onboarding/RDSBusinessProposal" or "Home"
-
-        // Split current page
         var currentParts = currentPage.split("/");
         var currentFirst = currentParts[0]?.toLowerCase() || "";
-        var currentSecond = currentParts[1]?.toLowerCase() || "index"; // default index
+        var currentSecond = currentParts[1]?.toLowerCase() || "index";
 
-        //  Special case: if Home without second part  allow
-        if (currentFirst === "home" && (!currentSecond || currentSecond === "index")) {
-            return true;
-        }
-        if (currentFirst === "score" && (!currentSecond || currentSecond === "edit" || currentSecond ==="viewscorecard")) {
-            return true;
-        }
-        if (currentFirst === "subsidy" && (!currentSecond || currentSecond === "preview")) {
-            return true;
-        }
+        if (currentFirst === "home" && (!currentSecond || currentSecond === "index")) return true;
+        if (currentFirst === "score" && (!currentSecond || currentSecond === "edit" || currentSecond ===
+            "viewscorecard")) return true;
+        if (currentFirst === "subsidy" && (!currentSecond || currentSecond === "preview")) return true;
 
-        // Direct check without looping through all
         for (let i = 0; i < menuList.length; i++) {
-            let item = menuList[i];
-            if (!item.pageUrl) continue;
-
-            var itemParts = item.pageUrl.replace(/^\/+/, "").split("/");
-            var itemFirst = itemParts[0]?.toLowerCase() || "";
-            var itemSecond = (itemParts[1]?.split("?")[0] || "").toLowerCase();
-
-            if (itemFirst === currentFirst && itemSecond === currentSecond) {
-                return true; 
-            }
+            let item = menuList[i]; if (!item.pageUrl) continue; var
+                itemParts = item.pageUrl.replace(/^\/+/, "").split("/"); var itemFirst = itemParts[0]?.toLowerCase() || ""; var
+                    itemSecond = (itemParts[1]?.split("?")[0] || "").toLowerCase(); if (itemFirst === currentFirst &&
+                        itemSecond === currentSecond) { return true; }
         }
-
-       
-    } catch (e) {
-        console.error("Invalid menu data in localStorage:", e);
-        return false;
-    }
+    } catch (e) { return false; }
 }

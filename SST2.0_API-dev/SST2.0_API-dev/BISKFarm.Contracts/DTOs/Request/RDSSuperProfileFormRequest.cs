@@ -16,21 +16,21 @@ namespace BISKFarm.Contracts.DTOs.Request
 
         public int formStatus { get; set; }
         public int currentStep { get; set; }
-        public RDSSuperProfileForm_1 rDSSuperProfileForm_1 { get; set; }
-        public RDSSuperProfileForm_2 rDSSuperProfileForm_2 { get; set; }
-        public RDSSuperProfileForm_3 rDSSuperProfileForm_3 { get; set; }
-        public List<RDSSuperProfile_CurrentBusinessDetails> rDS_SuperProfile_CurrentBusinessDetailsList { get; set; }
-        public RDSSuperProfileForm_5 rDSSuperProfileForm_5 { get; set; }
-        public RDSSuperProfileForm_6 rDSSuperProfileForm_6 { get; set; }
-        public RDSSuperProfileForm_7 rDSSuperProfileForm_7 { get; set; }
-        public List<RDSSuperProfile_RouteSubStockist> rDS_SuperProfile_RouteSubStockistList { get; set; }
+        public RDSSuperProfileForm_1 rDSSuperProfileForm_1 { get; set; } = new RDSSuperProfileForm_1();
+        public RDSSuperProfileForm_2 rDSSuperProfileForm_2 { get; set; } = new RDSSuperProfileForm_2();
+        public RDSSuperProfileForm_3 rDSSuperProfileForm_3 { get; set; } = new RDSSuperProfileForm_3();
+        public List<RDSSuperProfile_CurrentBusinessDetails> rDS_SuperProfile_CurrentBusinessDetailsList { get; set; } = new List<RDSSuperProfile_CurrentBusinessDetails>();
+        public RDSSuperProfileForm_5 rDSSuperProfileForm_5 { get; set; } = new RDSSuperProfileForm_5();
+        public RDSSuperProfileForm_6 rDSSuperProfileForm_6 { get; set; } = new RDSSuperProfileForm_6();
+        public RDSSuperProfileForm_7 rDSSuperProfileForm_7 { get; set; } = new RDSSuperProfileForm_7();
+        public List<RDSSuperProfile_RouteSubStockist> rDS_SuperProfile_RouteSubStockistList { get; set; } = new List<RDSSuperProfile_RouteSubStockist>();   
 
 
 
     }
     public class RDSSuperProfileFormRequests
     {
-        public string rDSSuperProfileFormRequest { get; set; }
+        public string? rDSSuperProfileFormRequest { get; set; }
         public IFormFile? PAN { get; set; }
         public IFormFile? FSSAI { get; set; }
         public IFormFile? GST { get; set; }
@@ -40,9 +40,9 @@ namespace BISKFarm.Contracts.DTOs.Request
     public class RDSSUPER_PROFILE_DOC
     {
         public int RDSSUPERPROFILEID { get; set; }
-        public string IMAGETYPE { get; set; } = string.Empty;
+        public string? IMAGETYPE { get; set; } = string.Empty;
 
-        public string IMAGEPATH { get; set; } = string.Empty;
+        public string? IMAGEPATH { get; set; } = string.Empty;
     }
     public class RDSSuperProfileForm_1 : RDScommon
     {
@@ -69,6 +69,7 @@ namespace BISKFarm.Contracts.DTOs.Request
         public string? region { get; set; }
         public int? soHeadQuarterId { get; set; }
         public int? channel_Type { get; set; }
+        public bool? rdApproved { get; set; } = null;
     }
     public class RDSSuperProfileForm_2
     {
@@ -163,11 +164,11 @@ namespace BISKFarm.Contracts.DTOs.Request
 
         public int? transitDay { get; set; }
 
-        public string ImagePath_PAN { get; set; }
-        public string ImagePath_FSSAI { get; set; }
-        public string ImagePath_GST { get; set; }
-        public string ImagePath_BANK { get; set; }
-        public string ImagePath_DOC { get; set; }
+        public string? ImagePath_PAN { get; set; }
+        public string? ImagePath_FSSAI { get; set; }
+        public string? ImagePath_GST { get; set; }
+        public string? ImagePath_BANK { get; set; }
+        public string? ImagePath_DOC { get; set; }
     }
     public class RDSSuperProfileForm_7
     {
@@ -185,7 +186,7 @@ namespace BISKFarm.Contracts.DTOs.Request
         public string? rdsSuperName { get; set; }
         public DateTime? dateOfEntry { get; set; }
         public int? currentStep { get; set; }
-        public string status { get; set; } = "Draft";
+        public string? status { get; set; } = "Draft";
     }
     public class RDSSuperProfile_CurrentBusinessDetails
     {
@@ -222,16 +223,16 @@ namespace BISKFarm.Contracts.DTOs.Request
 
     public class RDScommon
     {
-        public string? THRD_USER_REMARKS { get; set; }
-        public string? THRD_USER_CODE { get; set; }
-        public string? THRD_USER_GROUP_CODE { get; set; }
-        public bool? THRD_USER_ENTRY_STATUS { get; set; }
-        public bool? SEC_USER_ENTRY_STATUS { get; set; }
-        public string? SEC_USER_REMARKS { get; set; }
-        public string? SEC_USER_CODE { get; set; }
-        public string? SEC_USER_GROUP_CODE { get; set; }
-        public string? UserCode { get; set; }
-        public string? soId { get; set; }
+        public string? THRD_USER_REMARKS { get; set; } = string.Empty;
+        public string? THRD_USER_CODE { get; set; } = string.Empty;
+        public string? THRD_USER_GROUP_CODE { get; set; } = string.Empty;
+        public Nullable<bool> THRD_USER_ENTRY_STATUS { get; set; } = null;
+        public Nullable<bool> SEC_USER_ENTRY_STATUS { get; set; } = null;
+        public string? SEC_USER_REMARKS { get; set; } = string.Empty;
+        public string? SEC_USER_CODE { get; set; } = string.Empty;
+        public string? SEC_USER_GROUP_CODE { get; set; } = string.Empty;
+        public string? UserCode { get; set; } = string.Empty;
+        public string? soId { get; set; } = string.Empty;
         public int? isFormSubmited { get; set; } = 0;
 
     }

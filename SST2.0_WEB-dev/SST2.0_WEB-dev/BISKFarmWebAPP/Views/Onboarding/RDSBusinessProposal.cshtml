@@ -198,11 +198,11 @@
                                     </tr>
                                     <tr>
                                         <td>Credit Value Norm</td>
-                                        <td><input type="number" class="form-control" name="cvNormGR" id="cvNormGR"></td>
-                                        <td><input type="number" class="form-control" name="cvNormKO" id="cvNormKO"></td>
-                                        <td><input type="number" class="form-control" step="0.01" min="0" name="cvNormW" id="cvNormW"></td>
-                                        <td><input type="number" class="form-control" name="cvNormO" id="cvNormO"></td>
-                                        <td><input type="number" class="form-control" name="cvNormTot" id="cvNormTot" readonly></td>
+                                        <td><input type="text" class="form-control" name="cvNormGR" id="cvNormGR" readonly></td>
+                                        <td><input type="text" class="form-control" name="cvNormKO" id="cvNormKO" readonly></td>
+                                        <td><input type="text" class="form-control" step="0.01" min="0" name="cvNormW" id="cvNormW" readonly></td>
+                                        <td><input type="text" class="form-control" name="cvNormO" id="cvNormO" readonly></td>
+                                        <td><input type="text" class="form-control" name="cvNormTot" id="cvNormTot" readonly></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -268,14 +268,14 @@
                                 <tbody>
                                     <tr>
                                         <td>No. of Routes</td>
-                                        <td><input type="text" class="form-control" name="routesWeekly" id="routesWeekly" placeholder="Weekly Routes"></td>
-                                        <td><input type="text" class="form-control" name="routesFortNight" id="routesFortNight" placeholder="Fortnightly Routes"></td>
+                                        <td><input type="number" class="form-control" name="routesWeekly" id="routesWeekly" placeholder="Weekly Routes"></td>
+                                        <td><input type="number" class="form-control" name="routesFortNight" id="routesFortNight" placeholder="Fortnightly Routes"></td>
                                         <td><input type="number" class="form-control" name="routesTot" id="routesTot" readonly></td>
                                     </tr>
                                     <tr>
                                         <td>No. of Outlets</td>
-                                        <td><input type="text" class="form-control" name="outletsWeekly" id="outletsWeekly" placeholder="Weekly Outlets"></td>
-                                        <td><input type="text" class="form-control" name="outletsFortNight" id="outletsFortNight" placeholder="Fortnightly Outlets"></td>
+                                        <td><input type="number" class="form-control" name="outletsWeekly" id="outletsWeekly" placeholder="Weekly Outlets"></td>
+                                        <td><input type="number" class="form-control" name="outletsFortNight" id="outletsFortNight" placeholder="Fortnightly Outlets"></td>
                                         <td><input type="number" class="form-control" name="outletsTotal" id="outletsTotal" readonly></td>
                                     </tr>
                                     <tr>
@@ -344,7 +344,7 @@
                                     <td>Automated</td>
                                     <td>
                                     @*     <input type="text" class="form-control numeric-only" name="nofAutomated" id="nofAutomated"></td> *@
-                                        <input type="number" min="0" step="1" class="form-control" id="nofAutomated" name="nofAutomated" value="1" style="text-align: right;">
+                                        <input type="number" min="0" step="1" class="form-control" id="nofAutomated" name="nofAutomated" value="1"  style="text-align: right;">
                                     <td>Manual</td>
                                     <td><input type="text" class="form-control numeric-only" name="nofManual" id="nofManual" readonly></td>
                                 </tr>

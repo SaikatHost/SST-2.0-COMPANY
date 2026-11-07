@@ -86,9 +86,9 @@
             });
 
             const token = localStorage.getItem('userJWTTokenStorage');
-            if (!token) {
+            if (!token || !isTokenValid(token)) {
                 logoutClearLocalStorage();
-                window.location.href = '/Login/Index';
+                redirectToLogin();
             }
 
             $('.sidebar-nav a').on('click', function () {

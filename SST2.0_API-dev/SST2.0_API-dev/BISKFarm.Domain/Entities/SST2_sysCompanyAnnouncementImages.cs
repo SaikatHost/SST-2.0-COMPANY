@@ -19,7 +19,7 @@ namespace BISKFarm.Domain.Entities
 
         [Required]
         [StringLength(512)]
-        public string ImageFilePath { get; set; } = string.Empty;
+        public string? ImageFilePath { get; set; } = string.Empty;
 
         [Required]
         public bool IsActive { get; set; } = true;

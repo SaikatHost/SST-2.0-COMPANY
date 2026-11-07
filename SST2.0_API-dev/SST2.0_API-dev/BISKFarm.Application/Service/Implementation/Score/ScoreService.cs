@@ -53,12 +53,12 @@ namespace BISKFarm.Application.Service.Implementation.Score
         {
             return _iScoreRepository.GetAttributesByFlag(flag);
         }
-        public ScoreCardResponseModel GetScoreCardDetails(long userId, long matrixId, long scoreUserId, string positionCode)
+        public ScoreCardResponseModel GetScoreCardDetails(long userId, long matrixId, long scoreUserId, string? positionCode)
         {
             return _iScoreRepository.GetScoreCardDetails(userId, matrixId, scoreUserId, positionCode);
         }
 
-        public List<ScoreCardResponseModel> GetScoreCards(long userId, string positionCode)
+        public List<ScoreCardResponseModel> GetScoreCards(long userId, string? positionCode)
         {
             return _iScoreRepository.GetScoreCards(userId,positionCode);
         }

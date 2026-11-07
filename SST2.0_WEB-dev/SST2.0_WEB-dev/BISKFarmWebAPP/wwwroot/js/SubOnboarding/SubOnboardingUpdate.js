@@ -7,28 +7,12 @@ $(document).ready(function () {
 
     
 
-    if (profileId && profileId !== "0" && profileId !== "null" && profileId.trim() !== "") {
-        $('#loader').show();
-
-        secureApiCall(`RDSOnboarding/GetProfileById/${profileId}`, "GET", {})
-            .then(function (response) {
-                $('#loader').hide();
-                if (response && response.isValid && response.lastCallData) {
-                    populateUpdateData(response.lastCallData);
-                } else {
-                    alert(response.errorMsg || "Data not found for this ID!");
-                }
-            })
-            .catch(function (error) {
-                $('#loader').hide();
-            });
-    } else {
-    }
+    
 
     try {
-        loadCreateFormData();
+       // loadCreateFormData();
         BtnDistributorAdd();
-        BtnRoutesAdd();
+        // BtnRoutesAdd();
         BtnRDSRouteAdd();
         $("#rdsID").hide();
         $("#divExitForm").hide();
@@ -55,6 +39,24 @@ $(document).ready(function () {
 
         showStep(1);
     } catch (err) {
+    }
+
+    if (profileId && profileId !== "0" && profileId !== "null" && profileId.trim() !== "") {
+        $('#loader').show();
+
+        secureApiCall(`RDSOnboarding/GetProfileById/${profileId}`, "GET", {})
+            .then(function (response) {
+                $('#loader').hide();
+                if (response && response.isValid && response.lastCallData) {
+                    populateUpdateData(response.lastCallData);
+                } else {
+                    alert(response.errorMsg || "Data not found for this ID!");
+                }
+            })
+            .catch(function (error) {
+                $('#loader').hide();
+            });
+    } else {
     }
 });
 
@@ -113,17 +115,27 @@ function validateCurrentStep(step) {
     else if (step === 6) {
         if ($("#channeType").val() == "1") {
             let hasRoute = false;
-            $('#tblSubStockist > tbody > tr').each(function (ind, val) {
-                if (ind > 0 && $(val).find("input[name='nameOfRouteSubStockist']").val().trim().length > 1) hasRoute = true;
+            $('#tblSubStockist > tbody > tr').not('#trowRoutes.d-none').each(function (ind, val) {
+                if ($(val).find("input[name='nameOfRouteSubStockist']").val().trim().length > 1) hasRoute = true;
             });
             if (!hasRoute) { isValid = false; msg = "Minimum 1 route is required for Sub D channel!!!"; focusEl = "#tblSubStockist"; }
         }
     }
     else if (step === 7) {
-        if ($("#panCard").val().trim() == "") { isValid = false; msg = "Please enter PAN Card!!!"; focusEl = "#panCard"; }
-        else if ($('#upldPAN')[0].files.length == 0) { isValid = false; msg = "Please upload PAN papers!!!"; focusEl = "#upldPAN"; }
-        else if ($('#upldBANK')[0].files.length == 0) { isValid = false; msg = "Please upload Bank papers!!!"; focusEl = "#upldBANK"; }
-        else if (document.getElementById('woGST').checked == false && $('#upldGST')[0].files.length == 0) {
+        const hasExistingPAN = document.getElementById('serverPath_PAN')?.value || '';
+        const hasExistingBANK = document.getElementById('serverPath_BANK')?.value || '';
+        const hasExistingGST = document.getElementById('serverPath_GST')?.value || '';
+
+        if ($("#panCard").val().trim() == "") {
+            isValid = false; msg = "Please enter PAN Card!!!"; focusEl = "#panCard";
+        }
+        else if ($('#upldPAN')[0].files.length == 0 && hasExistingPAN === '') {
+            isValid = false; msg = "Please upload PAN papers!!!"; focusEl = "#upldPAN";
+        }
+        else if ($('#upldBANK')[0].files.length == 0 && hasExistingBANK === '') {
+            isValid = false; msg = "Please upload Bank papers!!!"; focusEl = "#upldBANK";
+        }
+        else if (document.getElementById('woGST').checked == false && $('#upldGST')[0].files.length == 0 && hasExistingGST === '') {
             isValid = false; msg = "Please upload GST papers!!!"; focusEl = "#upldGST";
         }
     }
@@ -165,14 +177,37 @@ function showStep(step) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+// true when the profile is approved (rdApproved) -> whole form is view-only
+var isFormReadOnly = false;
+
+// Profile returned by GetProfileById (set in populateUpdateData)
+var currentProfileData = null;
+
+// Make every field in the form read-only; step navigation (Prev/Next) and print keep working
+function makeFormReadOnly() {
+    isFormReadOnly = true;
+    var $form = $('#materialForm');
+
+    // Approval section (Accept/Reject, remarks, Approve submit) stays usable
+    var approvalControls = '#rdApprovedYes, #rdApprovedNo, #txtRemarks';
+
+    $form.find('input, textarea').not('[type=checkbox], [type=radio], [type=file], [type=button], [type=submit]').not(approvalControls).prop('readonly', true);
+    $form.find('select, input[type=checkbox], input[type=radio], input[type=file]').not(approvalControls).prop('disabled', true);
+
+    // Hide action buttons: row add (+), row delete (X), Submit
+    $form.find('button').not('#prevBtn, #nextBtn, #btnApprove, .btn-tool').hide();
+    $('#btnSave').prop('disabled', true).hide();
+    $('#ifscinfo').hide();
+}
+
 document.getElementById('nextBtn').addEventListener('click', function (e) {
     e.preventDefault();
-    if (validateCurrentStep(currentStep)) {
+    if (isFormReadOnly || validateCurrentStep(currentStep)) {
 
         if (currentStep < totalSteps) {
             currentStep++;
             showStep(currentStep);
-        } else {
+        } else if (!isFormReadOnly) {
             $("#btnSave").trigger("click");
         }
     }
@@ -188,9 +223,11 @@ document.getElementById('prevBtn').addEventListener('click', function (e) {
 });
 
 
-function loadCreateFormData() {
-    let soId = localStorage.getItem('UspUserid');
-    let zoneState = localStorage.getItem('ZONE_STATE');
+// Loads dropdowns for the profile's SO; selectedRdsId / selectedTown are selected once options exist
+function loadCreateFormData(soId, selectedRdsId, selectedTown) {
+    //  let soId = localStorage.getItem('UspUserid');
+     let zoneState = localStorage.getItem('ZONE_STATE');
+     //let zoneState = "";
 
 
     let requestData = {
@@ -199,21 +236,30 @@ function loadCreateFormData() {
         RDS_ID: 0
     };
 
-    secureApiCall("RDSOnboarding/GetCreateFormData", "GET", requestData)
+    return secureApiCall("RDSOnboarding/GetCreateFormData", "GET", requestData)
         .then(function (response) {
             if (response.isValid && response.lastCallData) {
                 var data = response.lastCallData;
 
                 stockistMastersData = data.stockistSys_Masters || [];
 
-                // var $rdsSelect = $("#rdsSuperName");
-                // $rdsSelect.empty().append('<option value="0" selected>--Select--</option>');
-                // if (stockistMastersData.length > 0) {
-                //     $.each(stockistMastersData, function (i, item) {
-                //         $rdsSelect.append(new Option(item.rds_name, item.rds_id));
-                //     });
-                // }
-                // $rdsSelect.trigger('change');
+                var $rdsSelect = $("#rdsSuperName");
+                $rdsSelect.empty().append('<option value="0" selected>--Select--</option>');
+                if (stockistMastersData.length > 0) {
+                    $.each(stockistMastersData, function (i, item) {
+                        $rdsSelect.append(new Option(item.rds_name, item.rds_id));
+                    });
+                }
+                // Select the saved Super Stockist now that the options are loaded
+                if (selectedRdsId) {
+                    // Saved Super not in this SO's list -> add it so it can still be selected
+                    if ($rdsSelect.find('option[value="' + selectedRdsId + '"]').length === 0) {
+                        console.warn("Saved Super Stockist " + selectedRdsId + " not in GetCreateFormData list for soId " + soId);
+                        $rdsSelect.append(new Option(String(selectedRdsId), selectedRdsId));
+                    }
+                    $rdsSelect.val(String(selectedRdsId));
+                }
+                $rdsSelect.trigger('change');
                 var $townSelect = $("#town");
 
 
@@ -235,6 +281,9 @@ function loadCreateFormData() {
                     allowClear: true
                 });
 
+                if (selectedTown) {
+                    $townSelect.val(String(selectedTown));
+                }
                 $townSelect.trigger('change');
 
                 var $replacementSelect = $("#replacementSub");
@@ -276,7 +325,8 @@ function BtnRDSRouteAdd() {
     updateSubStockistCount();
 }
 function BtnRoutesAdd() {
-    var v = $('#trowRoutes').clone().prependTo('#tbodyRoutes');
+    // Clone only the hidden template; drop its id so the new row is not treated as the template
+    var v = $('#tbodyRoutes tr#trowRoutes.d-none').first().clone().removeAttr('id').prependTo('#tbodyRoutes');
     $(v).find("input").val('');
     $(v).find("input").removeAttr('readonly');
     $(v).find("input").prop('readonly', false);
@@ -284,6 +334,9 @@ function BtnRoutesAdd() {
     $(v).find("#ROUTE_ID").prop('readonly', true);
     $(v).find("#RDS_ID").prop('readonly', true);
     $(v).find("#SUB_ID").prop('readonly', true);
+    // Manually added route: type is always "New", whole row shown in red
+    $(v).find("input[name='routeType']").val('New').prop('readonly', true);
+    $(v).css('background-color', '#ff6b6b').children('td, th').css('background-color', '#ff6b6b');
     $(v).removeClass("d-none");
     $(v).find("th").first().html($('#tbodyRoutes tr').length - 1);
     updateSubStockistCount();
@@ -306,10 +359,66 @@ function validateEmail(email) {
     else return true;
 }
 
+// Accept / Reject radio: remarks box only for Reject
+function showHide(eve) {
+    if ($('#rdApprovedNo').is(':checked')) {
+        $('#divremarks').show();
+    } else {
+        $('#txtRemarks').val('');
+        $('#divremarks').hide();
+    }
+}
+$(function () { showHide(); });
+
+// Approve / Reject the Sub Super profile
+$("#btnApprove").click(function (e) {
+    e.preventDefault();
+
+    var subProfileId = parseInt(new URLSearchParams(window.location.search).get('id')) || 0;
+    var approved = $('#rdApprovedYes').is(':checked') ? 1 : ($('#rdApprovedNo').is(':checked') ? 0 : null);
+    var remarks = ($('#txtRemarks').val() || '').trim();
+
+    if (!subProfileId) { alert("Profile id not found!!!"); return; }
+    if (approved === null) { alert("Please select Accept or Reject!!!"); return; }
+    if (approved === 0 && remarks == "") { alert("Please enter Remarks of Rejection!!!"); $('#txtRemarks').focus(); return; }
+    if (!confirm(approved === 1 ? "Are you sure you want to Accept?" : "Are you sure you want to Reject?")) return;
+
+    var userId = parseInt(localStorage.getItem('UspUserid')) || 0;
+    var usId = localStorage.getItem('UserId') || "";
+  
+    var requestData = {
+        USP_USER_ID: usId,
+        USP_USER_IDN: userId,
+        _approved: approved,
+        USP_GROUP_CODE: localStorage.getItem('UspUseridUserCode') || "SO",
+        _remarks: remarks,
+        _id: subProfileId,
+        _approveAmount: 0,
+        _channel_Type: String($('#channeType').val() || "")
+    };
+
+    $("#btnApprove").prop("disabled", true);
+
+    // API binds [FromBody] -> send JSON
+    secureApiCall("RDSOnboarding/ApproveRejectSubSuperProfile", "POST", JSON.stringify(requestData))
+        .then(function (r) {
+            if (r && r.success) {
+                alert(approved === 1 ? "Accepted successfully!" : "Rejected successfully!");
+                window.location.href = "/SubOnboarding/Index";
+            } else {
+                alert((r && r.message) || "Save failed.");
+                $("#btnApprove").prop("disabled", false);
+            }
+        })
+        .catch(function () {
+            $("#btnApprove").prop("disabled", false);
+        });
+});
+
 $("#btnSave").click(function (e) {
     e.preventDefault();
 
-    if ($("#btnSave").prop("disabled")) {
+    if (isFormReadOnly || $("#btnSave").prop("disabled")) {
         return false;
     }
 
@@ -317,7 +426,7 @@ $("#btnSave").click(function (e) {
     $('#loader').show();
 
     let finalSoId = localStorage.getItem('UspUserid') || "0";
-    let finalUserGroupCode = localStorage.getItem('UserCode') || "SO";
+    let finalUserGroupCode = localStorage.getItem('UserCode') || localStorage.getItem('UspUseridUserCode') || "SO";
 
     if ($("#rdsSuperName").val() == 0) { stopProcess("Please select Super Name!!!", "#rdsSuperName"); return; }
     if ($("#reasonOfReplacement").val() == 0) { stopProcess("Please select replacement Type!!!", "#reasonOfReplacement"); return; }
@@ -336,10 +445,8 @@ $("#btnSave").click(function (e) {
     if (town12 == "" || town12 == "0") { stopProcess("Please select a town on PIN Code!!!", "#town"); return; }
     if (validateForm($("#channeType").val()) == true) { stopProcess("Please select channel!!!!!!", "#channeType"); return; }
 
-    BtnRoutesAdd(); BtnRDSRouteAdd(); BtnDistributorAdd();
-
     var distributorsList = [];
-    $('#tblDistributors > tbody  > tr').each(function (ind, val) {
+    $('#tblDistributors > tbody > tr').each(function (ind, val) {
         if (ind > 0) {
             var distributors = {
                 "distributorForCompany": $(val).find("input[name='distributorForCompany']").val(),
@@ -355,8 +462,8 @@ $("#btnSave").click(function (e) {
 
     var SubStockist = [];
     if ($("#channeType").val() == "1") {
-        $('#tblSubStockist > tbody  > tr').each(function (ind, val) {
-            if (ind > 0) {
+        $('#tblSubStockist > tbody > tr').not('#trowRoutes.d-none').each(function (ind, val) {
+            if ($(val).find("input[name='nameOfRouteSubStockist']").length) {
                 var subStockist = {
                     "RDS_ID": $(val).find("input[name='RDS_ID']").val(),
                     "SUB_ID": $(val).find("input[name='SUB_ID']").val(),
@@ -384,7 +491,7 @@ $("#btnSave").click(function (e) {
 
     var principleCompanyName = $("#principalCo").val();
     var rdsSuperId = $("#rdsSuperName").val();
-    var sub_id = $("#subDetails").val();
+    var sub_id = $("#subDetails").val() || "0";
     var replacementType = $("#reasonOfReplacement").val();
     var SUBCHANNELTYPE = $("#subChannelType").val();
     var depot_id = $("#depot_id").val();
@@ -468,15 +575,24 @@ $("#btnSave").click(function (e) {
     var upldBANK = $('#upldBANK')[0].files[0];
     var upldFSSAI = $('#upldFSSAI')[0].files[0];
 
-    if (document.getElementById('woGST').checked == false && upldGST == undefined) { stopProcess("Please upload GST papers!!!!!!", "#upldGST"); return; }
-    if (upldPAN == undefined) { stopProcess("Please upload PAN papers!!!!!!", "#upldPAN"); return; }
-    if (upldBANK == undefined) { stopProcess("Please upload Bank papers!!!!!!", "#upldBANK"); return; }
-    if (fssai.length > 0 && upldFSSAI == undefined) { stopProcess("Please upload FSSAI papers!!!!!!", "#fssai"); return; }
-    formData.append('ChangeMode', 'Update');
+    const hasExistingGST = document.getElementById('serverPath_GST')?.value || '';
+    const hasExistingPAN = document.getElementById('serverPath_PAN')?.value || '';
+    const hasExistingBANK = document.getElementById('serverPath_BANK')?.value || '';
+    const hasExistingFSSAI = document.getElementById('serverPath_FSSAI')?.value || '';
 
-    formData.append('subProfileId', profileId);
-    formData.append('rdsSuperName', profileId);
-    formData.append('sub_id', sub_id);
+    if (document.getElementById('woGST').checked == false && !upldGST && hasExistingGST === '') { stopProcess("Please upload GST papers!!!!!!", "#upldGST"); return; }
+    if (!upldPAN && hasExistingPAN === '') { stopProcess("Please upload PAN papers!!!!!!", "#upldPAN"); return; }
+    if (!upldBANK && hasExistingBANK === '') { stopProcess("Please upload Bank papers!!!!!!", "#upldBANK"); return; }
+    if (fssai.length > 0 && !upldFSSAI && hasExistingFSSAI === '') { stopProcess("Please upload FSSAI papers!!!!!!", "#upldFSSAI"); return; }
+
+    const currentProfileId = new URLSearchParams(window.location.search).get('id');
+    let isUpdateMode = (currentProfileId && currentProfileId !== "0" && currentProfileId !== "null");
+
+    // ChangeMode Auto Check
+    formData.append('ChangeMode', isUpdateMode ? 'Update' : 'Save');
+    formData.append('subProfileId', currentProfileId || 0);
+    formData.append('rdsSuperName', rdsSuperId);
+    formData.append('sub_id', sub_id ? sub_id : "0");
     formData.append('SUBCHANNELTYPE', SUBCHANNELTYPE);
     formData.append('replacementType', replacementType);
     formData.append('depot_id', depot_id);
@@ -553,10 +669,12 @@ $("#btnSave").click(function (e) {
     formData.append('acceptedBy', acceptedBy);
     formData.append('dateOfEntry', dateOfEntry);
     formData.append('unitDetails', unitDetails);
-    formData.append('rdApproved', $('input[name="rdApproved"]:checked').val() == "1");
+    formData.append('rdApproved',true);
     formData.append('channel_Type', channel_Type);
+
     formData.append('soId', finalSoId);
     formData.append('userGroupCode', finalUserGroupCode);
+
     formData.append('upldGST', upldGST);
     formData.append('upldPAN', upldPAN);
     formData.append('upldBANK', upldBANK);
@@ -584,26 +702,29 @@ $("#btnSave").click(function (e) {
         formData.append(`SubStockist[${index}].routeType`, item.routeType);
     });
 
-    callApiWithFiles("RDSOnboarding/SaveData", "POST", formData)
+    let targetEndpoint = isUpdateMode ? "RDSOnboarding/UpdateData" : "RDSOnboarding/SaveData";
+
+    callApiWithFiles(targetEndpoint, "POST", formData)
         .then(function (r) {
             $('#loader').hide();
             $("#btnSave").prop("disabled", false);
 
             if (r && r.isValid === true) {
-                alert(r.successMsg || "Data Saved Successfully!");
-
+                alert(r.successMsg || (isUpdateMode ? "Data Updated Successfully!" : "Data Saved Successfully!"));
                 window.location.href = "/SubOnboarding/Index";
             } else {
-                alert(r.errorMsg || "An error occurred while saving the data.");
-                
+                alert(r.errorMsg || "An error occurred while processing the request.");
             }
         })
         .catch(function (error) {
             $('#loader').hide();
             $("#btnSave").prop("disabled", false);
-           
+            console.error("Network Error:", error);
+            alert("An error occurred while saving/updating the data.");
         });
 });
+
+
 $('#nofMarketsLocalTown').on('input', function (e) {
     var txtFirstNumberValue = document.getElementById('nofMarketsLocalTown').value;
     var txtSecondNumberValue = document.getElementById('nofExTown').value;
@@ -646,46 +767,78 @@ document.addEventListener('DOMContentLoaded', function () {
     const reasonSelect = document.getElementById('reasonOfReplacement');
     const loader = document.getElementById('loader');
 
-    if (pincodeInput) {
-        pincodeInput.addEventListener('input', function () {
+    let selectedTownValue = townSelect ? (townSelect.getAttribute('data-value') || townSelect.value) : '';
+    let selectedDistrictValue = districtSelect ? (districtSelect.getAttribute('data-value') || districtSelect.value) : '';
+    let isInitialLoad = true; 
 
-            const pincode = this.value.replace(/[^0-9]/g, '');
-            this.value = pincode;
+    function processPincode(pincode, isUserTyping = false) {
+        if (pincode && pincode.length === 6) {
+            if (loader) loader.style.display = 'block';
 
-            if (pincode.length === 6) {
-                loader.style.display = 'block';
+            if (isUserTyping) {
                 secureApiCall("RDSOnboarding/CheckDuplicatePinCode", "GET", { pinCode: pincode })
                     .then(function (response) {
-                       
-
                         if (response.isValid) {
                             const r = String(response.lastCallData).trim();
-                            const reason = reasonSelect ? reasonSelect.value : "0";
+                            const reason = reasonSelect ? String(reasonSelect.value) : "0";
 
-                            if (reason === "0") {
-                                if (r === '0') {
-                                    fetchPostalAPI(pincode);
-                                } else {
-                                    alert('PIN Code already taken');
-                                    resetLocationFields();
-                                    loader.style.display = 'none';
-                                }
-                            } else {
-
-                                fetchPostalAPI(pincode);
+                            if (reason === "0" && r !== '0') {
+                                alert('PIN Code already taken');
                             }
+                            fetchPostalAPI(pincode);
                         } else {
-                            alert(response.errorMsg || "Error checking pincode.");
-                            loader.style.display = 'none';
+                            if (loader) loader.style.display = 'none';
                         }
                     })
                     .catch(function (error) {
-                        loader.style.display = 'none';
+                        console.error("Pincode API Error:", error);
+                        if (loader) loader.style.display = 'none';
                     });
             } else {
-                resetLocationFields();
+                fetchPostalAPI(pincode);
             }
+        } else {
+            resetLocationFields();
+        }
+    }
+
+    if (pincodeInput) {
+        pincodeInput.addEventListener('input', function () {
+            isInitialLoad = false;
+            selectedTownValue = '';
+            selectedDistrictValue = '';
+            const pincode = this.value.replace(/[^0-9]/g, '');
+            this.value = pincode;
+            processPincode(pincode, true);
         });
+
+        
+        const checkExistingValue = setInterval(function () {
+            const currentPincode = pincodeInput.value.replace(/[^0-9]/g, '');
+            if (currentPincode.length === 6 && isInitialLoad) {
+                if (townSelect && townSelect.value && townSelect.value !== "0") {
+                    selectedTownValue = townSelect.value;
+                }
+                if (districtSelect && districtSelect.value) {
+                    selectedDistrictValue = districtSelect.value;
+                }
+                processPincode(currentPincode, false);
+                clearInterval(checkExistingValue);
+            }
+        }, 500);
+
+        setTimeout(() => clearInterval(checkExistingValue), 5000);
+
+        // Called when the saved profile is bound: load Location/District by pincode, then select saved values
+        window.loadLocationByPincode = function (pincode, savedTown, savedDistrict) {
+            isInitialLoad = false;
+            clearInterval(checkExistingValue);
+            selectedTownValue = savedTown ? String(savedTown) : '';
+            selectedDistrictValue = savedDistrict ? String(savedDistrict) : '';
+            pincode = String(pincode || '').replace(/[^0-9]/g, '');
+            pincodeInput.value = pincode;
+            processPincode(pincode, false);
+        };
     }
 
     function fetchPostalAPI(pincode) {
@@ -695,14 +848,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (data && data.length > 0 && data[0].Status === "Success" && data[0].PostOffice != null) {
                     populateLocationData(data);
                 } else {
-                    alert("Invalid Pincode or no data found from Postal API.");
                     resetLocationFields();
-                    loader.style.display = 'none';
+                    if (loader) loader.style.display = 'none';
                 }
             })
             .catch(error => {
-                alert("Error fetching pincode details from external API.");
-                loader.style.display = 'none';
+                console.error("Postal API Error:", error);
+                if (loader) loader.style.display = 'none';
             });
     }
 
@@ -720,9 +872,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function populateLocationData(data) {
-        loader.style.display = 'block';
-
-        if (townSelect) townSelect.innerHTML = '<option value="0" selected>Select the Location</option>';
+        if (townSelect) townSelect.innerHTML = '<option value="0">Select the Location</option>';
         if (districtSelect) districtSelect.innerHTML = '<option value="">Select District</option>';
 
         const postOffices = data[0].PostOffice;
@@ -734,6 +884,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const option = document.createElement('option');
                 option.value = postOffice.Name;
                 option.textContent = postOffice.Name;
+
+                if (selectedTownValue && (selectedTownValue.toLowerCase() === postOffice.Name.toLowerCase())) {
+                    option.selected = true;
+                }
                 townSelect.appendChild(option);
             }
 
@@ -747,17 +901,27 @@ document.addEventListener('DOMContentLoaded', function () {
                 const option = document.createElement('option');
                 option.value = distName;
                 option.textContent = distName;
+
+                if (selectedDistrictValue && (selectedDistrictValue.toLowerCase() === distName.toLowerCase())) {
+                    option.selected = true;
+                }
                 districtSelect.appendChild(option);
             }
         });
 
-        if (districtNames.length === 1 && districtSelect) {
+        if (selectedTownValue && townSelect) {
+            $(townSelect).val(selectedTownValue).trigger('change');
+        }
+        if (selectedDistrictValue && districtSelect) {
+            $(districtSelect).val(selectedDistrictValue).trigger('change');
+        } else if (districtNames.length === 1 && districtSelect && !selectedDistrictValue) {
             districtSelect.value = districtNames[0];
         }
+
         if (stateInput) stateInput.value = firstPostOffice.State || '';
         if (regionInput) regionInput.value = firstPostOffice.Region || '';
 
-        loader.style.display = 'none';
+        if (loader) loader.style.display = 'none';
     }
 });
 
@@ -774,8 +938,8 @@ function change() {
             $('#SuperRoutedetails').show();
             $('#divCount').show();
             $('#loader').hide();
-            getDetails_SUB_ROUTES();
-            BtnRoutesAdd();
+            //getDetails_SUB_ROUTES();
+            // BtnRoutesAdd();
         } else {
             $('#RDSRoutedetails').hide();
             $('#SuperRoutedetails').hide();
@@ -876,9 +1040,16 @@ function townClassification() {
 function getDetails(eve) {
     var rds_id = parseInt($('#rdsSuperName').val());
 
-    let soId = localStorage.getItem('UspUserid') || "0";
+    // Use the profile's SO (an approver's own id would return no Super details)
+    let soId = (currentProfileData && currentProfileData.soId) || localStorage.getItem('UspUserid') || "0";
+
+    // Saved values apply only while the selected Super is the profile's saved Super
+    var saved = (currentProfileData && String(currentProfileData.rdsSuperProfileId) === String(rds_id)) ? currentProfileData : null;
+    var savedDate = saved && saved.start_date ? saved.start_date.toString().split('T')[0] : '';
 
     if (!rds_id || rds_id === 0) {
+        // Super list not loaded yet (only "--Select--") -> keep the saved values, don't clear
+        if ($('#rdsSuperName option').length <= 1) return;
         $("#region, #start_date, #price_list_id, #depot_id, #so_head_qtr, #tax_category_list").val('');
         return;
     }
@@ -890,22 +1061,16 @@ function getDetails(eve) {
 
             if (response.isValid) {
 
+                // API value first; if blank, fall back to the profile's saved value
+                var r = (response.lastCallData && response.lastCallData.length > 0) ? response.lastCallData[0] : {};
+                let formattedDate = r.start_date ? r.start_date.toString().split('T')[0] : savedDate;
 
-                if (response.lastCallData && response.lastCallData.length > 0) {
-                    var r = response.lastCallData[0];
-
-
-                    let formattedDate = r.start_date ? r.start_date.toString().split('T')[0] : '';
-                    $("#region").val(r.region || '');
-                    $("#start_date").val(formattedDate);
-                    $("#price_list_id").val(r.price_list_id || '');
-                    $("#depot_id").val(r.depot_id || '');
-                    $("#so_head_qtr").val(r.so_head_qtr || '');
-                    $("#tax_category_list").val(r.tax_category_list || '');
-                } else {
-
-                    $("#region, #start_date, #price_list_id, #depot_id, #so_head_qtr, #tax_category_list").val('');
-                }
+                $("#region").val(r.region || (saved && saved.region) || '');
+                $("#start_date").val(formattedDate || '');
+                $("#price_list_id").val(r.price_list_id || (saved && saved.price_list_id) || '');
+                $("#depot_id").val(r.depot_id || (saved && saved.depot_id) || '');
+                $("#so_head_qtr").val(r.so_head_qtr || (saved && saved.so_head_qtr) || '');
+                $("#tax_category_list").val(r.tax_category_list || (saved && saved.tax_category_list) || '');
             } else {
 
             }
@@ -925,38 +1090,16 @@ function printDiv(divId) {
 }
 
 
-function getDetails_SUPER(eve) {
-    var subChannelVal = $('#subChannelType').val();
+// true while the saved profile is being bound, so the inline onchange handlers of
+// #subChannelType / #subDetails don't fire (they would reset channel and clear saved routes)
+var suppressSubChangeHandlers = false;
 
-    if (["0", "1", "2"].includes(subChannelVal)) {
-        $('#channeType').val(subChannelVal).change();
-    }
-
-    if (typeof BtnRoutesAdd === "function") {
-        BtnRoutesAdd();
-    }
-
-    var rds_id = $('#rdsSuperName').val();
-    var ch_Type = $('#subChannelType').val();
-
-    if (rds_id == "0" || !rds_id) {
-        alert("Please select Super Stockist first.");
-        return;
-    }
-
-    $('#loader').show();
-
+// Load #subDetails for a Super + Sub channel; resolves after the dropdown is filled
+function loadSubDetailsDropdown(rds_id, ch_Type) {
     let soId = localStorage.getItem('UspUserid') || "0";
 
-    var requestData = {
-        soId: soId,
-        rds_id: rds_id,
-        ch_Type: ch_Type
-    };
-
-    secureApiCall("RDSOnboarding/GetSuperSubAllData", "GET", requestData)
+    return secureApiCall("RDSOnboarding/GetSuperSubAllData", "GET", { soId: soId, rds_id: rds_id, ch_Type: ch_Type })
         .then(response => {
-
             if (response && response.isValid) {
                 var ddl = $("#subDetails");
                 ddl.empty();
@@ -974,7 +1117,78 @@ function getDetails_SUPER(eve) {
             } else {
                 alert(response.errorMsg || 'Failed to load Sub Distributors.');
             }
+            return response;
+        });
+}
+
+// Update page: Replacement -> select saved Sub Channel, load Sub Stockists, then select saved Sub Stockist
+function bindReplacementSubDetails(data) {
+    var subChannel = data.subchanneltype || data.SUBCHANNELTYPE || data.subChannelType;
+    var subId = data.replacementRDS || data.sub_id;
+    // Super dropdown may still be loading -> fall back to the saved Super id
+    var rds_id = $('#rdsSuperName').val();
+    if (!rds_id || rds_id == "0") rds_id = data.rdsSuperProfileId;
+
+    if (!subChannel || subChannel == "0" || !rds_id || rds_id == "0") return;
+
+    suppressSubChangeHandlers = true;
+    $('#subChannelType').val(String(subChannel)).trigger('change');
+    suppressSubChangeHandlers = false;
+
+    $('#loader').show();
+    loadSubDetailsDropdown(rds_id, subChannel)
+        .then(function () {
+            if (subId) {
+                suppressSubChangeHandlers = true;
+                $('#subDetails').val(String(subId)).trigger('change');
+                suppressSubChangeHandlers = false;
+
+                // Same as Create: channel follows the Sub Channel (shows the route panel for Sub D)
+                $('#channeType').val(String(subChannel)).trigger('change');
+
+                // Sub Stockist selected -> load its routes
+                getDetails_SUB_ROUTES();
+            }
         })
+        .catch(function () {
+            alert("Failed to load Sub Distributors. Please try again.");
+        })
+        .finally(function () {
+            $('#loader').hide();
+        });
+}
+
+function getDetails_SUPER(eve) {
+
+    debugger;
+    if (suppressSubChangeHandlers) return;
+
+    var subChannelVal = $('#subChannelType').val();
+
+    if (["0", "1", "2"].includes(subChannelVal)) {
+        $('#channeType').val(subChannelVal).change();
+    }
+
+    // if (typeof BtnRoutesAdd === "function") {
+    //     BtnRoutesAdd();
+    // }
+
+    var rds_id = $('#rdsSuperName').val();
+    var ch_Type = $('#subChannelType').val();
+
+    // Super dropdown still loading (or saved Super missing) -> use the loaded profile's Super
+    if ((!rds_id || rds_id == "0") && currentProfileData && currentProfileData.rdsSuperProfileId) {
+        rds_id = String(currentProfileData.rdsSuperProfileId);
+    }
+
+    if (rds_id == "0" || !rds_id) {
+        alert("Please select Super Stockist first.");
+        return;
+    }
+
+    $('#loader').show();
+
+    loadSubDetailsDropdown(rds_id, ch_Type)
         .catch(error => {
             alert("Failed to load Sub Distributors. Please try again.");
         })
@@ -1004,6 +1218,8 @@ function hidesubStockist(val) {
 }
 
 function getDetails_SUB_ROUTES() {
+    if (suppressSubChangeHandlers) return;
+
     if ($("#reasonOfReplacement").val() == "2") {
         var rds_id = parseInt($("#rdsSuperName").val());
         var sub_id = parseInt($('#subDetails').val());
@@ -1011,19 +1227,28 @@ function getDetails_SUB_ROUTES() {
         let soId = localStorage.getItem('UspUserid') || "0";
 
         if (!rds_id || !sub_id) {
+            console.warn("⚠️ rds_id or sub_id is missing for route details.");
             return;
         }
 
-        $('#tbodyRoutes').find('tr').not('#trowRoutes').remove();
         $('#loader').show();
 
-        secureApiCall("RDSOnboarding/GetSuperSubAllDataRoute", "POST", {
-            rds_id: rds_id,
-            sub_id: sub_id,
-            soId: soId
-        })
+        // API binds [FromForm] -> send multipart/form-data
+        var routeFormData = new FormData();
+        routeFormData.append('rds_id', rds_id);   // #rdsSuperName
+        routeFormData.append('sub_id', sub_id);   // #subDetails
+        routeFormData.append('soId', soId);       // localStorage UspUserid
+
+        callApiWithFiles("RDSOnboarding/GetSuperSubAllDataRoute", "POST", routeFormData)
             .then(function (response) {
                 if (response.isValid && response.lastCallData && response.lastCallData.length > 0) {
+                    // Data found: remove previous "Existing" rows and blank rows (keep hidden template and
+                    // user-added routes), so reloading never duplicates rows
+                    $('#tbodyRoutes').find('tr').not('#trowRoutes.d-none').filter(function () {
+                        var routeType = ($(this).find("input[name='routeType']").val() || '').trim();
+                        var routeName = ($(this).find("input[name='nameOfRouteSubStockist']").val() || '').trim();
+                        return routeType === 'Existing' || routeName === '';
+                    }).remove();
 
                     $.each(response.lastCallData, function (index, product) {
                         if ($("#channeType").val() == "1") {
@@ -1053,7 +1278,7 @@ function getDetails_SUB_ROUTES() {
                                 expectedBusinessField +
                                 '<td><input type="number" readonly class="form-control" value="' + product.no_of_outlets + '" name="outlets"></td>' +
                                 '<td><input type="text" readonly class="form-control" value="Existing" name="routeType"></td>' +
-                                '<td class="NoPrint"><button type="button" class="btn btn-sm btn-danger" onclick="BtnDel(this)">X</button></td>' +
+                                //'<td class="NoPrint"><button type="button" class="btn btn-sm btn-danger" onclick="BtnDel(this)">X</button></td>' +
                                 '</tr>';
 
                             $('#tbodyRoutes').append(row1);
@@ -1063,6 +1288,8 @@ function getDetails_SUB_ROUTES() {
                     if (typeof updateSubStockistCount === "function") {
                         updateSubStockistCount();
                     }
+                    // Approved profile: keep newly loaded route rows read-only too
+                    if (isFormReadOnly) makeFormReadOnly();
                 } else {
                 }
                 $('#loader').hide();
@@ -1090,8 +1317,30 @@ function updateSubStockistCount() {
 
 
 function populateUpdateData(data) {
+    currentProfileData = data;
 
+    debugger;
+    // First: load dropdowns for this profile's SO, then select the saved Super Stockist + Census Town
+    if (data.soId) {
+        loadCreateFormData(data.soId, data.rdsSuperProfileId, data.town);
+    }
 
+    if (data.img_PAN) {
+        document.getElementById('serverPath_PAN').value = data.img_PAN;
+        document.getElementById('btnViewPAN').style.display = 'inline-block';
+    }
+    if (data.img_GST) {
+        document.getElementById('serverPath_GST').value = data.img_GST;
+        document.getElementById('btnViewGST').style.display = 'inline-block';
+    }
+    if (data.img_BANK) {
+        document.getElementById('serverPath_BANK').value = data.img_BANK;
+        document.getElementById('btnViewBANK').style.display = 'inline-block';
+    }
+    if (data.img_FSSAI) {
+        document.getElementById('serverPath_FSSAI').value = data.img_FSSAI;
+        document.getElementById('btnViewFSSAI').style.display = 'inline-block';
+    }
 
     const formatDate = (dateStr) => {
         if (!dateStr) return '';
@@ -1117,8 +1366,13 @@ function populateUpdateData(data) {
     }
     $('#rsmApprovalReason').val(data.thrD_USER_REMARKS || '');
 
-    $('#rdsSuperName').val(data.rdsSuperProfileId).trigger('change');
-    
+    // #rdsSuperName is selected inside loadCreateFormData (after its options load)
+    if (!data.soId) {
+        $('#rdsSuperName').val(data.rdsSuperProfileId).trigger('change');
+    }
+
+
+
     $('#principalCo').val(data.principalCo);
     $('#dateOfEntry').val(formatDate(data.dateOfEntry));
     $('#nameOfProp1').val(data.nameOfProp1);
@@ -1130,14 +1384,18 @@ function populateUpdateData(data) {
     $('#emailAddress').val(data.emailAddress);
     $('#closingDayId').val(data.closingDayId).trigger('change');
     $('#officeAddress').val(data.officeAddress);
-    $('#pinCode').val(data.pinCode);
-    $('#townCode').val(data.townCode).trigger('change');
-    $('#district').val(data.district).trigger('change');
+    // Load Location + District from the pincode first, then select the saved values
+    if (typeof window.loadLocationByPincode === "function") {
+        window.loadLocationByPincode(data.pinCode, data.townCode, data.district);
+    } else {
+        $("#pinCode").val(data.pinCode);
+    }
     $('#state').val(data.state);
     $('#Region').val(data.region); 
     $('#town').val(data.town).trigger('change');
     $('#distanceFromSuper').val(data.distanceFromSuper);
-    $('#soHeadQuartertype').val(data.soHeadQuartertype).trigger('change');
+    // SO HQ Type: always ISR (value 4)
+    $('#soHeadQuartertype').val('4').trigger('change');
     $('#channeType').val(data.channel_Type).trigger('change');
         
     $('#populationOfTown').val(data.populationOfTown);
@@ -1213,33 +1471,34 @@ function populateUpdateData(data) {
     }
 
     $('#tbodyRoutes').find('tr').not('#trowRoutes').remove();
+
     if (data.subStockist && data.subStockist.length > 0) {
         data.subStockist.forEach(function (route) {
-            let row = `<tr class="clsDistributor">
-                <td><input type="text" class="form-control" name="RDS_ID" value="${route.rdS_ID || ''}" readonly></td>
-                <td><input type="text" class="form-control" name="SUB_ID" value="${route.suB_ID || ''}" readonly></td>
-                <td><input type="text" class="form-control" name="ROUTE_ID" value="${route.routE_ID || ''}" readonly></td>
-                <td><input type="text" class="form-control" name="nameOfRouteSubStockist" value="${route.nameOfRouteSubStockist || ''}"></td>
-                <td>
-                    <select name="freqOfVisit" class="form-control">
-                        <option value="0" ${route.freqOfVisit == 0 ? 'selected' : ''}>Select</option>
-                        <option value="1" ${route.freqOfVisit == 1 ? 'selected' : ''}>Daily</option>
-                        <option value="2" ${route.freqOfVisit == 2 ? 'selected' : ''}>Alternative Day</option>
-                        <option value="3" ${route.freqOfVisit == 3 ? 'selected' : ''}>Weekly</option>
-                        <option value="4" ${route.freqOfVisit == 4 ? 'selected' : ''}>Bi-Weekly</option>
-                        <option value="5" ${route.freqOfVisit == 5 ? 'selected' : ''}>Fortnightly</option>
-                        <option value="6" ${route.freqOfVisit == 6 ? 'selected' : ''}>Monthly</option>
-                        <option value="7" ${route.freqOfVisit == 7 ? 'selected' : ''}>Bi-Monthly</option>
-                    </select>
-                </td>
-                <td><input type="text" class="form-control" name="distanceFromRDS" value="${route.distanceFromRDS || ''}"></td>
-                <td><input type="number" class="form-control" name="expectedBusiness" value="${route.expectedBusiness || ''}"></td>
-                <td><input type="number" class="form-control" name="outlets" value="${route.outlets || ''}"></td>
-                <td><input type="text" class="form-control" name="routeType" value="${route.routeType || 'New'}" readonly></td>
-                <td class="NoPrint"><button type="button" class="btn btn-sm btn-danger" onclick="BtnDel(this)">X</button></td>
-            </tr>`;
-            $('#tbodyRoutes').append(row);
+            let $row = $('#trowRoutes').clone();
+            $row.removeAttr('id');
+            $row.removeClass('d-none');
+
+            $row.find("input[name='RDS_ID']").val(route.rdS_ID || '');
+            $row.find("input[name='SUB_ID']").val(route.suB_ID || '');
+            $row.find("input[name='ROUTE_ID']").val(route.routE_ID || '');
+            $row.find("input[name='nameOfRouteSubStockist']").val(route.nameOfRouteSubStockist || '');
+            $row.find("select[name='freqOfVisit']").val(route.freqOfVisit || 0);
+            $row.find("input[name='distanceFromRDS']").val(route.distanceFromRDS || '');
+            $row.find("input[name='expectedBusiness']").val(route.expectedBusiness || '');
+            $row.find("input[name='outlets']").val(route.outlets || '');
+            $row.find("input[name='routeType']").val(route.routeType || 'New');
+
+            // Saved "New" route: whole row in red, same as a row added with +
+            if (String(route.routeType || 'New').trim().toLowerCase() === 'new') {
+                $row.css('background-color', '#ff6b6b').children('td, th').css('background-color', '#ff6b6b');
+            }
+
+            $('#tbodyRoutes').append($row);
         });
+    }
+
+    if (typeof updateSubStockistCount === "function") {
+        updateSubStockistCount();
     }
 
     $('.select2').trigger('change');
@@ -1249,13 +1508,34 @@ function populateUpdateData(data) {
 
     setTimeout(function() {
         $('#reasonOfReplacement').val(data.replacementType).trigger('change');
+        if (data.replacementType == 2) {
+            bindReplacementSubDetails(data);
+        }
         $('#start_date').val(formatDate(data.start_date));
         $('#region').val(data.region);
         $('#depot_id').val(data.depot_id);
         $('#price_list_id').val(data.price_list_id);
         $('#tax_category_list').val(data.tax_category_list);
         $('#so_head_qtr').val(data.so_head_qtr);
-        
+
+       
+        // Approved profile -> view only
+        if (localStorage.getItem("UspUseridUserCode") == "MDM") {
+            makeFormReadOnly();
+        } else if (localStorage.getItem("UspUseridUserCode") == "RSM" && (data.seC_USER_ENTRY_STATUS == true && data.thrD_USER_ENTRY_STATUS  == null)) {
+            makeFormReadOnly();
+            $('#rejAppTab').removeClass('d-none');   // Approve/Reject only for RSM
+        } else if (localStorage.getItem("UspUseridUserCode") == "BM" && (data.seC_USER_ENTRY_STATUS == null) ) {
+            makeFormReadOnly();
+            $('#rejAppTab').removeClass('d-none');   // Approve/Reject only for BM
+        } else if (localStorage.getItem("UspUseridUserCode") == "SO") {
+            if (data.rdApproved === true) {
+                makeFormReadOnly();
+            }
+
+        } else {
+            makeFormReadOnly();
+        }
     }, 600);
 
 }
@@ -1301,3 +1581,55 @@ document.addEventListener("DOMContentLoaded", function () {
     const today = new Date().toISOString().split('T')[0];
     document.getElementById("dateOfEntry").value = today;
 });
+
+const localFileUrls = {};
+
+function enableViewButton(docType) {
+    const fileInput = document.getElementById(`upld${docType}`);
+    const viewBtn = document.getElementById(`btnView${docType}`);
+
+    if (fileInput?.files?.[0]) {
+        if (localFileUrls[docType]) {
+            URL.revokeObjectURL(localFileUrls[docType]);
+        }
+
+        localFileUrls[docType] = URL.createObjectURL(fileInput.files[0]);
+        viewBtn.style.display = 'inline-block';
+        viewBtn.setAttribute('data-file', localFileUrls[docType]);
+    } else {
+        viewBtn.style.display = 'none';
+        viewBtn.removeAttribute('data-file');
+    }
+}
+
+function viewDocument(docType) {
+    const hiddenInput = document.getElementById(`serverPath_${docType}`);
+    let urlToOpen = '';
+
+    if (localFileUrls[docType]) {
+        urlToOpen = localFileUrls[docType];
+    } else if (
+        hiddenInput &&
+        hiddenInput.value &&
+        hiddenInput.value.trim() !== '' &&
+        hiddenInput.value.trim() !== 'null'
+    ) {
+        const serverPath = hiddenInput.value.trim();
+
+        if (serverPath.startsWith('http://') || serverPath.startsWith('https://')) {
+            urlToOpen = serverPath;
+        } else {
+            const baseUrl = API_BASE_URLUploadedFiles.endsWith('/')
+                ? API_BASE_URLUploadedFiles
+                : API_BASE_URLUploadedFiles + '/';
+
+            urlToOpen = baseUrl + (serverPath.startsWith('/') ? serverPath.substring(1) : serverPath);
+        }
+    }
+
+    if (urlToOpen && urlToOpen !== 'null' && urlToOpen !== 'undefined') {
+        window.open(urlToOpen, '_blank');
+    } else {
+        alert('No document available to view.');
+    }
+}

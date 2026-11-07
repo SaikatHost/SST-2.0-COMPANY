@@ -1,23 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj": {}
+    "D:\\BiskfarmIT\\roshan\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj": {}
   },
   "projects": {
-    "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj": {
+    "D:\\BiskfarmIT\\roshan\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj",
+        "projectUniqueName": "D:\\BiskfarmIT\\roshan\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj",
         "projectName": "BISKFarmWebAPP",
-        "projectPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj",
-        "packagesPath": "C:\\Users\\Sourav\\.nuget\\packages\\",
-        "outputPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmWebAPP\\BISKFarmWebAPP\\obj\\publish\\win-x64\\",
+        "projectPath": "D:\\BiskfarmIT\\roshan\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\BISKFarmWebAPP.csproj",
+        "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
+        "outputPath": "D:\\BiskfarmIT\\roshan\\SST2.0_WEB-Dev\\BISKFarmWebAPP\\obj\\publish\\win-x64\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Sourav\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -25,7 +26,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -43,11 +43,22 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation": {
+              "target": "Package",
+              "version": "[8.0.11, )"
+            },
+            "Microsoft.VisualStudio.Web.CodeGeneration.Design": {
+              "target": "Package",
+              "version": "[8.0.22, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -67,7 +78,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.416/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       },
       "runtimes": {

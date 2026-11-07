@@ -80,12 +80,13 @@ namespace BISKFarm.Contracts.DTOs.Response.Common
     public class FeaturePageDto
     {
         public int Id { get; set; }
-        public string DisplayName { get; set; } = string.Empty;
-        public string PageUrl { get; set; } = string.Empty;
+        public string? DisplayName { get; set; } = string.Empty;
+        public string? PageUrl { get; set; } = string.Empty;
         public string? Module { get; set; } = string.Empty;
         public string? IconsPath { get; set; } = string.Empty;
         public string? PermissionKey { get; set; } = string.Empty;
         public string? UniqueAccessCode { get; set; } = string.Empty;
         public string? PermissionParentKey { get; set; } = string.Empty;
+        public int? DisplayOrder { get; set; }
     }
 }

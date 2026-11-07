@@ -8,6 +8,6 @@ namespace BISKFarm.Contracts.DTOs.Response
 {
     public class SST2ApproveRejectRdsSuperProfileOutputParamsEntity
     {
-        public string ERROR { get; set; }
+        public string? ERROR { get; set; }
     }
 }

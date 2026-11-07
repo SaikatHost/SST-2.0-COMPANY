@@ -10,6 +10,6 @@ namespace BISKFarm.Domain.Interfaces.Repositories
 {
     public interface IEmailTeplateRepository
     {
-        SST2_sysEmailTemplates? GetEmailTemplate(string templateUniqueKey);
+        SST2_sysEmailTemplates? GetEmailTemplate(string? templateUniqueKey);
     }
 }

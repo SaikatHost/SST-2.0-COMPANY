@@ -321,3 +321,33 @@ D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Infrastructure
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Infrastructure\obj\Debug\net8.0\refint\BISKFarm.Infrastructure.dll
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.pdb
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Infrastructure\obj\Debug\net8.0\ref\BISKFarm.Infrastructure.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.sourcelink.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\refint\BISKFarm.Infrastructure.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.csproj.AssemblyReference.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.AssemblyInfoInputs.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.AssemblyInfo.cs
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.csproj.CoreCompileInputs.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.Infrastructure.sourcelink.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Infrastructure.deps.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Infrastructure.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Infrastructure.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\BISKFarm.A6FBFDD1.Up2Date
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Infrastructure\obj\Debug\net8.0\ref\BISKFarm.Infrastructure.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Infrastructure.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Infrastructure.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Infrastructure.pdb
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Infrastructure.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Infrastructure.dll
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Infrastructure.pdb
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Infrastructure.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Infrastructure.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Infrastructure.pdb

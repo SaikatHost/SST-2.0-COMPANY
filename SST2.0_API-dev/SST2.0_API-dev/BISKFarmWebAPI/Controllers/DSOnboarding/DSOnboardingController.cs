@@ -1,11 +1,10 @@
 ﻿using BISKFarm.Application.Service.Interfaces;
-using BISKFarm.Application.Service.Interfaces;
 using BISKFarm.Contracts.DTOs.Request.DSOnboarding;
+using BISKFarm.Contracts.DTOs.Request.Subsidy;
 using BISKFarm.Domain.Interfaces.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using BISKFarm.Application.Service.Interfaces;
 
 namespace BISKFarm.WebApi.Controllers.DSOnboarding
 {
@@ -16,11 +15,13 @@ namespace BISKFarm.WebApi.Controllers.DSOnboarding
         private readonly IDSOnboardingRepository _service;
         private readonly IFileStorageService _fileStorageService;
         private readonly IConfiguration _configuration;
-        public DSOnboardingController(IDSOnboardingRepository service, IFileStorageService fileStorageService, IConfiguration configuration)
+        private readonly ILogger<DSOnboardingController> _logger;
+        public DSOnboardingController(IDSOnboardingRepository service, IFileStorageService fileStorageService, IConfiguration configuration, ILogger<DSOnboardingController> logger)
         {
             _service = service;
             _fileStorageService = fileStorageService;
             _configuration = configuration;
+            _logger = logger;
         }
 
         [HttpGet("get-existing-dS-List")]
@@ -31,7 +32,7 @@ namespace BISKFarm.WebApi.Controllers.DSOnboarding
             return Ok(result);
         }
         [HttpGet("get-town-List-by-rds")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetTownListByRDS([FromQuery] string zoneState,[FromQuery] int rdsID)
         {
             var result = await _service.GetTownListByRDS(zoneState,rdsID);
@@ -150,7 +151,7 @@ namespace BISKFarm.WebApi.Controllers.DSOnboarding
 
 
         [HttpGet("get-ds-unapprove-by-id")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetDSUnapproveInfoById([FromQuery]int  ?RDS_ID, [FromQuery]int DS_ID, [FromQuery]string ACTION)
         {
             var result = await _service.GetDSUnapproveInfoById(RDS_ID, DS_ID,ACTION);
@@ -458,7 +459,7 @@ namespace BISKFarm.WebApi.Controllers.DSOnboarding
 
         [HttpPost("final-ds-onboarding-submit")]
         public async Task<IActionResult> FinalDsOnboardingSubmit(
-         [FromQuery] int rdsId, [FromQuery] int dsId)
+         [FromQuery] int rdsId, [FromQuery] int dsId, [FromQuery] int USP_USER_IDN, [FromQuery] string USP_GROUP_CODE)
         {
             try
             {
@@ -480,7 +481,7 @@ namespace BISKFarm.WebApi.Controllers.DSOnboarding
                     });
                 }
                 var result = await _service
-                    .FinalDSOnboardingSubmit(rdsId,dsId);
+                    .FinalDSOnboardingSubmit(rdsId,dsId, USP_USER_IDN, USP_GROUP_CODE);
 
                 return Ok(result);
             }
@@ -497,9 +498,9 @@ namespace BISKFarm.WebApi.Controllers.DSOnboarding
         }
 
         [HttpGet("get-ds-permisions-list")]
-        public async Task<IActionResult> GetDSPermissionsList([FromQuery] int RDS_ID,[FromQuery]int? DS_ID)
+        public async Task<IActionResult> GetDSPermissionsList([FromQuery] int RDS_ID,[FromQuery]int? DS_ID,[FromQuery] string USP_USER_IDN)
         {
-            var result = await _service.GetDSPermissionsList( RDS_ID, DS_ID);
+            var result = await _service.GetDSPermissionsList( RDS_ID, DS_ID, USP_USER_IDN);
             return Ok(result);
         }
 
@@ -525,6 +526,180 @@ namespace BISKFarm.WebApi.Controllers.DSOnboarding
             return Ok(result);
         }
 
+
+        [HttpGet("get-ds-previous-history")]
+        [Authorize]
+        public async Task<IActionResult> GetDSPreviousHistory( [FromQuery] int rdsId, [FromQuery] int dsId)
+        {
+            var result = await _service.GetDSPreviousHistory(rdsId, dsId);
+            return Ok(result);
+        }
+
+        [HttpGet("get-ds-usp-approval-list")]
+        //[Authorize]
+        public async Task<IActionResult> GetDSUspApprovalList([FromQuery] string type, [FromQuery] int? asm_id, [FromQuery] int? so_id, [FromQuery] int? rds_id)
+        {
+            var result = await _service.GetDSUspApprovalList(type,asm_id,so_id,rds_id);
+            return Ok(result);
+        }
+        [HttpGet("get-ds-usp-route-approval-list")]
+        //[Authorize]
+        public async Task<IActionResult> GetDSUspRouteApprovalList([FromQuery] string type, [FromQuery] int? asm_id, [FromQuery] int? so_id, [FromQuery] int? rds_id)
+        {
+            var result = await _service.GetDSUspRouteApprovalList(type, asm_id, so_id, rds_id);
+            return Ok(result);
+        }
+        [HttpGet("get-ds-usp-route-visit-approval-list")]
+        //[Authorize]
+        public async Task<IActionResult> GetDSUspRouteVisitApprovalList([FromQuery] string type, [FromQuery] int? asm_id, [FromQuery] int? so_id, [FromQuery] int? rds_id)
+        {
+            var result = await _service.GetDSUspRouteVisitApprovalList(type, asm_id, so_id, rds_id);
+            return Ok(result);
+        }
+        /// </summary>
+        [HttpPost("ds-mis-approve-reject")]
+        [Authorize]
+        public async Task<IActionResult> DSMISApproveReject([FromBody] DSApproveRejectRequest request)
+        {
+            // ---------- Validation ----------
+            if (request == null)
+                return BadRequest(new { status = false, message = "Request body is required." });
+
+            if (request.Action != 1 && request.Action != 2)
+                return BadRequest(new { status = false, message = "Action must be 1 (Approve) or 2 (Reject)." });
+
+            if (string.IsNullOrWhiteSpace(request.UspUserId))
+                return BadRequest(new { status = false, message = "UspUserId is required." });
+
+            if (request.Keys == null || request.Keys.Count == 0)
+                return BadRequest(new { status = false, message = "Please select at least one row." });
+
+            foreach (var k in request.Keys)
+            {
+                if (k.DataType > 2)
+                    return BadRequest(new { status = false, message = "DataType must be 0 (DS), 1 (Route) or 2 (Route Visit)." });
+
+                if (k.RdsId <= 0)
+                    return BadRequest(new { status = false, message = "RdsId is required." });
+
+                if (k.DataType == 1 && string.IsNullOrWhiteSpace(k.RouteCode))
+                    return BadRequest(new { status = false, message = "RouteCode is required for Route." });
+
+                if (k.DataType != 1 && (k.KeyId == null || k.KeyId <= 0))
+                    return BadRequest(new { status = false, message = "KeyId (DS ID) is required for DS / Route Visit." });
+            }
+
+            // ---------- Save + Mail ----------
+            try
+            {
+                var message = await _service.DSMISApproveRejectAsync(
+                    request.Action,
+                    request.UspUserId,
+                    request.UspGroupCode,
+                    request.Remarks,
+                    request.Keys);
+
+                return Ok(new { status = true, message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { status = false, message = "Error occurred, data not saved." });
+            }
+        }
+
+
+
+        [HttpGet("get-ds-usp-approval-MDM-list")]
+        //[Authorize]
+        public async Task<IActionResult> GetDSUspApprovalMDMList([FromQuery] string type, [FromQuery] int? asm_id, [FromQuery] int? so_id, [FromQuery] int? rds_id)
+        {
+            var result = await _service.GetDSUspApprovalMDMList(type, asm_id, so_id, rds_id);
+            return Ok(result);
+        }
+        [HttpGet("get-ds-usp-route-approval-MDM-list")]
+        //[Authorize]
+        public async Task<IActionResult> GetDSUspRouteApprovalMDMList([FromQuery] string type, [FromQuery] int? asm_id, [FromQuery] int? so_id, [FromQuery] int? rds_id)
+        {
+            var result = await _service.GetDSUspRouteApprovalMDMList(type, asm_id, so_id, rds_id);
+            return Ok(result);
+        }
+        [HttpGet("get-ds-usp-route-visit-approval-MDM-list")]
+        //[Authorize]
+        public async Task<IActionResult> GetDSUspRouteVisitApprovalMDMList([FromQuery] string type, [FromQuery] int? asm_id, [FromQuery] int? so_id, [FromQuery] int? rds_id)
+        {
+            var result = await _service.GetDSUspRouteVisitApprovalMDMList(type, asm_id, so_id, rds_id);
+            return Ok(result);
+        }
+
+
+        /// </summary>
+        [HttpPost("ds-mdm-approve")]
+        [Authorize]
+        public async Task<IActionResult> DSMDMApproveAsync([FromBody] MDMApproveRejectRequest request)
+        {
+            // ---------- Validation ----------
+            if (request == null)
+                return BadRequest(new { status = false, message = "Request body is required." });
+
+            if (request.DataType != 0 && request.DataType != 1 && request.DataType != 2)
+                return BadRequest(new { status = false, message = "DataType must be 0 (DS), 1 (Route) or 2 (Route Visit)." });
+
+            if (string.IsNullOrWhiteSpace(request.UspUserId))
+                return BadRequest(new { status = false, message = "UspUserId is required." });
+
+            if (request.Keys == null || request.Keys.Count == 0)
+                return BadRequest(new { status = false, message = "Please select at least one row." });
+
+            if (request.Action != 1 && request.Action != 2)
+                return BadRequest(new { status = false, message = "Action must be 1 (Approve) or 2 (Reject)." });
+
+            foreach (var k in request.Keys)
+            {
+                if (k.DataType > 2)
+                    return BadRequest(new { status = false, message = "DataType must be 0 (DS), 1 (Route) or 2 (Route Visit)." });
+
+                if (k.DataType != request.DataType)
+                    return BadRequest(new { status = false, message = "All selected rows must match the request DataType." });
+
+                if (k.RdsId <= 0)
+                    return BadRequest(new { status = false, message = "RdsId is required." });
+
+                if (k.DataType == 1 && string.IsNullOrWhiteSpace(k.RouteCode))
+                    return BadRequest(new { status = false, message = "RouteCode is required for Route." });
+
+                if (k.DataType != 1 && (k.KeyId == null || k.KeyId <= 0))
+                    return BadRequest(new { status = false, message = "KeyId (DS ID) is required for DS / Route Visit." });
+
+                k.RouteCode = k.RouteCode?.Trim();
+            }
+
+            // ---------- Save + Mail ----------
+            try
+            {
+                var message = await _service.DSMDMApproveAsync(
+                    request.Action,
+                    request.DataType,
+                    request.UspUserId.Trim(),
+                    request.Remarks,
+                    request.Keys);
+
+                return Ok(new { status = true, message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "DSMDMApprove failed. DataType: {DataType}, UspUserId: {UspUserId}, KeyCount: {KeyCount}", request.DataType, request.UspUserId, request.Keys.Count);
+                return StatusCode(500, new { status = false, message = "Error occurred, data not saved." });
+            }
+        }
+
+
+        [HttpGet("get-asm-ds-route-status-report")]
+        //[Authorize]
+        public async Task<IActionResult> GetDSAsmRouteStatusReportAsync([FromQuery] int ASM_ID)
+        {
+            var result = await _service.GetDSAsmRouteStatusReportAsync(ASM_ID);
+            return Ok(result);
+        }
 
     }
 

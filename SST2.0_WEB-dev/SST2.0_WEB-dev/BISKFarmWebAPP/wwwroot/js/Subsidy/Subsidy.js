@@ -142,9 +142,11 @@ function bindSubsidyPages(data) {
         row += `</td>`;
 
         if (item.fullY_REJETCED_BM == 1) {
+            row += `<td><strong class="badge badge-warning">Fully Rejected BM from Backend</strong></td>`;
+        }
+        else if (item.fullY_REJETCED_HOS == 1) {
             row += `<td><strong class="badge badge-warning">Fully Rejected HOS from Backend</strong></td>`;
         }
-        
         else {
             row += `
                 <td>

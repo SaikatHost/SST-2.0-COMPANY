@@ -1,6 +1,4 @@
-@{
-    Layout = "/Views/Shared/_Layout.cshtml";
-}
+﻿
 <style>
 
     div.dataTables_length,
@@ -50,24 +48,24 @@
 
 
     <div>
-       
+
         <div class="navbar">
             <div class="navbar-left">
                 <span class="breadcrumb"><i class="fas fa-home"></i> <a asp-controller="Home" asp-action="Index" class="text-decoration-none">Home</a> /  Onboarding Draft </span>
             </div>
         </div>
-          <div class="mb-2">
-             <h2>RDS Onboarding Draft :</h2>
-         </div>
+        <div class="mb-2">
+            <h2>RDS Onboarding Draft :</h2>
+        </div>
 
-      
+
         <section class="onboarding-filters card section-custom new-sec">
             <div class="row align-items-center g-3 mb-0">
                 <div class="col-auto">
                     <div class="filter-group">
                         <label for="showEntries">Show</label>
                         <select id="showEntries" class="custom-select">
-                           @*  <option value="5">5 entries</option> *@
+                            @*  <option value="5">5 entries</option> *@
                             <option value="10">10 entries</option>
                             <option value="25">25 entries</option>
                             <option value="50">50 entries</option>
@@ -76,7 +74,7 @@
                         </select>
                     </div>
                 </div>
-              
+
                 <div class="col-auto">
                     <div class="search_bar">
                         <i class="fas fa-search"></i>
@@ -86,175 +84,175 @@
             </div>
         </section>
 
-       
+
 
         <section class="onboarding-list card">
-           
+
             <div class="table-wrapper">
                 <div class="scrollable-table table-responsive">
-           <table class="table table-hover table-bordered" style="width:100%" id="draftTable">
-            <thead class="table-light">
-                <tr>
-                      <th>SR No.</th>
-                    <th>Principal Company</th>
-                    <th>RDS / Super Name</th>
-                    <th>Date</th>
-                    <th>Last Saved Step</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="draftTableBody">
-                <tr><td colspan="7" class="text-center">Loading drafts...</td></tr>
-            </tbody>
-        </table>
-                </div> 
-            </div> 
+                    <table class="table table-hover table-bordered" style="width:100%" id="draftTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>SR No.</th>
+                                <th>Principal Company</th>
+                                <th>RDS / Super Name</th>
+                                <th>Date</th>
+                                <th>Last Saved Step</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="draftTableBody">
+                            <tr><td colspan="7" class="text-center">Loading drafts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </section>
-      
+
     </div>
 </div>
 
 
 <script>
-  let draftTable;
+      let draftTable;
 
-$(document).ready(function () {
-    loadDraftList();
-});
-
-function loadDraftList() {
-    secureApiCall("RDSOnboarding/GetDraftList", "GET", {})
-        .then((response) => {
-            if (response.isValid && response.lastCallData) {
-                initializeDraftTable(response.lastCallData);
-            } else {
-                initializeDraftTable([]);
-            }
-        })
-        .catch((error) => {
-            console.error(error);
-            initializeDraftTable([]);
-        });
-}
-
-function initializeDraftTable(data) {
-    draftTable = $("#draftTable").DataTable({
-        data: data,
-        destroy: true,
-        pageLength: 10,
-        lengthChange: false,
-        columns: [
-            {
-                data: null,
-                render: function (data, type, row, meta) {
-                    return meta.row + 1;
-                }
-            },
-            {
-                data: "principalCo",
-                defaultContent: "N/A"
-            },
-            {
-                data: "rdsSuperName",
-                defaultContent: "N/A"
-            },
-            {
-                data: "dateOfEntry",
-                render: function (data) {
-                    return data ? new Date(data).toLocaleDateString() : "N/A";
-                }
-            },
-            {
-                data: "currentStep",
-                render: function (data) {
-                    return `<span class="badge bg-info">Step ${data || 1}</span>`;
-                }
-            },
-            {
-                data: null,
-                orderable: false,
-                searchable: false,
-                render: function (data, type, row) {
-                    let editUrl = "/Onboarding/DraftEdit/?rdsSuperProfileId=" + row.rdsSuperProfileId;
-
-                    return `
-                        <a href="${editUrl}" class="btn btn-sm btn-primary">
-                            <i class="fa fa-edit"></i> Edit
-                        </a>
-                    `;
-                }
-            },
-
-            {
-                data: null,
-                orderable: false,
-                searchable: false,
-                render: function (data, type, row) {
-                    return `
-                        <button type="button"
-                                class="btn btn-sm btn-danger btn-delete-draft"
-                                data-id="${row.rdsSuperProfileId}">
-                            <i class="fa fa-trash"></i> Delete
-                        </button>
-                    `;
-                }
-            }
-        ]
+    $(document).ready(function () {
+        loadDraftList();
     });
-}
 
-$('.search-input').on('keyup', function () {
-    draftTable.search(this.value).draw();
-});
-
-$('#showEntries').on('change', function () {
-    draftTable.page.len(parseInt($(this).val())).draw();
-});
-$(document).on("click", ".btn-delete-draft", function () {
-    const draftId = $(this).data("id");
-    const rowElement = $(this).closest("tr");
-    
-   Swal.fire({
-    title: 'Are you sure?',
-    text: 'This draft will be permanently deleted!',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonColor: '#d33',
-    cancelButtonColor: '#3085d6',
-    confirmButtonText: 'Yes, delete it!',
-    cancelButtonText: 'Cancel'
-}).then((result) => {
-    if (result.isConfirmed) {
-        secureApiCall("RDSOnboarding/DeleteDraft?rdsSuperProfileId=" + draftId, "DELETE", {})
+    function loadDraftList() {
+        secureApiCall("RDSOnboarding/GetDraftList", "GET", {})
             .then((response) => {
-                if (response.isValid) {
-                    draftTable.row(rowElement).remove().draw(false);
-
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Deleted!',
-                        text: 'The draft has been deleted successfully.',
-                        timer: 1500,
-                        showConfirmButton: false
-                    });
+                if (response.isValid && response.lastCallData) {
+                    initializeDraftTable(response.lastCallData);
                 } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: response.errorMsg || 'Failed to delete the draft.'
-                    });
+                    initializeDraftTable([]);
                 }
             })
             .catch((error) => {
-                console.error("Delete Error:", error);
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    text: 'An error occurred while deleting the draft.'
-                });
+                console.error(error);
+                initializeDraftTable([]);
             });
     }
+
+    function initializeDraftTable(data) {
+        draftTable = $("#draftTable").DataTable({
+            data: data,
+            destroy: true,
+            pageLength: 10,
+            lengthChange: false,
+            columns: [
+                {
+                    data: null,
+                    render: function (data, type, row, meta) {
+                        return meta.row + 1;
+                    }
+                },
+                {
+                    data: "principalCo",
+                    defaultContent: "N/A"
+                },
+                {
+                    data: "rdsSuperName",
+                    defaultContent: "N/A"
+                },
+                {
+                    data: "dateOfEntry",
+                    render: function (data) {
+                        return data ? new Date(data).toLocaleDateString() : "N/A";
+                    }
+                },
+                {
+                    data: "currentStep",
+                    render: function (data) {
+                        return `<span class="badge bg-info">Step ${data || 1}</span>`;
+                    }
+                },
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    render: function (data, type, row) {
+                        let editUrl = "/Onboarding/DraftUpdate/?rdsSuperProfileId=" + row.rdsSuperProfileId;
+
+                        return `
+                            <a href="${editUrl}" class="btn btn-sm btn-primary">
+                                <i class="fa fa-edit"></i> Edit
+                            </a>
+                        `;
+                    }
+                },
+
+                {
+                    data: null,
+                    orderable: false,
+                    searchable: false,
+                    render: function (data, type, row) {
+                        return `
+                            <button type="button"
+                                    class="btn btn-sm btn-danger btn-delete-draft"
+                                    data-id="${row.rdsSuperProfileId}">
+                                <i class="fa fa-trash"></i> Delete
+                            </button>
+                        `;
+                    }
+                }
+            ]
+        });
+    }
+
+    $('.search-input').on('keyup', function () {
+        draftTable.search(this.value).draw();
     });
-});
+
+    $('#showEntries').on('change', function () {
+        draftTable.page.len(parseInt($(this).val())).draw();
+    });
+    $(document).on("click", ".btn-delete-draft", function () {
+        const draftId = $(this).data("id");
+        const rowElement = $(this).closest("tr");
+
+       Swal.fire({
+        title: 'Are you sure?',
+        text: 'This draft will be permanently deleted!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            secureApiCall("RDSOnboarding/DeleteDraft?rdsSuperProfileId=" + draftId, "DELETE", {})
+                .then((response) => {
+                    if (response.isValid) {
+                        draftTable.row(rowElement).remove().draw(false);
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Deleted!',
+                            text: 'The draft has been deleted successfully.',
+                            timer: 1500,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: response.errorMsg || 'Failed to delete the draft.'
+                        });
+                    }
+                })
+                .catch((error) => {
+                    console.error("Delete Error:", error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'An error occurred while deleting the draft.'
+                    });
+                });
+        }
+        });
+    });
 </script>

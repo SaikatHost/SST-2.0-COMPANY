@@ -1,6 +1,7 @@
 ﻿using BISKFarm.Application.Service.Implementation;
 using BISKFarm.Application.Service.Interfaces;
 using BISKFarm.Contracts.Constants;
+using BISKFarm.Contracts.DTOs.Common;
 using BISKFarm.Contracts.DTOs.Request;
 using BISKFarm.Contracts.DTOs.Request.Common;
 using BISKFarm.Contracts.DTOs.Response;
@@ -40,7 +41,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpPost]
         [Route("FilterLoginUserData")]
         [Authorize]
-        public IActionResult FilterLoginUserData([FromBody] SPFilterEntityModelExtended FilterData)
+        public IActionResult FilterLoginUserData([FromBody] DataTableFilterRequest FilterData)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -427,7 +428,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpPost]
         [Route("GetUserDepartmentRoleList")]
         [Authorize]
-        public IActionResult GetUserDepartmentRoleList([FromBody] SPFilterEntityModelBase FilterData)
+        public IActionResult GetUserDepartmentRoleList([FromBody] DataTableFilterRequest FilterData)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -526,12 +527,23 @@ namespace BISKFarm.WebApi.Controllers
             return Ok(result);
         }
 
+        //Saikat Mondal Start
+        [HttpGet("get-user-role-hierarchy-index")]
+        //[Authorize]
+        public async Task<IActionResult> GetUserRoleHierarchyIndex([FromQuery] int userId, [FromQuery] int deptId)
+        {
+            var result = await _iRoleBasedAccessControlService.GetUserRoleHierarchyIndex(userId, deptId);
+            return Ok(result);
+        }
+        //Saikat Mondal End
+
+
         /// <summary>
         /// Retrieves application page access list based on user department and role.
         /// </summary>
         [HttpPost]
         [Route("getAppUserPageAccess")]
-        //[Authorize]
+        [Authorize]
         public IActionResult getAppUserPageAccess([FromBody] FilterDeptRoleAccessEntityModel data)
         {
             ResponseEntityModel result = new ResponseEntityModel();
@@ -543,8 +555,34 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
+            return Ok(result);
+        }
+
+
+        [HttpPost]
+        [Route("updateMenuOrder")]
+        [Authorize]
+        public IActionResult UpdateMenuOrder([FromBody] UpdateMenuOrderRequest request)
+        {
+            ResponseEntityModel result = new ResponseEntityModel();
+            try
+            {
+                result = _iRoleBasedAccessControlService.UpdateFeaturePagesOrder(request);
+
+                if (!result.IsValid && result.ErrorMsg != null && result.ErrorMsg.StartsWith("Unauthorized"))
+                {
+                    return StatusCode(403, result);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                throw;
+            }
+
             return Ok(result);
         }
 

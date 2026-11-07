@@ -4,7 +4,7 @@ namespace BISKFarm.WebApi.Controllers.Base
 {
     public class BaseController : ControllerBase
     {
-        protected T? GetClaimValue<T>(string key) where T : struct
+        protected T? GetClaimValue<T>(string? key) where T : struct
         {
             var value = User?.FindFirst(key)?.Value;
 

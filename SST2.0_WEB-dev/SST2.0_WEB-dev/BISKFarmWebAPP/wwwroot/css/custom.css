@@ -1705,6 +1705,17 @@ button#CreateUser, button#Createrole, button#CreateFeature, button#CreateMapping
         }
 }
 
+/* Readonly form fields (e.g. calculated/derived values on the Subsidy proposal forms) had no visual
+   distinction from normal editable fields anywhere in the app, so a populated readonly field looked
+   just as editable as any other input. Grey them out and show a "not-allowed" cursor so it's obvious
+   at a glance which fields can't be typed into. */
+input[readonly],
+textarea[readonly],
+select[readonly] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
 @media only screen and (max-width: 767px) {
     .fileViewerModal .pop-up-content {
         min-width: 90%;

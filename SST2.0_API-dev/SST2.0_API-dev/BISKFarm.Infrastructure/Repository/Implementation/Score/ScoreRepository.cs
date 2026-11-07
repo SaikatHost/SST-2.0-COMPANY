@@ -422,7 +422,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Score
             return responseEntity;
 
         }
-        public ScoreCardResponseModel GetScoreCardDetails(long userId,long matrixId,long scoreUserId,string positionCode)
+        public ScoreCardResponseModel GetScoreCardDetails(long userId,long matrixId,long scoreUserId,string? positionCode)
         {
             var scores = new ScoreCardResponseModel();
             if (positionCode=="RSM")
@@ -518,7 +518,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Score
             return scores ?? new ScoreCardResponseModel();
 
         }
-        public List<ScoreCardResponseModel> GetScoreCards(long userId, string positionCode)
+        public List<ScoreCardResponseModel> GetScoreCards(long userId, string? positionCode)
         {
             int flag = 1;
             if (positionCode=="RSM")

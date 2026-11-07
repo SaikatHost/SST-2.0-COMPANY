@@ -1,0 +1,500 @@
+﻿
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+            .card-action {
+                padding: 15px;
+                background: #f8f9fa;
+                border-top: 1px solid #eee;
+                border-bottom: 1px solid #eee;
+                margin-bottom: 20px;
+                border-radius: 4px;
+            }
+
+            .loader-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(255, 255, 255, 0.9);
+                z-index: 9999;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+            }
+
+                .loader-overlay.active {
+                    display: flex;
+                }
+
+            .spinner-custom {
+                border: 4px solid #f3f3f3;
+                border-top: 4px solid #0d6efd;
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+                animation: spin 1s linear infinite;
+            }
+
+ 
+
+            .instruction-list li {
+                padding: 8px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+                .instruction-list li:last-child {
+                    border-bottom: none;
+                }
+    </style>
+
+
+
+    <div class="loader-overlay" id="loader-overlay">
+        <div class="spinner-custom"></div>
+        <h4 class="mt-3" id="loader-text">Processing...</h4>
+    </div>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12">
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">
+                                <i class="fas fa-file-excel text-success me-2"></i>
+                                INFRA ROI
+                            </h5>
+                          
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+
+                        <div id="progress-container" class="mb-3" style="display: none;">
+                            <div class="progress" style="height: 25px;">
+                                <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                     role="progressbar" style="width: 0%;">
+                                    0 / 0
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-calendar-alt text-primary me-1"></i>
+                                    Select Month
+                                </label>
+                                <select class="form-select" id="ddl_Month">
+                                   @*  <option value="1">January</option>
+                                    <option value="2">February</option>
+                                    <option value="3">March</option>
+                                    <option value="4">April</option>
+                                    <option value="5">May</option>
+                                    <option value="6">June</option>
+                                    <option value="7">July</option>
+                                    <option value="8">August</option>
+                                    <option value="9">September</option>
+                                    <option value="10">October</option>
+                                    <option value="11">November</option>
+                                    <option value="12" selected>December</option> *@
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-calendar text-primary me-1"></i>
+                                    Select Year
+                                </label>
+                                <select class="form-select" id="ddl_Year">
+                                    @* <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026" selected>2026</option> *@
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-upload text-primary me-1"></i>
+                                    Upload Excel File
+                                </label>
+                                <input type="file" id="excelUpload" class="form-control" accept="csv">
+                            </div>
+                        </div>
+
+                        <div class="card-action">
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-success" id="btnDownload" style="display:none;">
+                                    <i class="fas fa-download me-2"></i>
+                                    Download Format
+                                </button>
+                                <button class="btn btn-warning" id="btnUpload" style="display:none;">
+                                    <i class="fas fa-cloud-upload-alt me-2"></i>
+                                    Upload Data
+                                </button>
+                            <a href="/Report/MasterPanel?ReportType=INF&ReportTitle=Infra%20ROI%20for%20Subsidy%20Raw"
+                               class="btn btn-danger">
+                                <i class="fas fa-file-alt me-2"></i>
+                                Generate Report
+                            </a>
+                        </div>
+
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-primary text-white" data-bs-toggle="collapse"
+                                 data-bs-target="#instructions" style="cursor: pointer;">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Instructions before download (Click to Expand)
+                                    <i class="fas fa-chevron-down float-end"></i>
+                                </h6>
+                            </div>
+
+                            <div id="instructions" class="collapse">
+                                <div class="card-body bg-light">
+                                    <ul class="list-unstyled instruction-list">
+                                        <li>
+                                            <i class="fas fa-check-circle text-success me-2"></i>
+                                            Upload only the downloaded Excel file.
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-times-circle text-danger me-2"></i>
+                                            Addition, Deletion of rows and columns are strictly prohibited.
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-edit text-info me-2"></i>
+                                            ASM: Fill column <strong>AD</strong>.
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-edit text-info me-2"></i>
+                                            BM: Fill <strong>AD, AG*, AH*</strong>.
+                                        </li>
+                                        <li>
+                                            <i class="fas fa-exclamation-triangle text-warning me-2"></i>
+                                            BM: <strong>AG* and AH*</strong> are mandatory.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script type="text/javascript">
+
+           
+            var loginUserCode = localStorage.getItem('USP_GROUP_CODE');
+            var loginUserId = localStorage.getItem('USP_USER_IDN');
+            // var loginUserCode = "SYSADMIN";
+            // var loginUserId = "1999999999";
+
+            var USP_GROUP_CODE = loginUserCode;
+
+
+            $(document).ready(function() {
+
+                load();
+
+                // Page load: buttons stay hidden until the page config is loaded
+                loadPageConfig('INFRA');
+
+                $('#btnDownload').on('click', function() {
+                    fetchDataExcel();
+                });
+
+                $('#btnUpload').on('click', function() {
+                    uploadExcelFile();
+                });
+
+            });
+
+
+            function load() {
+
+                if (USP_GROUP_CODE == 'RSM') {
+                    $('#btnUpload').hide();
+                }
+
+                if (USP_GROUP_CODE == 'SYSADMIN') {
+                    $('#btnUpload').show();
+                    $('#btnDownload').show();
+                }
+
+            }
+
+            // Restrict the page to one period and toggle the action buttons.
+            // monthNo: 1-12 -> ddl_Month shows only that month (1 = January)
+            // yearNo:  e.g. 2026 -> ddl_Year shows only that year
+            // showButtons: true -> show btnDownload / btnUpload, false -> hide them
+            function setPeriodAndActions(monthNo, yearNo, showButtons) {
+                var monthNames = ["January", "February", "March", "April", "May", "June",
+                                  "July", "August", "September", "October", "November", "December"];
+
+                monthNo = parseInt(monthNo, 10);
+                if (monthNo >= 1 && monthNo <= 12) {
+                    $('#ddl_Month').empty()
+                        .append($('<option>', { value: monthNo, text: monthNames[monthNo - 1], selected: true }));
+                }
+
+                yearNo = parseInt(yearNo, 10);
+                if (yearNo > 0) {
+                    $('#ddl_Year').empty()
+                        .append($('<option>', { value: yearNo, text: yearNo, selected: true }));
+                }
+
+                if (showButtons === true) {
+                    $('#btnDownload, #btnUpload').show();
+                } else {
+                    $('#btnDownload, #btnUpload').hide();
+                }
+            }
+
+            // Load month / year / button settings for this page and apply them.
+            // Buttons are shown only if SHOW_BUTTONS is true AND now is inside FROM_DATETIME..TO_DATETIME.
+            function loadPageConfig(pageCode) {
+                $('#btnDownload, #btnUpload').hide();
+
+                secureApiCall("RDSOnboarding/get-proc-page-config-infra-subsiday", "GET", { PAGE_CODE: pageCode })
+                    .then(function (response) {
+                        // API returns the array directly (also accept a wrapped { lastCallData: [...] })
+                        var list = Array.isArray(response) ? response : (response && response.lastCallData) || [];
+                        if (!list.length) {
+                            console.warn("No page config found for " + pageCode);
+                            return;
+                        }
+
+                        var cfg = list[0];
+                       
+                        var monthNo = cfg.MONTH_NO;
+                        var yearNo = cfg.YEAR_NO;
+                        var showButtons = (cfg.SHOW_BUTTONS) === true;
+
+                        // var fromDt = cfg.FROM_DATETIME ?? cfg.froM_DATETIME;
+                        // var toDt = cfg.TO_DATETIME ?? cfg.tO_DATETIME;
+                        // var now = new Date();
+                        // var inWindow = (!fromDt || now >= new Date(fromDt)) && (!toDt || now <= new Date(toDt));
+
+                        setPeriodAndActions(monthNo, yearNo, showButtons);
+                    })
+                    .catch(function (error) {
+                        console.error("Page config API error:", error);
+                        $('#btnDownload, #btnUpload').hide();
+                    });
+            }
+
+            function getColLetter(colIndex) {
+                let temp, letter = '';
+                while (colIndex > 0) {
+                    temp = (colIndex - 1) % 26;
+                    letter = String.fromCharCode(temp + 65) + letter;
+                    colIndex = Math.floor((colIndex - temp - 1) / 26);
+                }
+                return letter;
+            }
+
+            function parseCSV(csv) {
+                var rows = [];
+                var row = [];
+                var value = "";
+                var insideQuotes = false;
+
+                for (var i = 0; i < csv.length; i++) {
+                    var char = csv[i];
+                    var nextChar = csv[i + 1];
+
+                    if (char === '"') {
+                        if (insideQuotes && nextChar === '"') {
+                            value += '"';
+                            i++;
+                        } else {
+                            insideQuotes = !insideQuotes;
+                        }
+                    } else if (char === ',' && !insideQuotes) {
+                        row.push(value);
+                        value = "";
+                    } else if ((char === '\n' || char === '\r') && !insideQuotes) {
+                        if (char === '\r' && nextChar === '\n') {
+                            i++;
+                        }
+                        row.push(value);
+                        value = "";
+                        if (row.length > 0) {
+                            rows.push(row);
+                        }
+                        row = [];
+                    } else {
+                        value += char;
+                    }
+                }
+
+                if (value.length > 0 || row.length > 0) {
+                    row.push(value);
+                    if (row.length > 0) {
+                        rows.push(row);
+                    }
+                }
+
+                return rows;
+            }
+
+            async function fetchDataExcel() {
+                var Year = $("#ddl_Year").val();
+                var Month = $("#ddl_Month").val();
+
+                let data = {
+                    USERTYPE: localStorage.getItem("USP_GROUP_CODE"),
+                    USER_CODE: localStorage.getItem("USP_USER_IDN"),
+                    RDS_ID: "",
+                    Month_No: Month,
+                    Year_No: Year
+                };
+
+                var btn = $('#btnDownload');
+                var originalHtml = btn.html();
+
+                btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i> Downloading...');
+                showLoader("Please Wait... Generating Excel");
+
+                try {
+                    const response = await secureApiCall("RDSOnboarding/clsGetData", "POST", JSON.stringify(data));
+                    hideLoader();
+
+                    if (!response.isValid || !response.lastCallData) {
+                        alert(response.errorMsg || "No file generated.");
+                        return;
+                    }
+
+                    // Base64 -> bytes (the backend already built the full styled .xlsx)
+                    var byteCharacters = atob(response.lastCallData);
+                    var byteArray = new Uint8Array(byteCharacters.length);
+                    for (var i = 0; i < byteCharacters.length; i++) {
+                        byteArray[i] = byteCharacters.charCodeAt(i);
+                    }
+
+                    const blob = new Blob([byteArray], {
+                        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                    });
+                    const fileName = "Infra_ROI_Report_" + Month + "_" + Year + "_" + new Date().getTime() + ".xlsx";
+                    saveAs(blob, fileName);
+                } catch (error) {
+                    hideLoader();
+                    console.error("Excel Download Error:", error);
+                    alert("Error occurred while downloading Excel file.");
+                } finally {
+                    btn.prop('disabled', false).html(originalHtml);
+                }
+            }
+            async function uploadExcelFile() {
+            
+    var fileInput = document.getElementById("excelUpload");
+
+    if (fileInput.files.length === 0) {
+        alert("Please select an Excel file (.xlsx) to upload.");
+        return;
+    }
+
+    var file = fileInput.files[0];
+
+    if (!file.name.toLowerCase().endsWith(".xlsx")) {
+        alert("Invalid file type. Please select an Excel file (.xlsx) only.");
+        fileInput.value = "";
+        return;
+    }
+
+    var btn = $('#btnUpload');
+    var originalHtml = btn.html();
+
+    btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin me-2"></i> Uploading...');
+    showLoader("Please Wait... Uploading Data");
+
+    try {
+        var formData = new FormData();
+        formData.append("ExcelFile", file);
+        formData.append("MonthNo", $("#ddl_Month").val());
+        formData.append("Year_No", $("#ddl_Year").val());
+        formData.append("USER_CODE", loginUserId);
+        formData.append("USERTYPE", loginUserCode);
+
+        const responseText = await postUploadFile("RDSOnboarding/UploadExcel", formData);
+        hideLoader();
+
+        alert(responseText || "Excel uploaded successfully!");
+        window.location.href = "/INFRA/Index";
+
+    } catch (error) {
+        hideLoader();
+        btn.prop('disabled', false).html(originalHtml);
+        console.error("Upload Error:", error);
+        alert(error.message || "Upload failed.");
+    }
+}
+
+            // UploadExcel returns a plain-text body for both success and errors (400/500),
+            // so resolve/reject with that body instead of a generic status message
+            function postUploadFile(url, formData) {
+                return new Promise(function (resolve, reject) {
+                    const token = localStorage.getItem("userJWTTokenStorage");
+
+                    if (!token || token.trim() === "" || !isTokenValid(token)) {
+                        alert("Session expired. Please login again.");
+                        window.location.href = '/Login/Index';
+                        reject(new Error("Session expired. Please login again."));
+                        return;
+                    }
+
+                    $.ajax({
+                        url: API_BASE_URL + url,
+                        type: "POST",
+                        data: formData,
+                        headers: { Authorization: "Bearer " + token },
+                        contentType: false,
+                        processData: false,
+                        dataType: "text",
+                        success: function (body) {
+                            resolve(body);
+                        },
+                        error: function (xhr, status, error) {
+                            var body = xhr.responseText;
+                            if (!body && xhr.status === 401) body = "Unauthorized: Invalid or expired token.";
+                            reject(new Error(body || ("API Error: " + (error || status))));
+                        }
+                    });
+                });
+            }
+
+
+            function showLoader(text) {
+
+                $('#loader-text').text(
+                    text || "Processing..."
+                );
+
+                $('#loader-overlay')
+                    .addClass('active');
+
+            }
+
+
+            function hideLoader() {
+
+                $('#loader-overlay')
+                    .removeClass('active');
+
+            }
+
+    </script>

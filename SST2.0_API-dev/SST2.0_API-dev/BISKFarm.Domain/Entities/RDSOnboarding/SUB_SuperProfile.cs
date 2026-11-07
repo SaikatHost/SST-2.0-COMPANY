@@ -48,9 +48,9 @@ namespace BISKFarm.Domain.Entities.RDSOnboarding
 
         public int? secondaryOrderBillingSytem { get; set; } = 0;
         public int? dms { get; set; } = 0;
-        public int? nonDms { get; set; }
-        public int? unitDetailsManual { get; set; }
-        public int? unitDetailsMechanical { get; set; }
+        public int? nonDms { get; set; } = 0;
+        public int? unitDetailsManual { get; set; } = 0;
+        public int? unitDetailsMechanical { get; set; } = 0;
 
         public int? scheduleDayOfPrimaryInvoicing { get; set; } = 0;
         public int? expectedNofInvoices { get; set; } = 0;
@@ -90,9 +90,9 @@ namespace BISKFarm.Domain.Entities.RDSOnboarding
         public string? mobileNofPersonIncharge { get; set; } = string.Empty;
         public string? sourceOfFund { get; set; } = string.Empty;
 
-        public int? recommendedBy { get; set; }
-        public int? approvedBy { get; set; }
-        public int? acceptedBy { get; set; }
+        public int? recommendedBy { get; set; } = 0;
+        public int? approvedBy { get; set; } = 0;
+        public int? acceptedBy { get; set; } = 0;
 
         public int? unitDetails { get; set; } = 0;
 
@@ -132,6 +132,8 @@ namespace BISKFarm.Domain.Entities.RDSOnboarding
         public bool? THRD_USER_ENTRY_STATUS { get; set; }
         public string? THRD_USER_REMARKS { get; set; }
 
-        public int? replacementRDS { get; set; }
+        public int? replacementRDS { get; set; } = 0;
+
+        public int? soHeadQuartertype { get; set; } = 0;
     }
 }

@@ -15,8 +15,9 @@
             {
                 await _next(context);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 context.Response.StatusCode = 500;
                 context.Response.ContentType = "application/json";
 

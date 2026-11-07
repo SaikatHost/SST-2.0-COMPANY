@@ -40,9 +40,9 @@ namespace BISKFarmWebAPI.Middleware
                 // Validate Bearer token format
                 if (authHeader.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
                 {
-                    string jwtToken = string.Empty;
-                    string httpMethod = context.Request.Method;
-                    string path = context.Request.Path;
+                    string? jwtToken = string.Empty;
+                    string? httpMethod = context.Request.Method;
+                    string? path = context.Request.Path;
                     string? clientIp = context.Connection.RemoteIpAddress?.ToString();
                     string? moduleName = string.Empty;
                     string? methodName = string.Empty;

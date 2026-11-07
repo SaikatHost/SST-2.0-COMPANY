@@ -54,20 +54,20 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
 
         public LoginResponseModel? getLoginUserDetails(LoginRequest data)
         {
-            string encryptedPassword = EncryptionService.Encrypt(data.Password ?? string.Empty);
+            string? encryptedPassword = EncryptionService.Encrypt(data.Password ?? string.Empty);
 
             IQueryable<SST2_sysLoginUsers> query = _context.SST2_sysLoginUsers
                 .Where(u => u.LoginPassword == encryptedPassword && u.IsActive);
 
-            if (IsEmail(data.Username))
-            {
-                query = query.Where(u => u.EmailAddress == data.Username);
-            }
-            else
-            {
-                query = query.Where(u => u.UspUserId == data.Username);
-            }
-
+            //if (IsEmail(data.Username))
+            //{
+            //    query = query.Where(u => u.EmailAddress == data.Username);
+            //}
+            //else
+            //{
+            //    query = query.Where(u => u.UspUserId == data.Username);
+            //}
+            query = query.Where(u => u.UspUserId == data.Username);
             var userData = query
                 .Select(u => new LoginResponseModel
                 {
@@ -78,7 +78,10 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                     IsActive = u.IsActive,
                     IsAdmin = u.IsAdmin,
                     PasswordExpiryOn = u.PasswordExpiryOn,
-                    UspUserId = u.UspUserId
+                    UspUserId = u.UspUserId,
+                    USP_GROUP_CODE=u.USP_GROUP_CODE,
+                    UspUserIdN=u.UspUserIdN,
+                    IS_CRA=u.IS_CRA
                 })
                 .FirstOrDefault();
 
@@ -86,28 +89,28 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             {
                 try
                 {
-                    string uspUserId = userData.UspUserId ?? "";
+                    string? uspUserId = userData.UspUserId ?? "";
 
-                    string userType = "SO";
+                    string? userType = "SO";
                     var matchAlpha = System.Text.RegularExpressions.Regex.Match(uspUserId, @"^([A-Za-z]+)");
                     if (matchAlpha.Success)
                     {
                         userType = matchAlpha.Groups[1].Value.ToUpper();
                     }
 
-                    string userIdNumeric = uspUserId;
+                    string? userIdNumeric = uspUserId;
                     var matchNum = System.Text.RegularExpressions.Regex.Match(uspUserId, @"(\d+)$");
                     if (matchNum.Success)
                     {
                         userIdNumeric = matchNum.Groups[1].Value;
                     }
 
-                    string connectionString = _context.Database.GetConnectionString();
+                    string? connectionString = _context.Database.GetConnectionString();
 
                     using var connection = new Microsoft.Data.SqlClient.SqlConnection(connectionString);
                     connection.Open();
 
-                    string hierarchyQuery = "SELECT SL_NO FROM VW_HIERARCHY(NOLOCK) WHERE ID = @UserType";
+                    string? hierarchyQuery = "SELECT SL_NO FROM VW_HIERARCHY(NOLOCK) WHERE ID = @UserType";
                     using var cmdHierarchy = new Microsoft.Data.SqlClient.SqlCommand(hierarchyQuery, connection);
                     cmdHierarchy.Parameters.AddWithValue("@UserType", userType);
                     var hierarchyResult = cmdHierarchy.ExecuteScalar();
@@ -121,7 +124,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                         userData.APPROVER_LEVEL = 1;
                     }
 
-                    string zoneQuery = @"SELECT DISTINCT TOP 1 ZONE_STATE, NEW_ZONE_GRP 
+                    string? zoneQuery = @"SELECT DISTINCT TOP 1 ZONE_STATE, NEW_ZONE_GRP 
                                  FROM BM_ASM_SO_RDS_MAST(NOLOCK) 
                                  WHERE SO_ID = @UserIdNumeric 
                                     OR ASM_ID = @UserIdNumeric 
@@ -138,6 +141,39 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                         userData.ZoneState = reader["ZONE_STATE"]?.ToString();
                         userData.Region = reader["NEW_ZONE_GRP"]?.ToString();
                     }
+                    connection.Close();
+                    connection.Open();
+
+                    // USER ROLES
+                    //string userRoles = @"
+                    //    SELECT TOP 1 
+                    //        RoleHierarchyIndex
+                    //    FROM SST2_sysUserRoles AS MAP
+                    //    INNER JOIN SST2_sysUserDepartmentRoleMapping AS DEPT 
+                    //        ON MAP.RoleId = DEPT.RoleId
+                    //    WHERE DEPT.UserId = @UserIdNumeric";
+
+                    //using (var cmdUserRoles = new Microsoft.Data.SqlClient.SqlCommand(userRoles, connection))
+                    //{
+                    //    cmdUserRoles.Parameters.AddWithValue("@UserIdNumeric", Convert.ToInt32( userIdNumeric));
+
+                    //    using (var readerRoles = cmdUserRoles.ExecuteReader())
+                    //    {
+                    //        if (readerRoles.Read())
+                    //        {
+                    //            userData.RoleHierarchyIndex =
+                    //                readerRoles["RoleHierarchyIndex"] != DBNull.Value
+                    //                    ? Convert.ToInt32(readerRoles["RoleHierarchyIndex"])
+                    //                    : 0;
+                    //        }
+                    //        else
+                    //        {
+                    //            userData.RoleHierarchyIndex = 0;
+                    //        }
+                    //    }
+                    //}
+
+
                 }
                 catch (Exception ex)
                 {
@@ -155,12 +191,12 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         /// </summary>
         /// <param name="username">Input username string.</param>
         /// <returns>True if valid email; otherwise false.</returns>
-        public bool IsEmail(string username)
+        public bool IsEmail(string? username)
         {
             if (string.IsNullOrWhiteSpace(username))
                 return false;
 
-            string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
+            string? pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
             return Regex.IsMatch(username, pattern, RegexOptions.IgnoreCase);
         }
 
@@ -169,7 +205,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         /// </summary>
         /// <param name="email">Email address.</param>
         /// <returns>True if exists; otherwise false.</returns>
-        public bool IsUserExistByEmail(string email)
+        public bool IsUserExistByEmail(string? email)
         {
             return _context.SST2_sysLoginUsers.Any(u => u.EmailAddress == email && u.IsActive && !u.IsDeleted);
         }
@@ -179,7 +215,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         /// </summary>
         /// <param name="email">Email address.</param>
         /// <returns>User entity if found; otherwise null.</returns>
-        public SST2_sysLoginUsers? getUserDetailsByEmailAddress(string email)
+        public SST2_sysLoginUsers? getUserDetailsByEmailAddress(string? email)
         {
             return _context.SST2_sysLoginUsers.FirstOrDefault(u => u.EmailAddress == email && u.IsActive && !u.IsDeleted);
         }
@@ -190,10 +226,10 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         /// <param name="UserId">User identifier.</param>
         /// <param name="Password">New password.</param>
         /// <returns>True if updated; otherwise false.</returns>
-        public bool UpdateUserPassword(int UserId, string Password)
+        public bool UpdateUserPassword(int UserId, string? Password)
         {
             var userData = _context.SST2_sysLoginUsers.FirstOrDefault(u => u.UserId == UserId);
-            string EncryptedPassword = EncryptionService.Encrypt(Password);
+            string? EncryptedPassword = EncryptionService.Encrypt(Password);
             if (userData != null)
             {
                 if (userData.IsChangePasswordRequest == true)
@@ -233,11 +269,73 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         /// </summary>
         /// <param name="data">Extended filter model.</param>
         /// <returns>List of filtered user records.</returns>
-        public List<UserListResponse> FilterLoginUserData(SPFilterEntityModelExtended data)
+        public ResponseEntityModel FilterLoginUserData(DataTableFilterRequest filter)
         {
-            var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<UserListResponse, SPOutputParamsEntity>(
-            StoredProceduresName.search_sysLoginUsers, data, false);
-            return list;
+            ResponseEntityModel response = new ResponseEntityModel();
+            try
+            {
+                var query = _context.SST2_sysLoginUsers.Where(u => !u.IsDeleted);
+
+                int totalRecords = query.Count();
+
+                if (!string.IsNullOrWhiteSpace(filter.SearchValue))
+                {
+                    var searchTerms = filter.SearchValue.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                    foreach (var term in searchTerms)
+                    {
+                        var word = term.Trim();
+                        query = query.Where(x =>
+                            (x.FirstName != null && x.FirstName.Contains(word)) ||
+                            (x.MiddleName != null && x.MiddleName.Contains(word)) ||
+                            (x.LastName != null && x.LastName.Contains(word)) ||
+                            (x.EmailAddress != null && x.EmailAddress.Contains(word)) ||
+                            (x.PhoneNumber != null && x.PhoneNumber.Contains(word)) ||
+                            (x.UspUserId != null && x.UspUserId.Contains(word))
+                        );
+                    }
+                }
+
+                if (filter.IsActive.HasValue)
+                {
+                    query = query.Where(x => x.IsActive == filter.IsActive.Value);
+                }
+
+                int filteredRecords = query.Count();
+
+                var data = query.OrderByDescending(x => x.UserId)
+                                .Skip(filter.Start)
+                                .Take(filter.Length > 0 ? filter.Length : 10)
+                                .Select(x => new UserListResponse
+                                {
+                                    UserId = x.UserId,
+                                    FirstName = x.FirstName,
+                                    MiddleName = x.MiddleName,
+                                    LastName = x.LastName,
+                                    EmailAddress = x.EmailAddress,
+                                    PhoneNumber = x.PhoneNumber,
+                                    UspUserId = x.UspUserId,
+                                    IsAdmin = x.IsAdmin,
+                                    IsActive = x.IsActive,
+                                    IsDeleted = x.IsDeleted
+                                })
+                                .ToList();
+
+                response.IsValid = true;
+                response.LastCallData = new DataTableResponse<UserListResponse>
+                {
+                    Draw = filter.Draw,
+                    RecordsTotal = totalRecords,
+                    RecordsFiltered = filteredRecords,
+                    Data = data
+                };
+            }
+            catch (Exception ex)
+            {
+                response.IsValid = false;
+                response.ErrorMsg = ex.Message;
+            }
+
+            return response;
         }
 
         /// <summary>
@@ -302,14 +400,43 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         public (bool, int) SaveLoginUser(SST2_sysLoginUsers Data)
         {
             if (Data == null) { return (false, 0); }
+
+            // 1. Employee ID (UspUserId) Duplicate Check
+            if (!string.IsNullOrEmpty(Data.UspUserId))
+            {
+                var duplicateExists = _context.SST2_sysLoginUsers
+                    .AsNoTracking()
+                    .Any(u => u.UspUserId == Data.UspUserId && u.UserId != Data.UserId);
+
+                if (duplicateExists)
+                {
+                    return (false, -1); // -1 = Duplicate Employee ID
+                }
+            }
+
+            // 2. Email Address / UserName Duplicate Check (Added)
+            if (!string.IsNullOrEmpty(Data.EmailAddress))
+            {
+                var duplicateEmailExists = _context.SST2_sysLoginUsers
+                    .AsNoTracking()
+                    .Any(u => (u.EmailAddress == Data.EmailAddress || u.UserName == Data.EmailAddress) && u.UserId != Data.UserId);
+
+                if (duplicateEmailExists)
+                {
+                    return (false, -2); // -2 = Duplicate Email
+                }
+            }
+
             if (Data.UserId > 0)
             {
                 var UserData = _context.SST2_sysLoginUsers.Where(u => u.UserId == Data.UserId).FirstOrDefault();
                 if (UserData != null)
                 {
+                    UserData.UspUserId = Data.UspUserId; // Employee ID update
                     UserData.FirstName = Data.FirstName;
                     UserData.LastName = Data.LastName;
                     UserData.EmailAddress = Data.EmailAddress;
+                    UserData.UserName = Data.EmailAddress;
                     UserData.IsAdmin = Data.IsAdmin;
                     UserData.IsActive = Data.IsActive;
                     UserData.PhoneNumber = Data.PhoneNumber;
@@ -337,6 +464,59 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                 return (effectedRawCount > 0, Data.UserId);
             }
             return (false, 0);
+        }
+        public bool UpdateUserContactDetails(UpdateContactDetailsRequest request)
+        {
+            try
+            {
+                int rowsAffected = _context.Database.ExecuteSqlInterpolated(
+                    $@"UPDATE SST2_sysLoginUsers 
+               SET PhoneNumber = {request.PhoneNumber},
+                   WhatsAppNumber = {request.WhatsAppNumber},
+                   EmailAddress = {request.EmailAddress},
+                   ModifiedOn = GETDATE()
+               WHERE UspUserId = {request.UspUserId}");
+
+                return rowsAffected > 0;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
+        }
+
+        public bool IsContactDetailsPending(int userId)
+        {
+            try
+            {
+                using (var command = _context.Database.GetDbConnection().CreateCommand())
+                {
+                    command.CommandText = @"
+                SELECT COUNT(1) 
+                FROM SST2_sysLoginUsers 
+                WHERE UserId = @UserId 
+                  AND (PhoneNumber IS NULL OR LTRIM(RTRIM(PhoneNumber)) = '' 
+                       OR WhatsAppNumber IS NULL OR LTRIM(RTRIM(WhatsAppNumber)) = '' 
+                       OR EmailAddress IS NULL OR LTRIM(RTRIM(EmailAddress)) = '')";
+
+                    var param = command.CreateParameter();
+                    param.ParameterName = "@UserId";
+                    param.Value = userId;
+                    command.Parameters.Add(param);
+
+                    if (command.Connection.State != System.Data.ConnectionState.Open)
+                        command.Connection.Open();
+
+                    int count = Convert.ToInt32(command.ExecuteScalar());
+                    return count > 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return false;
+            }
         }
     }
 }

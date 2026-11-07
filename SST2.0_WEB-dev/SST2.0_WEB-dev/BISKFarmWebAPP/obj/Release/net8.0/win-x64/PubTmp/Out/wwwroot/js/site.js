@@ -7,12 +7,14 @@ const userProfileDetails = "userProfileDetails";
 const UserId = "UserId";
 const UserPassword = "userPassword";
 const IsRememberPassword = "IsRememberPassword";
-//const API_BASE_URL = 'http://localhost:5177/api/';
-//const API_BASE_URLUploadedFiles = 'http://localhost:5177/UploadedFiles/';
+const API_BASE_URL = 'http://localhost:5177/api/';
+const API_BASE_URLUploadedFiles = 'http://localhost:5177/UploadedFiles/';
+
 //const API_BASE_URL = 'http://biskfarm-dev-api.indusnettechnologies.com/api/';
 //const API_BASE_URLUploadedFiles = 'http://biskfarm-dev-api.indusnettechnologies.com/UploadedFiles/';
-const API_BASE_URL = 'http://103.253.125.133:9002/api/';
-const API_BASE_URLUploadedFiles = 'http://103.253.125.133:9002/UploadedFiles/';
+
+//const API_BASE_URL = 'http://103.253.125.133:9002/api/';
+//const API_BASE_URLUploadedFiles = 'http://103.253.125.133:9002/UploadedFiles/';
 
 const UspUserid = "UspUserid";
 const UspUseridUserCode = "UspUseridUserCode";

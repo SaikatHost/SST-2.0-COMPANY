@@ -1,13 +1,19 @@
-﻿using BISKFarm.Contracts.Constants;
+﻿using BISKFarm.Application.Service.Interfaces.Core;
+using BISKFarm.Contracts.Constants;
 using BISKFarm.Contracts.DTOs.Common;
+using BISKFarm.Contracts.DTOs.Request.Common;
 using BISKFarm.Contracts.DTOs.Request.Subsidy;
 using BISKFarm.Contracts.DTOs.Response.Common;
 using BISKFarm.Contracts.DTOs.Response.Subsidy;
 using BISKFarm.Domain.Interfaces.DataAccess;
 using BISKFarm.Domain.Interfaces.Repositories.Subsidey;
 using BISKFarm.Infrastructure.DataAccess;
+using Dapper;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,12 +25,16 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Subsidy
     {
         private readonly AppDbContext _context;
         private readonly IStoredProcedureExecutor _spExecutor;
-
-        public SubsidyRepository(AppDbContext context, IStoredProcedureExecutor spExecutor)
+        private readonly IEmailService _iEmailService;
+        private readonly string _connectionString;
+        public SubsidyRepository(AppDbContext context, IStoredProcedureExecutor spExecutor, IEmailService iEmailService, IConfiguration configuration)
         {
             _context = context;
             _spExecutor = spExecutor;
+            _iEmailService = iEmailService;
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
         }
+
         public List<SubsidyResponseModel> GetSubsidies(SubsidyRequest model)
         {
             object data = new { 
@@ -32,12 +42,15 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Subsidy
             USER_CODE=model.USER_CODE,
             ID=model.ID
             };
+
             var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<SubsidyResponseModel, SPOutputParamsEntity>(
             StoredProceduresName.SST2_GET_DATA_VIEW_RDS_SUBSIDY_MANAGEMENT, data, false);
             return list;
         }
 
-        public string ApproveRejectData(ApproveRejectRequest request)
+        
+
+        public string? ApproveRejectData(ApproveRejectRequest request)
         {
             try
             {
@@ -51,14 +64,30 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Subsidy
 
                     APPROVER_LEVEL = request.APPROVER_LEVEL,
 
-                    APPROVEAMOUNT = request._approveAmount
+                    APPROVEAMOUNT = request._approveAmount,
+                    USERTYPE= request.USERTYPE
                 };
 
+
                 var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<SubsidyResponseModel, SPOutputParamsEntity>(
-                    "SST2_APPROVE_REJECT_RDS_SUBSIDY_MANAGEMENT",
-                    data,
-                    true
-                );
+                "SST2_APPROVE_REJECT_RDS_SUBSIDY_MANAGEMENT",
+                data,
+                true);
+
+                var rdsNotificationRequest = new RdsNotificationRequest()
+                {
+                    Configuration = "",
+                    User_Group_ID = request.USERTYPE == "VP" ? "SYSADMIN" : request.USERTYPE,
+                    UserID = request.USER_CODE,
+                    PageType = "SubsidyManagement",
+                    Action = request._approved == 0 ? "Reject" : "Approve",
+                    RDS_Super_ID = request._id.ToString(),
+                    New_RDS_Mail_ID = "",
+
+                };
+
+                _iEmailService.SendMailNotificationAsync(rdsNotificationRequest);
+
 
                 return outputParams?.ERROR ?? "SUCCESS";
             }
@@ -68,11 +97,11 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Subsidy
             }
         }
 
-        public string SaveData(SubsidyResponseModel business)
+        public string? SaveData(SubsidyResponseModel business)
         {
             try
             {
-                string changeMode = (business.rdsBusinessProposalId > 0) ? "Update" : "Insert";
+                string? changeMode = (business.rdsBusinessProposalId > 0) ? "Update" : "Insert";
                 long proposalId = (business.rdsBusinessProposalId > 0) ? business.rdsBusinessProposalId : 0;
 
                 object data = new
@@ -219,10 +248,38 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Subsidy
                     pop_group = business.pop_group ?? ""
                 };
 
+
+                //var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<SubsidyResponseModel, SPOutputParamsEntity>(
+                //     "",
+                //     data,
+                //     true);
+
                 var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<SubsidyResponseModel, SPOutputParamsEntity>(
                      StoredProceduresName.INSERT_UPDATE_RDS_SUBSIDY_MANAGEMENT,
                      data,
                      true);
+
+                var rdsNotificationRequest = new RdsNotificationRequest()
+                {
+                    Configuration = "",
+                    User_Group_ID = business.UserCode,
+                    UserID = business.UserCode,
+                    PageType = "SubsidyManagement",
+                    Action = business.rdsBusinessProposalId > 0 ? "Edit" : "Create",
+                    RDS_Super_ID = business.rds_id.ToString(),
+                    New_RDS_Mail_ID = "",
+
+                };
+
+               
+                if (business.rds_id > 0)
+                {
+
+                    _iEmailService.SendMailNotificationAsync(rdsNotificationRequest);
+                }
+                
+
+
 
                 return outputParams.ERROR ?? "SUCESS";
             }
@@ -256,12 +313,13 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Subsidy
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 return new List<RtmResponse>();
             }
         }
 
 
-        public List<RdsDropdownResponse> GetRdsDropdownList(string soId, int rdsId)
+        public List<RdsDropdownResponse> GetRdsDropdownList(string? soId, int rdsId)
         {
             try
             {
@@ -281,7 +339,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation.Subsidy
             }
         }
 
-        public List<RdsDetailsDto> GetRdsDetails(string soId, int rdsId)
+        public List<RdsDetailsDto> GetRdsDetails(string? soId, int rdsId)
         {
             try
             {

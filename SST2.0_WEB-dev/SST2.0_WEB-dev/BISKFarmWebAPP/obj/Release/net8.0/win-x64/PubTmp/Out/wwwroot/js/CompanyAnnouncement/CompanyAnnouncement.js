@@ -5,9 +5,9 @@ const API_SAVE_COMPANY_ANNOUNCEMENT =  "Admin/SaveCompanyAnnouncement";
 const API_DELETE_COMPANY_ANNOUNCEMENT = "Admin/DeleteCompanyAnnouncement";
 const API_DELETE_COMPANY_ANNOUNCEMENT_IMAGE = "Admin/DeleteCompanyAnnouncementImage";
 let currentIndex = 0;
-let imageList = [];
+let imageList = []; 
 
-$(document).ready(function () {
+$(document).ready(function ()   
     // Export handlers
     $("#exportCsv").click(function () {
         exportTable("#CompanyAnnouncementTbl", "CompanyAnnouncementList", "csv");

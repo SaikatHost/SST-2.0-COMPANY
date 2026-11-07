@@ -114,3 +114,41 @@ D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Infrastructure\
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Infrastructure\obj\Release\net8.0\refint\BISKFarm.Infrastructure.dll
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.pdb
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Infrastructure\obj\Release\net8.0\ref\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Infrastructure.deps.json
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.csproj.AssemblyReference.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.AssemblyInfoInputs.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.AssemblyInfo.cs
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.csproj.CoreCompileInputs.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.A6FBFDD1.Up2Date
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\refint\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Infrastructure\obj\Release\net8.0\ref\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Infrastructure.deps.json
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.csproj.AssemblyReference.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.AssemblyInfoInputs.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.AssemblyInfo.cs
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.csproj.CoreCompileInputs.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.A6FBFDD1.Up2Date
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\refint\BISKFarm.Infrastructure.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\BISKFarm.Infrastructure.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Infrastructure\obj\Release\net8.0\ref\BISKFarm.Infrastructure.dll

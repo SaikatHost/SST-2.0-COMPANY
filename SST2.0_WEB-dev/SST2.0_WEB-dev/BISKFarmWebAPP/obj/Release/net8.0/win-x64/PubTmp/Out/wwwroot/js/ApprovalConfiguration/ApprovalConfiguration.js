@@ -1,7 +1,7 @@
 ﻿// ===================== API URL CONSTANTS =====================
 const API_GET_APPROVAL_CONFIGURATIONS = "Admin/GetRDSApprovalConfigurationalData";
 const API_GET_APPROVAL_CONFIGURATION_BY_ID = "Admin/GetApprovalConfigurationById";
-const API_SAVE_APPROVAL_CONFIGURATION =  "Admin/SaveRDSApprovalConfigurationData";
+const API_SAVE_APPROVAL_CONFIGURATION = "Admin/SaveRDSApprovalConfigurationData";
 const API_DELETE_APPROVAL_CONFIGURATION = "Admin/DeleteApprovalConfigurationLevel";
 const API_GET_APPROVAL_ROLES = "Admin/GetRolesBasedOnHierarchyIndex";
 let CurrentRoleList = null;
@@ -12,7 +12,7 @@ $(document).ready(function () {
     //    exportTable("#ApprovalConfigurationTbl", "ApprovalConfigurationList", "csv");
     //});
 
-  
+
     $("#ApprovalConfigurationSearch_").on("keyup", function () {
         var value = $(this).val().toLowerCase();
         $("#ApprovalConfigurationTbl tbody tr").filter(function () {
@@ -20,7 +20,7 @@ $(document).ready(function () {
         });
     });
 
-   
+
     $("#filter_status_").on("change", function () {
         var selected = $(this).val();
         $("#ApprovalConfigurationTbl tbody tr").each(function () {
@@ -49,10 +49,10 @@ $(document).ready(function () {
         let configId = $(this).data("id");
         $("#hdnApprovalConfigurationId").val(configId);
         // Ensure dropdown is loaded before setting value
-        loadApprovalRolesDropdown(function() {
+        loadApprovalRolesDropdown(function () {
             getApprovalConfigurationById(configId);
         });
-        
+
         $("#SaveApprovalConfiguration").text("Update");
     });
 
@@ -224,7 +224,7 @@ function loadApprovalRolesDropdown(callback) {
                     } else {
                         filteredRoles = CurrentRoleList;
                     }
-                    
+
                     // Sort by hierarchy index
                     filteredRoles.sort((a, b) => a.roleHierarchyIndex - b.roleHierarchyIndex);
                 }
@@ -314,7 +314,7 @@ function bindApprovalConfigurations(data) {
 
 
 function getApprovalConfigurationById(id) {
-    if(CurrentTableData) {
+    if (CurrentTableData) {
         let filteredData = CurrentTableData.filter(item =>
             item.approvalConfigurationDetailsId == id || item.ApprovalConfigurationDetailsId == id
         );
@@ -322,7 +322,7 @@ function getApprovalConfigurationById(id) {
             let data = filteredData[0];
             clearApprovalConfigurationForm();
             // Set dropdown value after ensuring options are loaded
-            setTimeout(function() {
+            setTimeout(function () {
                 $("#ApprovalRoleId").val(data.approvalRoleId || data.ApprovalRoleId).trigger('change');
             }, 100);
             $("#dp_status").val(data.isActive ? "1" : "0");
@@ -385,11 +385,11 @@ function saveApprovalConfiguration() {
     let approvalLevelIndex = 0;
     if (ApprovalConfigurationDetailsId > 0) {
         currentCurrentTableDataIndex = CurrentTableData.find(x => x.approvalConfigurationDetailsId === ApprovalConfigurationDetailsId);
-       approvalLevelIndex= currentCurrentTableDataIndex.approvalLevelIndex || 0
+        approvalLevelIndex = currentCurrentTableDataIndex.approvalLevelIndex || 0
     }
-    
+
     let formData = {
-        ApprovalConfigurationDetailsId: ApprovalConfigurationDetailsId ,
+        ApprovalConfigurationDetailsId: ApprovalConfigurationDetailsId,
         ApprovalLevelIndex: approvalLevelIndex, // Set if you have this value in UI
         ApprovalRoleId: parseInt(selectedRoleId),
         ApprovalRoleCode: approvalRoleCode,

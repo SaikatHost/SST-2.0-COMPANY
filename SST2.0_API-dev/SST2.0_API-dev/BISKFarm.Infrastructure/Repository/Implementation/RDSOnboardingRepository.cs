@@ -1,34 +1,45 @@
-﻿using BISKFarm.Contracts.Constants;
+﻿using Azure.Core;
+using BISKFarm.Application.Service.Interfaces.Core;
+using BISKFarm.Contracts.Constants;
 using BISKFarm.Contracts.DTOs.Common;
 using BISKFarm.Contracts.DTOs.Request;
 using BISKFarm.Contracts.DTOs.Request.Common;
+using BISKFarm.Contracts.DTOs.Request.DSOnboarding;
 using BISKFarm.Contracts.DTOs.Response;
 using BISKFarm.Contracts.DTOs.Response.Common;
+using BISKFarm.Contracts.DTOs.Response.DSOnboarding;
 using BISKFarm.Contracts.Services;
 using BISKFarm.Domain.Entities.RDSOnboarding;
 using BISKFarm.Domain.Interfaces.DataAccess;
 using BISKFarm.Domain.Interfaces.Repositories;
 using BISKFarm.Infrastructure.DataAccess;
+using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-
-
+using Microsoft.Extensions.Configuration;
 using System.Collections.Generic;
 using System.Data;
 using System.Reflection;
-
+using System.Security.Cryptography;
+using System.Text.Json;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BISKFarm.Infrastructure.Repository.Implementation
 {
     public class RDSOnboardingRepository : IRDSOnboardingRepository
     {
+        private readonly string _connectionString;
         private readonly AppDbContext _context;
         private readonly IStoredProcedureExecutor _spExecutor;
-        public RDSOnboardingRepository(AppDbContext context, IStoredProcedureExecutor spExecutor)
+        private readonly IEmailService _iEmailService;
+        public RDSOnboardingRepository(AppDbContext context, IStoredProcedureExecutor spExecutor, IConfiguration configuration, IEmailService iEmailService)
         {
             _context = context;
             _spExecutor = spExecutor;
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+            _iEmailService = iEmailService;
         }
         public bool DeleteExitFormData(int rdsSuperProfileId)
         {
@@ -59,7 +70,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         }
         public SST2RdsExitFormResponseModel getRDSSuperExitFormByRdsId(int rdsID)
         {
-            SST2RdsExitFormResponseModel sST2RdsExitFormResponseModel = new SST2RdsExitFormResponseModel();
+            SST2RdsExitFormResponseModel? sST2RdsExitFormResponseModel = new SST2RdsExitFormResponseModel();
             FilterSST2RdsExitFormEntityModel data = new FilterSST2RdsExitFormEntityModel
             {
                 RDS_ID = rdsID
@@ -71,16 +82,16 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             {
                 sST2RdsExitFormResponseModel = list.FirstOrDefault();
             }
-            return sST2RdsExitFormResponseModel;
+            return sST2RdsExitFormResponseModel?? new SST2RdsExitFormResponseModel();
 
            
         }
         public SST2RdsExitFormResponseModel getRDSSuperExitFormByrdsSuperProfileId(int rdsSuperProfileId)
         {
             var ObjRDS_Super_ExitForm = _context.RDS_Super_ExitForm
-    .Where(r => r.rdsSuperProfileId == rdsSuperProfileId)
-    .Select(item => new SST2RdsExitFormResponseModel
-    {
+        .Where(r => r.rdsSuperProfileId == rdsSuperProfileId)
+        .Select(item => new SST2RdsExitFormResponseModel
+        {
         rdsSuperProfileId = item.rdsSuperProfileId,
         RDS_ID = item.rds_ID ?? 0,
         RDS_NAME = item.rdsname ?? string.Empty,
@@ -107,22 +118,22 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
     })
     .FirstOrDefault();
 
-            return ObjRDS_Super_ExitForm;
+            return ObjRDS_Super_ExitForm?? new SST2RdsExitFormResponseModel();
         }
         public int SaveRDSSuperProfileFormData(RDS_SuperProfile data)
         {
-           
-            var exitFormData = _context.RDS_SuperProfile
-         .AsNoTracking() 
-         .FirstOrDefault(r => r.rdsSuperProfileId == data.rdsSuperProfileId);
-            if (exitFormData != null)   
+
+            var exitFormData = _context.RDS_SuperProfile.First(r => r.rdsSuperProfileId == data.rdsSuperProfileId);
+            if (exitFormData != null)
             {
-                
                 RDSSuperProfileForm_UpdateAndMarkModified(_context, exitFormData, data);
+                //_context.SaveChanges();
+                //_context.Entry(data).State = EntityState.Modified;
+                //_context.RDS_SuperProfile.Add(data);
             }
             else
             {
-                 data.rdsSuperProfileId = 0;
+                data.rdsSuperProfileId = 0;
                 _context.RDS_SuperProfile.Add(data);
             }
             _context.SaveChanges();
@@ -182,7 +193,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                 && r.IMAGETYPE == data.IMAGETYPE).FirstOrDefault();
             if (exitFormData != null)
             {
-                    // Update existing record
+                   
                     _context.Database.ExecuteSqlInterpolated(
                 $@"UPDATE RDS_SUPER_PROFILE_DOC 
                 SET IMAGEPATH = {data.IMAGEPATH}
@@ -191,7 +202,6 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             }
             else
             {
-                // Insert new record
                      _context.Database.ExecuteSqlRaw(
                         @"INSERT INTO RDS_SUPER_PROFILE_DOC 
                   (RDSSUPERPROFILEID, IMAGETYPE, IMAGEPATH) 
@@ -199,13 +209,64 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                         data.RDSSUPERPROFILEID, data.IMAGETYPE, data.IMAGEPATH);
             }
 
-            // Since we're using raw SQL, SaveChanges() isn't needed
             return true;
         }
         public static void RDSSuperProfileForm_UpdateAndMarkModified<TEntity, TDto>(
     DbContext context, TEntity entity, TDto dto)
     where TEntity : class, new()
     where TDto : class
+        {
+            if (context == null) throw new ArgumentNullException(nameof(context));
+            if (entity == null) throw new ArgumentNullException(nameof(entity));
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+
+            var entityType = typeof(TEntity);
+            var dtoType = typeof(TDto);
+
+            var defaultEntity = new TEntity();
+            var defaultValues = entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                                          .Where(p => p.CanWrite)
+                                          .ToDictionary(p => p.Name, p => p.GetValue(defaultEntity), StringComparer.OrdinalIgnoreCase);
+
+            var dtoProperties = dtoType.GetProperties(BindingFlags.Public | BindingFlags.Instance);
+            var entityProperties = entityType.GetProperties(BindingFlags.Public | BindingFlags.Instance)
+                                             .Where(p => p.CanWrite)
+                                             .ToDictionary(p => p.Name, p => p, StringComparer.OrdinalIgnoreCase);
+
+            var entry = context.Entry(entity);
+
+            foreach (var dtoProp in dtoProperties)
+            {
+                if (!entityProperties.TryGetValue(dtoProp.Name, out var entityProp))
+                    continue;
+                //if (entry.Metadata.FindNavigation(entityProp.Name) != null)
+                //    continue;
+
+                var value = dtoProp.GetValue(dto);
+
+                //if (value == null)
+                //    continue;
+
+                //if (defaultValues.TryGetValue(dtoProp.Name, out var defaultVal) && Equals(value, defaultVal))
+                    //continue;
+
+                if (!entityProp.PropertyType.IsAssignableFrom(dtoProp.PropertyType))
+                    continue;
+
+                var currentValue = entityProp.GetValue(entity);
+                if (!Equals(currentValue, value))
+                {
+                    entityProp.SetValue(entity, value);
+                    entry.Property(entityProp.Name).IsModified = true;
+                }
+            }
+         }
+
+        //SAIKAT MONDAL START
+        public static void RDSSuperBusinessProfileForm_UpdateAndMarkModified<TEntity, TDto>(
+ DbContext context, TEntity entity, TDto dto)
+ where TEntity : class, new()
+ where TDto : class
         {
             if (context == null) throw new ArgumentNullException(nameof(context));
             if (entity == null) throw new ArgumentNullException(nameof(entity));
@@ -253,6 +314,10 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                 }
             }
         }
+
+        //SAIKAT MONDAL END
+
+
 
         //    public static void RDSSuperProfileForm_UpdateAndMarkModified<TEntity, TDto>(DbContext context, TEntity entity, TDto dto)
         //where TEntity : class
@@ -308,7 +373,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         {
          
             var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<SST2GetDataViewRdsSuperProfileListResponseModel, SPOutputParamsEntity>(
-         StoredProceduresName.SST2_GET_DATA_VIEW_RDS_SUPER_PROFILE, data, false);
+            StoredProceduresName.SST2_GET_DATA_VIEW_RDS_SUPER_PROFILE, data, false);
             
             return list;
 
@@ -316,8 +381,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         public RDS_SuperProfile getRDSSuperProfileByrdsSuperProfileId(int rdsSuperProfileId)
         {
             var exitFormData = _context.RDS_SuperProfile.Where(m=>m.rdsSuperProfileId== rdsSuperProfileId).FirstOrDefault();
-            
-            return exitFormData;
+            return exitFormData ?? new RDS_SuperProfile();
 
         }
         public List<RDS_SuperProfile_CurrentBusinessDetails> getRDSSuperProfileCurrentBusinessDetailsListByrdsSuperProfileId(int rdsSuperProfileId)
@@ -340,20 +404,28 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             var routeSubStockistList = _context.RDS_SuperProfile_RouteSubStockist.Where(m => m.rdsSuperProfileId == id).ToList();
             return routeSubStockistList;
         }
-        public List<DropDownReturnBase> GetAllCensusTown()
+        public List<DropDownReturnBase> GetAllCensusTown(string ?state)
         {
-            var CensusTownListResponse = _context.TOWN_MAST_NEW
-                                         .Select(t => t.Town_Name)
-                                         .Distinct()
-                                         .OrderBy(x => x)
-                                         .Take(1000)
-                                         .Select(townName => new DropDownReturnBase
-                                         {
-                                             DDReturnText = townName
-                                         })
-                                         .ToList();
+            var query = _context.TOWN_MAST_NEW.AsQueryable();
 
-          return CensusTownListResponse;
+            if (!string.IsNullOrEmpty(state))
+            {
+                query = query.Where(t => t.Zone_state == state);
+            }
+
+            var CensusTownListResponse = query
+                .Select(t => t.Town_Name)
+                .Distinct()
+                .OrderBy(x => x)
+                .Take(1000)
+                .Select(x => new DropDownReturnBase
+                {
+                    DDReturnText = x,
+                    DDReturnValue = 0
+                })
+                .ToList();
+
+            return CensusTownListResponse;
         }
         public List<DropDownReturnBase> GetSOHeadQuarterListBySO_ID(int SO_ID)
         {
@@ -387,7 +459,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             var proposal = _context.RDS_BUSINESS_PROPOSAL.FirstOrDefault(r => r.rdsBusinessProposalId == data.rdsBusinessProposalId);
             if (proposal != null)
             {
-                RDSSuperProfileForm_UpdateAndMarkModified(_context, proposal, data);
+                RDSSuperBusinessProfileForm_UpdateAndMarkModified(_context, proposal, data);
                 _context.SaveChanges();
                 return true;
             }
@@ -406,7 +478,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         {
             return _context.RDS_BUSINESS_PROPOSAL.FirstOrDefault(r => r.rdsBusinessProposalId == id);
         }
-        public string UpdateApproveRejectRdsSuperProfile(FilterSST2ApproveRejectRdsSuperProfile data)
+        public string? UpdateApproveRejectRdsSuperProfile(FilterSST2ApproveRejectRdsSuperProfile data)
         {
 
             var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<SST2GetRTMDataResponseModel, SST2ApproveRejectRdsSuperProfileOutputParamsEntity>(
@@ -416,17 +488,17 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
 
         public NotificationDataResponse sendSuperProfileApprovalNotification(FilterSST2ApproveRejectRdsSuperProfile data)
         {
-            NotificationDataResponse CommdataModel = new NotificationDataResponse();
+            NotificationDataResponse? CommdataModel = new NotificationDataResponse();
             var (commData, outPut) = _spExecutor.ExecuteStoredProcedure<NotificationDataResponse, SST2ApproveRejectRdsSuperProfileOutputParamsEntity>(StoredProceduresName.SST2_GET_APPROVAL_REJECT_NOTIFICATION_DATA, data, false);
             if(commData != null && commData.Count > 0)
             {
-                CommdataModel = commData.FirstOrDefault();
+                CommdataModel = commData?.FirstOrDefault();
             }
             return CommdataModel?? new NotificationDataResponse();
         }
 
 
-        public string UpdateApproveRejectRdsBusinessProposal(FilterSST2ApproveRejectRdsBusinessProposal data)
+        public string? UpdateApproveRejectRdsBusinessProposal(FilterSST2ApproveRejectRdsBusinessProposal data)
         {
 
             var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<SST2GetRTMDataResponseModel, SST2ApproveRejectRdsSuperProfileOutputParamsEntity>(
@@ -436,7 +508,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
 
         public NotificationDataResponse sendBusinessProposalApprovalNotification(FilterSST2ApproveRejectRdsBusinessProposal data)
         {
-            NotificationDataResponse CommdataModel = new NotificationDataResponse();
+            NotificationDataResponse? CommdataModel = new NotificationDataResponse();
             var (commData, outPut) = _spExecutor.ExecuteStoredProcedure<NotificationDataResponse, SST2ApproveRejectRdsSuperProfileOutputParamsEntity>(StoredProceduresName.SST2_GET_ROI_APPROVAL_REJECT_NOTIFICATION_DATA, data, false);
             if (commData != null && commData.Count > 0)
             {
@@ -446,7 +518,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         }
 
 
-        public List<SubStockistListResponseModel> GetSubStockistList(string userType, string userCode)
+        public List<SubStockistListResponseModel> GetSubStockistList(string? userType, string? userCode)
         {
             var filterData = new
             {
@@ -461,7 +533,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         }
 
 
-        public List<DraftListResponseModel> GetDraftList(string userId)
+        public List<DraftListResponseModel> GetDraftList(string? userId)
         {
             return _context.RDS_SuperProfile
                 .Where(x => x.FormStatus == 0 && x.CurrentStep > 0)
@@ -498,7 +570,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             return false;
         }
 
-        public CreateFormDataResponse GetCreateFormData(string soId, string zoneState)
+        public CreateFormDataResponse GetCreateFormData(string? soId, string? zoneState)
         {
             var response = new CreateFormDataResponse
             {
@@ -512,13 +584,13 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                 "SST2_GET_SUB_DETAILS", filterData1, false);
             response.StockistSys_Masters = masters ?? new List<SubStockistSysMasterDto>();
 
-            string connStr = _context.Database.GetConnectionString();
+            string? connStr = _context.Database.GetConnectionString();
 
             using (SqlConnection con = new SqlConnection(connStr))
             {
                 con.Open();
-                //string query = "SELECT DISTINCT TOWN_NAME FROM TOWN_MAST_NEW(NOLOCK) WHERE ZONE_STATE = @ZONE_STATE";
-                string query = @"SELECT DISTINCT TOP 1000 TOWN_NAME 
+                //string? query = "SELECT DISTINCT TOWN_NAME FROM TOWN_MAST_NEW(NOLOCK) WHERE ZONE_STATE = @ZONE_STATE";
+                string? query = @"SELECT DISTINCT TOP 1000 TOWN_NAME 
                          FROM TOWN_MAST_NEW(NOLOCK) 
                          WHERE LTRIM(RTRIM(ZONE_STATE)) = LTRIM(RTRIM(@ZONE_STATE))
                          ORDER BY TOWN_NAME";
@@ -547,7 +619,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         }
 
 
-        public List<SubStockistSysMasterDto> GetSuperDetails(int rds_id, string soId)
+        public List<SubStockistSysMasterDto> GetSuperDetails(int rds_id, string? soId)
         {
             var filterData = new
             {
@@ -563,14 +635,14 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         }
 
 
-        public List<SuperSubDetailsDto> GetSuperSubAllData(string soId, string rdsId, string chType)
+        public List<SuperSubDetailsDto> GetSuperSubAllData(string? soId, string? rdsId, string? chType)
         {
             var filterData = new
             {
                 SO_ID = soId,
                 RDS_ID = rdsId,
                 CH_TYPE = chType,
-                SUB_ID = (string)null,
+                SUB_ID = "",
                 VIEW_TYPE = "SUB"
             };
 
@@ -583,44 +655,26 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             return list ?? new List<SuperSubDetailsDto>();
         }
 
-        public string SaveSubSuperProfile(SaveSubSuperProfileRequest request, string soId, string userGroupCode, string panFile, string fssaiFile, string bankFile, string gstFile, string ChangeMode = "Save")
+        public string? SaveSubSuperProfile(SaveSubSuperProfileRequest request, string? loggedInUserId, string? userGroupCode, string? panFile, string? fssaiFile, string? bankFile, string? gstFile, string? ChangeMode = "Save")
         {
-            using var transaction = _context.Database.BeginTransaction();
             try
             {
-                int? ParseInt(string val)
+                int RDSProfileID = 0;
+                string? finalSoId = loggedInUserId;
+
+                int? ParseInt(string? val)
                 {
                     if (string.IsNullOrWhiteSpace(val) || val.Equals("undefined", StringComparison.OrdinalIgnoreCase))
-                    {
                         return null;
-                    }
                     return int.TryParse(val, out int result) ? result : (int?)null;
                 }
 
-                decimal? ParseDecimal(string val) => string.IsNullOrWhiteSpace(val) ? (decimal?)null : (decimal.TryParse(val, out decimal result) ? result : (decimal?)null);
+                decimal? ParseDecimal(string? val) => string.IsNullOrWhiteSpace(val) ? (decimal?)null : (decimal.TryParse(val, out decimal result) ? result : (decimal?)null);
 
-                int rdsProfileId = request.subProfileId;
-                bool isUpdate = ChangeMode.Equals("Update", StringComparison.OrdinalIgnoreCase);
-
-                if (isUpdate)
+                int.TryParse(request.rdsSuperName, out int superId);
+                var newProfile = new SUB_SuperProfile
                 {
-                    var existingBusiness = _context.SUB_SuperProfile_CurrentBusinessDetails
-                   .Where(x => x.subProfileId == rdsProfileId)
-                   .ToList();
-                    _context.SUB_SuperProfile_CurrentBusinessDetails.RemoveRange(existingBusiness);
-
-                    var existingRoutes = _context.SUB_SuperProfile_RouteSubStockist
-                    .Where(x => x.subProfileId == rdsProfileId)
-                    .ToList();
-                    _context.SUB_SuperProfile_RouteSubStockist.RemoveRange(existingRoutes);
-
-                    var existingDocs = _context.SUB_SUPER_PROFILE_DOC.Where(x => x.subProfileId == rdsProfileId).ToList();
-                    _context.SUB_SUPER_PROFILE_DOC.RemoveRange(existingDocs);
-                }
-
-                var profile = new SUB_SuperProfile
-                {
-                    rdsSuperProfileId = rdsProfileId,
+                    rdsSuperProfileId = superId,
                     rdsSuperName = request.rdsSuperName,
                     principalCo = request.principalCo,
                     nameOfProp1 = request.nameOfProp1,
@@ -640,7 +694,6 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                     soName = request.soName,
                     populationOfTown = request.populationOfTown,
                     expectedMonthlyBusiness = ParseDecimal(request.expectedMonthlyBusiness),
-
                     nofMarketsLocalTown = ParseInt(request.nofMarketsLocalTown),
                     nofExTown = ParseInt(request.nofExTown),
                     nofRoutesLocalTown = ParseInt(request.nofRoutesLocalTown),
@@ -650,14 +703,11 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                     godownAddress = request.godownAddress,
                     nofDeliveryUnit = ParseInt(request.nofDeliveryUnit),
                     secondaryOrderBillingSytem = ParseInt(request.secondaryOrderBillingSytem),
-
                     areaOfGodown = request.areaOfGodown,
-                    dms = ParseInt(request.dms),
-                    nonDms = ParseInt(request.nonDms),
-                    unitDetailsMechanical = ParseInt(request.unitDetailsMechanical),
-                    unitDetailsManual = ParseInt(request.unitDetailsManual),
-
-
+                    dms = ParseInt(request.dms) ?? 0,
+                    nonDms = ParseInt(request.nonDms) ?? 0,
+                    unitDetailsMechanical = ParseInt(request.unitDetailsMechanical) ?? 0,
+                    unitDetailsManual = ParseInt(request.unitDetailsManual) ?? 0,
                     scheduleDayOfPrimaryInvoicing = ParseInt(request.scheduleDayOfPrimaryInvoicing),
                     expectedNofInvoices = ParseInt(request.expectedNofInvoices),
                     valuePerOrder = ParseDecimal(request.valuePerOrder),
@@ -687,11 +737,10 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                     mobileNofPersonIncharge = request.mobileNofPersonIncharge,
                     sourceOfFund = request.sourceOfFund,
                     branchAddress = request.branchAddress,
-                    recommendedBy = ParseInt(request.recommendedBy),
-                    approvedBy = ParseInt(request.approvedBy),
-                    acceptedBy = ParseInt(request.acceptedBy),
+                    recommendedBy = ParseInt(request.recommendedBy) ?? 0,
+                    approvedBy = ParseInt(request.approvedBy) ?? 0,
+                    acceptedBy = ParseInt(request.acceptedBy) ?? 0,
                     unitDetails = ParseInt(request.unitDetails),
-
                     depot_id = request.depot_id,
                     start_date = request.start_date,
                     region = request.region,
@@ -699,37 +748,24 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                     tax_category_list = request.tax_category_list,
                     so_head_qtr = request.so_head_qtr,
                     distanceFromSuper = ParseDecimal(request.distanceFromSuper),
-
                     replacementType = request.replacementType,
+                    replacementRDS = request.replacementRDS ?? 0,
                     SUBCHANNELTYPE = ParseInt(request.SUBCHANNELTYPE),
-                    sub_id = request.sub_id,
-
-                    soId = soId,
+                    sub_id = (request.sub_id),
+                    soId = finalSoId,
                     UserCode = userGroupCode,
                     channel_Type = request.channel_Type,
-                    dateOfEntry = request.dateOfEntry != default ? request.dateOfEntry : DateTime.Now.Date,
+                    dateOfEntry = request.dateOfEntry,
                     rdApproved = request.rdApproved,
                     townClass = request.townClass,
-                    FST_USER_ENTRY_DATETIME = DateTime.Now.Date,
-                    SEC_USER_ENTRY_DATETIME = DateTime.Now.Date,
-                    THRD_USER_ENTRY_DATETIME = DateTime.Now.Date 
+                    FST_USER_ENTRY_DATETIME = DateTime.Now,
+                    SEC_USER_ENTRY_DATETIME = DateTime.Now,
+                    THRD_USER_ENTRY_DATETIME = DateTime.Now
                 };
 
-                if (isUpdate)
-                {
-                    _context.SUB_SuperProfile.Update(profile);
-                }
-                else
-                {
-                    _context.SUB_SuperProfile.Add(profile);
-                }
+                _context.SUB_SuperProfile.Add(newProfile);
                 _context.SaveChanges();
-
-                if (!isUpdate)
-                {
-                    rdsProfileId = profile.rdsSuperProfileId;
-                }
-
+                RDSProfileID = newProfile.subProfileId;
 
                 if (request.distributorsList != null)
                 {
@@ -737,15 +773,13 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                     {
                         _context.SUB_SuperProfile_CurrentBusinessDetails.Add(new SUB_SuperProfile_CurrentBusinessDetails
                         {
-                            subProfileId = rdsProfileId,
+                            subProfileId = RDSProfileID,
                             distributorForCompany = dst.distributorForCompany,
-                            dateOfAppointment = dst.dateOfAppointment ?? request.dateOfEntry,
+                            dateOfAppointment = dst.dateOfAppointment,
                             currentAvgMonthlyBusiness = ParseDecimal(dst.currentAvgMonthlyBusiness),
-
-
-                            paymentTerm = dst.paymentTerm ?? "",
-                            nofRoutes = dst.nofRoutes ?? "",
-                            nofOutlets = dst.nofOutlets ?? ""
+                            paymentTerm = dst.paymentTerm,
+                            nofRoutes = dst.nofRoutes,
+                            nofOutlets = dst.nofOutlets
                         });
                     }
                 }
@@ -756,48 +790,350 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                     {
                         _context.SUB_SuperProfile_RouteSubStockist.Add(new SUB_SuperProfile_RouteSubStockist
                         {
-                            subProfileId = rdsProfileId,
+                            subProfileId = RDSProfileID,
                             RDS_ID = sub.RDS_ID ?? 0,
                             SUB_ID = sub.SUB_ID ?? 0,
                             ROUTE_ID = (int?)(sub.ROUTE_ID ?? 0),
                             nameOfRouteSubStockist = sub.nameOfRouteSubStockist,
                             freqOfVisit = sub.freqOfVisit ?? 0,
-                            distanceFromRDS = sub.distanceFromRDS ?? "",
-                            expectedBusiness = sub.expectedBusiness ?? "",
-                            outlets = sub.outlets ?? "",
+                            distanceFromRDS = sub.distanceFromRDS,
+                            expectedBusiness = sub.expectedBusiness,
+                            outlets = sub.outlets,
                             routeType = string.IsNullOrEmpty(sub.routeType) ? "New" : sub.routeType
                         });
                     }
                 }
 
                 _context.SUB_SUPER_PROFILE_DOC.AddRange(
-                  new SUB_SUPER_PROFILE_DOC { subProfileId = rdsProfileId, IMAGETYPE = "PAN", IMAGEPATH = panFile },
-                  new SUB_SUPER_PROFILE_DOC { subProfileId = rdsProfileId, IMAGETYPE = "FSSAI", IMAGEPATH = fssaiFile },
-                  new SUB_SUPER_PROFILE_DOC { subProfileId = rdsProfileId, IMAGETYPE = "BANK", IMAGEPATH = bankFile },
-                  new SUB_SUPER_PROFILE_DOC { subProfileId = rdsProfileId, IMAGETYPE = "GST", IMAGEPATH = gstFile }
-              );
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = RDSProfileID, IMAGETYPE = "PAN", IMAGEPATH = panFile },
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = RDSProfileID, IMAGETYPE = "FSSAI", IMAGEPATH = fssaiFile },
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = RDSProfileID, IMAGETYPE = "BANK", IMAGEPATH = bankFile },
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = RDSProfileID, IMAGETYPE = "GST", IMAGEPATH = gstFile ?? string.Empty }
+                );
 
                 _context.SaveChanges();
-                transaction.Commit();
 
-                return rdsProfileId.ToString();
+                //Saikat Mondal start
+                var rdsNotificationRequest = new RdsNotificationRequest()
+                {
+                    Configuration = "",
+                    User_Group_ID = userGroupCode,
+                    UserID = loggedInUserId,
+                    PageType = "SUBSuperProfile",
+                    Action = newProfile.subProfileId > 0 ? "Edit" : "Create",
+                    RDS_Super_ID = superId.ToString(),
+                    New_RDS_Mail_ID = "",
+                    RDS_Name = request.rdsSuperName
+
+
+                };
+                _iEmailService.SendMailNotificationAsync(rdsNotificationRequest);
+
+                return RDSProfileID.ToString();
             }
             catch (Exception ex)
             {
-                transaction.Rollback();
+                return ex.InnerException != null ? $"Error: {ex.Message} | Inner: {ex.InnerException.Message}" : $"Error: {ex.Message}";
+            }
+        }
+       public string? UpdateSubSuperProfile(SaveSubSuperProfileRequest request, string? loggedInUserId, string? userGroupCode, string? panFile, string? fssaiFile, string? bankFile, string? gstFile)
+        {
+            try
+            {
+                int targetId = request.subProfileId;
 
-                string detailedError = ex.InnerException != null
-                    ? $"Error: {ex.Message} | Inner: {ex.InnerException.Message}"
-                    : $"Error: {ex.Message}";
+                if (targetId <= 0)
+                {
+                    return "Error: Invalid subProfileId for update.";
+                }
 
-                return detailedError;
+                var existingProfile = _context.SUB_SuperProfile.Find(targetId);
+                if (existingProfile == null)
+                {
+                    return $"Error: Record with ID {targetId} not found in database to update.";
+                }
+
+                string? finalSoId = loggedInUserId;
+
+               
+            
+
+                _context.SUB_SuperProfile_CurrentBusinessDetails.RemoveRange(_context.SUB_SuperProfile_CurrentBusinessDetails.Where(x => x.subProfileId == targetId));
+                _context.SUB_SuperProfile_RouteSubStockist.RemoveRange(_context.SUB_SuperProfile_RouteSubStockist.Where(x => x.subProfileId == targetId));
+
+                string? oldPan = _context.SUB_SUPER_PROFILE_DOC.Where(x => x.subProfileId == targetId && x.IMAGETYPE == "PAN").Select(x => x.IMAGEPATH).FirstOrDefault() ?? "";
+                string? oldGst = _context.SUB_SUPER_PROFILE_DOC.Where(x => x.subProfileId == targetId && x.IMAGETYPE == "GST").Select(x => x.IMAGEPATH).FirstOrDefault() ?? "";
+                string? oldBank = _context.SUB_SUPER_PROFILE_DOC.Where(x => x.subProfileId == targetId && x.IMAGETYPE == "BANK").Select(x => x.IMAGEPATH).FirstOrDefault() ?? "";
+                string? oldFssai = _context.SUB_SUPER_PROFILE_DOC.Where(x => x.subProfileId == targetId && x.IMAGETYPE == "FSSAI").Select(x => x.IMAGEPATH).FirstOrDefault() ?? "";
+
+                _context.SUB_SUPER_PROFILE_DOC.RemoveRange(_context.SUB_SUPER_PROFILE_DOC.Where(x => x.subProfileId == targetId));
+                _context.SaveChanges();
+
+                int? ParseInt(string? val)
+                {
+                    if (string.IsNullOrWhiteSpace(val) || val.Equals("undefined", StringComparison.OrdinalIgnoreCase))
+                        return null;
+                    return int.TryParse(val, out int result) ? result : (int?)null;
+                }
+
+                decimal? ParseDecimal(string? val) => string.IsNullOrWhiteSpace(val) ? (decimal?)null : (decimal.TryParse(val, out decimal result) ? result : (decimal?)null);
+
+                int.TryParse(request.rdsSuperName, out int superId);
+
+                existingProfile.rdsSuperProfileId = superId;
+                existingProfile.rdsSuperName = request.rdsSuperName;
+                existingProfile.principalCo = request.principalCo;
+                existingProfile.nameOfProp1 = request.nameOfProp1;
+                existingProfile.nameOfProp2 = request.nameOfProp2;
+                existingProfile.residenceAddress1 = request.residenceAddress1;
+                existingProfile.residenceAddress2 = request.residenceAddress2;
+                existingProfile.contactNo1 = request.contactNo1;
+                existingProfile.contactNo2 = request.contactNo2;
+                existingProfile.emailAddress = request.emailAddress;
+                existingProfile.closingDayId = ParseInt(request.closingDayId);
+                existingProfile.officeAddress = request.officeAddress;
+                existingProfile.pinCode = request.pinCode;
+                existingProfile.town = request.town;
+                existingProfile.district = request.district;
+                existingProfile.state = request.state;
+                existingProfile.townCode = request.townCode;
+                existingProfile.soName = request.soName;
+                existingProfile.populationOfTown = request.populationOfTown;
+                existingProfile.expectedMonthlyBusiness = ParseDecimal(request.expectedMonthlyBusiness);
+                existingProfile.nofMarketsLocalTown = ParseInt(request.nofMarketsLocalTown);
+                existingProfile.nofExTown = ParseInt(request.nofExTown);
+                existingProfile.nofRoutesLocalTown = ParseInt(request.nofRoutesLocalTown);
+                existingProfile.nofRoutesExTown = ParseInt(request.nofRoutesExTown);
+                existingProfile.totNofRoutes = request.totNofRoutes;
+                existingProfile.totNofMarkets = request.totNofMarkets;
+                existingProfile.godownAddress = request.godownAddress;
+                existingProfile.nofDeliveryUnit = ParseInt(request.nofDeliveryUnit);
+                existingProfile.secondaryOrderBillingSytem = ParseInt(request.secondaryOrderBillingSytem);
+                existingProfile.areaOfGodown = request.areaOfGodown;
+                existingProfile.dms = ParseInt(request.dms) ?? 0;
+                existingProfile.nonDms = ParseInt(request.nonDms) ?? 0;
+                existingProfile.unitDetailsMechanical = ParseInt(request.unitDetailsMechanical) ?? 0;
+                existingProfile.unitDetailsManual = ParseInt(request.unitDetailsManual)??0;
+                existingProfile.scheduleDayOfPrimaryInvoicing = ParseInt(request.scheduleDayOfPrimaryInvoicing);
+                existingProfile.expectedNofInvoices = ParseInt(request.expectedNofInvoices);
+                existingProfile.valuePerOrder = ParseDecimal(request.valuePerOrder);
+                existingProfile.cbbPerOrder = ParseDecimal(request.cbbPerOrder);
+                existingProfile.areaOfOp = request.areaOfOp;
+                existingProfile.inventoryNormPlan = ParseInt(request.inventoryNormPlan);
+                existingProfile.marketCreditPlan = ParseInt(request.marketCreditPlan);
+                existingProfile.rdIvst = request.rdIvst;
+                existingProfile.nofDSIRSPlanned = ParseInt(request.nofDSIRSPlanned);
+                existingProfile.nofMandays = ParseInt(request.nofMandays);
+                existingProfile.asmComment = request.asmComment;
+                existingProfile.bmFeedback = request.bmFeedback;
+                existingProfile.yearOfEstablishment = ParseInt(request.yearOfEstablishment);
+                existingProfile.gst = request.gst;
+                existingProfile.woGST = request.woGST;
+                existingProfile.panCard = request.panCard;
+                existingProfile.fssai = request.fssai;
+                existingProfile.bankName = request.bankName;
+                existingProfile.branchName = request.branchName;
+                existingProfile.accNo = request.accNo;
+                existingProfile.ifsc = request.ifsc;
+                existingProfile.typeOfAC = ParseInt(request.typeOfAC);
+                existingProfile.paymentMode = ParseInt(request.paymentMode);
+                existingProfile.transitDay = ParseInt(request.transitDay);
+                existingProfile.typeOfOwnership = ParseInt(request.typeOfOwnership);
+                existingProfile.personIncharge = request.personIncharge;
+                existingProfile.mobileNofPersonIncharge = request.mobileNofPersonIncharge;
+                existingProfile.sourceOfFund = request.sourceOfFund;
+                existingProfile.branchAddress = request.branchAddress;
+                existingProfile.recommendedBy = ParseInt(request.recommendedBy)??0;
+                existingProfile.approvedBy = ParseInt(request.approvedBy)??0;
+                existingProfile.acceptedBy = ParseInt(request.acceptedBy)??0;
+                existingProfile.unitDetails = ParseInt(request.unitDetails);
+                existingProfile.depot_id = request.depot_id;
+                existingProfile.start_date = request.start_date;
+                existingProfile.region = request.region;
+                existingProfile.price_list_id = request.price_list_id;
+                existingProfile.tax_category_list = request.tax_category_list;
+                existingProfile.so_head_qtr = request.so_head_qtr;
+                existingProfile.distanceFromSuper = ParseDecimal(request.distanceFromSuper);
+                existingProfile.replacementType = (request.replacementType);
+                existingProfile.SUBCHANNELTYPE = ParseInt(request.SUBCHANNELTYPE);
+                existingProfile.sub_id = (request.sub_id);
+
+                existingProfile.soId = finalSoId;
+
+                existingProfile.UserCode = userGroupCode;
+                existingProfile.channel_Type = request.channel_Type;
+                existingProfile.dateOfEntry = request.dateOfEntry;
+                existingProfile.rdApproved = request.rdApproved;
+                existingProfile.townClass = request.townClass;
+                existingProfile.FST_USER_ENTRY_DATETIME = DateTime.Now;
+
+                existingProfile.SEC_USER_GROUP_CODE = null;
+                existingProfile.SEC_USER_CODE = null;
+                existingProfile.SEC_USER_ENTRY_STATUS = null;
+                existingProfile.SEC_USER_REMARKS = null;
+                existingProfile.SEC_USER_ENTRY_DATETIME = DateTime.Now;
+
+                existingProfile.THRD_USER_GROUP_CODE = null;
+                existingProfile.THRD_USER_CODE = null;
+                existingProfile.THRD_USER_ENTRY_STATUS = null;
+                existingProfile.THRD_USER_REMARKS = null;
+                existingProfile.THRD_USER_ENTRY_DATETIME = DateTime.Now;
+
+                _context.SaveChanges();
+
+                int length = 0;
+                if (request.distributorsList != null)
+                {
+                    foreach (var dst in request.distributorsList)
+                    {
+                        length++;
+                        _context.SUB_SuperProfile_CurrentBusinessDetails.Add(new SUB_SuperProfile_CurrentBusinessDetails
+                        {
+                            subProfileId = targetId,
+                            distributorForCompany = dst.distributorForCompany,
+                            dateOfAppointment = dst.dateOfAppointment,
+                            currentAvgMonthlyBusiness = ParseDecimal(dst.currentAvgMonthlyBusiness),
+                            paymentTerm = dst.paymentTerm,
+                            nofRoutes = dst.nofRoutes,
+                            nofOutlets = dst.nofOutlets
+                        });
+                    }
+                }
+
+            
+
+                if (request.SubStockist != null)
+                {
+                    foreach (var sub in request.SubStockist)
+                    {
+                     
+                        _context.SUB_SuperProfile_RouteSubStockist.Add(new SUB_SuperProfile_RouteSubStockist
+                        {
+                            subProfileId = targetId,
+                            RDS_ID = sub.RDS_ID ?? 0,
+                            SUB_ID = sub.SUB_ID ?? 0,
+                            ROUTE_ID = (int?)(sub.ROUTE_ID ?? 0),
+                            nameOfRouteSubStockist = sub.nameOfRouteSubStockist,
+                            freqOfVisit = sub.freqOfVisit ?? 0,
+                            distanceFromRDS = sub.distanceFromRDS,
+                            expectedBusiness = sub.expectedBusiness,
+                            outlets = sub.outlets,
+                            routeType = string.IsNullOrEmpty(sub.routeType) ? "New" : sub.routeType
+                        });
+                    }
+                }
+
+                _context.SUB_SUPER_PROFILE_DOC.AddRange(
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = targetId, IMAGETYPE = "PAN", IMAGEPATH = string.IsNullOrEmpty(panFile) ? oldPan : panFile },
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = targetId, IMAGETYPE = "FSSAI", IMAGEPATH = string.IsNullOrEmpty(fssaiFile) ? oldFssai : fssaiFile },
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = targetId, IMAGETYPE = "BANK", IMAGEPATH = string.IsNullOrEmpty(bankFile) ? oldBank : bankFile },
+                    new SUB_SUPER_PROFILE_DOC { subProfileId = targetId, IMAGETYPE = "GST", IMAGEPATH = string.IsNullOrEmpty(gstFile) ? oldGst : gstFile ?? string.Empty }
+                );
+
+                _context.SaveChanges();
+                
+
+                //Saikat Mondal start 
+                var rdsNotificationRequest = new RdsNotificationRequest()
+                {
+                    Configuration = "",
+                    User_Group_ID = userGroupCode,
+                    UserID = loggedInUserId,
+                    PageType = "SUBSuperProfile",
+                    Action =  "Edit",
+                    RDS_Super_ID = superId.ToString(),
+                    New_RDS_Mail_ID = "",
+                    RDS_Name = request.principalCo
+
+                };
+                _iEmailService.SendMailNotificationAsync(rdsNotificationRequest);
+                return targetId.ToString();
+
+            }
+            catch (Exception ex)
+            {
+                return ex.InnerException != null ? $"Error: {ex.Message} | Inner: {ex.InnerException.Message}" : $"Error: {ex.Message}";
             }
         }
 
-        public SUB_SuperProfileVM GetProfileById(int id, string soId, string userName, string zoneState)
+        //APPROVE_REJECT_SUB_SUPER_PROFILE
+        public async Task<IEnumerable<dynamic>> ApproveRejectSubSuperProfile(
+         ApproveRejectDataRequest request)
+        {
+                        try
+                        {
+                            using var connection = new SqlConnection(_connectionString);
+                            await connection.OpenAsync();
+
+                            var approverLevel = await connection.QueryFirstOrDefaultAsync<int?>(
+                                "SELECT TOP 1 SL_NO FROM [dbo].[VW_HIERARCHY] WHERE ID = @HierarchyId",
+                                new { HierarchyId = request.USP_GROUP_CODE });
+
+                            var parameters = new DynamicParameters();
+                            parameters.Add("@USP_USER_ID", request.USP_USER_ID);
+                            parameters.Add("@USP_USER_IDN", request.USP_USER_IDN);
+                            parameters.Add("@APPROVED", request._approved, DbType.Boolean);
+                            parameters.Add("@REMARKS", request._remarks);
+                            parameters.Add("@ID", request._id);
+                            parameters.Add("@APPROVER_LEVEL", approverLevel);
+                            parameters.Add("@ERROR", dbType: DbType.String,
+                                           direction: ParameterDirection.Output, size: -1);
+
+                            await connection.ExecuteAsync(
+                                StoredProceduresName.SST2_APPROVE_REJECT_SUB_SUPER_PROFILE,
+                                parameters,
+                                commandType: CommandType.StoredProcedure);
+
+                            var error = parameters.Get<string>("@ERROR");
+                            var isSuccess = string.Equals(error, "Success", StringComparison.OrdinalIgnoreCase);
+
+                            // Send mail only after successful save
+                            if (isSuccess)
+                            {
+                                try
+                                {
+                                    var rdsNotificationRequest = new RdsNotificationRequest()
+                                    {
+                                        Configuration = "",
+                                        User_Group_ID = request.USP_GROUP_CODE,
+                                        UserID = request.USP_USER_ID.ToString(),
+                                        PageType = "SUBSuperProfile",
+                                        Action = request._approved == 0 ? "Reject" : "Approve",
+                                        RDS_Super_ID = request.USP_USER_IDN.ToString(),
+                                        New_RDS_Mail_ID = ""
+                                    };
+                                    await _iEmailService.SendMailNotificationAsync(rdsNotificationRequest);
+                                }
+                                catch (Exception mailEx)
+                                {
+                                    // Approval is already committed; don't fail the request because of mail
+                                    return new List<dynamic>
+                            {
+                                new { Success = true, Message = "Saved, but mail failed: " + mailEx.Message }
+                            };
+                                }
+                            }
+
+                            return new List<dynamic>
+                    {
+                        new { Success = isSuccess, Message = error }
+                    };
+                        }
+                        catch (Exception ex)
+                        {
+                            return new List<dynamic>
+                    {
+                        new { Success = false, Message = ex.Message }
+                    };
+            }
+        }
+
+
+
+        public SUB_SuperProfileVM GetProfileById(int id, string? soId, string? userName, string? zoneState)
         {
             var profile = _context.SUB_SuperProfile.FirstOrDefault(x => x.subProfileId == id);
-            if (profile == null) return null;
+            if (profile == null) return new SUB_SuperProfileVM();
 
             var vm = new SUB_SuperProfileVM
             {
@@ -890,7 +1226,8 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                 THRD_USER_GROUP_CODE = profile.THRD_USER_GROUP_CODE,
                 THRD_USER_ENTRY_STATUS = profile.THRD_USER_ENTRY_STATUS,
                 THRD_USER_ENTRY_DATETIME = profile.THRD_USER_ENTRY_DATETIME,
-                THRD_USER_REMARKS = profile.THRD_USER_REMARKS
+                THRD_USER_REMARKS = profile.THRD_USER_REMARKS,
+                UserCode= profile.UserCode
             };
 
             vm.distributorsList = _context.SUB_SuperProfile_CurrentBusinessDetails
@@ -926,7 +1263,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             vm.img_BANK = docs.FirstOrDefault(d => d.IMAGETYPE == "BANK")?.IMAGEPATH;
             vm.img_GST = docs.FirstOrDefault(d => d.IMAGETYPE == "GST")?.IMAGEPATH;
 
-            string townQuery = userName?.ToUpper() == "BISKFARM"
+            string? townQuery = userName?.ToUpper() == "BISKFARM"
                 ? "SELECT DISTINCT TOWN_NAME FROM TOWN_MAST_NEW WHERE TOWN_NAME = @TownName"
                 : "SELECT DISTINCT TOWN_NAME FROM TOWN_MAST_NEW WHERE ZONE_STATE = (SELECT DISTINCT ZONE_STATE FROM BM_ASM_SO_MAST WHERE SO_ID = @SoId)";
 
@@ -944,7 +1281,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             cmd1.CommandType = System.Data.CommandType.StoredProcedure;
             cmd1.Parameters.AddWithValue("@VIEW_TYPE", "VIEW");
             cmd1.Parameters.AddWithValue("@RDS_ID", profile.rdsSuperProfileId);
-            cmd1.Parameters.AddWithValue("@SO_ID", (object)profile.soId ?? "0");
+            cmd1.Parameters.AddWithValue("@SO_ID", (object?)profile.soId ?? "0");
 
             using var reader1 = cmd1.ExecuteReader();
             var stockistMasters = new List<SubStockistSysMasterViewDto>();
@@ -967,7 +1304,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
 
             using var cmd2 = new Microsoft.Data.SqlClient.SqlCommand("SST2_REPLACED_RDS", (Microsoft.Data.SqlClient.SqlConnection)connection);
             cmd2.CommandType = System.Data.CommandType.StoredProcedure;
-            cmd2.Parameters.AddWithValue("@SO_ID", (object)profile.soId ?? "0");
+            cmd2.Parameters.AddWithValue("@SO_ID", (object?)profile.soId ?? "0");
 
             using var reader2 = cmd2.ExecuteReader();
             var rsdVMs = new List<RsdVmViewDto>();
@@ -985,9 +1322,9 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
 
             using var cmd3 = new Microsoft.Data.SqlClient.SqlCommand("SST2_GET_SUB_DETAILS_ALL", (Microsoft.Data.SqlClient.SqlConnection)connection);
             cmd3.CommandType = System.Data.CommandType.StoredProcedure;
-            cmd3.Parameters.AddWithValue("@SO_ID", (object)profile.soId ?? "0");
+            cmd3.Parameters.AddWithValue("@SO_ID", (object?)profile.soId ?? "0");
             cmd3.Parameters.AddWithValue("@RDS_ID", profile.rdsSuperProfileId);
-            cmd3.Parameters.AddWithValue("@CH_TYPE", (object)profile.SUBCHANNELTYPE ?? "0");
+            cmd3.Parameters.AddWithValue("@CH_TYPE", (object?)profile.SUBCHANNELTYPE ?? "0");
             cmd3.Parameters.AddWithValue("@SUB_ID", DBNull.Value);
             cmd3.Parameters.AddWithValue("@VIEW_TYPE", "SUB");
 
@@ -1022,7 +1359,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
 
             return vm;
         }
-        public List<SubRouteDetailsDto> GetSuperSubAllDataRoute(int rdsId, int subId, string soId)
+        public List<SubRouteDetailsDto> GetSuperSubAllDataRoute(int rdsId, int subId, string? soId)
         {
             var filterData = new
             {
@@ -1038,12 +1375,12 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             return routes ?? new List<SubRouteDetailsDto>();
         }
 
-        public string CheckDuplicatePinCode(string pinCode)
+        public string? CheckDuplicatePinCode(string? pinCode)
         {
-            string ret = "0";
+            string? ret = "0";
             try
             {
-                string connStr = _context.Database.GetConnectionString();
+                string? connStr = _context.Database.GetConnectionString();
                 using (SqlConnection con = new SqlConnection(connStr))
                 {
                     con.Open();
@@ -1064,22 +1401,289 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             return ret;
         }
 
-        public string ApproveRejectSubStockist(int subProfileId, int approved, string remarks, string userType, string userCode)
-        {
-            var filterData = new
+        public string ApproveRejectSubStockist(
+            int subProfileId,
+            int approved,
+            string remarks,
+            string userType,
+            string USP_USER_ID,
+            string USP_USER_IDN)
+                {
+            using var connection = new SqlConnection(_connectionString);
+            connection.Open();
+
+            // Get Approver Level
+            var approverLevel = connection.QueryFirstOrDefault<int?>(
+                @"SELECT TOP 1 SL_NO
+          FROM [dbo].[VW_HIERARCHY]
+          WHERE ID = @HierarchyId",
+                new
+                {
+                    HierarchyId = userType
+                });
+
+            // If Approver Level is not found
+            if (!approverLevel.HasValue)
             {
-                USP_USER_ID = userType,
-                USP_USER_IDN = userCode,
-                APPROVED = approved,
-                REMARKS = remarks ?? "",
-                ID = subProfileId,
-                APPROVER_LEVEL = (userType == "VP" ? 1 : 2)
+                return $"Approver level not found for user type: {userType}";
+            }
+
+            var parameters = new DynamicParameters();
+
+            parameters.Add("@USP_USER_ID", USP_USER_ID);
+
+            parameters.Add(
+                "@USP_USER_IDN",
+                string.IsNullOrWhiteSpace(USP_USER_IDN) ? "1999999999" : USP_USER_IDN);
+
+            parameters.Add(
+                "@APPROVED",
+                approved,
+                DbType.Int32);
+
+            parameters.Add(
+                "@REMARKS",
+                remarks ?? string.Empty);
+
+            parameters.Add(
+                "@ID",
+                subProfileId,
+                DbType.Int32);
+
+            parameters.Add(
+                "@APPROVER_LEVEL",
+                approverLevel.Value,
+                DbType.Int32);
+
+            parameters.Add(
+                "@ERROR",
+                dbType: DbType.String,
+                direction: ParameterDirection.Output,
+                size: -1);
+
+            connection.Execute(
+                StoredProceduresName.SST2_APPROVE_REJECT_SUB_SUPER_PROFILE,
+                parameters,
+                commandType: CommandType.StoredProcedure);
+
+            var error = parameters.Get<string>("@ERROR");
+
+            var rdsNotificationRequest = new RdsNotificationRequest
+            {
+                Configuration = "",
+                User_Group_ID = userType,
+                UserID = USP_USER_ID,
+                PageType = "SUBSuperProfile",
+                Action = approved == 1 ? "Approve" : "Reject",
+                RDS_Super_ID = subProfileId.ToString(),
+                New_RDS_Mail_ID = ""
             };
 
-            var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<object, SPOutputParamsEntity>(
-                "SST2_APPROVE_REJECT_SUB_SUPER_PROFILE", filterData, true);
+             _iEmailService.SendMailNotificationAsync(rdsNotificationRequest);
 
-            return string.IsNullOrEmpty(outputParams?.ERROR) ? "Success" : outputParams.ERROR;
+            return string.IsNullOrEmpty(error) ? "Success" : error;
         }
+
+        //Saikat Mondal start
+        public async Task<IEnumerable<dynamic>> GetRdsListBySoId(
+              int soID)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            var parameters = new DynamicParameters();
+            parameters.Add("@SO_ID", soID);
+
+            var result = await connection.QueryAsync(
+                StoredProceduresName.SST2_GetRdsListBySoId,
+                parameters,
+                commandType: CommandType.StoredProcedure
+            );
+
+            return result;
+        }
+
+        public string SaveInfraRoiData(DataTable dt, string userGroupCode, string userId)
+        {
+            string resultStr = "";
+
+            var conn = (SqlConnection)_context.Database.GetDbConnection();
+
+            if (conn.State != ConnectionState.Open)
+                conn.Open();
+
+            using (SqlCommand cmd = new SqlCommand("SST2_INSERT_UPDATE_INFRA_ROI_TEST", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+
+                cmd.Parameters.AddWithValue("@DT", dt);
+                cmd.Parameters.AddWithValue("@USER_GROUP_CODE", userGroupCode);
+                cmd.Parameters.AddWithValue("@USER_ID", userId);
+
+                var outParam = new SqlParameter("@ERROR", SqlDbType.VarChar, 8000)
+                {
+                    Direction = ParameterDirection.Output
+                };
+
+                cmd.Parameters.Add(outParam);
+
+                cmd.ExecuteNonQuery();
+
+                resultStr = Convert.ToString(outParam.Value);
+            }
+
+            return resultStr;
+        }
+
+
+        public async Task<string> SaveInfraRoiDataAsync(DataTable dt, string userGroupCode, string userId, CancellationToken ct = default)
+        {
+            var conn = (SqlConnection)_context.Database.GetDbConnection();
+            bool openedHere = conn.State != ConnectionState.Open;
+
+            if (openedHere)
+                await conn.OpenAsync(ct);
+
+            try
+            {
+                await using var cmd = new SqlCommand("llllSST2_INSERT_UPDATE_INFRA_ROI", conn)
+                {
+                    CommandType = CommandType.StoredProcedure,
+                    CommandTimeout = 300   // background job: allow a long-running SP (default is 30s)
+                };
+
+                cmd.Parameters.Add(new SqlParameter("@DT", SqlDbType.Structured) { Value = dt });
+                // If SQL complains about the table type, add: TypeName = "dbo.YourTableType"
+
+                cmd.Parameters.AddWithValue("@USER_GROUP_CODE", userGroupCode);
+                cmd.Parameters.AddWithValue("@USER_ID", userId);
+
+                var outParam = new SqlParameter("@ERROR", SqlDbType.VarChar, 8000)
+                {
+                    Direction = ParameterDirection.Output
+                };
+                cmd.Parameters.Add(outParam);
+
+                await cmd.ExecuteNonQueryAsync(ct);
+
+                return Convert.ToString(outParam.Value) ?? string.Empty;
+            }
+            finally
+            {
+                if (openedHere)
+                    await conn.CloseAsync();
+            }
+        }
+
+
+        public async Task<SaveDSResponse> taggedRDSTrasnferReplacement(
+            int profile_rds_id, int tagged_RDS_ID)
+            {
+            try
+            {
+                using var connection = new SqlConnection(_connectionString);
+
+                var parameters = new DynamicParameters();
+                parameters.Add("@RDS_ONB_ID", profile_rds_id, DbType.Int32);
+                parameters.Add("@ACT_RDS_ID", tagged_RDS_ID, DbType.Int32);
+                parameters.Add("@ERROR", dbType: DbType.String, size: -1,   // VARCHAR(MAX)
+                               direction: ParameterDirection.Output);
+
+                await connection.OpenAsync();
+
+                // The SP returns no result set, only the @ERROR OUT param,
+                // so use ExecuteAsync instead of QueryFirstOrDefaultAsync
+                await connection.ExecuteAsync(
+                    StoredProceduresName.SST2_TRASNFER_REPLACEMENT_RDS,
+                    parameters,
+                    commandType: CommandType.StoredProcedure);
+
+                var message = parameters.Get<string>("@ERROR");
+
+                if (string.IsNullOrWhiteSpace(message))
+                {
+                    return new SaveDSResponse
+                    {
+                        Success = false,
+                        Message = "No response received from database."
+                    };
+                }
+
+                return new SaveDSResponse
+                {
+                    Success = message.Equals("success", StringComparison.OrdinalIgnoreCase),
+                    Message = message
+                };
+            }
+            catch (SqlException ex)
+            {
+                return new SaveDSResponse
+                {
+                    Success = false,
+                    Message = $"Database error: {ex.Message}"
+                };
+            }
+            catch (Exception ex)
+            {
+                return new SaveDSResponse
+                {
+                    Success = false,
+                    Message = $"Error: {ex.Message}"
+                };
+            }
+        }
+        //Saikat Mondal end
+
+        public DataTable GetInfraRoiData(string monthNo, string yearNo, string userGroupCode, string userId)
+        {
+            DataTable dt = new DataTable();
+            var connection = _context.Database.GetDbConnection();
+            bool needsClose = connection.State != ConnectionState.Open;
+
+            if (needsClose) connection.Open();
+
+            using (var cmd = connection.CreateCommand())
+            {
+                cmd.CommandText = "SST2_GEN_INFRA_ROI_SHEET";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandTimeout = 0;
+
+                void AddParam(string name, object value)
+                {
+                    var p = cmd.CreateParameter();
+                    p.ParameterName = name;
+                    p.Value = value ?? DBNull.Value;
+                    cmd.Parameters.Add(p);
+                }
+
+                AddParam("@ACTION", "VIEW");
+                AddParam("@MON_NO", monthNo);
+                AddParam("@YEAR_NO", yearNo);
+                AddParam("@PARAM_UPTO", userGroupCode);
+                AddParam("@ID", userId);
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    dt.Load(reader);
+                }
+            }
+
+            if (needsClose) connection.Close();
+            return dt;
+        }
+
+        //Saikat start
+        public async Task<IEnumerable<dynamic>> GetProcPageConfigInfraSubsidy(string PAGE_CODE)
+        {
+            using var connection = new SqlConnection(_connectionString);
+            var parameters = new DynamicParameters();
+            parameters.Add("@PAGE_CODE", PAGE_CODE);
+            var result = await connection.QueryAsync(
+                StoredProceduresName.SST2_GET_PROC_PAGE_PERIOD_CONFIG,
+                parameters,
+                commandType: CommandType.StoredProcedure
+            );
+
+            return result;
+        }
+        //Saikat end
     }
 }

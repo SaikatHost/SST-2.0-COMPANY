@@ -10,7 +10,7 @@ namespace BISKFarm.Infrastructure.Extensions
 {
     internal static class SqlDataReaderExtensions
     {
-        public static bool HasColumn(this SqlDataReader reader, string columnName)
+        public static bool HasColumn(this SqlDataReader reader, string? columnName)
         {
             for (int i = 0; i < reader.FieldCount; i++)
             {

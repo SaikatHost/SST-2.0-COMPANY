@@ -10,6 +10,6 @@ namespace BISKFarm.Application.Service.Interfaces
 {
     public interface ITokenService
     {
-        string GenerateToken(UserTokenBuilderModel data);
+        string? GenerateToken(UserTokenBuilderModel data);
     }
 }

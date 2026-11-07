@@ -14,17 +14,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SPFilterEntityModelExtended"
+                "$ref": "#/components/schemas/DataTableFilterRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/SPFilterEntityModelExtended"
+                "$ref": "#/components/schemas/DataTableFilterRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/SPFilterEntityModelExtended"
+                "$ref": "#/components/schemas/DataTableFilterRequest"
               }
             }
           }
@@ -469,17 +469,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SPFilterEntityModelBase"
+                "$ref": "#/components/schemas/DataTableFilterRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/SPFilterEntityModelBase"
+                "$ref": "#/components/schemas/DataTableFilterRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/SPFilterEntityModelBase"
+                "$ref": "#/components/schemas/DataTableFilterRequest"
               }
             }
           }
@@ -579,6 +579,36 @@
         }
       }
     },
+    "/api/Admin/get-user-role-hierarchy-index": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "deptId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
     "/api/Admin/getAppUserPageAccess": {
       "post": {
         "tags": [
@@ -599,6 +629,37 @@
             "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/FilterDeptRoleAccessEntityModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Admin/updateMenuOrder": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMenuOrderRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMenuOrderRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMenuOrderRequest"
               }
             }
           }
@@ -1296,6 +1357,21 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "USP_USER_IDN",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "USP_GROUP_CODE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -1325,6 +1401,13 @@
             "schema": {
               "type": "integer",
               "format": "int32"
+            }
+          },
+          {
+            "name": "USP_USER_IDN",
+            "in": "query",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -1433,6 +1516,1594 @@
         }
       }
     },
+    "/api/DSOnboarding/get-ds-previous-history": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "rdsId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "dsId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/get-ds-usp-approval-list": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "so_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rds_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/get-ds-usp-route-approval-list": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "so_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rds_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/get-ds-usp-route-visit-approval-list": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "so_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rds_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/ds-mis-approve-reject": {
+      "post": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DSApproveRejectRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DSApproveRejectRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DSApproveRejectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/get-ds-usp-approval-MDM-list": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "so_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rds_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/get-ds-usp-route-approval-MDM-list": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "so_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rds_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/get-ds-usp-route-visit-approval-MDM-list": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "so_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rds_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/ds-mdm-approve": {
+      "post": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MDMApproveRejectRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MDMApproveRejectRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MDMApproveRejectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/DSOnboarding/get-asm-ds-route-status-report": {
+      "get": {
+        "tags": [
+          "DSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-town-List-by-asm": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "asmID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-town-type-channel": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "channel",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/save-information-isr-si": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ISR_SI_ID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "DESIG_CODE": {
+                    "type": "string"
+                  },
+                  "EMP_NAME": {
+                    "type": "string"
+                  },
+                  "HEAD_QTR": {
+                    "type": "string"
+                  },
+                  "ACC_NO": {
+                    "type": "string"
+                  },
+                  "IFSC": {
+                    "type": "string"
+                  },
+                  "BANK_BRANCH": {
+                    "type": "string"
+                  },
+                  "SALARY": {
+                    "type": "number",
+                    "format": "double"
+                  },
+                  "MOBILE_NO": {
+                    "type": "string"
+                  },
+                  "WHATSAPP_NO": {
+                    "type": "string"
+                  },
+                  "ASM_ID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "NAME_AS_PER_PAN": {
+                    "type": "string"
+                  },
+                  "PAN": {
+                    "type": "string"
+                  },
+                  "PAN_LINK": {
+                    "type": "string"
+                  },
+                  "DOC_TYPE": {
+                    "type": "string"
+                  },
+                  "DOC_LINK": {
+                    "type": "string"
+                  },
+                  "IMAGE_LINK": {
+                    "type": "string"
+                  },
+                  "SALARY_DOC_LINK": {
+                    "type": "string"
+                  },
+                  "CHANNEL": {
+                    "type": "string"
+                  },
+                  "RDS": {
+                    "type": "string"
+                  },
+                  "TOWN_NAME": {
+                    "type": "string"
+                  },
+                  "POP_STRATA": {
+                    "type": "string"
+                  },
+                  "OWN_BIKE": {
+                    "type": "boolean"
+                  },
+                  "BIKE_NUMBER": {
+                    "type": "string"
+                  },
+                  "OLD_ISR_SI_ID": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "DRAFT_STATUS": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "PANFile": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "DocumentFile": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "ImageFile": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "SalaryDocumentFile": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "ISR_SI_ID": {
+                  "style": "form"
+                },
+                "DESIG_CODE": {
+                  "style": "form"
+                },
+                "EMP_NAME": {
+                  "style": "form"
+                },
+                "HEAD_QTR": {
+                  "style": "form"
+                },
+                "ACC_NO": {
+                  "style": "form"
+                },
+                "IFSC": {
+                  "style": "form"
+                },
+                "BANK_BRANCH": {
+                  "style": "form"
+                },
+                "SALARY": {
+                  "style": "form"
+                },
+                "MOBILE_NO": {
+                  "style": "form"
+                },
+                "WHATSAPP_NO": {
+                  "style": "form"
+                },
+                "ASM_ID": {
+                  "style": "form"
+                },
+                "NAME_AS_PER_PAN": {
+                  "style": "form"
+                },
+                "PAN": {
+                  "style": "form"
+                },
+                "PAN_LINK": {
+                  "style": "form"
+                },
+                "DOC_TYPE": {
+                  "style": "form"
+                },
+                "DOC_LINK": {
+                  "style": "form"
+                },
+                "IMAGE_LINK": {
+                  "style": "form"
+                },
+                "SALARY_DOC_LINK": {
+                  "style": "form"
+                },
+                "CHANNEL": {
+                  "style": "form"
+                },
+                "RDS": {
+                  "style": "form"
+                },
+                "TOWN_NAME": {
+                  "style": "form"
+                },
+                "POP_STRATA": {
+                  "style": "form"
+                },
+                "OWN_BIKE": {
+                  "style": "form"
+                },
+                "BIKE_NUMBER": {
+                  "style": "form"
+                },
+                "OLD_ISR_SI_ID": {
+                  "style": "form"
+                },
+                "DRAFT_STATUS": {
+                  "style": "form"
+                },
+                "PANFile": {
+                  "style": "form"
+                },
+                "DocumentFile": {
+                  "style": "form"
+                },
+                "ImageFile": {
+                  "style": "form"
+                },
+                "SalaryDocumentFile": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-info": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "desigCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isrSiId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-super-rds-by-soId": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/route-list-by-super-ids": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "string"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-rds-sub-list": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "superID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-by-asm": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-draft-list-by-asm": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/save-route-mast-unapprove": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRouteMastUnapproveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRouteMastUnapproveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRouteMastUnapproveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/send-route-request": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRouteRequestRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRouteRequestRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRouteRequestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/save-one-route-mast-unapprove": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRouteMastUnapproveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRouteMastUnapproveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveRouteMastUnapproveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-route-list-by-isr-si": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ISR_SI_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "DESIG_CODE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/save-isr-si-route-visit-plan": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveISRSiRouteVisitPlanRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveISRSiRouteVisitPlanRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveISRSiRouteVisitPlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-route-visit-plan": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ISR_SI_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "DESIG_CODE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-by-asm-mast": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-allow-edit-list": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "DESIG_CODE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-permisions-list": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "DESIG_CODE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ISR_SI_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/submit-isr-si-approval": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitApprovalRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitApprovalRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitApprovalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-onboard-list": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-previous-approval-history": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "DESIG_CODE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ISR_SI_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-approval-list-mis": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PROFILE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-route-approval-list-mis": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PROFILE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-route-visit-approval-list-mis": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PROFILE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/isr-si-mis-approve-reject": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsrSiApproveRejectRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsrSiApproveRejectRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsrSiApproveRejectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-approval-list-mdm": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PROFILE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-route-approval-list-mdm": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PROFILE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-route-visit-approval-list-mdm": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asm_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PROFILE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/isr-si-mdm-approve-reject": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsrSiApproveRejectRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsrSiApproveRejectRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/IsrSiApproveRejectRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-isr-si-route-request": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "IS_ISR_SI",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ISR_SI_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ROUTE_REQUEST_STATUS",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/isr-si-route-request-action": {
+      "post": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ISR_SI_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IS_ISR_SI",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ROUTE_REQUEST_STATUS",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ROUTE_APPROVE_NUMBER_HOS",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "REMARKS",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ISRSIOnboarding/get-asm-route-status-report": {
+      "get": {
+        "tags": [
+          "ISRSIOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IS_ISR_SI",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
     "/api/Login/LoginAction": {
       "post": {
         "tags": [
@@ -1453,6 +3124,37 @@
             "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Login/UpdateContactDetails": {
+      "post": {
+        "tags": [
+          "Login"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContactDetailsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContactDetailsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContactDetailsRequest"
               }
             }
           }
@@ -1793,6 +3495,58 @@
         }
       }
     },
+    "/api/RDSOnboarding/get-rds-list-by-soId": {
+      "get": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "soID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOnboarding/tagged-erp-rds-transfer-replacement": {
+      "post": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "profile_rds_id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "tagged_RDS_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
     "/api/RDSOnboarding/getRDSSuperProfileByrdsSuperProfileId": {
       "get": {
         "tags": [
@@ -1850,6 +3604,15 @@
       "get": {
         "tags": [
           "RDSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -2137,7 +3900,7 @@
       }
     },
     "/api/RDSOnboarding/DeleteDraft": {
-      "delete": {
+      "get": {
         "tags": [
           "RDSOnboarding"
         ],
@@ -2494,6 +4257,10 @@
                     "type": "integer",
                     "format": "int32"
                   },
+                  "replacementRDS": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
                   "distributorsList": {
                     "type": "array",
                     "items": {
@@ -2774,6 +4541,9 @@
                 "sub_id": {
                   "style": "form"
                 },
+                "replacementRDS": {
+                  "style": "form"
+                },
                 "distributorsList": {
                   "style": "form"
                 },
@@ -2798,6 +4568,622 @@
                 "upldPAN": {
                   "style": "form"
                 }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOnboarding/UpdateData": {
+      "post": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "subProfileId": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "rdsSuperName": {
+                    "type": "string"
+                  },
+                  "principalCo": {
+                    "type": "string"
+                  },
+                  "nameOfProp1": {
+                    "type": "string"
+                  },
+                  "nameOfProp2": {
+                    "type": "string"
+                  },
+                  "residenceAddress1": {
+                    "type": "string"
+                  },
+                  "residenceAddress2": {
+                    "type": "string"
+                  },
+                  "contactNo1": {
+                    "type": "string"
+                  },
+                  "contactNo2": {
+                    "type": "string"
+                  },
+                  "emailAddress": {
+                    "type": "string"
+                  },
+                  "closingDayId": {
+                    "type": "string"
+                  },
+                  "officeAddress": {
+                    "type": "string"
+                  },
+                  "pinCode": {
+                    "type": "string"
+                  },
+                  "town": {
+                    "type": "string"
+                  },
+                  "district": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "townCode": {
+                    "type": "string"
+                  },
+                  "soName": {
+                    "type": "string"
+                  },
+                  "populationOfTown": {
+                    "type": "string"
+                  },
+                  "expectedMonthlyBusiness": {
+                    "type": "string"
+                  },
+                  "nofMarketsLocalTown": {
+                    "type": "string"
+                  },
+                  "nofExTown": {
+                    "type": "string"
+                  },
+                  "nofRoutesLocalTown": {
+                    "type": "string"
+                  },
+                  "nofRoutesExTown": {
+                    "type": "string"
+                  },
+                  "totNofRoutes": {
+                    "type": "string"
+                  },
+                  "totNofMarkets": {
+                    "type": "string"
+                  },
+                  "godownAddress": {
+                    "type": "string"
+                  },
+                  "nofDeliveryUnit": {
+                    "type": "string"
+                  },
+                  "secondaryOrderBillingSytem": {
+                    "type": "string"
+                  },
+                  "areaOfGodown": {
+                    "type": "string"
+                  },
+                  "dms": {
+                    "type": "string"
+                  },
+                  "nonDms": {
+                    "type": "string"
+                  },
+                  "unitDetailsMechanical": {
+                    "type": "string"
+                  },
+                  "unitDetailsManual": {
+                    "type": "string"
+                  },
+                  "scheduleDayOfPrimaryInvoicing": {
+                    "type": "string"
+                  },
+                  "expectedNofInvoices": {
+                    "type": "string"
+                  },
+                  "valuePerOrder": {
+                    "type": "string"
+                  },
+                  "cbbPerOrder": {
+                    "type": "string"
+                  },
+                  "areaOfOp": {
+                    "type": "string"
+                  },
+                  "inventoryNormPlan": {
+                    "type": "string"
+                  },
+                  "marketCreditPlan": {
+                    "type": "string"
+                  },
+                  "rdIvst": {
+                    "type": "boolean"
+                  },
+                  "nofDSIRSPlanned": {
+                    "type": "string"
+                  },
+                  "nofMandays": {
+                    "type": "string"
+                  },
+                  "asmComment": {
+                    "type": "string"
+                  },
+                  "bmFeedback": {
+                    "type": "string"
+                  },
+                  "yearOfEstablishment": {
+                    "type": "string"
+                  },
+                  "gst": {
+                    "type": "string"
+                  },
+                  "woGST": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "panCard": {
+                    "type": "string"
+                  },
+                  "fssai": {
+                    "type": "string"
+                  },
+                  "bankName": {
+                    "type": "string"
+                  },
+                  "branchName": {
+                    "type": "string"
+                  },
+                  "accNo": {
+                    "type": "string"
+                  },
+                  "ifsc": {
+                    "type": "string"
+                  },
+                  "typeOfAC": {
+                    "type": "string"
+                  },
+                  "paymentMode": {
+                    "type": "string"
+                  },
+                  "transitDay": {
+                    "type": "string"
+                  },
+                  "typeOfOwnership": {
+                    "type": "string"
+                  },
+                  "personIncharge": {
+                    "type": "string"
+                  },
+                  "mobileNofPersonIncharge": {
+                    "type": "string"
+                  },
+                  "sourceOfFund": {
+                    "type": "string"
+                  },
+                  "branchAddress": {
+                    "type": "string"
+                  },
+                  "recommendedBy": {
+                    "type": "string"
+                  },
+                  "approvedBy": {
+                    "type": "string"
+                  },
+                  "acceptedBy": {
+                    "type": "string"
+                  },
+                  "unitDetails": {
+                    "type": "string"
+                  },
+                  "depot_id": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "region": {
+                    "type": "string"
+                  },
+                  "price_list_id": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "tax_category_list": {
+                    "type": "string"
+                  },
+                  "so_head_qtr": {
+                    "type": "string"
+                  },
+                  "distanceFromSuper": {
+                    "type": "string"
+                  },
+                  "channel_Type": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "dateOfEntry": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "rdApproved": {
+                    "type": "boolean"
+                  },
+                  "townClass": {
+                    "type": "string"
+                  },
+                  "replacementType": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "SUBCHANNELTYPE": {
+                    "type": "string"
+                  },
+                  "sub_id": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "replacementRDS": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "distributorsList": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/DistributorDto"
+                    }
+                  },
+                  "SubStockist": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/SubStockistDto"
+                    }
+                  },
+                  "soId": {
+                    "type": "string"
+                  },
+                  "userGroupCode": {
+                    "type": "string"
+                  },
+                  "upldGST": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "upldBANK": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "upldFSSAI": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "upldPAN": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "subProfileId": {
+                  "style": "form"
+                },
+                "rdsSuperName": {
+                  "style": "form"
+                },
+                "principalCo": {
+                  "style": "form"
+                },
+                "nameOfProp1": {
+                  "style": "form"
+                },
+                "nameOfProp2": {
+                  "style": "form"
+                },
+                "residenceAddress1": {
+                  "style": "form"
+                },
+                "residenceAddress2": {
+                  "style": "form"
+                },
+                "contactNo1": {
+                  "style": "form"
+                },
+                "contactNo2": {
+                  "style": "form"
+                },
+                "emailAddress": {
+                  "style": "form"
+                },
+                "closingDayId": {
+                  "style": "form"
+                },
+                "officeAddress": {
+                  "style": "form"
+                },
+                "pinCode": {
+                  "style": "form"
+                },
+                "town": {
+                  "style": "form"
+                },
+                "district": {
+                  "style": "form"
+                },
+                "state": {
+                  "style": "form"
+                },
+                "townCode": {
+                  "style": "form"
+                },
+                "soName": {
+                  "style": "form"
+                },
+                "populationOfTown": {
+                  "style": "form"
+                },
+                "expectedMonthlyBusiness": {
+                  "style": "form"
+                },
+                "nofMarketsLocalTown": {
+                  "style": "form"
+                },
+                "nofExTown": {
+                  "style": "form"
+                },
+                "nofRoutesLocalTown": {
+                  "style": "form"
+                },
+                "nofRoutesExTown": {
+                  "style": "form"
+                },
+                "totNofRoutes": {
+                  "style": "form"
+                },
+                "totNofMarkets": {
+                  "style": "form"
+                },
+                "godownAddress": {
+                  "style": "form"
+                },
+                "nofDeliveryUnit": {
+                  "style": "form"
+                },
+                "secondaryOrderBillingSytem": {
+                  "style": "form"
+                },
+                "areaOfGodown": {
+                  "style": "form"
+                },
+                "dms": {
+                  "style": "form"
+                },
+                "nonDms": {
+                  "style": "form"
+                },
+                "unitDetailsMechanical": {
+                  "style": "form"
+                },
+                "unitDetailsManual": {
+                  "style": "form"
+                },
+                "scheduleDayOfPrimaryInvoicing": {
+                  "style": "form"
+                },
+                "expectedNofInvoices": {
+                  "style": "form"
+                },
+                "valuePerOrder": {
+                  "style": "form"
+                },
+                "cbbPerOrder": {
+                  "style": "form"
+                },
+                "areaOfOp": {
+                  "style": "form"
+                },
+                "inventoryNormPlan": {
+                  "style": "form"
+                },
+                "marketCreditPlan": {
+                  "style": "form"
+                },
+                "rdIvst": {
+                  "style": "form"
+                },
+                "nofDSIRSPlanned": {
+                  "style": "form"
+                },
+                "nofMandays": {
+                  "style": "form"
+                },
+                "asmComment": {
+                  "style": "form"
+                },
+                "bmFeedback": {
+                  "style": "form"
+                },
+                "yearOfEstablishment": {
+                  "style": "form"
+                },
+                "gst": {
+                  "style": "form"
+                },
+                "woGST": {
+                  "style": "form"
+                },
+                "panCard": {
+                  "style": "form"
+                },
+                "fssai": {
+                  "style": "form"
+                },
+                "bankName": {
+                  "style": "form"
+                },
+                "branchName": {
+                  "style": "form"
+                },
+                "accNo": {
+                  "style": "form"
+                },
+                "ifsc": {
+                  "style": "form"
+                },
+                "typeOfAC": {
+                  "style": "form"
+                },
+                "paymentMode": {
+                  "style": "form"
+                },
+                "transitDay": {
+                  "style": "form"
+                },
+                "typeOfOwnership": {
+                  "style": "form"
+                },
+                "personIncharge": {
+                  "style": "form"
+                },
+                "mobileNofPersonIncharge": {
+                  "style": "form"
+                },
+                "sourceOfFund": {
+                  "style": "form"
+                },
+                "branchAddress": {
+                  "style": "form"
+                },
+                "recommendedBy": {
+                  "style": "form"
+                },
+                "approvedBy": {
+                  "style": "form"
+                },
+                "acceptedBy": {
+                  "style": "form"
+                },
+                "unitDetails": {
+                  "style": "form"
+                },
+                "depot_id": {
+                  "style": "form"
+                },
+                "start_date": {
+                  "style": "form"
+                },
+                "region": {
+                  "style": "form"
+                },
+                "price_list_id": {
+                  "style": "form"
+                },
+                "tax_category_list": {
+                  "style": "form"
+                },
+                "so_head_qtr": {
+                  "style": "form"
+                },
+                "distanceFromSuper": {
+                  "style": "form"
+                },
+                "channel_Type": {
+                  "style": "form"
+                },
+                "dateOfEntry": {
+                  "style": "form"
+                },
+                "rdApproved": {
+                  "style": "form"
+                },
+                "townClass": {
+                  "style": "form"
+                },
+                "replacementType": {
+                  "style": "form"
+                },
+                "SUBCHANNELTYPE": {
+                  "style": "form"
+                },
+                "sub_id": {
+                  "style": "form"
+                },
+                "replacementRDS": {
+                  "style": "form"
+                },
+                "distributorsList": {
+                  "style": "form"
+                },
+                "SubStockist": {
+                  "style": "form"
+                },
+                "soId": {
+                  "style": "form"
+                },
+                "userGroupCode": {
+                  "style": "form"
+                },
+                "upldGST": {
+                  "style": "form"
+                },
+                "upldBANK": {
+                  "style": "form"
+                },
+                "upldFSSAI": {
+                  "style": "form"
+                },
+                "upldPAN": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOnboarding/ApproveRejectSubSuperProfile": {
+      "post": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveRejectDataRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveRejectDataRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveRejectDataRequest"
               }
             }
           }
@@ -2952,6 +5338,135 @@
             "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ApproveRejectSubStockistRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOnboarding/clsGetData": {
+      "post": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InfraRoiGenerateRequestModel"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InfraRoiGenerateRequestModel"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/InfraRoiGenerateRequestModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOnboarding/get-proc-page-config-infra-subsiday": {
+      "get": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "PAGE_CODE",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOnboarding/DownloadFile": {
+      "get": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "parameters": [
+          {
+            "name": "fileName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOnboarding/UploadExcel": {
+      "post": {
+        "tags": [
+          "RDSOnboarding"
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ExcelFile": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "MonthNo": {
+                    "type": "string"
+                  },
+                  "Year_No": {
+                    "type": "string"
+                  },
+                  "USER_CODE": {
+                    "type": "string"
+                  },
+                  "USERTYPE": {
+                    "type": "string"
+                  }
+                }
+              },
+              "encoding": {
+                "ExcelFile": {
+                  "style": "form"
+                },
+                "MonthNo": {
+                  "style": "form"
+                },
+                "Year_No": {
+                  "style": "form"
+                },
+                "USER_CODE": {
+                  "style": "form"
+                },
+                "USERTYPE": {
+                  "style": "form"
+                }
               }
             }
           }
@@ -3927,6 +6442,100 @@
   },
   "components": {
     "schemas": {
+      "ApprovalDataType": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ApprovalKey": {
+        "type": "object",
+        "properties": {
+          "DataType": {
+            "$ref": "#/components/schemas/ApprovalDataType"
+          },
+          "AsmId": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "KeyId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "RouteCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ApproveRejectDataRequest": {
+        "type": "object",
+        "properties": {
+          "usP_USER_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "usP_USER_IDN": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "_approved": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "usP_GROUP_CODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "_remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "_approveAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "_channel_Type": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ApproveRejectKey": {
+        "type": "object",
+        "properties": {
+          "dataType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rdsId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "keyId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "routeCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ApproveRejectRequest": {
         "type": "object",
         "properties": {
@@ -3984,8 +6593,67 @@
             "type": "string",
             "nullable": true
           },
-          "userCode": {
+          "usP_USER_ID": {
             "type": "string",
+            "nullable": true
+          },
+          "usP_USER_IDN": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DSApproveRejectRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uspUserId": {
+            "type": "string",
+            "nullable": true
+          },
+          "uspGroupCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApproveRejectKey"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DataTableFilterRequest": {
+        "type": "object",
+        "properties": {
+          "draw": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "start": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "length": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "searchValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "isActive": {
+            "type": "boolean",
             "nullable": true
           }
         },
@@ -4185,6 +6853,10 @@
           "approveR_LEVEL": {
             "type": "integer",
             "format": "int32"
+          },
+          "channel_Type": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -4379,6 +7051,69 @@
           "state": {
             "type": "string",
             "nullable": true
+          },
+          "usP_USER_IDN": {
+            "type": "string",
+            "nullable": true
+          },
+          "usP_USER_GROUP_CODE": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "InfraRoiGenerateRequestModel": {
+        "type": "object",
+        "properties": {
+          "rdS_ID": {
+            "type": "string",
+            "nullable": true
+          },
+          "month_No": {
+            "type": "string",
+            "nullable": true
+          },
+          "year_No": {
+            "type": "string",
+            "nullable": true
+          },
+          "useR_CODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "usertype": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "IsrSiApproveRejectRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uspUserId": {
+            "type": "string",
+            "nullable": true
+          },
+          "profile": {
+            "type": "string",
+            "nullable": true
+          },
+          "remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalKey"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -4393,6 +7128,49 @@
           "password": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MDMApproveRejectRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dataType": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "uspUserId": {
+            "type": "string",
+            "nullable": true
+          },
+          "remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApproveRejectKey"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MenuOrderItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "displayOrder": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -4576,6 +7354,80 @@
         },
         "additionalProperties": false
       },
+      "RouteMastUnapproveDto": {
+        "type": "object",
+        "properties": {
+          "depoT_CODE": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "routE_CODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "routE_NAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "rdS_CODE": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rdS_NAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "routE_STAT": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "taggeD_IIMS": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "piN_NO": {
+            "type": "string",
+            "nullable": true
+          },
+          "rdS_ID_SUB": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "rT_START_DATE": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "isR_ID": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "sI_ID": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          },
+          "e_TYPE": {
+            "type": "string",
+            "nullable": true
+          },
+          "drafT_STATUS": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "active_status": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "RouteUpdateItem": {
         "type": "object",
         "properties": {
@@ -4600,11 +7452,6 @@
           },
           "isVanMarket": {
             "type": "boolean"
-          },
-          "startDate": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -4646,6 +7493,36 @@
             "nullable": true
           },
           "orderRouteCode": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RouteVisitPlanRequest": {
+        "type": "object",
+        "properties": {
+          "routE_CODE_W1": {
+            "type": "string",
+            "nullable": true
+          },
+          "routE_CODE_W2": {
+            "type": "string",
+            "nullable": true
+          },
+          "routE_CODE_W3": {
+            "type": "string",
+            "nullable": true
+          },
+          "routE_CODE_W4": {
+            "type": "string",
+            "nullable": true
+          },
+          "dowInt": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dow": {
             "type": "string",
             "nullable": true
           }
@@ -4721,53 +7598,16 @@
           "searchBoolParam1": {
             "type": "boolean",
             "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "SPFilterEntityModelExtended": {
-        "type": "object",
-        "properties": {
-          "searchGUID": {
-            "type": "string",
-            "format": "uuid",
-            "nullable": true
           },
-          "searchTextParam1": {
+          "usP_USER_IDN": {
             "type": "string",
             "nullable": true
           },
-          "searchTextParam2": {
+          "usP_USER_GROUP_CODE": {
             "type": "string",
             "nullable": true
           },
-          "searchTextParam3": {
-            "type": "string",
-            "nullable": true
-          },
-          "searchNumParam1": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "searchBoolParam1": {
-            "type": "boolean",
-            "nullable": true
-          },
-          "searchTextParam4": {
-            "type": "string",
-            "nullable": true
-          },
-          "searchTextParam5": {
-            "type": "string",
-            "nullable": true
-          },
-          "searchNumParam2": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": true
-          },
-          "searchBoolParam2": {
+          "iS_CRA": {
             "type": "boolean",
             "nullable": true
           }
@@ -4844,6 +7684,31 @@
         },
         "additionalProperties": false
       },
+      "SaveISRSiRouteVisitPlanRequest": {
+        "type": "object",
+        "properties": {
+          "rdS_CODE": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isR_SI_ID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "desiG_CODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteVisitPlanRequest"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "SaveRoleRequest": {
         "type": "object",
         "properties": {
@@ -4860,6 +7725,23 @@
           },
           "isFeatureModified": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveRouteMastUnapproveRequest": {
+        "type": "object",
+        "properties": {
+          "iS_ISR_SI": {
+            "type": "string",
+            "nullable": true
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteMastUnapproveDto"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -4899,6 +7781,22 @@
           "deptId": {
             "type": "integer",
             "format": "int32"
+          },
+          "userIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "deptIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
           },
           "roleId": {
             "type": "integer",
@@ -5082,6 +7980,78 @@
           "flag": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SendRouteRequestRequest": {
+        "type": "object",
+        "properties": {
+          "iS_ISR_SI": {
+            "type": "string",
+            "nullable": true
+          },
+          "createD_BY": {
+            "type": "string",
+            "nullable": true
+          },
+          "remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShortRouteDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ShortRouteDto": {
+        "type": "object",
+        "properties": {
+          "isR_SI_ID": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isR_SI_NAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "sO_ID": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "sO_NAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "asM_ID": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "asM_NAME": {
+            "type": "string",
+            "nullable": true
+          },
+          "routE_COUNT": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "requireD_COUNT": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "routE_NAME": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -5456,6 +8426,10 @@
       "Step5_RdsBussinessProposalForm": {
         "type": "object",
         "properties": {
+          "siVal": {
+            "type": "number",
+            "format": "double"
+          },
           "stockValueNormTotal": {
             "type": "number",
             "format": "double"
@@ -5518,6 +8492,10 @@
             "type": "integer",
             "format": "int32",
             "nullable": true
+          },
+          "arVal": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -5634,6 +8612,10 @@
           "hosRemarks": {
             "type": "string",
             "nullable": true
+          },
+          "isFormSubmited": {
+            "type": "integer",
+            "format": "int32"
           }
         },
         "additionalProperties": false
@@ -5678,6 +8660,32 @@
             "nullable": true
           },
           "routeType": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SubmitApprovalRequest": {
+        "type": "object",
+        "properties": {
+          "asM_ID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isR_SI_ID": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "desiG_CODE": {
+            "type": "string",
+            "nullable": true
+          },
+          "usP_USERID": {
+            "type": "string",
+            "nullable": true
+          },
+          "usP_USER_GROUP_CODE": {
             "type": "string",
             "nullable": true
           }
@@ -6312,6 +9320,45 @@
           "fullY_REJETCED_BM": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateContactDetailsRequest": {
+        "type": "object",
+        "properties": {
+          "uspUserId": {
+            "type": "string",
+            "nullable": true
+          },
+          "phoneNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "whatsAppNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "emailAddress": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateMenuOrderRequest": {
+        "type": "object",
+        "properties": {
+          "uspUserId": {
+            "type": "string",
+            "nullable": true
+          },
+          "menuItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MenuOrderItemDto"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false

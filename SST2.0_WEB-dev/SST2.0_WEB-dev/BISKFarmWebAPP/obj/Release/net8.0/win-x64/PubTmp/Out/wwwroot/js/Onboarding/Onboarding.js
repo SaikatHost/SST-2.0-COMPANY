@@ -19,6 +19,7 @@ let loginUserId = "";
 $(document).ready(function () {
     loginUserId = localStorage.getItem('UspUserid');
     loginUserCode = localStorage.getItem('UspUseridUserCode');
+    // console.log(loginUserCode);
     if (loginUserCode == "VP" || loginUserCode == "BM") {
         $(".create-onboarding-div").hide();
     }
@@ -75,7 +76,6 @@ $(document).ready(function () {
 
     }
 
-    //  Use native DataTables data option
     let dtrdsTable;
     function initializeRdsTable(recordData) {
         dtrdsTable = $('#rdsTable').DataTable({
@@ -182,9 +182,11 @@ $(document).ready(function () {
 
     getOnboardingData();
     function getOnboardingData() {
+        console.log(loginUserCode);
+        console.log(loginUserId);
         var statusFilter = $("#ddlstatusFilter").val();
-        let data = { USERTYPE: loginUserCode, USER_CODE: loginUserId, STATUS: statusFilter };
-
+        let data = { USERTYPE: loginUserCode , USER_CODE: loginUserId, STATUS: statusFilter };
+        console.log(data); 
         
         secureApiCall("RDSOnboarding/getAllRDSSuperProfileList", "POST", JSON.stringify(data))
             .then(response => {

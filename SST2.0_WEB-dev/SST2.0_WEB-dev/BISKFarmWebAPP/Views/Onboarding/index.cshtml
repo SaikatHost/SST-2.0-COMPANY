@@ -1,7 +1,67 @@
 ﻿@{
     Layout = "/Views/Shared/_Layout.cshtml";
 }
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
 <style>
+
+    /* Tag RDS modal (no Bootstrap JS/CSS is loaded site-wide, so it's self-powered) */
+    #modalRDS {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 1050;
+        background: rgba(0, 0, 0, 0.5);
+    }
+
+        #modalRDS.show {
+            display: block;
+        }
+
+        #modalRDS .modal-dialog {
+            max-width: 500px;
+            margin: 80px auto;
+        }
+
+        #modalRDS .modal-content {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #modalRDS .modal-header,
+        #modalRDS .modal-body,
+        #modalRDS .modal-footer {
+            padding: 15px 20px;
+        }
+
+        #modalRDS .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        #modalRDS .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #eee;
+        }
+
+        #modalRDS .close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+    #profile_rds_id,
+    #act_rds_id {
+        display: none;
+    }
 
     div.dataTables_length,
     div.dataTables_filter,
@@ -127,6 +187,7 @@
                         <option value="Pending" selected="">Pending</option>
                         <option value="Approved">Approved</option>
                         <option value="Rejected">Rejected</option>
+                        <option value="Draft">Draft</option>
                     </select>
                   @*   <select id="statusFilter" class="custom-select">
                         <option value="">All Status</option>
@@ -309,6 +370,38 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="modalRDS">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Select and Tag RDS name from Dropdown</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <h7><b> RDS Name (as per Onborading):- </b></h7>
+                <h7 id="profile_rds_name"></h7>
+                <h7 id="profile_rds_id"></h7>
+                <h7 id="act_rds_id"></h7>
+
+                <label>Select RDS name as per ERP:- </label>
+                <select name="selectRDSTag" id="selectRDSTag" class="form-control select2" placeholder="Select">
+                </select>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-primary" id="btnRDSTagging">Save changes</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" id="btnModalClose">Close</button>
+            </div>
+        </div>
+        <!-- /.modal-content -->
+    </div>
+    <!-- /.modal-dialog -->
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="~/js/onboarding/onboarding.js"></script>
 
 

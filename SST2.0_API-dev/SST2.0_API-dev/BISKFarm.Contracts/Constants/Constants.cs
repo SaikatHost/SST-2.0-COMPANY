@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -34,6 +34,7 @@ namespace BISKFarm.Contracts.Constants
         public const string INSERT_UPDATE_RDS_SUBSIDY_MANAGEMENT = "INSERT_UPDATE_RDS_SUBSIDY_MANAGEMENT";
         //Saikat Mondal 04-08-2026 start
         public const string SP_GetHierarchyList = "SP_GetHierarchyList";
+        public const string SST2_SP_GetHierarchyList = "SST2_SP_GetHierarchyList";
         public const string SP_Get_DS_OnBoard_List = "SP_Get_DS_OnBoard_List";
         public const string SP_GET_EXISTING_DS_LIST = "SP_GET_EXISTING_DS_LIST";
         public const string SP_GetTownListByRDS = "SP_GetTownListByRDS";
@@ -47,12 +48,52 @@ namespace BISKFarm.Contracts.Constants
         public const string SP_DS_ONBOARDING_FINAL_SUBMIT = "SP_DS_ONBOARDING_FINAL_SUBMIT";
         public const string SP_SAVE_DS_OLD_UNAPPROVE = "SP_SAVE_DS_OLD_UNAPPROVE";
         public const string SS2_SP_CHECK_DS_ISR_ALLOW_UPDATE = "SS2_SP_CHECK_DS_ISR_ALLOW_UPDATE";
+        public const string SST2_USP_GET_DS_APPROVAL_LIST = "SST2_USP_GET_DS_APPROVAL_LIST";
+        public const string SST2_USP_GET_DS_APPROVAL_MDM_LIST = "SST2_USP_GET_DS_APPROVAL_MDM_LIST";
+        public const string SST2_USP_GET_ROUTE_APPROVAL_LIST = "SST2_USP_GET_ROUTE_APPROVAL_LIST";
+        public const string SST2_USP_GET_ROUTE_APPROVAL_MDM_LIST = "SST2_USP_GET_ROUTE_APPROVAL_MDM_LIST";
+        public const string SST2_USP_GET_DS_ROUTE_VISIT_APPROVAL_LIST = "SST2_USP_GET_DS_ROUTE_VISIT_APPROVAL_LIST";
+        public const string SST2_USP_GET_DS_ROUTE_VISIT_APPROVAL_MDM_LIST = "SST2_USP_GET_DS_ROUTE_VISIT_APPROVAL_MDM_LIST";
         public const string SST2_SP_GET_UNTAGGED_ROUTE_LIST = "SST2_SP_GET_UNTAGGED_ROUTE_LIST";
         public const string SST2_SP_GET_TAGGED_ROUTE_LIST = "SST2_SP_GET_TAGGED_ROUTE_LIST";
         public const string SP_INSERT_UPDATE_ROUTE_ONE_DS = "SP_INSERT_UPDATE_ROUTE_ONE_DS";
         public const string SP_GET_DS_DRAFT_LIST_BY_ASM = "SP_GET_DS_DRAFT_LIST_BY_ASM";
         public const string SP_Get_DS_OnBoard_List_By_ASM = "SP_Get_DS_OnBoard_List_By_ASM";
         public const string SST2_SP_GET_ROUTE_LIST_BY_ASM = "SST2_SP_GET_ROUTE_LIST_BY_ASM";
+        public const string SP_GET_DS_PREVIOUS_APPROVAL_HISTORY = "SP_GET_DS_PREVIOUS_APPROVAL_HISTORY";
+        public const string SST2_SP_SAVE_ISR_SI_UNAPPROVE = "SST2_SP_SAVE_ISR_SI_UNAPPROVE";
+        public const string SST2_SP_GET_TOWN_BY_ASM = "SST2_SP_GET_TOWN_BY_ASM";
+        public const string SST2_SP_GET_TOWN_TYPE_BY_CHANNEL = "SST2_SP_GET_TOWN_TYPE_BY_CHANNEL";
+        public const string SST2_SP_GET_ISR_SI_UNAPPROVE = "SST2_SP_GET_ISR_SI_UNAPPROVE";
+        public const string SP_GET_SUPER_TAG_RDS = "SP_GET_SUPER_TAG_RDS";
+        public const string SST2_SP_GET_ROUTE_LIST_BY_SUPER_IDS = "SST2_SP_GET_ROUTE_LIST_BY_SUPER_IDS";
+        public const string SST2_SP_GET_RDS_SUB_LIST = "SST2_SP_GET_RDS_SUB_LIST";
+        public const string SST2_SP_GET_ISR_SI_BY_ASM = "SST2_SP_GET_ISR_SI_BY_ASM";
+        public const string SST2_SP_GET_ISR_SI_DRAFT_LIST_BY_ASM = "SST2_SP_GET_ISR_SI_DRAFT_LIST_BY_ASM";
+        public const string SST2_SP_SAVE_ROUTE_MAST_UNAPPROVE_ISR_SI = "SST2_SP_SAVE_ROUTE_MAST_UNAPPROVE_ISR_SI";
+        public const string SST2_SP_SAVE_ONE_ROUTE_MAST_UNAPPROVE_ISR_SI = "SST2_SP_SAVE_ONE_ROUTE_MAST_UNAPPROVE_ISR_SI";
+        public const string SST2_SP_SAVE_ISR_SI_ROUTE_REQUEST = "SST2_SP_SAVE_ISR_SI_ROUTE_REQUEST";
+        public const string SST2_SP_GET_ROUTE_LIST_BY_ISR_SI = "SST2_SP_GET_ROUTE_LIST_BY_ISR_SI";
+        public const string SST2_SP_SAVE_ISR_SI_ROUTE_VISIT_PLAN = "SST2_SP_SAVE_ISR_SI_ROUTE_VISIT_PLAN";
+        public const string SST2_SP_GET_ISR_SI_ROUTE_VISIT_PLAN = "SST2_SP_GET_ISR_SI_ROUTE_VISIT_PLAN";
+        public const string SST2_SP_GET_ISR_SI_BY_ASM_MAST = "SST2_SP_GET_ISR_SI_BY_ASM_MAST";
+        public const string SST2_SP_GET_ISR_SI_ALLOW_EDIT = "SST2_SP_GET_ISR_SI_ALLOW_EDIT";
+        public const string SS2_SP_CHECK_ISR_SI_ALLOW_UPDATE = "SS2_SP_CHECK_ISR_SI_ALLOW_UPDATE";
+        public const string SST2_SP_ISR_SEND_APPROVAL_SUBMIT = "SST2_SP_ISR_SEND_APPROVAL_SUBMIT";
+        public const string SST2_SP_GET_ISR_SI_ONBOARD_LIST_BY_ASM = "SST2_SP_GET_ISR_SI_ONBOARD_LIST_BY_ASM";
+        public const string SST2_SP_GET_ISR_SI_PREVIOUS_APPROVAL_HISTORY = "SST2_SP_GET_ISR_SI_PREVIOUS_APPROVAL_HISTORY";
+        public const string SST2_GET_MAIL_DETAILS = "SST2_GET_MAIL_DETAILS";
+        public const string SST2_GetRdsListBySoId = "SST2_GetRdsListBySoId";
+        public const string SST2_TRASNFER_REPLACEMENT_RDS = "SST2_TRASNFER_REPLACEMENT_RDS";
+        public const string SST2_USP_GetUserRoleHierarchyIndex = "SST2_USP_GetUserRoleHierarchyIndex";
+        public const string SST2_APPROVE_REJECT_SUB_SUPER_PROFILE = "SST2_APPROVE_REJECT_SUB_SUPER_PROFILE";
+        public const string SST2_GET_PROC_PAGE_PERIOD_CONFIG = "SST2_GET_PROC_PAGE_PERIOD_CONFIG";
+        public const string SST2_SP_REPORT_ISR_SI_ROUTE_REQUEST = "SST2_SP_REPORT_ISR_SI_ROUTE_REQUEST";
+        public const string SST2_ISR_SI_ROUTE_REQUEST_ACTION = "SST2_ISR_SI_ROUTE_REQUEST_ACTION";
+        public const string SST2_SP_REPORT_ASM_ROUTE_STATUS = "SST2_SP_REPORT_ASM_ROUTE_STATUS";
+        public const string SST2_SP_REPORT_DS_ROUTE_STATUS = "SST2_SP_REPORT_DS_ROUTE_STATUS";
+
+
 
         //Saikat Mondal 04-08-2026 start
     }

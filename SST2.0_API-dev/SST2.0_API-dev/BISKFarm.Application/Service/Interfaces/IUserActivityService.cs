@@ -1,5 +1,7 @@
-﻿using BISKFarm.Contracts.DTOs.Request;
+﻿using BISKFarm.Contracts.DTOs.Common;
+using BISKFarm.Contracts.DTOs.Request;
 using BISKFarm.Contracts.DTOs.Request.Common;
+using BISKFarm.Contracts.DTOs.Response;
 using BISKFarm.Contracts.DTOs.Response.Common;
 
 using System;
@@ -14,11 +16,13 @@ namespace BISKFarm.Application.Service.Interfaces
     {
         ResponseEntityModel ForgotPasswordAction(ForgotPasswordRequest data);
         ResponseEntityModel GetLoginUserDetails(LoginRequest data);
-        ResponseEntityModel UpdateUserPassword(int UserId, string Password);
-        ResponseEntityModel FilterLoginUserData(SPFilterEntityModelExtended data);
+        ResponseEntityModel UpdateUserPassword(int UserId, string? Password);
+        ResponseEntityModel FilterLoginUserData(DataTableFilterRequest data);
         ResponseEntityModel DeleteLoginUser(int UserId, int? DeletedBy);
         ResponseEntityModel SaveLoginUser(SaveUserRequest UserData);
         ResponseEntityModel GetUserData(int UserId);
-        
+        ResponseEntityModel UpdateUserContactDetails(UpdateContactDetailsRequest request);
+        bool IsContactDetailsPending(int userId);
+
     }
 }

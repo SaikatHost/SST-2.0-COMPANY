@@ -89,6 +89,7 @@ function UpdateApproveRejectRdsSuperProfile(btntype) {
         REMARKS: $("#remarks").val(),
         ID: $("#rdsSuperProfileId").val() === "" ? 0 : parseInt($("#rdsSuperProfileId").val()),
         APPROVER_LEVEL: ApproverLevel,
+        channel_Type: parseInt($("#channel_Type").val()) || 0,
     };
     secureApiCall(url, "POST", JSON.stringify(ApproveRejectdata))
         .then((response) => {
@@ -152,7 +153,7 @@ function populateBusinessDetails(detailsList, disabled = "") {
                 <div class="col-lg-4 col-md-6">
                     <div class="form-group">
                         <label class="form-label">Payment Term</label>
-                        <input type="number" class="form-control" name="paymentTerm" value="${detail.paymentTerm || ""}" placeholder="Payment Term" ${disabled}>
+                        <input type="text" class="form-control" name="paymentTerm" value="${detail.paymentTerm || ""}" placeholder="Payment Term" ${disabled}>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6">
@@ -241,6 +242,14 @@ function bindrouteSubStockistList(routeSubStockistList, disabled = "") {
 let ApprovalStatusBM = "";
 let ApprovalStatusHOS = "";
 
+function getCurrentStep(step) {
+    const targetStep = step && step > 0 ? step : 1;
+    window.currentStep = targetStep;
+    if (typeof window.showStep === "function") {
+        window.showStep(targetStep);
+    }
+}
+
 function editFormRDSSuperProfileData() {
     const urlParams = new URLSearchParams(window.location.search);
     const rdsSuperProfileId = urlParams.get("rdsSuperProfileId");
@@ -260,6 +269,7 @@ function editFormRDSSuperProfileData() {
                             if ($el.length) $el.val(dataForm_1[key]);
                         }
                     }
+                
                     if (dataForm_1.pinCode) bindDependentInputByPincode(dataForm_1.pinCode, dataForm_1.townCode);
                     getAllCensusTown(dataForm_1.town);
                     loginSoid = dataForm_1.soId;
@@ -268,6 +278,8 @@ function editFormRDSSuperProfileData() {
 
                     const dataForm_2 = response.lastCallData.rDSSuperProfileForm_2;
                     for (let key in dataForm_2) { const $el = $("#" + key); if ($el.length) $el.val(dataForm_2[key]); }
+                    updateTotNofRoutes();
+                    updateTotNofMarkets();
                     getReplacementRDSListBySO_ID(loginSoid, dataForm_2.replacementRDSId);
 
                     const dataForm_3 = response.lastCallData.rDSSuperProfileForm_3;
@@ -302,20 +314,35 @@ function editFormRDSSuperProfileData() {
                     else if (dataForm_1.thrD_USER_ENTRY_STATUS == 0 && dataForm_1.thrD_USER_GROUP_CODE == "VP") { $("#hosApprovalStatus").val("Rejected"); }
                     else { $("#hosApprovalStatus").val("waiting for approval or rejection"); }
                     $("#hosRemarks").val(dataForm_1.thrD_USER_REMARKS);
-
+                       debugger;
+                  
                     if (localStorage.getItem("UspUseridUserCode") == "BM" || localStorage.getItem("UspUseridUserCode") == "VP") {
+                        $(".section-custom.section-progress.mb-4").hide();
+                        $(".btn-next-step").hide();
+                        $(".btn-save-draft").hide();
+
                         populateBusinessDetails(response.lastCallData.rDS_SuperProfile_CurrentBusinessDetailsList, "disabled");
                         bindrouteSubStockistList(response.lastCallData.rDS_SuperProfile_RouteSubStockistList, "disabled");
 
+
                         if (localStorage.getItem("UspUseridUserCode") == "VP") {
-                            makeFormsReadOnly();
-                            if (ApprovalStatusHOS == "approved" || (dataForm_1.seC_USER_GROUP_CODE == "BM" && dataForm_1.seC_USER_ENTRY_STATUS == 0)) { $("#approveRejectSection").hide(); }
-                            else {
-                                $(".rdsBussinessProposalHOSApprovalHistory").hide();
-                                if (dataForm_1.isFormSubmited == 0) $("#approveRejectSection").hide();
+                            //makeFormsReadOnly();
+                            makeFormsReadOnly(dataForm_1.isFormSubmited);
+                            if (ApprovalStatusHOS == "approved" || ApprovalStatusBM == "approved") $("#approveRejectSection").hide();
+                            if (dataForm_1.isFormSubmited == 1 && dataForm_1.rdApproved === true && dataForm_1.seC_USER_ENTRY_STATUS == 1 && dataForm_1.thrD_USER_ENTRY_STATUS == null) {
+                                $("#approveRejectSection").show();
+                            } else {
+                                $("#approveRejectSection").hide();
                             }
+                            // if (ApprovalStatusHOS == "approved" || (dataForm_1.seC_USER_GROUP_CODE == "BM" && dataForm_1.seC_USER_ENTRY_STATUS == 0))
+                            // { $("#approveRejectSection").hide(); }
+                            // else {
+                            //     $(".rdsBussinessProposalHOSApprovalHistory").hide();
+                            //     if (dataForm_1.isFormSubmited == 0) $("#approveRejectSection").hide();
+                            // }
                         }
-                        if (localStorage.getItem("UspUseridUserCode") == "BM") {
+                        else if (localStorage.getItem("UspUseridUserCode") == "BM") {
+
                             makeFormsReadOnly(dataForm_1.isFormSubmited);
                             if (ApprovalStatusHOS == "approved" || ApprovalStatusBM == "approved") $("#approveRejectSection").hide();
                             if (dataForm_1.seC_USER_ENTRY_STATUS == 0 || dataForm_1.seC_USER_ENTRY_STATUS == null || dataForm_1.isFormSubmited == 0) {
@@ -323,9 +350,14 @@ function editFormRDSSuperProfileData() {
                                 $("#bmFeedback").prop("disabled", false);
                                 if (dataForm_1.isFormSubmited == 0) $("#approveRejectSection").hide();
                             } else { $("#bmFeedback").prop("disabled", true); }
+                            if (dataForm_1.isFormSubmited == 1 && dataForm_1.rdApproved === true && dataForm_1.seC_USER_ENTRY_STATUS == null) {
+                                $("#approveRejectSection").show();
+                            } else {
+                                $("#approveRejectSection").hide();
+                            }
                         }
-                    } else {
-                        if ((dataForm_1.seC_USER_GROUP_CODE == "BM" && dataForm_1.seC_USER_ENTRY_STATUS == 1) || (dataForm_1.seC_USER_GROUP_CODE == "VP" && dataForm_1.thrD_USER_ENTRY_STATUS == 1)) {
+                    } else if (localStorage.getItem("UspUseridUserCode") == "SO") {
+                        if (dataForm_1.thrD_USER_ENTRY_STATUS == 1) {
                             makeFormsReadOnly();
                             $("#approveRejectSection").hide();
                             populateBusinessDetails(response.lastCallData.rDS_SuperProfile_CurrentBusinessDetailsList, "disabled");
@@ -334,9 +366,35 @@ function editFormRDSSuperProfileData() {
                             if (dataForm_1.seC_USER_ENTRY_STATUS == 0 || dataForm_1.seC_USER_ENTRY_STATUS == null) $(".rdsBussinessProposalApprovalHistory").hide();
                             populateBusinessDetails(response.lastCallData.rDS_SuperProfile_CurrentBusinessDetailsList, "");
                             bindrouteSubStockistList(response.lastCallData.rDS_SuperProfile_RouteSubStockistList);
-                            getCurrentStep();
+                            getCurrentStep(response.lastCallData.currentStep);
                         }
+                    } else {
+                        makeFormsReadOnly();
+                        $("#approveRejectSection").hide();
+                        populateBusinessDetails(response.lastCallData.rDS_SuperProfile_CurrentBusinessDetailsList, "disabled");
+                        bindrouteSubStockistList(response.lastCallData.rDS_SuperProfile_RouteSubStockistList, "disabled");
+
                     }
+
+                    const currentUserGroupCode = localStorage.getItem("UspUseridUserCode");
+
+
+                    
+                  
+                    if (dataForm_1.isFormSubmited != 1) {
+                        $("#btnSubmitForm").show();
+                        $(".btn-save-draft").show();
+                    }else if (currentUserGroupCode == "SO" && dataForm_1.rdApproved === false) {
+                            $("#btnSubmitForm").show();
+                            $(".btn-save-draft").show();
+
+                        } else {
+                            $("#btnSubmitForm").hide();
+                            $(".btn-save-draft").hide();
+                        }
+
+
+
                 } else { alert(response.errorMsg || "Something went wrong"); }
             })
             .catch((error) => { console.error("API Error:", error); });
@@ -465,9 +523,37 @@ function populateDropdownForRDSSuperProfile(data, id, firstoption, selectedValue
     }
 }
 
+// totNofRoutes is readonly — always derived, never typed directly.
+function updateTotNofRoutes() {
+    const localTown = parseFloat($("#nofMarketsLocalTown").val()) || 0;
+    const exTown = parseFloat($("#nofExTown").val()) || 0;
+    $("#totNofRoutes").val(localTown + exTown);
+}
+
+// totNofMarkets is readonly — always derived, never typed directly.
+function updateTotNofMarkets() {
+    const localTownRoutes = parseFloat($("#nofRoutesLocalTown").val()) || 0;
+    const exTownRoutes = parseFloat($("#nofRoutesExTown").val()) || 0;
+    $("#totNofMarkets").val(localTownRoutes + exTownRoutes);
+}
+
 function getAllCensusTown(town) {
-    console.log(town, "test");
-    secureApiCall("RDSOnboarding/getAllCensusTown", "GET")
+    // Scope the census town list to the logged-in user's zone state, stored in
+    // localStorage at login (see Login/login-auth.js: localStorage.setItem('ZONE_STATE', ...)).
+    // e.g. RDSOnboarding/getAllCensusTown?state=WB%20METRO
+    const state = (localStorage.getItem("ZONE_STATE") || "").trim();
+
+    if (!state && town) {
+        // No zone state to scope the lookup by, but we already have the saved
+        // town from getRDSSuperProfileByrdsSuperProfileId — no need to fetch the full list.
+        populateDropdownForRDSSuperProfile([{ ddReturnValue: town, ddReturnText: town }], "town", "Select Census Town", town);
+        return;
+    }
+
+    let url = "RDSOnboarding/getAllCensusTown";
+    if (state) url += "?state=" + encodeURIComponent(state);
+
+    secureApiCall(url, "GET")
         .then((response) => {
             console.log("API Success:", response);
             if (response.isValid) populateDropdownForRDSSuperProfile(response.lastCallData, "town", "Select Census Town", town);
@@ -550,7 +636,7 @@ function getTownClassificationBySO_IDAndSalesmanType() {
 //#endregion
 
 //#region  Pincode Changes
-function bindDependentInputByPincode(pincode, location) {
+function bindDependentInputByPincode(pincode, location, savedDistrict = "") {
     const url = `https://api.postalpincode.in/pincode/${pincode}?format=json`;
     $.get(url, function (response) {
         if (response && response.length > 0 && response[0].Status === "Success") {
@@ -561,10 +647,20 @@ function bindDependentInputByPincode(pincode, location) {
                 townOptions += `<option value="${office.Name}" ${isSelected}>${office.Name}</option>`;
             });
             $("#townCode").html(townOptions);
+
+            const districts = [...new Set(postOffices.map((office) => office.District))];
+            let districtOptions = '<option value="">Select District</option>';
+            districts.forEach(function (district) {
+                districtOptions += `<option value="${district}">${district}</option>`;
+            });
+            $("#district").html(districtOptions);
+
             if (postOffices.length > 0) {
-                $("#district").val(postOffices[0].District);
-                $("#state").val(postOffices[0].State);
-                $("#region").val(postOffices[0].Region);
+                const matchedOffice = postOffices.find((po) => po.Name === location) || postOffices[0];
+                const districtToSelect = savedDistrict && districts.includes(savedDistrict) ? savedDistrict : matchedOffice.District;
+                $("#district").val(districtToSelect);
+                $("#state").val(matchedOffice.State);
+                $("#region").val(matchedOffice.Region);
                 $("#district").next(".error-message").hide();
                 $("#state").next(".error-message").hide();
                 $("#region").next(".error-message").hide();
@@ -577,7 +673,7 @@ function pincodeDataFetchAndBind() {
     $("#pinCode").on("focusout", function () {
         const pincode = $(this).val().trim();
         if (/^[0-9]{6}$/.test(pincode)) bindDependentInputByPincode(pincode, "");
-        else { $("#townCode").html(""); $("#district").val(""); $("#state").val(""); $("#region").val(""); }
+        else { $("#townCode").html(""); $("#district").html('<option value="">Select District</option>'); $("#state").val(""); $("#region").val(""); }
     });
     $("#townCode").on("change", function () {
         const selectedTown = $(this).val();
@@ -588,6 +684,19 @@ function pincodeDataFetchAndBind() {
                 if (response && response.length > 0 && response[0].Status === "Success") {
                     const office = response[0].PostOffice.find((po) => po.Name === selectedTown);
                     if (office) { $("#district").val(office.District); $("#state").val(office.State); $("#region").val(office.Region); }
+                }
+            });
+        }
+    });
+    $("#district").on("change", function () {
+        const selectedDistrict = $(this).val();
+        const pincode = $("#pinCode").val();
+        if (pincode && selectedDistrict) {
+            const url = `https://api.postalpincode.in/pincode/${pincode}?format=json`;
+            $.get(url, function (response) {
+                if (response && response.length > 0 && response[0].Status === "Success") {
+                    const office = response[0].PostOffice.find((po) => po.District === selectedDistrict);
+                    if (office) { $("#state").val(office.State); $("#region").val(office.Region); }
                 }
             });
         }
@@ -623,26 +732,21 @@ function reasonForAppointmentBasedRDSDropdowns() {
 
 function makeFormsReadOnly(isformsubmitted = 0) {
     const forms = [".form-custom", ".form-custom-2", ".form-custom-3", ".form-custom-4", ".form-custom-5", ".form-custom-6", ".form-custom-7"];
-    const uiSetupFunctions = [UISetupStep1, UISetupStep2, UISetupStep3, UISetupStep4, UISetupStep5, UISetupStep6];
     let currentIndex = 0;
     forms.forEach((f, idx) => {
+        
+
         const $form = $(f);
-        if (idx === 4 && localStorage.getItem("UspUseridUserCode") == "BM" && ApprovalStatusBM != "approved" && isformsubmitted == 1) {
-            $form.find(".form-nav-buttons").show();
-            $form.find(":input").not(":button").prop("disabled", true);
-            $(".btn-add-rdsRoute").prop("disabled", true);
-        } else {
-            $form.find(".form-nav-buttons").hide();
-            const $nav = $("#approvalDivButtons").clone(true).show();
-            $form.append($nav);
-            $form.find(":input, table").not($nav.find(":input")).prop("disabled", true);
-            $form.find("select[multiple]").each(function () { $(this).multipleSelect(); $(this).multipleSelect("disable"); });
-            $form.find("td[contenteditable]").attr("contenteditable", false);
-            if (idx === forms.length - 1) {
-                const $remarksSection = $("#approveRejectSection").clone(true).show();
-                $nav.before($remarksSection);
-                $remarksSection.find("#remarks, #approveBtn, #rejectBtn").prop("disabled", false);
-            }
+        $form.find(".form-nav-buttons").hide();
+        const $nav = $("#approvalDivButtons").clone(true).show();
+        $form.append($nav);
+        $form.find(":input, table").not($nav.find(":input")).prop("disabled", true);
+        $form.find("select[multiple]").each(function () { $(this).multipleSelect(); $(this).multipleSelect("disable"); });
+        $form.find("td[contenteditable]").attr("contenteditable", false);
+        if (idx === forms.length - 1) {
+            const $remarksSection = $("#approveRejectSection").clone(true).show();
+            $nav.before($remarksSection);
+            $remarksSection.find("#remarks, #approveBtn, #rejectBtn").prop("disabled", false);
         }
     });
     function showForm(index) {
@@ -650,11 +754,11 @@ function makeFormsReadOnly(isformsubmitted = 0) {
         $(forms[index]).show();
         $(forms[index]).find("#prevBtn").prop("disabled", index === 0);
         $(forms[index]).find("#nextBtn").prop("disabled", index === forms.length - 1);
-        if (index > 0 && uiSetupFunctions[index - 1]) uiSetupFunctions[index - 1]();
     }
     $(document).on("click", "#nextBtn", function () {
         if (currentIndex < forms.length - 1) {
-            if (currentIndex == 3 && !$(".form-custom-5 :submit").prop("disabled")) { showForm(4); currentIndex = 5; }
+            if (currentIndex == 3 && !$(".form-custom-5 :submit").prop("disabled"))
+            { showForm(4); currentIndex = 5; }
             else { currentIndex++; showForm(currentIndex); }
         }
     });
@@ -817,6 +921,7 @@ $(document).ready(function () {
                 Swal.fire({ title: "You are going to approve this RDS Super profile  !", showCancelButton: true, confirmButtonText: `OK` }).then((result) => { if (result.isConfirmed) UpdateApproveRejectRdsSuperProfile("approve"); });
             });
             $(document).on("click", "#rejectBtn", function () {
+                
                 Swal.fire({ title: "You are going to reject this RDS Super profile  !", showCancelButton: true, confirmButtonText: `OK` }).then((result) => { if (result.isConfirmed) UpdateApproveRejectRdsSuperProfile("reject"); });
             });
             $(".terms-and-conditions input[type='checkbox']").prop("checked", true).prop("disabled", true);
@@ -861,12 +966,22 @@ $(document).ready(function () {
         }
         getAllCensusTown();
         getSOHeadQuarterListBySO_ID(loginSoid);
+        $("#btnSubmitForm").show();
+        $(".btn-save-draft").show();
     }
 
     pincodeDataFetchAndBind();
     channelTypeBasedDetails();
     getRDSSuperExitFormByRdsIdPopUP();
     reasonForAppointmentBasedRDSDropdowns();
+
+    // totNofRoutes is readonly — auto-derived as the sum of Local Town + Ex-Town.
+    $("#nofMarketsLocalTown, #nofExTown").on("input", updateTotNofRoutes);
+    updateTotNofRoutes();
+
+    // totNofMarkets is readonly — auto-derived as the sum of Local Town Routes + Ex-Town Routes.
+    $("#nofRoutesLocalTown, #nofRoutesExTown").on("input", updateTotNofMarkets);
+    updateTotNofMarkets();
 
     $("#scheduleDayOfPrimaryInvoicing").multipleSelect({ placeholder: `<i class="fa fa-search"></i> Search options...`, filter: true, selectAll: true });
     $("#populationOfTown").on("focusout", function () { if ($("#populationOfTown").val() != "") getTownClassificationBySO_IDAndSalesmanType(); else $("#townClass").val(""); });
@@ -1022,6 +1137,7 @@ $(document).ready(function () {
 
 
             const requestData = getDefaultRequestData(7);
+            requestData.formStatus = 1;
 
             var formData1 = {};
             $(".form-custom").find("input, textarea, select").each(function () {
@@ -1041,6 +1157,7 @@ $(document).ready(function () {
             requestData.rDSSuperProfileForm_1.town = $("#town").val() === "" ? "" : $("#town").val();
             requestData.rDSSuperProfileForm_1.UserCode = loginUserCode;
             requestData.rDSSuperProfileForm_1.soId = loginSoid.toString();
+            requestData.rDSSuperProfileForm_1.seC_USER_ENTRY_STATUS = true;
 
             var formData2 = {};
             $(".form-custom-2").find("input, textarea, select").each(function () {
@@ -1189,6 +1306,7 @@ $(document).ready(function () {
 
         $('html, body').animate({ scrollTop: $(".section-progress").offset().top - 50 }, 300);
     }
+    window.showStep = showStep;
 
     function validateCurrentStep(step) {
         let isValid = true;
@@ -1340,9 +1458,10 @@ $(document).ready(function () {
         requestData.rDS_SuperProfile_CurrentBusinessDetailsList = getDistributorCompanies();
         requestData.rDS_SuperProfile_RouteSubStockistList = getRDSRouteFormData();
 
-        requestData.formStatus = 0;
+        requestData.formStatus = 1;
         requestData.currentStep = currentStep;
         requestData.formNo = currentStep;
+        
 
         let formData = new FormData();
         formData.append("rDSSuperProfileFormRequest", JSON.stringify(requestData));
@@ -1362,6 +1481,8 @@ $(document).ready(function () {
 
         const docFile = document.getElementById("upldDOC").files[0];
         if (docFile) formData.append("DOC", docFile);
+
+        console.log("Saving draft with data:", formData);
 
         callApiWithFiles("RDSOnboarding/SaveRDSSuperProfileFormData", "POST", formData)
             .then((response) => {
@@ -1423,7 +1544,7 @@ $(document).on("click", ".btn-add-distributor", function () {
         <div class="col-lg-4 col-md-6"><div class="form-group"><label for="distributorForCompany" class="form-label">Company Name</label><input type="text" class="form-control" name="distributorForCompany" id="distributorForCompany" placeholder="Company Name"></div></div>
         <div class="col-lg-4 col-md-6"><div class="form-group"><label for="dateOfAppointment" class="form-label">Date of Appointment</label><input type="date" class="form-control" name="dateOfAppointment" id="dateOfAppointment" placeholder="Date of Appointment"></div></div>
         <div class="col-lg-4 col-md-6"><div class="form-group"><label for="currentAvgMonthlyBusiness" class="form-label">Current Avg Business (₹)</label><input type="number" class="form-control" name="currentAvgMonthlyBusiness" id="currentAvgMonthlyBusiness" placeholder="Current Avg Business"></div></div>
-        <div class="col-lg-4 col-md-6"><div class="form-group"><label for="paymentTerm" class="form-label">Payment Term</label><input type="number" class="form-control" name="paymentTerm" id="paymentTerm" placeholder="Payment Term"></div></div>
+        <div class="col-lg-4 col-md-6"><div class="form-group"><label for="paymentTerm" class="form-label">Payment Term</label><input type="text" class="form-control" name="paymentTerm" id="paymentTerm" placeholder="Payment Term"></div></div>
         <div class="col-lg-4 col-md-6"><div class="form-group"><label for="nofRoutes" class="form-label">Routes/Subs</label><input type="number" class="form-control" name="nofRoutes" id="nofRoutes" placeholder="Routes/Subs"></div></div>
         <div class="col-lg-4 col-md-6"><div class="form-group"><label for="nofOutlets" class="form-label">Outlets</label><input type="number" class="form-control" name="nofOutlets" id="nofOutlets" placeholder="Number of Outlets"></div></div>
     </div>
@@ -1497,7 +1618,7 @@ function updateRouteCounts() {
         totalBusiness += eb;
         totalOutlets += outlets;
     });
-    $("#subStockistCountLabel").text("Total Sub Stockist Rows: " + rowCount);
+    $("#subStobtnSubmitFormckistCountLabel").text("Total Sub Stockist Rows: " + rowCount);
     $("#subStockistSums").html(`Expected Business Total: ${totalBusiness} &nbsp; | &nbsp; # Outlets Total: ${totalOutlets}`);
 }
 
@@ -1539,6 +1660,8 @@ function callSaveRDSSuperProfileAPI(finalRequest) {
 
     const DOCFile = document.getElementById("upldDOC").files[0];
     if (DOCFile) formData.append("DOC", DOCFile); else formData.append("DOC", null);
+
+
 
     callApiWithFiles(API_SaveRDSSuperProfile_DATA_ENDPOINT, "POST", formData)
         .then((response) => {

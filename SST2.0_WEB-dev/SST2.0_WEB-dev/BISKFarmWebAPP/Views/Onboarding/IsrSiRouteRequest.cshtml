@@ -1,0 +1,257 @@
+﻿@{
+    // Standalone page (opened from a link): no master/layout page
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISR/SI Route Requests - BISKFarmWebAPP</title>
+    <base href="~/" />
+
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content("~/css/style.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content("~/css/custom.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content("~/css/pop-up.css")" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css" integrity="sha512-O03ntXoVqaGUTAeAmvQ2YSzkCvclZEcPQu1eqloPaHfJ5RuNGiS4l+3duaidD801P50J28EHyonCV06CUlTSag==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js" integrity="sha512-Zq9o+E00xhhR/7vJ49mxFNJ0KQw1E1TMWkPTxrWcnpfEFDEXgUiwJHIKit93EW/XxE31HSI5GEOW06G6BF1AtA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.22.2/dist/sweetalert2.all.min.js"></script>
+    <script src="@Url.Content("~/js/site.js")" asp-append-version="true"></script>
+</head>
+<body>
+<style>
+    .standalone-page {
+        padding: 24px;
+    }
+
+    /* Loader (secureApiCall uses showLoader / hideLoader) */
+    .loader-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+        .loader-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+    .loader-spinner {
+        border: 8px solid #f3f3f3;
+        border-top: 8px solid #facc15;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 1s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .header-user {
+        margin-left: auto;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .header-user-name {
+        font-size: .875rem;
+        color: #4a5568;
+    }
+
+    .section-custom h4 i {
+        color: #ca8a04;
+        margin-right: 6px;
+    }
+
+    .btn-reject {
+        color: #e53e3e;
+        border-color: #e53e3e;
+        background-color: #fff;
+    }
+
+        .btn-reject:hover:not(:disabled) {
+            background: #e53e3e;
+            border-color: #e53e3e;
+            color: #fff;
+        }
+
+        .btn-reject:disabled {
+            opacity: .6;
+            cursor: auto;
+        }
+
+    .approve-head {
+        gap: 10px;
+        margin-bottom: 1rem;
+    }
+
+    .row-actions {
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+        .row-actions .btn {
+            padding: .25rem .6rem;
+            font-size: .75rem;
+        }
+
+    .btn-info-remarks {
+        border: none;
+        background: none;
+        color: #2563eb;
+        font-size: 1rem;
+        padding: 0 .25rem;
+        cursor: pointer;
+    }
+
+        .btn-info-remarks:hover {
+            color: #1d4ed8;
+        }
+
+    .remarks-info {
+        text-align: left;
+        font-size: .875rem;
+    }
+
+        .remarks-info dt {
+            font-weight: 600;
+            color: #334155;
+            margin-top: .75rem;
+        }
+
+        .remarks-info dd {
+            margin: .25rem 0 0;
+            color: #475569;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+    .approve-empty {
+        padding: 40px 0;
+        text-align: center;
+        color: #64748b;
+        font-size: .8rem;
+    }
+
+        .approve-empty i {
+            display: block;
+            font-size: 1.75rem;
+            color: #cbd5e1;
+            margin-bottom: .5rem;
+        }
+</style>
+
+<main class="standalone-page">
+<!-- Page header -->
+<div class="page-header-div">
+    <div class="page-header">
+        <i class="fa-solid fa-clipboard-check"></i>
+        <div class="page-header-text">
+            <h1>ISR/SI Route Requests</h1>
+            <p>Approve or reject ISR/SI route requests.</p>
+        </div>
+        <div class="header-user d-flex align-items-center">
+            <span class="header-user-name"><i class="fa-regular fa-user"></i> <span id="headerUserName"></span></span>
+            <button type="button" class="btn btn-reject" id="btnlogout">
+                <i class="fa-solid fa-right-from-bracket"></i> Log out
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<section class="section-custom">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4><i class="fa-solid fa-filter"></i>Filters</h4>
+    </div>
+
+    <div class="row g-3 mb-0">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="ddlStatus">Status</label>
+                <select id="ddlStatus" class="custom-select">
+                    <option value="0">Pending</option>
+                    <option value="1">Approved</option>
+                    <option value="2">Rejected</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Grid + Approve / Reject -->
+<section class="section-custom">
+    <div class="approve-head d-flex justify-content-between align-items-center flex-wrap">
+        <h4><i class="fa-solid fa-list-check"></i><span id="gridTitle">Route Requests</span></h4>
+        <div class="table_badges">
+            <span id="badgeStatus">Pending</span>
+            <span><b id="badgeCount">0</b> record(s)</span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-report mb-0" id="tblRouteRequest">
+            <thead>
+                <tr>
+                    <th>SL No</th>
+                    <th>Type</th>
+                    <th>ISR/SI ID</th>
+                    <th>ISR/SI Name</th>
+                    <th>ASM ID</th>
+                    <th>ASM Name</th>
+                    <th>Request No</th>
+                    <th>Approve Route No</th>
+                    <th>Remarks</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>
+
+</main>
+
+<!-- Loader -->
+<div id="customLoader" class="loader-overlay rounded-lg">
+    <div class="loader-spinner rounded-full"></div>
+</div>
+
+<script>
+    function showLoader() {
+        document.getElementById('customLoader')?.classList.add('show');
+    }
+    function hideLoader() {
+        document.getElementById('customLoader')?.classList.remove('show');
+    }
+</script>
+<script src="~/js/onboarding/isr_sionboarding/isrsirouterequestscript.js" asp-append-version="true"></script>
+</body>
+</html>

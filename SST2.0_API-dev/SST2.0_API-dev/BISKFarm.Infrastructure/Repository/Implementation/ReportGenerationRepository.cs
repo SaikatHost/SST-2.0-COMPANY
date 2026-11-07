@@ -34,7 +34,13 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
                 var brandObj = new { Brand_Type = data.SearchTextParam2 };
                 var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<DropDownReturnBase, SPOutputParamsEntity>(
                    proceName, brandObj);
+
+                //var brandObj = new { Brand_Type = data.SearchTextParam2, USP_USER_IDN=data.USP_USER_IDN, USP_USER_GROUP_CODE= data.usp };
+                //var (list, outputParams) = _spExecutor.ExecuteStoredProcedure<DropDownReturnBase, SPOutputParamsEntity>(
+                //   proceName, brandObj);
+
                 return list;
+
             }
             else
             {

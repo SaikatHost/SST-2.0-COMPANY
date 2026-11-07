@@ -10,9 +10,7 @@ $(document).ready(function () {
         $('#divCount').hide();
         $("#replacementPanel").hide();
         Inputmask({alias: "email" }).mask("#emailAddress");
-        Inputmask({mask: "999-999-9999" }).mask("#contactNo2");
         Inputmask({mask: "999-999-9999" }).mask("#mobileNofPersonIncharge");
-        Inputmask({mask: "999-999-9999" }).mask("#contactNo1");
         Inputmask({mask: "AAAAA9999A",
         definitions: {
             "A": {validator: "[A-Z]", cardinality: 1, casing: "upper" },
@@ -61,6 +59,7 @@ function validateCurrentStep(step) {
         if ($("#nameOfProp1").val().trim() == "") { isValid = false; msg = "Please enter Proprietor Name!!!"; focusEl = "#nameOfProp1"; }
         else if ($("#residenceAddress1").val().trim() == "") { isValid = false; msg = "Please enter Residence Address!!!"; focusEl = "#residenceAddress1"; }
         else if ($("#contactNo1").val().replace(/\D/g, '').length != 10) { isValid = false; msg = "Primary contact no should be 10 digits!!!"; focusEl = "#contactNo1"; }
+        else if ($("#contactNo2").val().replace(/\D/g, '').length > 0 && $("#contactNo2").val().replace(/\D/g, '').length != 10) { isValid = false; msg = "Secondary contact no should be 10 digits!!!"; focusEl = "#contactNo2"; }
         else if ($("#pinCode").val().length != 6) { isValid = false; msg = "Please enter a valid 6-digit PIN Code!!!"; focusEl = "#pinCode"; }
         else if ($("#town").val() == "" || $("#town").val() == "0") { isValid = false; msg = "Please select a town!!!"; focusEl = "#town"; }
         else if ($("#channeType").val() == "" || $("#channeType").val() == "0") { isValid = false; msg = "Please select channel!!!"; focusEl = "#channeType"; }
@@ -83,19 +82,36 @@ function validateCurrentStep(step) {
     else if (step === 6) {
         if ($("#channeType").val() == "1") {
             let hasRoute = false;
-            $('#tblSubStockist > tbody > tr').each(function (ind, val) {
-                if (ind > 0 && $(val).find("input[name='nameOfRouteSubStockist']").val().trim().length > 1) hasRoute = true;
+            $('#tblSubStockist > tbody > tr').not('#trowRoutes.d-none').each(function (ind, val) {
+                if ($(val).find("input[name='nameOfRouteSubStockist']").val().trim().length > 1) hasRoute = true;
             });
             if (!hasRoute) { isValid = false; msg = "Minimum 1 route is required for Sub D channel!!!"; focusEl = "#tblSubStockist"; }
         }
     }
     else if (step === 7) {
-        if ($("#panCard").val().trim() == "") { isValid = false; msg = "Please enter PAN Card!!!"; focusEl = "#panCard"; }
+        let woGST = document.getElementById('woGST').checked;
+        if ($("#yearOfEstablishment").val().trim() == "") { isValid = false; msg = "Please enter Years of Establishment!!!"; focusEl = "#yearOfEstablishment"; }
+        else if ($("#typeOfOwnership").val() == null || $("#typeOfOwnership").val() == "") { isValid = false; msg = "Please select Type (Proprietorship/Partnership)!!!"; focusEl = "#typeOfOwnership"; }
+        else if (!woGST && $("#gst").val().trim() == "") { isValid = false; msg = "Please enter GST Reg. No. or tick W/O GST!!!"; focusEl = "#gst"; }
+        else if (!woGST && $("#gst").val().trim().length != 15) { isValid = false; msg = "GST Reg. No. should be 15 characters!!!"; focusEl = "#gst"; }
+        else if (!woGST && $('#upldGST')[0].files.length == 0) { isValid = false; msg = "Please upload GST papers!!!"; focusEl = "#upldGST"; }
+        else if ($("#personIncharge").val().trim() == "") { isValid = false; msg = "Please enter Person Incharge!!!"; focusEl = "#personIncharge"; }
+        else if ($("#panCard").val().trim() == "") { isValid = false; msg = "Please enter PAN Card!!!"; focusEl = "#panCard"; }
+        else if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test($("#panCard").val().trim())) { isValid = false; msg = "Please enter a valid PAN Card No (e.g. ABCDE1234F)!!!"; focusEl = "#panCard"; }
         else if ($('#upldPAN')[0].files.length == 0) { isValid = false; msg = "Please upload PAN papers!!!"; focusEl = "#upldPAN"; }
+        else if ($("#mobileNofPersonIncharge").val().replace(/\D/g, '').length != 10) { isValid = false; msg = "Mobile No. of Person Incharge should be 10 digits!!!"; focusEl = "#mobileNofPersonIncharge"; }
+        else if ($("#fssai").val().trim().length > 0 && $('#upldFSSAI')[0].files.length == 0) { isValid = false; msg = "Please upload FSSAI papers!!!"; focusEl = "#upldFSSAI"; }
+        else if ($("#sourceOfFund").val().trim() == "") { isValid = false; msg = "Please enter Source of Finance!!!"; focusEl = "#sourceOfFund"; }
+        else if ($("#bankName").val().trim() == "") { isValid = false; msg = "Please enter Bank Name!!!"; focusEl = "#bankName"; }
+        else if ($("#accNo").val().trim() == "") { isValid = false; msg = "Please enter Account No!!!"; focusEl = "#accNo"; }
         else if ($('#upldBANK')[0].files.length == 0) { isValid = false; msg = "Please upload Bank papers!!!"; focusEl = "#upldBANK"; }
-        else if (document.getElementById('woGST').checked == false && $('#upldGST')[0].files.length == 0) {
-            isValid = false; msg = "Please upload GST papers!!!"; focusEl = "#upldGST";
-        }
+        else if ($("#branchName").val().trim() == "") { isValid = false; msg = "Please enter Branch Name!!!"; focusEl = "#branchName"; }
+        else if ($("#ifsc").val().trim() == "") { isValid = false; msg = "Please enter IFSC!!!"; focusEl = "#ifsc"; }
+        else if (!/^[A-Za-z]{4}0[A-Za-z0-9]{6}$/.test($("#ifsc").val().trim())) { isValid = false; msg = "Please enter a valid 11-character IFSC (e.g. SBIN0001234)!!!"; focusEl = "#ifsc"; }
+        else if ($("#branchAddress").val().trim() == "") { isValid = false; msg = "Please enter Branch Address!!!"; focusEl = "#branchAddress"; }
+        else if ($("#typeOfAC").val() == null || $("#typeOfAC").val() == "") { isValid = false; msg = "Please select Type of A/C!!!"; focusEl = "#typeOfAC"; }
+        else if ($("#paymentMode").val() == null || $("#paymentMode").val() == "") { isValid = false; msg = "Please select Payment Mode!!!"; focusEl = "#paymentMode"; }
+        else if ($("#transitDay").val().trim() == "") { isValid = false; msg = "Please enter Transit Day!!!"; focusEl = "#transitDay"; }
     }
 
     if (!isValid) {
@@ -176,14 +192,14 @@ function loadCreateFormData() {
 
                 stockistMastersData = data.stockistSys_Masters || [];
 
-                // var $rdsSelect = $("#rdsSuperName");
-                // $rdsSelect.empty().append('<option value="0" selected>--Select--</option>');
-                // if (stockistMastersData.length > 0) {
-                //     $.each(stockistMastersData, function (i, item) {
-                //         $rdsSelect.append(new Option(item.rds_name, item.rds_id));
-                //     });
-                // }
-                // $rdsSelect.trigger('change');
+                var $rdsSelect = $("#rdsSuperName");
+                $rdsSelect.empty().append('<option value="0" selected>--Select--</option>');
+                if (stockistMastersData.length > 0) {
+                    $.each(stockistMastersData, function (i, item) {
+                        $rdsSelect.append(new Option(item.rds_name, item.rds_id));
+                    });
+                }
+                $rdsSelect.trigger('change');
                 var $townSelect = $("#town");
                
 
@@ -247,7 +263,8 @@ function BtnDistributorAdd() {
         updateSubStockistCount();
 }
         function BtnRoutesAdd() {
-    var v = $('#trowRoutes').clone().prependTo('#tbodyRoutes');
+    // Clone only the hidden template; drop its id so the new row is not treated as the template
+    var v = $('#tbodyRoutes tr#trowRoutes.d-none').first().clone().removeAttr('id').prependTo('#tbodyRoutes');
         $(v).find("input").val('');
         $(v).find("input").removeAttr('readonly');
         $(v).find("input").prop('readonly', false);
@@ -255,6 +272,9 @@ function BtnDistributorAdd() {
         $(v).find("#ROUTE_ID").prop('readonly', true);
         $(v).find("#RDS_ID").prop('readonly', true);
         $(v).find("#SUB_ID").prop('readonly', true);
+        // Manually added route: type is always "New", whole row shown in red
+        $(v).find("input[name='routeType']").val('New').prop('readonly', true);
+        $(v).css('background-color', '#ff6b6b').children('td, th').css('background-color', '#ff6b6b');
         $(v).removeClass("d-none");
         $(v).find("th").first().html($('#tbodyRoutes tr').length - 1);
         updateSubStockistCount();
@@ -284,11 +304,8 @@ $("#btnSave").click(function (e) {
         return false;
     }
 
-    $("#btnSave").prop("disabled", true);
-    $('#loader').show();
-
     let finalSoId = localStorage.getItem('UspUserid') || "0";
-    let finalUserGroupCode = localStorage.getItem('UserCode') || "SO";
+    let finalUserGroupCode = localStorage.getItem('UserCode') || localStorage.getItem('UspUseridUserCode') || "SO";
 
     if ($("#rdsSuperName").val() == 0) { stopProcess("Please select Super Name!!!", "#rdsSuperName"); return; }
     if ($("#reasonOfReplacement").val() == 0) { stopProcess("Please select replacement Type!!!", "#reasonOfReplacement"); return; }
@@ -302,15 +319,15 @@ $("#btnSave").click(function (e) {
     if (validateForm($("#nameOfProp1").val()) == true) { stopProcess("Please enter first Propreiter/Partner/Director name!!!", "#nameOfProp1"); return; }
     if (validateForm($("#residenceAddress1").val()) == true) { stopProcess("Please enter first Residence Address!!!", "#residenceAddress1"); return; }
     if ($("#contactNo1").val().replace(/\D/g, '').length != 10) { stopProcess("primary contact no should be 10 digits!!!!!!", "#contactNo1"); return; }
+    if ($("#contactNo2").val().replace(/\D/g, '').length > 0 && $("#contactNo2").val().replace(/\D/g, '').length != 10) { stopProcess("secondary contact no should be 10 digits!!!!!!", "#contactNo2"); return; }
     if ($("#pinCode").val().length != 6) { stopProcess("Please enter a valid PIN Code!!!!!!", "#pinCode"); return; }
     var town12 = ($("#town").val() || "").trim();
     if (town12 == "" || town12 == "0") { stopProcess("Please select a town on PIN Code!!!", "#town"); return; }
     if (validateForm($("#channeType").val()) == true) { stopProcess("Please select channel!!!!!!", "#channeType"); return; }
 
-    BtnRoutesAdd(); BtnRDSRouteAdd(); BtnDistributorAdd();
 
     var distributorsList = [];
-    $('#tblDistributors > tbody  > tr').each(function (ind, val) {
+    $('#tblDistributors > tbody > tr').each(function (ind, val) {
         if (ind > 0) {
             var distributors = {
                 "distributorForCompany": $(val).find("input[name='distributorForCompany']").val(),
@@ -326,8 +343,8 @@ $("#btnSave").click(function (e) {
 
     var SubStockist = [];
     if ($("#channeType").val() == "1") {
-        $('#tblSubStockist > tbody  > tr').each(function (ind, val) {
-            if (ind > 0) {
+        $('#tblSubStockist > tbody > tr').not('#trowRoutes.d-none').each(function (ind, val) {
+            if ($(val).find("input[name='nameOfRouteSubStockist']").length) {
                 var subStockist = {
                     "RDS_ID": $(val).find("input[name='RDS_ID']").val(),
                     "SUB_ID": $(val).find("input[name='SUB_ID']").val(),
@@ -443,13 +460,18 @@ $("#btnSave").click(function (e) {
     if (upldPAN == undefined) { stopProcess("Please upload PAN papers!!!!!!", "#upldPAN"); return; }
     if (upldBANK == undefined) { stopProcess("Please upload Bank papers!!!!!!", "#upldBANK"); return; }
     if (fssai.length > 0 && upldFSSAI == undefined) { stopProcess("Please upload FSSAI papers!!!!!!", "#fssai"); return; }
-        formData.append('ChangeMode', 'Save'); 
+
+    formData.append('ChangeMode', 'Save');
 
     formData.append('subProfileId', rdsSuperId);
-    formData.append('rdsSuperName', rdsSuperId); 
+    formData.append('rdsSuperName', rdsSuperId);
     formData.append('sub_id', sub_id);
     formData.append('SUBCHANNELTYPE', SUBCHANNELTYPE);
     formData.append('replacementType', replacementType);
+    // Replacement: pass the selected Sub Stockist (#subDetails) as replacementRDS
+    if (replacementType == "2") {
+        formData.append('replacementRDS', sub_id);
+    }
     formData.append('depot_id', depot_id);
     formData.append('start_date', start_date);
     formData.append('region', region);
@@ -524,10 +546,12 @@ $("#btnSave").click(function (e) {
     formData.append('acceptedBy', acceptedBy);
     formData.append('dateOfEntry', dateOfEntry);
     formData.append('unitDetails', unitDetails);
-    formData.append('rdApproved', $('input[name="rdApproved"]:checked').val() == "1");
+    formData.append('rdApproved',  true);
     formData.append('channel_Type', channel_Type);
+
     formData.append('soId', finalSoId);
     formData.append('userGroupCode', finalUserGroupCode);
+
     formData.append('upldGST', upldGST);
     formData.append('upldPAN', upldPAN);
     formData.append('upldBANK', upldBANK);
@@ -555,27 +579,30 @@ $("#btnSave").click(function (e) {
         formData.append(`SubStockist[${index}].routeType`, item.routeType);
     });
 
+    $("#btnSave").prop("disabled", true);
+    $('#loader').show();
+
     callApiWithFiles("RDSOnboarding/SaveData", "POST", formData)
-            .then(function (r) {
-        $('#loader').hide();
-        $("#btnSave").prop("disabled", false);
+        .then(function (r) {
+            $('#loader').hide();
+            $("#btnSave").prop("disabled", false);
 
-        if (r && r.isValid === true) {
-            alert(r.successMsg || "Data Saved Successfully!");
-
-            window.location.href = "/SubOnboarding/Index";
-        } else {
-            alert(r.errorMsg || "An error occurred while saving the data.");
-            console.error("Backend Error:", r);
-        }
-    })
-    .catch(function (error) {
-        $('#loader').hide();
-        $("#btnSave").prop("disabled", false);
-        console.error("Network/Save Error:", error);
-        alert("An error occurred while saving the data. Please check the console (F12).");
-    });
+            if (r && r.isValid === true) {
+                alert(r.successMsg || "Data Saved Successfully!");
+                window.location.href = "/SubOnboarding/Index";
+            } else {
+                alert(r.errorMsg || "An error occurred while saving the data.");
+                console.error("Backend Error:", r);
+            }
+        })
+        .catch(function (error) {
+            $('#loader').hide();
+            $("#btnSave").prop("disabled", false);
+            console.error("Network/Save Error:", error);
+            alert("An error occurred while saving the data. Please check the console (F12).");
+        });
 });
+
         $('#nofMarketsLocalTown').on('input', function (e) {
     var txtFirstNumberValue = document.getElementById('nofMarketsLocalTown').value;
         var txtSecondNumberValue = document.getElementById('nofExTown').value;
@@ -751,8 +778,10 @@ document.addEventListener('DOMContentLoaded', function () {
             $('#SuperRoutedetails').show();
         $('#divCount').show();
         $('#loader').hide();
+        // Clear all route rows (keep hidden template) - no blank row; routes load from getDetails_SUB_ROUTES or via + button
+        $('#tbodyRoutes').find('tr').not('#trowRoutes.d-none').remove();
+        updateSubStockistCount();
         getDetails_SUB_ROUTES();
-        BtnRoutesAdd();
         } else {
             $('#RDSRoutedetails').hide();
         $('#SuperRoutedetails').hide();
@@ -910,12 +939,20 @@ function getDetails_SUPER(eve) {
         $('#channeType').val(subChannelVal).change();
     }
 
-    if (typeof BtnRoutesAdd === "function") {
-        BtnRoutesAdd();
+    // Sub channel changed: clear all route rows (keep the hidden template row used by BtnRoutesAdd)
+    $('#tbodyRoutes').find('tr').not('#trowRoutes.d-none').remove();
+    //debugger;
+    if (typeof updateSubStockistCount === "function") {
+        updateSubStockistCount();
     }
 
     var rds_id = $('#rdsSuperName').val();
     var ch_Type = $('#subChannelType').val();
+
+    // No Sub Channel chosen (e.g. change fired on load / reset) -> nothing to load, no alert
+    if (!ch_Type || ch_Type == "0") {
+        return;
+    }
 
     if (rds_id == "0" || !rds_id) {
         alert("Please select Super Stockist first.");
@@ -995,16 +1032,19 @@ function getDetails_SUB_ROUTES() {
             return;
         }
 
-        $('#tbodyRoutes').find('tr').not('#trowRoutes').remove();
         $('#loader').show();
 
-        secureApiCall("RDSOnboarding/GetSuperSubAllDataRoute", "POST", {
-            rds_id: rds_id,
-            sub_id: sub_id,
-            soId: soId
-        })
+        // API binds [FromForm] -> send multipart/form-data
+        var routeFormData = new FormData();
+        routeFormData.append('rds_id', rds_id);   // #rdsSuperName
+        routeFormData.append('sub_id', sub_id);   // #subDetails
+        routeFormData.append('soId', soId);       // localStorage UspUserid
+
+        callApiWithFiles("RDSOnboarding/GetSuperSubAllDataRoute", "POST", routeFormData)
             .then(function (response) {
                 if (response.isValid && response.lastCallData && response.lastCallData.length > 0) {
+                    // Data found: first clear all route rows (keep hidden template), then load
+                    $('#tbodyRoutes').find('tr').not('#trowRoutes.d-none').remove();
 
                     $.each(response.lastCallData, function (index, product) {
                         if ($("#channeType").val() == "1") {
@@ -1034,7 +1074,7 @@ function getDetails_SUB_ROUTES() {
                                 expectedBusinessField +
                                 '<td><input type="number" readonly class="form-control" value="' + product.no_of_outlets + '" name="outlets"></td>' +
                                 '<td><input type="text" readonly class="form-control" value="Existing" name="routeType"></td>' +
-                                '<td class="NoPrint"><button type="button" class="btn btn-sm btn-danger" onclick="BtnDel(this)">X</button></td>' +
+                                // '<td class="NoPrint"><button type="button" class="btn btn-sm btn-danger" onclick="BtnDel(this)">X</button></td>' +
                                 '</tr>';
 
                             $('#tbodyRoutes').append(row1);

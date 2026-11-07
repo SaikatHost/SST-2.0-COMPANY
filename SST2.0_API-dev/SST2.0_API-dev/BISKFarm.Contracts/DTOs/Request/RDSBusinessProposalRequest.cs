@@ -155,13 +155,13 @@ namespace BISKFarm.Contracts.DTOs.Request
     {
         public int rdsBusinessProposalId { get; set; }
         public int formNo { get; set; }
-        public Step1_RdsBussinessProposalForm step1_RdsBussinessProposalForm { get; set; }
-        public Step2_RdsBussinessProposalForm step2_RdsBussinessProposalForm { get; set; }
-        public Step3_RdsBussinessProposalForm step3_RdsBussinessProposalForm { get; set; }
-        public Step4_RdsBussinessProposalForm step4_RdsBussinessProposalForm { get; set; }
-        public Step5_RdsBussinessProposalForm step5_RdsBussinessProposalForm { get; set; }
-        public Step6_RdsBussinessProposalForm step6_RdsBussinessProposalForm { get; set; }
-        public Step7_RdsBussinessProposalForm step7_RdsBussinessProposalForm { get; set; }
+        public Step1_RdsBussinessProposalForm step1_RdsBussinessProposalForm { get; set; } = new Step1_RdsBussinessProposalForm();
+        public Step2_RdsBussinessProposalForm step2_RdsBussinessProposalForm { get; set; } = new Step2_RdsBussinessProposalForm();
+        public Step3_RdsBussinessProposalForm step3_RdsBussinessProposalForm { get; set; } = new Step3_RdsBussinessProposalForm();
+        public Step4_RdsBussinessProposalForm step4_RdsBussinessProposalForm { get; set; } = new Step4_RdsBussinessProposalForm();
+        public Step5_RdsBussinessProposalForm step5_RdsBussinessProposalForm { get; set; } = new Step5_RdsBussinessProposalForm();
+        public Step6_RdsBussinessProposalForm step6_RdsBussinessProposalForm { get; set; } = new Step6_RdsBussinessProposalForm();
+        public Step7_RdsBussinessProposalForm step7_RdsBussinessProposalForm { get; set; } = new Step7_RdsBussinessProposalForm();
 
     }
     public class    Step1_RdsBussinessProposalForm
@@ -176,8 +176,8 @@ namespace BISKFarm.Contracts.DTOs.Request
         public long? town_Population { get; set; }
         public string? town_classification { get; set; }
         public string? pop_group { get; set; }
-        public string Usercode { get; set; }
-        public string UserId { get; set; }
+        public string? Usercode { get; set; }
+        public string? UserId { get; set; }
     }
     public class Step2_RdsBussinessProposalForm
     {
@@ -290,6 +290,7 @@ namespace BISKFarm.Contracts.DTOs.Request
     public class Step5_RdsBussinessProposalForm
     {
         // Stock Investment
+        public decimal siVal { get; set; }
         public decimal stockValueNormTotal { get; set; }       // Stock Value (Value)
         public string? siDays { get; set; }                    // Stock Days (No. of Days)
         public string? siNorm { get; set; }                    // Stock Norm (Norm)
@@ -317,6 +318,8 @@ namespace BISKFarm.Contracts.DTOs.Request
 
         // Annual Rotations (optional, add if needed)
         public int? annualRotations { get; set; }
+        public decimal arVal { get; set; }
+
     }
     //public class Step5_RdsBussinessProposalForm
     //{
@@ -352,16 +355,16 @@ namespace BISKFarm.Contracts.DTOs.Request
     //public class Step6_RdsBussinessProposalForm
     //{
     //    public decimal totalMonthlySales { get; set; }
-    //    public string totalMonthlySalesRemarks { get; set; }
+    //    public string? totalMonthlySalesRemarks { get; set; }
 
     //    public decimal marginAllProducts { get; set; }
-    //    public string marginAllProductsRemarks { get; set; }
+    //    public string? marginAllProductsRemarks { get; set; }
 
     //    public decimal grossMargin { get; set; }
-    //    public string grossMarginRemarks { get; set; }
+    //    public string? grossMarginRemarks { get; set; }
 
     //    public decimal totalMarketDiscount { get; set; }
-    //    public string totalMarketDiscountRemarks { get; set; }
+    //    public string? totalMarketDiscountRemarks { get; set; }
 
     //    public decimal grossEarnings { get; set; }
 
@@ -432,12 +435,13 @@ namespace BISKFarm.Contracts.DTOs.Request
         // Declaration texts can be static, no need to bind
 
         // BM Approval History
-        public string bmApprovalStatus { get; set; }  // readonly, but included if you want to bind
-        public string bmRemarks { get; set; }
+        public string? bmApprovalStatus { get; set; }  // readonly, but included if you want to bind
+        public string? bmRemarks { get; set; }
 
         // HOS Approval History
         public string hosApprovalStatus { get; set; }  // readonly
         public string hosRemarks { get; set; }
+        public int isFormSubmited { get; set; }
     }
     public class RdsBussinessProposalFormCommon
     {

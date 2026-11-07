@@ -210,13 +210,24 @@ function bindValidationAndSubmit($form, stepNumber, requestKey) {
         const name = el.attr('name');
         if (!name) return;
 
+        // These fields use type="number" for input UX/validation, but the API's DTO (Step3_RdsBussinessProposalForm)
+        // declares them as `string?`, not numeric. Sending a bare JSON number for those throws in strict
+        // System.Text.Json deserialization (400 Bad Request), so keep them as strings on the wire.
+        const STRING_BACKED_NUMBER_FIELDS = ['routesWeekly', 'routesFortNight', 'outletsWeekly', 'outletsFortNight'];
+        // giDays/giNorm are `int?` on the backend (Step5_RdsBussinessProposalForm), but our calculation
+        // can produce fractional values (e.g. 18.33). Sending a non-integer JSON number into an int?
+        // property throws during strict deserialization, so round these before sending.
+        const INTEGER_FIELDS = ['giDays', 'giNorm'];
+
         if (el.is(':checkbox')) {
             formData[name] = el.is(':checked');
         } else if (el.is('select[multiple]')) {
             formData[name] = el.val();
-        } else if (el.is('input[type="number"]')) {
+        } else if (el.is('input[type="number"]') && !STRING_BACKED_NUMBER_FIELDS.includes(name)) {
             const rawVal = el.val();
-            formData[name] = rawVal === '' || rawVal == null ? 0 : Number(rawVal);
+            let numVal = rawVal === '' || rawVal == null ? 0 : Number(rawVal);
+            if (INTEGER_FIELDS.includes(name)) numVal = Math.round(numVal);
+            formData[name] = numVal;
         } else {
             formData[name] = el.val();
         }
@@ -487,7 +498,8 @@ function getBusinessProposalDefaultRequestData(rdsBusinessProposalId, formNo) {
             "bmApprovalStatus": "",
             "bmRemarks": "",
             "hosApprovalStatus": "",
-            "hosRemarks": ""
+            "hosRemarks": "",
+            "isFormSubmited": IsFormSubmited
         }
     }
 }
@@ -531,6 +543,23 @@ $(document).ready(function () {
         showForm(stepNumber - 1);
     }
 });
+// The API's default JSON serializer (ASP.NET Core's built-in camelCase policy) mangles
+// SCREAMING_SNAKE_CASE C# property names (e.g. SEC_USER_ENTRY_STATUS) into odd, easy-to-mistype
+// keys (seC_USER_ENTRY_STATUS) instead of leaving them as-is. Rather than hand-typing that
+// conversion at every call site (which is exactly how the seC_/thrD_ vs SEC_/THRD_ mismatch bug
+// happened), look properties up case-insensitively using the real C# property name everywhere.
+function getProp(obj, name) {
+    if (!obj) return undefined;
+    if (Object.prototype.hasOwnProperty.call(obj, name)) return obj[name];
+    var lower = name.toLowerCase();
+    for (var key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key) && key.toLowerCase() === lower) {
+            return obj[key];
+        }
+    }
+    return undefined;
+}
+
 function bindFormInputsFromData(selector, dataObject) {
     const $form = document.querySelector(selector); // supports .form-custom-1 or #form1
     if (!$form) return;
@@ -561,14 +590,20 @@ function bindFormInputsFromData(selector, dataObject) {
 
 let ApprovalStatusBM = '';
 let ApprovalStatusHOS = '';
+// Round-tripped from GetBusinessProposalById so it isn't lost/reset to 0 on the next SaveBusinessProposalData
+// call - see getBusinessProposalDefaultRequestData()'s step7_RdsBussinessProposalForm.isFormSubmited.
+let IsFormSubmited = 0;
 function GetForm2RdsBussinessProposalData() {
     const urlParams = new URLSearchParams(window.location.search);
+
+    
     const rdsSuperProfileId = urlParams.get('rdsSuperProfileId');
     if (rdsSuperProfileId > 0) {
         let data = { id: rdsSuperProfileId };
         secureApiCall("RDSOnboarding/GetBusinessProposalById", "GET", data)
             .then(response => {
-               // console.log("API Success:", response);
+                
+                
                 if (response.isValid) {
                     const dataForm = response.lastCallData;
                     // console.log(dataForm);
@@ -580,29 +615,42 @@ function GetForm2RdsBussinessProposalData() {
                         bindFormInputsFromData(".form-custom-5", dataForm);
                         bindFormInputsFromData(".form-custom-6", dataForm);
                         bindFormInputsFromData(".form-custom-7", dataForm);
-                        //aproval status and remarks 
+
+                        // bindFormInputsFromData() sets every field (including the calculated/readonly
+                        // ones like cvNormGR, tmDiscount, netMargin, ...) directly from the saved values,
+                        // which can be stale relative to the current formulas. Recalculate everything now
+                        // so the derived fields reflect the current calculation logic applied to the
+                        // loaded inputs, not whatever was last saved.
+                        if (typeof recalculateAll === 'function') {
+                            recalculateAll();
+                        }
+
+                        // Round-trip isFormSubmited so a later save doesn't reset it back to 0.
+                        IsFormSubmited = getProp(response.lastCallData, 'isFormSubmited') || 0;
+
+                        //aproval status and remarks
                        
                        
-                            if (response.lastCallData.seC_USER_ENTRY_STATUS == 1 && response.lastCallData.seC_USER_GROUP_CODE == "BM") {
+                            if (getProp(response.lastCallData, 'SEC_USER_ENTRY_STATUS') == 1 && getProp(response.lastCallData, 'SEC_USER_GROUP_CODE') == "BM") {
                                 $("#bmApprovalStatus").val("approved");
                                 ApprovalStatusBM = "approved";
-                            } else if (response.lastCallData.seC_USER_ENTRY_STATUS == 0 && response.lastCallData.seC_USER_GROUP_CODE == "BM") {
+                            } else if (getProp(response.lastCallData, 'SEC_USER_ENTRY_STATUS') == 0 && getProp(response.lastCallData, 'SEC_USER_GROUP_CODE') == "BM") {
                                 $("#bmApprovalStatus").val("Rejected");
                             } else {
                                 $("#bmApprovalStatus").val("waiting for approval or rejection");
                             }
-                            $("#bmRemarks").val(response.lastCallData.seC_USER_REMARKS);
-                        
-              
-                            if (response.lastCallData.thrD_USER_ENTRY_STATUS == 1 && response.lastCallData.thrD_USER_GROUP_CODE == "VP") {
+                            $("#bmRemarks").val(getProp(response.lastCallData, 'SEC_USER_REMARKS'));
+
+
+                            if (getProp(response.lastCallData, 'THRD_USER_ENTRY_STATUS') == 1 && getProp(response.lastCallData, 'THRD_USER_GROUP_CODE') == "VP") {
                                 $("#hosApprovalStatus").val("approved");
                                 ApprovalStatusHOS = "approved";
-                            } else if (response.lastCallData.thrD_USER_ENTRY_STATUS == 0 && response.lastCallData.thrD_USER_GROUP_CODE == "VP") {
+                            } else if (getProp(response.lastCallData, 'THRD_USER_ENTRY_STATUS') == 0 && getProp(response.lastCallData, 'THRD_USER_GROUP_CODE') == "VP") {
                                 $("#hosApprovalStatus").val("Rejected");
                             } else {
                                 $("#hosApprovalStatus").val("waiting for approval or rejection");
                             }
-                            $("#hosRemarks").val(response.lastCallData.thrD_USER_REMARKS);
+                            $("#hosRemarks").val(getProp(response.lastCallData, 'THRD_USER_REMARKS'));
                         
                         /////////////////////////
 
@@ -638,14 +686,16 @@ function GetForm2RdsBussinessProposalData() {
                             });
                             if (localStorage.getItem('UspUseridUserCode') == "VP") {
                                 RdsProposalFormReadOnly();
-                               
+
                                 if (ApprovalStatusHOS == "approved") {
                                     $("#approveRejectSection").hide();
 
                                 } else {
                                     $(".rdsBussinessProposalHOSApprovalHistory").hide();
                                 }
-                                if (response.lastCallData.isFormSubmited == 0) {
+                                if (response.lastCallData.rdApproved == true && getProp(response.lastCallData, 'SEC_USER_ENTRY_STATUS') == 1 && (getProp(response.lastCallData, 'THRD_USER_ENTRY_STATUS') == null || getProp(response.lastCallData, 'THRD_USER_ENTRY_STATUS') == 0)) {
+                                    $("#approveRejectSection").show();
+                                } else {
                                     $("#approveRejectSection").hide();
                                     $(".rdsBussinessProposalBMApprovalHistory").hide();
                                     $(".approveRejectSectionRdsSubsidyApproved").hide();
@@ -658,11 +708,15 @@ function GetForm2RdsBussinessProposalData() {
                                 if (ApprovalStatusHOS == "approved" || ApprovalStatusBM == "approved") {
                                     $("#approveRejectSection").hide();
                                 }
-                                if (response.lastCallData.isFormSubmited == 0) {
+
+                                if (response.lastCallData.rdApproved == true && (getProp(response.lastCallData, 'SEC_USER_ENTRY_STATUS') == null || getProp(response.lastCallData, 'SEC_USER_ENTRY_STATUS') == 0)) {
+                                    $("#approveRejectSection").show();
+                                } else {
                                     $("#approveRejectSection").hide();
                                     $(".rdsBussinessProposalBMApprovalHistory").hide();
                                     $(".approveRejectSectionRdsSubsidyApproved").hide();
                                 }
+
                             }
 
                             $(".form-custom-7 input[type='checkbox']")
@@ -672,13 +726,27 @@ function GetForm2RdsBussinessProposalData() {
                         }
                         else if (localStorage.getItem('UspUseridUserCode') == "SO") {
 
-                          
-                            if (ApprovalStatusBM == "approved") {
-                                RdsProposalFormReadOnly();
-                            }
-                            $("#approveRejectSection").hide();
-                        }
 
+                            if (response.lastCallData.rdApproved == true) {
+                                RdsProposalFormReadOnly();
+                                $("#approveRejectSection").hide();
+                                $(".rdsBussinessProposalBMApprovalHistory").hide();
+                                $(".approveRejectSectionRdsSubsidyApproved").hide();
+                            }
+
+
+
+                            // if (ApprovalStatusBM == "approved") {
+                            //     RdsProposalFormReadOnly();
+                            // }
+                            // $("#approveRejectSection").hide();
+                        }
+                        else {
+                            RdsProposalFormReadOnly();
+                            $("#approveRejectSection").hide();
+                            $(".rdsBussinessProposalBMApprovalHistory").hide();
+                            $(".approveRejectSectionRdsSubsidyApproved").hide();
+                        }
                         /////////////////////////
                        
 

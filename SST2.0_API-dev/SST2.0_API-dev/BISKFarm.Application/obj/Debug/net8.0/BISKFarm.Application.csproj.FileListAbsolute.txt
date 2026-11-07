@@ -272,3 +272,31 @@ D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\ob
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.sourcelink.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.sourcelink.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\refint\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.Application.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.deps.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Application.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Domain.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\BISKFarm.39FFD860.Up2Date
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Application\obj\Debug\net8.0\ref\BISKFarm.Application.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Application.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Application.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Application.pdb
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Application.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Application.dll
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Application.pdb
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Application.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Application.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Application.pdb

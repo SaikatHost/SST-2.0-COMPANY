@@ -46,9 +46,23 @@ namespace BISKFarm.WebApi.Controllers
                 List<DropDownReturnBase> dataList = _reportGenerationServices.getAllReportFilterDropdownData(data);
                 result.LastCallData = dataList;
                 result.IsValid = true;
+
+
+                // role based access  filter //
+
+                //var qry = "SELECT  NEW_ZONE_GRP REGION,'RSM - '+RSM_HEAD_QTR +' ('+CAST(RSM_ID AS VARCHAR(50))+')' RSM_NAME,RSM_ID," + System.Environment.NewLine +
+                //"        'BM - '+ISNULL(Head_Qtr,BM_NAME) +' ('+CAST(BM_ID AS VARCHAR(50))+')' BM_NAME,BM_ID," + System.Environment.NewLine +
+                //"        'ASM - '+ISNULL(Expr3,ASM_NAME) +' ('+CAST(ASM_ID AS VARCHAR(50))+')' ASM_NAME,ASM_ID," + System.Environment.NewLine +
+                //"        'SO - '+ISNULL(Expr9,SO_NAME) +' ('+CAST(SO_ID AS VARCHAR(50))+')' SO_NAME,SO_ID," + System.Environment.NewLine +
+                //"        RDS_NAME+' ('+CAST(RDS_ID AS VARCHAR(50))+')' RDS_NAME,RDS_ID,ZONE_STATE" + System.Environment.NewLine +
+                //"FROM BM_ASM_SO_RDS_MAST VW(NOLOCK)" + System.Environment.NewLine +
+                //"WHERE 1=1 ";
+
+
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -73,31 +87,29 @@ namespace BISKFarm.WebApi.Controllers
                 {
                     body.FROM_DATE = DateTime.ParseExact(body.FROM_DATE, "dd-MM-yyyy", CultureInfo.InvariantCulture)
                        .ToString("yyyy-MM-dd");
-                    
-                    
-                    body.TO_DATE = DateTime.ParseExact(body.TO_DATE, "dd-MM-yyyy", CultureInfo.InvariantCulture)
-                             .ToString("yyyy-MM-dd");
-                    
+
+                    body.TO_DATE = !string.IsNullOrWhiteSpace(body.TO_DATE) ? DateTime.ParseExact(body.TO_DATE, "dd-MM-yyyy", CultureInfo.InvariantCulture).ToString("yyyy-MM-dd") : null;
                     DateTime dateValue = DateTime.Parse(body.FROM_DATE);
                     Month=Convert.ToInt32(dateValue.ToString("MM"));
                     Year=Convert.ToInt32(dateValue.ToString("yyyy"));
                 }
-                else {
-                    Month=(body.DATE_TYPE!="")?Convert.ToInt16(body.DATE_TYPE):0;
-                    Year=(body.YEAR== null || body.YEAR==0) ? 2026 : body.YEAR;
+                else
+                {
+                    Month=(body.DATE_TYPE!="") ? Convert.ToInt16(body.DATE_TYPE) : 0;
+                    Year=(body?.YEAR== null || body.YEAR==0) ? 2026 : body.YEAR;
 
                 }
-                string[] masterView = { "RDS", "ROUTE", "SUBS", "RET", "DS", "ISR", "SI", "RDS_TGT","ISR_TGT", "ROUTE_TGT", "DS_TGT", "FC_TGT", "INF" };
-                string? viewName = masterView.FirstOrDefault(x => x == body.View_Name);
+                string[] masterView = { "RDS", "ROUTE", "SUBS", "RET", "DS", "ISR", "SI", "RDS_TGT", "ISR_TGT", "ROUTE_TGT", "INF", "DS_TGT", "FC_TGT", "INF" };
+                string? viewName = masterView.FirstOrDefault(x => x == body?.View_Name);
                 if (viewName!="" && viewName !=null)
                 {
-                    Month=(body.MONTH!=0) ? Convert.ToInt16(body.MONTH) : 0;
-                    Year=body.YEAR;
+                    Month=(body?.MONTH!=0) ? Convert.ToInt16(body?.MONTH) : 0;
+                    Year=Convert.ToInt32(body?.YEAR);
                     //Year=(body.YEAR!=0) ? Convert.ToInt16(body.YEAR) : 0; ;
                     FilterMasterDataEntityModel filterObj = new FilterMasterDataEntityModel();
 
-                    filterObj.VIEW_ID = body.View_Name;
-                    filterObj.RDS_ID = body.RDS_ID;
+                    filterObj.VIEW_ID = body?.View_Name;
+                    filterObj.RDS_ID = body?.RDS_ID;
                     filterObj.MONTH_NO = Month;
                     filterObj.YEAR_NO = Year;
                     //List<MasterDumpDataResponseEntity> dataList = _reportGenerationServices.getAllReportMasterData(filterObj);
@@ -106,7 +118,8 @@ namespace BISKFarm.WebApi.Controllers
                     result.LastCallData = dataList;
                     result.IsValid = true;
 
-                } else if(body.View_Name=="SKU")
+                }
+                else if (body?.View_Name=="SKU")
                 {
                     FilterSkuEntityModel filterObj = new FilterSkuEntityModel();
 
@@ -120,7 +133,7 @@ namespace BISKFarm.WebApi.Controllers
                     filterObj.BRAND_TYPE = body.BRAND_TYPE;
                     filterObj.CHANNEL_TYPE = body.CHANNEL_TYPE;
                     filterObj.KEY_OUTLET = body.KEY_OUTLET;
-                    filterObj.IS_SKU_WISE = (body.IS_SKU_WISE)?1:0;
+                    filterObj.IS_SKU_WISE = (body.IS_SKU_WISE) ? 1 : 0;
                     filterObj.IS_OUTLET_WISE = (body.IS_OUTLET_WISE) ? 1 : 0;
                     filterObj.ITEM_BRAND = (body.ITEM_BRAND!=null) ? body.ITEM_BRAND : "";
                     filterObj.DATE_TYPE = body.DATE_TYPE;
@@ -136,8 +149,9 @@ namespace BISKFarm.WebApi.Controllers
                     var dataList = repo.getAllSkuReportMasterData(filterObj);
                     result.LastCallData = dataList;
                     result.IsValid = true;
-                } else
-                if (body.View_Name=="UFSO")
+                }
+                else
+                if (body?.View_Name=="UFSO")
                 {
                     Month=(body.MONTH!=0) ? Convert.ToInt16(body.MONTH) : 0;
                     Year=body.YEAR;
@@ -166,7 +180,7 @@ namespace BISKFarm.WebApi.Controllers
                     result.LastCallData = dataList;
                     result.IsValid = true;
                 }
-                else if (body.View_Name=="SFA")
+                else if (body?.View_Name=="SFA")
                 {
                     FilterSfaUsageEntityModel filterObj = new FilterSfaUsageEntityModel();
 
@@ -188,7 +202,7 @@ namespace BISKFarm.WebApi.Controllers
                     result.LastCallData = dataList;
                     result.IsValid = true;
                 }
-                else if (body.View_Name=="UOL")
+                else if (body?.View_Name=="UOL")
                 {
                     FilterUnbilledOutletsWiseEntityModel filterObj = new FilterUnbilledOutletsWiseEntityModel();
 
@@ -234,12 +248,13 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
         }
 
-       
+
 
     }
 

@@ -12,14 +12,15 @@ namespace BISKFarm.Domain.Interfaces.Repositories.Subsidey
     {
         List<SubsidyResponseModel> GetSubsidies(SubsidyRequest model);
 
-        string SaveData(SubsidyResponseModel business);
+        string? SaveData(SubsidyResponseModel business);
         List<RtmResponse> GetRtmData(RtmRequest request);
 
-        string ApproveRejectData(ApproveRejectRequest request);
+        string? ApproveRejectData(ApproveRejectRequest request);
 
-        List<RdsDropdownResponse> GetRdsDropdownList(string soId, int rdsId);
+        List<RdsDropdownResponse> GetRdsDropdownList(string? soId, int rdsId);
 
-        List<RdsDetailsDto> GetRdsDetails(string soId, int rdsId);
+        List<RdsDetailsDto> GetRdsDetails(string? soId, int rdsId);
+        
 
     }
 }

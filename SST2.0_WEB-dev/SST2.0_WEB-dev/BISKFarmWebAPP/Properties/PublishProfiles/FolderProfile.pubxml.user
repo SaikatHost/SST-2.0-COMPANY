@@ -1,9 +1,12 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+This file is used by the publish/package process of your Web project. You can customize the behavior of this process
+by editing this MSBuild file. In order to learn more about this please visit https://go.microsoft.com/fwlink/?LinkID=208121. 
+-->
 <Project>
   <PropertyGroup>
     <_PublishTargetUrl>D:\Bisk Farm\Projects\Production Deployment\Published\webproject</_PublishTargetUrl>
-    <History>True|2025-11-18T09:28:05.1293136Z||;True|2025-09-19T17:48:08.3453736+05:30||;True|2025-09-19T17:23:21.1366061+05:30||;True|2025-09-17T17:15:28.8804439+05:30||;True|2025-09-17T12:36:34.3757481+05:30||;True|2025-09-17T12:06:18.2612223+05:30||;True|2025-09-17T12:05:20.2216158+05:30||;True|2025-09-17T11:15:53.8988028+05:30||;True|2025-09-16T16:02:06.3928948+05:30||;True|2025-09-12T13:33:13.4272626+05:30||;True|2025-09-08T16:10:02.6596808+05:30||;True|2025-09-08T13:22:56.1591358+05:30||;True|2025-09-08T13:05:41.8541451+05:30||;True|2025-09-08T11:29:33.0657416+05:30||;True|2025-09-08T11:05:28.7340875+05:30||;True|2025-09-04T16:36:53.4694446+05:30||;True|2025-09-04T15:40:23.5877385+05:30||;</History>
+    <History>True|2026-08-24T06:49:11.6196160Z||;True|2026-08-06T12:21:33.5609952+05:30||;True|2026-08-06T12:16:35.9841634+05:30||;True|2026-08-06T12:11:53.5229631+05:30||;True|2026-08-06T11:59:02.1757554+05:30||;</History>
     <LastFailureDetails />
   </PropertyGroup>
 </Project>

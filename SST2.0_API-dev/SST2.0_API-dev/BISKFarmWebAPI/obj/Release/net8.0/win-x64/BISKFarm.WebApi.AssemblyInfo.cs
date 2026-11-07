@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BISKFarm.WebApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+621ed159c4e0b82fe6eb9ebbb783e8e360b8e17b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("BISKFarm.WebApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BISKFarm.WebApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

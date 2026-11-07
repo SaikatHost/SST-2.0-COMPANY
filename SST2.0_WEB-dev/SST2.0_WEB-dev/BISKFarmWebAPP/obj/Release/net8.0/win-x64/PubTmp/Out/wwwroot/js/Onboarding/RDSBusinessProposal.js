@@ -27,7 +27,7 @@ const stepIcons = [
 ];
 
 function updateStepUI() {
-  const percentage = ((stepNumber / stepTotalNumber) * 100).toFixed(2) + '%';
+    const percentage = Math.round((stepNumber / stepTotalNumber) * 100) + '%';
   $('.step-number').html(stepNumber);
   $('.step-total-number').html(stepTotalNumber);
   $('.step-progress-text').html(percentage);
@@ -108,10 +108,8 @@ $(document).on('click', '.btn-cancel', function () {
       // Hide all forms
       $('.form-common').hide();
   
-      // Show first form
       $('.form-custom-1').fadeIn();
   
-      // Reset step UI
       stepNumber = 1;
       stepPercentage = (100 / stepTotalNumber).toFixed(2) + '%';
       $('.step-number').html(stepNumber);
@@ -570,9 +568,10 @@ function GetForm2RdsBussinessProposalData() {
         let data = { id: rdsSuperProfileId };
         secureApiCall("RDSOnboarding/GetBusinessProposalById", "GET", data)
             .then(response => {
-             /*   console.log("API Success:", response);*/
+               // console.log("API Success:", response);
                 if (response.isValid) {
                     const dataForm = response.lastCallData;
+                    // console.log(dataForm);
                     if (dataForm != null && response.lastCallData.rdsBusinessProposalId > 0) {
                         bindFormInputsFromData(".form-custom-1", dataForm);
                         bindFormInputsFromData(".form-custom-2", dataForm);
@@ -795,6 +794,7 @@ function RdsProposalFormReadOnly() {
         let $form = $(f);
         $form.find(".form-nav-buttons").hide();
 
+        // Clone approval buttons
         // Clone approval buttons
         let $nav = $("#approvalDivButtons").clone(true).show();
 

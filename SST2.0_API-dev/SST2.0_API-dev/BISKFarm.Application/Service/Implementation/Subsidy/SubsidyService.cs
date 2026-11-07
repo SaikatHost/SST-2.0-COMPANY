@@ -21,7 +21,9 @@ namespace BISKFarm.Application.Service.Implementation.Subsidy
             return _iSubsidyRepository.GetSubsidies(model);
         }
 
-        public string SaveData(SubsidyResponseModel business)
+        
+
+        public string? SaveData(SubsidyResponseModel business)
         {
             return _iSubsidyRepository.SaveData(business);
         }
@@ -31,11 +33,11 @@ namespace BISKFarm.Application.Service.Implementation.Subsidy
             return _iSubsidyRepository.GetRtmData(request);
         }
 
-        public string ProcessApproveReject(ApproveRejectRequest request)
+        public string? ProcessApproveReject(ApproveRejectRequest request)
         {
             try
             {
-                string dbResult = _iSubsidyRepository.ApproveRejectData(request);
+                string? dbResult = _iSubsidyRepository.ApproveRejectData(request);
 
                 return dbResult;
             }
@@ -46,12 +48,12 @@ namespace BISKFarm.Application.Service.Implementation.Subsidy
         }
 
 
-        public List<RdsDropdownResponse> GetRdsDropdownList(string soId, int rdsId)
+        public List<RdsDropdownResponse> GetRdsDropdownList(string? soId, int rdsId)
         {
             return _iSubsidyRepository.GetRdsDropdownList(soId, rdsId);
         }
 
-        public List<RdsDetailsDto> GetRdsDetails(string soId, int rdsId)
+        public List<RdsDetailsDto> GetRdsDetails(string? soId, int rdsId)
         {
             return _iSubsidyRepository.GetRdsDetails(soId, rdsId);
         }

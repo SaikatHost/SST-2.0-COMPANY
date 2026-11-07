@@ -40,8 +40,8 @@ namespace BISKFarm.Application.Service.Interfaces.Score
         ResponseEntityModel DeleteScoreMatrixs(long batchId);
 
         /*Score Card*/
-        List<ScoreCardResponseModel> GetScoreCards(long userId,string positionCode);
-        ScoreCardResponseModel GetScoreCardDetails(long userId, long matrixId, long scoreUserId, string positionCode);
+        List<ScoreCardResponseModel> GetScoreCards(long userId,string? positionCode);
+        ScoreCardResponseModel GetScoreCardDetails(long userId, long matrixId, long scoreUserId, string? positionCode);
 
 
     }

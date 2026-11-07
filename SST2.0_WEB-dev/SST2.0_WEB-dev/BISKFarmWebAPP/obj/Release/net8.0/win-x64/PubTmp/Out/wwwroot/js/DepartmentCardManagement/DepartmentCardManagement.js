@@ -16,7 +16,7 @@ function getDepartment() {
     secureApiCall(url, "POST", JSON.stringify(data))
         .then(response => {
             let cardsHtml = "";
-
+            console.log(response);
             if (response.isValid && response.lastCallData?.length) {
                 $.each(response.lastCallData, function (i, dept) {
                     let features = (dept.featuresByDepartment || []);
@@ -73,5 +73,8 @@ $(document).ready(function () {
 
 function functionFetchData(departmentid) {
     localStorage[loginselectedDepartmentId] = departmentid;
+    localStorage.removeItem('MenuListPerUser');
+    localStorage.removeItem('sidebarSearchTerm');
+    $('#menuSearch').val('');
     window.location.href = '/Home/Index';
 }

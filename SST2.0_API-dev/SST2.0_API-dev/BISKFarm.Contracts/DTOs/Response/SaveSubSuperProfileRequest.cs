@@ -74,7 +74,6 @@ namespace BISKFarm.Contracts.DTOs.Response
         public string? approvedBy { get; set; }
         public string? acceptedBy { get; set; }
         public string? unitDetails { get; set; }
-
         public int? depot_id { get; set; }
         public DateTime? start_date { get; set; }
         public string? region { get; set; }
@@ -89,7 +88,7 @@ namespace BISKFarm.Contracts.DTOs.Response
         public int replacementType { get; set; }
         public string? SUBCHANNELTYPE { get; set; }
         public int sub_id { get; set; }
-
+        public int? replacementRDS { get; set; } = 0;
         public List<DistributorDto>? distributorsList { get; set; }
         public List<SubStockistDto>? SubStockist { get; set; }
 
@@ -122,5 +121,17 @@ namespace BISKFarm.Contracts.DTOs.Response
         public string? expectedBusiness { get; set; }
         public string? outlets { get; set; }
         public string? routeType { get; set; }
+    }
+
+    public class ApproveRejectDataRequest
+    {
+        public string USP_USER_ID { get; set; }
+        public Int32 USP_USER_IDN { get; set; }
+        public Int32 _approved { get; set; }
+        public string USP_GROUP_CODE { get; set; }
+        public string _remarks { get; set; }
+        public Int32 _id { get; set; }
+        public decimal _approveAmount { get; set; }
+        public string _channel_Type { get; set; }
     }
 }

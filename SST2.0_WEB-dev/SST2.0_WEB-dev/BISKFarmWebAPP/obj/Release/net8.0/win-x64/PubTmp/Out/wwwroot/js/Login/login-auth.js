@@ -97,17 +97,25 @@ $(document).ready(function () {
                     password: password
                 })
             }).done(function (response) {
-                console.log(response)
+                console.log(response.lastCallData);
+
                 if (response.isValid) {
                     localStorage[userJWTTokenStorage] = response.lastCallSecondData;
                     localStorage[userProfileDetails] = JSON.stringify(response.lastCallData);
-                    //For Password Remember
+                    
                     localStorage[UserId] = email;
                     localStorage[UserPassword] = password;
                     localStorage[IsRememberPassword] = rememberMe;
                     var result = splitAlphaNumeric(response.lastCallData.uspUserId);
                     localStorage[UspUserid] = result.number;
                     localStorage[UspUseridUserCode] = result.alpha;
+                    let approverLevelValue = response.lastCallData.approverLevel || '1';
+                    localStorage.setItem('APPROVER_LEVEL', approverLevelValue);
+                    localStorage.setItem('ZONE_STATE', response.lastCallData.zoneState || "");
+                    localStorage.setItem('REGION', response.lastCallData.region || "");
+
+
+
                     window.location.href = '/DepartmentCardManagement/Index';
 
                 } else {
@@ -368,10 +376,6 @@ $(document).ready(function () {
         validatePasswords();
     }
     
-    
-    // ADDITIONAL ENHANCEMENTS
-    
-    // Auto-fill demo account on login page
     if ($('#loginForm').length) {
         $('.demo-accounts').on('click', 'strong', function() {
             const email = $(this).text();

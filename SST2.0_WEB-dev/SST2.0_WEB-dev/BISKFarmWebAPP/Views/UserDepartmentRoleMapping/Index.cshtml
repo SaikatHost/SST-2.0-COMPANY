@@ -1,6 +1,118 @@
 ﻿<link href="~/css/department/department.css" rel="stylesheet" />
-<script src="~/js/new-dropdown.js"></script>
-<script src="~/js/userdepartmentrolemapping/userdepartmentrolemapping.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .select2-custom-counter {
+        list-style: none !important;
+        display: inline-block !important;
+        margin: 3px 4px !important;
+    }
+
+    .custom-count-tag {
+        background-color: #e7f1ff !important;
+        color: #0d6efd !important;
+        border: 1px solid #b6d4fe !important;
+        padding: 3px 10px !important;
+        border-radius: 20px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+        position: relative !important;
+        margin-right: 6px !important;
+        border: none !important;
+        background: transparent !important;
+        color: inherit !important;
+    }
+    .select2-container .select2-search--inline {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: normal !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+        .select2-container .select2-search--inline .select2-search__field {
+            height: 26px !important;
+            min-height: 26px !important;
+            max-height: 26px !important;
+            margin-top: 3px !important;
+            margin-bottom: 3px !important;
+            padding: 0 6px !important;
+            resize: none !important;
+            line-height: 26px !important;
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+    .select2-container--default .select2-selection--multiple {
+        min-height: 38px !important;
+        height: auto !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        padding: 2px 6px !important;
+    }
+
+    .form-control custom-select select2-hidden-accessible {
+        border: 1px solid #ced4da !important;
+        border-radius: 6px !important;
+        min-height: 38px !important;
+        padding: 2px 6px !important;
+        background-color: #fff !important;
+    }
+
+    .select2-container--default.select2-container--focus .select2-selection--multiple {
+        border-color: #86b7fe !important;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        background-color: #0d6efd !important;
+        border: none !important;
+        color: #fff !important;
+        border-radius: 4px !important;
+        padding: 2px 8px !important;
+        font-size: 13px !important;
+        margin-top: 4px !important;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+        color: #fff !important;
+        margin-right: 5px !important;
+    }
+
+        .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+            color: #ffdddd !important;
+        }
+
+    .select2-dropdown {
+        border: 1px solid #ced4da !important;
+        border-radius: 6px !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+        z-index: 99999 !important;
+    }
+
+    .select2-container {
+        width: 100% !important;
+    }
+
+    .select2-container--default .select2-selection--multiple {
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        min-height: 38px;
+        padding: 2px 4px;
+    }
+
+    .select2-container.is-invalid .select2-selection--multiple {
+        border-color: #dc3545 !important;
+    }
+</style>
+
 <div>
     <div class="navbar">
         <div class="navbar-left">
@@ -38,7 +150,6 @@
                 </div>
             </div>
             <div class="col-auto">
-                <!-- <button class="btn btn-outline export-btn w-full" id="exportExcel"><i class="fas fa-file-excel"></i> Export Excel</button> -->
                 <div class="new-dropdown">
                     <button class="new-dropdown-btn">
                         <i class="fa-solid fa-download"></i> Export<span class="new-selected-text">Format</span> <i class="fa-solid fa-chevron-down"></i>
@@ -71,7 +182,7 @@
         </div>
     </section>
 </div>
-<!--  edit Mapping Modal -->
+
 <div class="dp_create_modal_bg" id="edit_mapping">
     <div class="dp_create_modal section-custom">
         <div class="dp_create_modal_header">
@@ -87,15 +198,13 @@
         <div class="row g-3">
             <div class="col-md-6">
                 <label for="userDropdown">User *</label>
-                <select name="" id="userDropdown" class="custom-select" required>
-                    <option value="">--Select User---</option>
+                <select name="userDropdown[]" id="userDropdown" class="form-control custom-select" multiple="multiple" style="width: 100%;">
                 </select>
                 <div class="invalid-feedback" id="userDropdown-error"></div>
             </div>
             <div class="col-md-6">
                 <label for="departmentDropdown">Department *</label>
-                <select name="" id="departmentDropdown" class="custom-select" required>
-                    <option value="">--Select Department---</option>
+                <select name="departmentDropdown[]" id="departmentDropdown" class="form-control custom-select" multiple="multiple" style="width: 100%;">
                 </select>
                 <div class="invalid-feedback" id="departmentDropdown-error"></div>
             </div>
@@ -125,3 +234,7 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="~/js/new-dropdown.js"></script>
+<script src="~/js/userdepartmentrolemapping/userdepartmentrolemapping.js"></script>
+<script src="~/js/user/user.js"></script>

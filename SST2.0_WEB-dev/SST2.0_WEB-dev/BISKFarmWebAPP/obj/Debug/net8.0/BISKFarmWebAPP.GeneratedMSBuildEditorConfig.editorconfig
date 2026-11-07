@@ -67,6 +67,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxVbmF1dGhvcml6ZWQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/INFRA/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSU5GUkFcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/INFRA/MasterData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSU5GUkFcTWFzdGVyRGF0YS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Login/ChangePassword.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cQ2hhbmdlUGFzc3dvcmQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -79,12 +87,44 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9naW5cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/DraftUpdate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xEcmFmdFVwZGF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/DsApproveUnapprovedMDM.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xEc0FwcHJvdmVVbmFwcHJvdmVkTURNLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/DsApproveUnapprovedMis.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xEc0FwcHJvdmVVbmFwcHJvdmVkTWlzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/DsOnboardingCreate.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xEc09uYm9hcmRpbmdDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/DsRouteExchange.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xEc1JvdXRlRXhjaGFuZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xpbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/IsrSiApproveUnapprovedMDM.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xJc3JTaUFwcHJvdmVVbmFwcHJvdmVkTURNLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/IsrSiApproveUnapprovedMIS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xJc3JTaUFwcHJvdmVVbmFwcHJvdmVkTUlTLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/IsrSiRouteRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xJc3JTaVJvdXRlUmVxdWVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/ISR_SIOnboardingCreate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT25ib2FyZGluZ1xJU1JfU0lPbmJvYXJkaW5nQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Onboarding/OnboardingCreate.cshtml]

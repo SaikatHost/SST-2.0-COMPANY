@@ -12,7 +12,7 @@ namespace BISKFarm.Domain.Entities
         [Key]
         public int TemplateId { get; set; }
 
-        public string TemplateKey { get; set; } = string.Empty;
+        public string? TemplateKey { get; set; } = string.Empty;
 
         public string? TemplateTitle { get; set; }
 

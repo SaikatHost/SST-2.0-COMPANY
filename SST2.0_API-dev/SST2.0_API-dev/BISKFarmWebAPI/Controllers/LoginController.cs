@@ -44,6 +44,7 @@ namespace BISKFarm.WebApi.Controllers
         /// </summary>
         /// <param name="data">Login request data containing username and password.</param>
         /// <returns>Returns login result along with token if credentials are valid.</returns>
+
         [HttpPost]
         [Route("LoginAction")]
         public IActionResult LoginAction([FromBody] LoginRequest data)
@@ -53,17 +54,23 @@ namespace BISKFarm.WebApi.Controllers
             {
                 result = _userActivityService.GetLoginUserDetails(data);
                 LoginResponseModel? userData = (LoginResponseModel?)result.LastCallData;
+
                 if (result.IsValid && userData != null)
                 {
-                    string token = _iTokenService.GenerateToken(new UserTokenBuilderModel()
+                    bool isProfileIncomplete = _userActivityService.IsContactDetailsPending(userData.UserId);
+
+                    string? token = _iTokenService.GenerateToken(new UserTokenBuilderModel()
                     {
                         UserId = userData.UserId,
                         IsAdmin = userData.IsAdmin,
                         UserName = userData.EmailAddress,
                         RoleIds = _iRoleBasedAccessControlService.GetUserRoleIdsInString(userData.UserId)
                     });
+
                     result.LastCallSecondData = token;
+                    result.LastCallThirdData = isProfileIncomplete;
                     result.SuccessMsg = SysMessage.LoginSuccess;
+
                     return Ok(result);
                 }
             }
@@ -72,8 +79,29 @@ namespace BISKFarm.WebApi.Controllers
                 Console.WriteLine(ex.Message);
                 throw;
             }
-            Unauthorized();
-            return Ok(result);
+
+            return Unauthorized(result);
+        }
+
+
+        [HttpPost]
+        [Route("UpdateContactDetails")]
+        [Authorize]
+        public IActionResult UpdateContactDetails([FromBody] UpdateContactDetailsRequest request)
+        {
+            ResponseEntityModel result = new ResponseEntityModel();
+            try
+            {
+                result = _userActivityService.UpdateUserContactDetails(request);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                result.IsValid = false;
+                result.ErrorMsg = "Failed to update contact details.";
+                return StatusCode(500, result);
+            }
         }
 
         /// <summary>
@@ -136,7 +164,7 @@ namespace BISKFarm.WebApi.Controllers
         /// <returns>Returns encrypted text.</returns>
         [HttpGet]
         [Route("GetEncryptedValue")]
-        public IActionResult GetEncryptedValue([FromQuery] string text)
+        public IActionResult GetEncryptedValue([FromQuery] string? text)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -159,7 +187,7 @@ namespace BISKFarm.WebApi.Controllers
         /// <returns>Returns decrypted plain text.</returns>
         [HttpGet]
         [Route("GetDecryptedValue")]
-        public IActionResult GetDecryptedValue([FromQuery] string text)
+        public IActionResult GetDecryptedValue([FromQuery] string? text)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try

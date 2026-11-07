@@ -102,3 +102,37 @@ D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Release\net8.0\refint\BISKFarm.Application.dll
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.pdb
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Application\obj\Release\net8.0\ref\BISKFarm.Application.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Application.deps.json
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\refint\BISKFarm.Application.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Application\obj\Release\net8.0\ref\BISKFarm.Application.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Application.deps.json
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Domain.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Domain.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.csproj.AssemblyReference.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.AssemblyInfoInputs.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.AssemblyInfo.cs
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.csproj.CoreCompileInputs.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.39FFD860.Up2Date
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\refint\BISKFarm.Application.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\BISKFarm.Application.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Application\obj\Release\net8.0\ref\BISKFarm.Application.dll

@@ -14,6 +14,10 @@ namespace BISKFarm.Contracts.DTOs.Request.Common
         public string? SearchTextParam3 { get; set; }
         public int? SearchNumParam1 { get; set; }
         public bool? SearchBoolParam1 { get; set; }
+        public string? USP_USER_IDN { get; set; }
+        public string? USP_USER_GROUP_CODE { get; set; }
+        public bool? IS_CRA { get; set; }
+
     }
     public class SPFilterEntityModelExtended : SPFilterEntityModelBase
     {
@@ -98,6 +102,24 @@ namespace BISKFarm.Contracts.DTOs.Request.Common
     {
         public int RDS_ID { get; set; }
     }
+
+
+    //Saikat mondal start
+    public class RdsNotificationRequest
+    {
+        public string Configuration { get; set; }
+        public string User_Group_ID { get; set; }
+        public string UserID { get; set; }
+        public string PageType { get; set; }
+        public string Action { get; set; }
+        public string? RDS_Super_ID { get; set; } = null;
+        public string New_RDS_Mail_ID { get; set; } = "";
+        public string _channel_Type { get; set; } = "";
+        public string RDS_Name { get; set; } = "";
+    }
+    //Saikat mondal start
+
+
     public class FilterSST2ApproveRejectRdsSuperProfile
     {
         public string USP_USER_ID { get; set; }            // @USP_USER_ID
@@ -106,6 +128,7 @@ namespace BISKFarm.Contracts.DTOs.Request.Common
         public string REMARKS { get; set; }              // @REMARKS (nullable)
         public int ID { get; set; }                      // @ID
         public int APPROVER_LEVEL { get; set; }
+        public int channel_Type { get; set; }
     }
     public class FilterSST2ApproveRejectRdsBusinessProposal
     {
@@ -152,7 +175,7 @@ namespace BISKFarm.Contracts.DTOs.Request.Common
 
         public string? DATA_SOURCE { get; set; }
         //public string? VIEW_NAME { get; set; }
-       
+
         //public string FILTER_TYPE { get; set; } = string.Empty;
         //public bool IS_ONLY_SUB { get; set; }
         //public string View_Name { get; set; } = string.Empty;

@@ -36,15 +36,15 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
             //return await Task.FromResult(list);
 
             using var connection = new SqlConnection(_connectionString);
-
             var parameters = new DynamicParameters();
-
             parameters.Add("@Action", request.Action);
             parameters.Add("@ParentId", request.ParentId);
             parameters.Add("@State", request.State);
+            parameters.Add("@USP_USER_IDN", request.USP_USER_IDN);
+            parameters.Add("@USP_USER_GROUP_CODE", request.USP_USER_GROUP_CODE);
 
             var result = await connection.QueryAsync(
-                StoredProceduresName.SP_GetHierarchyList,
+                StoredProceduresName.SST2_SP_GetHierarchyList,
                 parameters,
                 commandType: CommandType.StoredProcedure
             );

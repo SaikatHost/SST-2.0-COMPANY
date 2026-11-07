@@ -11,29 +11,29 @@ namespace BISKFarm.Contracts.DTOs.Response.Subsidy
     public class RdsDetailsDto
     {
         public int RDS_ID { get; set; }
-        public string RDS_NAME { get; set; }
-        public string START_DATE { get; set; }
-        public string REGION { get; set; }
-        public string TOWN_NAME { get; set; }
-        public string STATE_NAME { get; set; }
-        public string DISTRICT_NAME { get; set; }
-        public string APPOINTMENT_MNYR { get; set; }
+        public string? RDS_NAME { get; set; }
+        public string? START_DATE { get; set; }
+        public string? REGION { get; set; }
+        public string? TOWN_NAME { get; set; }
+        public string? STATE_NAME { get; set; }
+        public string? DISTRICT_NAME { get; set; }
+        public string? APPOINTMENT_MNYR { get; set; }
     }
     public class RtmResponse
     {
-        public string region { get; set; }
-        public string zonE_STATE { get; set; }
-        public string towN_CLASSIFICATION { get; set; }
-        public string poP_GROUP { get; set; }
+        public string? region { get; set; }
+        public string? zonE_STATE { get; set; }
+        public string? towN_CLASSIFICATION { get; set; }
+        public string? poP_GROUP { get; set; }
         public decimal salesmaN_SALARY { get; set; }
         public decimal salesmaN_DA { get; set; }
-        public string salesmaN_TYPE { get; set; }
+        public string? salesmaN_TYPE { get; set; }
     }
 
     public class RdsDropdownResponse
     {
         public int RDS_ID { get; set; }
-        public string RDS_NAME { get; set; } = string.Empty;
+        public string? RDS_NAME { get; set; } = string.Empty;
     }
     public class SubsidyResponseModel
     {

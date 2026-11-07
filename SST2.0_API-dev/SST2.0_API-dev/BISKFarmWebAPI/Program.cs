@@ -13,8 +13,10 @@ using Microsoft.IdentityModel.Tokens;
 using BISKFarm.Infrastructure.Service;
 
 using System.Text;
-
 var builder = WebApplication.CreateBuilder(args);
+
+// Map SP columns like ZONE_STATE / bm_name to PascalCase properties (ZoneState / BmName)
+Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
 
 
 // Get connection string
@@ -78,11 +80,19 @@ builder.Services.AddAuthorization();
 builder.Services.AddScoped<IMasterService, MasterService>();
 builder.Services.AddScoped<IMasterRepositories, MasterRepositories>();
 builder.Services.AddScoped<IDSOnboardingRepository, DSOnboardingRepository>();
+builder.Services.AddScoped<IISRSIOnboardingRepository, ISRSIOnboardingRepository>();
 builder.Services.AddScoped<IFileStorageService, FileStorageService>();
-
 //Saikat Mondal end
 
 #endregion 
+
+//Saikat Mondal start
+builder.Services.AddScoped<IMasterService, MasterService>();
+builder.Services.AddScoped<IMasterRepositories, MasterRepositories>();
+builder.Services.AddScoped<IDSOnboardingRepository, DSOnboardingRepository>();
+//builder.Services.AddScoped<IISRSIOnboardingRepository, ISRSIOnboardingRepository>();
+builder.Services.AddScoped<IFileStorageService, FileStorageService>();
+//Saikat Mondal end
 
 var app = builder.Build();
 

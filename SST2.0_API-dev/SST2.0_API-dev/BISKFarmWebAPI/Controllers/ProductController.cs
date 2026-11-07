@@ -35,6 +35,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);

@@ -8,7 +8,7 @@ namespace BISKFarm.Domain.Entities.UserAccessControl
         public int DeptId { get; set; }
 
         [Required]
-        public string DeptName { get; set; } = string.Empty;
+        public string? DeptName { get; set; } = string.Empty;
         public string? Title { get; set; }
         public string? Description { get; set; }
         public bool IsActive { get; set; } = true;

@@ -10,11 +10,11 @@ namespace BISKFarm.Contracts.DTOs.Response
     {
         public int rdsSuperProfileId { get; set; }
         public int RDS_ID { get; set; }
-        public string RDS_NAME { get; set; }
-        public string RDS_CONT_PERSON { get; set; }
-        public string RDS_CONT_NO { get; set; }
-        public string CITY_NAME { get; set; }
-        public string MONTH_YEAR { get; set; }
+        public string? RDS_NAME { get; set; }
+        public string? RDS_CONT_PERSON { get; set; }
+        public string? RDS_CONT_NO { get; set; }
+        public string? CITY_NAME { get; set; }
+        public string? MONTH_YEAR { get; set; }
         public DateTime? APPOINTMENT_DATE { get; set; }
         public DateTime? LAST_INV_DATE { get; set; }
         public decimal YTDBUSINESSLY { get; set; }
@@ -27,9 +27,9 @@ namespace BISKFarm.Contracts.DTOs.Response
         public decimal rdsInventoryAsOnDate { get; set; }
         public decimal rdsDamageValue { get; set; }
         public decimal avgBusinessOfTown { get; set; }
-        public string natureOfReplacement { get; set; }
-        public string reasonOfReplacement { get; set; }
-        public string NOCReceived { get; set; }
+        public string? natureOfReplacement { get; set; }
+        public string? reasonOfReplacement { get; set; }
+        public string? NOCReceived { get; set; }
         public decimal currentSubsidy { get; set; }
     }
 }

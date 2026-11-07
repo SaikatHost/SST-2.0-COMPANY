@@ -52,6 +52,9 @@ namespace BISKFarm.Infrastructure.DIContainer
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<IScoreRepository, ScoreRepository>();
             services.AddScoped<ISubsidyRepository, SubsidyRepository>();
+
+
+
             return services;
         }
     }

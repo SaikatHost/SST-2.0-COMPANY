@@ -11,6 +11,7 @@ function resetformvalue() {
     $("#IconsPath").val('');
     $("#IconsPreview").val('');
     $("#PermissionKey, #UniqueAccessCode, #featurePermissionParentKeyDropdown, #DisplayName, #Module, #PageUrl, #Description, #IsActive").removeClass("is-invalid");
+    $("#hdnFeatureId").val('');
     $(".invalid-feedback").text("").hide();
 }
 $(document).ready(function () {

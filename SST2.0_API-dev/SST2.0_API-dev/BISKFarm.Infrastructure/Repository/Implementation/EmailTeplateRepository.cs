@@ -20,7 +20,7 @@ namespace BISKFarm.Infrastructure.Repository.Implementation
         {
             _context = context;
         }
-        public SST2_sysEmailTemplates? GetEmailTemplate(string templateUniqueKey)
+        public SST2_sysEmailTemplates? GetEmailTemplate(string? templateUniqueKey)
         {
             if (!string.IsNullOrEmpty(templateUniqueKey))
             {

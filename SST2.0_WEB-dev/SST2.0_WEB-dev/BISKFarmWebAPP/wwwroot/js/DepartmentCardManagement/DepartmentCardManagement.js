@@ -72,9 +72,27 @@ $(document).ready(function () {
 });
 
 function functionFetchData(departmentid) {
-    localStorage[loginselectedDepartmentId] = departmentid;
-    localStorage.removeItem('MenuListPerUser');
-    localStorage.removeItem('sidebarSearchTerm');
-    $('#menuSearch').val('');
-    window.location.href = '/Home/Index';
+    debugger;
+    const userId = getUserIdfromUserProfileDetails();
+
+    secureApiCall(`Admin/get-user-role-hierarchy-index?userId=${userId}&deptId=${departmentid}`, "GET")
+        .then(response => {
+            const roleHierarchyIndex = Array.isArray(response) && response.length
+                ? response[0].RoleHierarchyIndex
+                : null;
+            localStorage['RoleHierarchyIndex'] = roleHierarchyIndex ?? '';
+        })
+        .catch(error => {
+            console.error("API Error:", error);
+        })
+        .finally(() => {
+            localStorage[loginselectedDepartmentId] = departmentid;
+            localStorage.removeItem('MenuListPerUser');
+            localStorage.removeItem('sidebarSearchTerm');
+            $('#menuSearch').val('');
+            // Page the user asked for before login (set by login-auth.js / sidebar.js)
+            const pendingReturnUrl = sessionStorage.getItem('pendingReturnUrl');
+            sessionStorage.removeItem('pendingReturnUrl');
+            window.location.href = pendingReturnUrl || '/Home/Index';
+        });
 }

@@ -58,6 +58,7 @@ namespace BISKFarm.Infrastructure.DataAccess
         public DbSet<RDS_BUSINESS_PROPOSAL> RDS_BUSINESS_PROPOSAL { get; set; }
         public DbSet<SO_MAST> SO_MAST { get; set; }
         public DbSet<TOWN_MAST_NEW> TOWN_MAST_NEW { get; set; }
+        public DbSet<CensusTown> CENSUS_TOWN { get; set; }
         #endregion
 
         #region RDS BUSINESS SUBSIDY
@@ -89,6 +90,7 @@ namespace BISKFarm.Infrastructure.DataAccess
             // Other configurations
             modelBuilder.Entity<RDS_SUPER_PROFILE_DOC>().HasNoKey();
             modelBuilder.Entity<TOWN_MAST_NEW>().HasNoKey();
+            modelBuilder.Entity<CensusTown>().HasNoKey();
             modelBuilder.Entity<SUB_SUPER_PROFILE_DOC>().HasKey(x => new { x.subProfileId, x.IMAGETYPE });
 
             ////DUMMY ENTRY IN DUMMY TABLES

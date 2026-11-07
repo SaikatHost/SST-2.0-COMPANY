@@ -1,4 +1,7 @@
 ﻿let iconsBase64 = "";
+let featureDataTable = null;
+let ddldataFeaturePermissions;
+
 function resetformvalue() {
     $("#PermissionKey").val('');
     $("#UniqueAccessCode").val('');
@@ -11,32 +14,34 @@ function resetformvalue() {
     $("#IconsPath").val('');
     $("#IconsPreview").val('');
     $("#PermissionKey, #UniqueAccessCode, #featurePermissionParentKeyDropdown, #DisplayName, #Module, #PageUrl, #Description, #IsActive").removeClass("is-invalid");
+    $("#hdnFeatureId").val('');
     $(".invalid-feedback").text("").hide();
 }
+
 $(document).ready(function () {
+
     $(document).on('click', '.edit-btn', function () {
         let featureId = $(this).data("id");
         resetformvalue();
         GetFeatureById(featureId);
         $("#hdnFeatureId").val(featureId);
         bindFeatureDropdown(ddldataFeaturePermissions);
-        
-        $('#edit_feature').addClass('show')
-    })
+        $('#edit_feature').addClass('show');
+    });
+
     $(document).on('click', '#CreateFeature', function () {
-        // Clear validation errors when opening the modal
         $("#featuresaveBtn").text("Add");
         $('#currentEdit').text("Add Menu");
         resetformvalue();
         $("#IconsPreview").attr("src", "").hide();
         bindFeatureDropdown(ddldataFeaturePermissions);
-        $('#edit_feature').addClass('show')
-    })
+        $('#edit_feature').addClass('show');
+    });
+
     $(document).on('click', '#featuresaveBtn', function () {
         SaveFeature();
-        /*$('#edit_feature').removeClass('show')*/
+    });
 
-    })
     $(document).on('click', '.delete-btn', function () {
         let featureId = $(this).data("id");
         Swal.fire({
@@ -48,24 +53,33 @@ $(document).ready(function () {
             if (result.isConfirmed) {
                 DeleteFeature(featureId);
             }
-        })
-       
-        $('#edit_feature').removeClass('show')
+        });
+        $('#edit_feature').removeClass('show');
+    });
 
-    })
     $(document).on('click', '.btn-modal-close, .btn-cancel', function () {
         $('#edit_feature').removeClass('show');
-    })
+    });
 
     getFeatureList();
 
-
     $("#FeatureSearch").on("keyup", function () {
-        var value = $(this).val().toLowerCase();
-        $("#featureTable tbody tr").filter(function () {
-            $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
-        });
+        if (featureDataTable) {
+            featureDataTable.search($(this).val()).draw();
+        }
     });
+
+    $("#filter_status").on("change", function () {
+        var selected = $(this).val();
+        if (featureDataTable) {
+            if (selected === "1" || !selected) {
+                featureDataTable.column(3).search('').draw();
+            } else {
+                featureDataTable.column(3).search(selected).draw();
+            }
+        }
+    });
+
     $("#exportExcel").click(function () {
         exportTable("#featureTable", "FeatureList", "excel");
     });
@@ -73,25 +87,6 @@ $(document).ready(function () {
     $("#exportCsv").click(function () {
         exportTable("#featureTable", "FeatureList", "csv");
     });
-
-    $("#filter_status").on("change", function () {
-        var selected = $(this).val();
-
-        $("#featureTable tbody tr").each(function () {
-            var status = $(this).find("td:eq(3)").text().trim();
-            // 👆 change eq(2) to the actual column index of "Status"
-
-            if (selected === "1") {
-                // Show all when --Select-- is chosen
-                $(this).show();
-            } else if (status === selected) {
-                $(this).show();
-            } else {
-                $(this).hide();
-            }
-        });
-    });
-    // Add input/change event for new fields to clear errors
     $(document).on('input change', '#PermissionKey, #UniqueAccessCode, #featurePermissionParentKeyDropdown, #DisplayName, #Module, #PageUrl, #Description, #IsActive', function () {
         var $el = $(this);
         var errorDiv = $('#' + $el.attr('id') + '-error');
@@ -101,16 +96,12 @@ $(document).ready(function () {
         }
     });
 
-
-
- 
-
     $("#IconsPath").on("change", function (e) {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();
             reader.onload = function (evt) {
-                iconsBase64 = evt.target.result.split(',')[1]; // get base64 string only
+                iconsBase64 = evt.target.result.split(',')[1];
                 $("#IconsPreview").attr("src", evt.target.result).show();
             };
             reader.readAsDataURL(file);
@@ -121,56 +112,84 @@ $(document).ready(function () {
     });
 });
 
+function initFeatureDataTable() {
+    if ($.fn.DataTable.isDataTable('#featureTable')) {
+        $('#featureTable').DataTable().destroy();
+    }
 
+    featureDataTable = $('#featureTable').DataTable({
+        pageLength: 10,
+        responsive: true,
+        autoWidth: false,
+        dom: 'tip',
+        language: {
+            info: "Showing _START_ to _END_ of _TOTAL_ entries",
+            infoFiltered: "",
+            emptyTable: "No data available in table",
+            paginate: {
+                previous: '<i class="fas fa-angle-left"></i> Previous',
+                next: 'Next <i class="fas fa-angle-right"></i>'
+            }
+        },
+        columnDefs: [
+            { orderable: false, targets: [4] }
+        ]
+    });
+}
 
 function bindFeaturePages(data) {
+    if ($.fn.DataTable.isDataTable('#featureTable')) {
+        $('#featureTable').DataTable().destroy();
+    }
+
     let tbody = $("#featureTable tbody");
-    tbody.empty(); // clear old rows
+    tbody.empty();
 
-    data.forEach(item => {
-        let activeBadge = item.isActive
-            ? `<span class="badge bg-success">Active</span>`
-            : `<span class="badge bg-danger">InActive</span>`;
+    if (Array.isArray(data)) {
+        data.forEach(item => {
+            let activeBadge = item.isActive
+                ? `<span class="badge bg-success">Active</span>`
+                : `<span class="badge bg-danger">InActive</span>`;
 
-        let row = `
-            <tr>
-             
-                <td>${item.displayName}</td>
-                <td>${item.module}</td>
-                <td>${item.pageUrl}</td>
-                <td>${activeBadge}</td>
-                <td>
-                    <button class="action-btn edit-btn btn-outline" data-id="${item.id}">
-                        <i class="fas fa-edit"></i> Edit
-                    </button>
-                    <button class="action-btn delete-btn" data-id="${item.id}">
-                        <i class="fas fa-times"></i> Delete
-                    </button>
-                </td>
-            </tr>
-        `;
-        tbody.append(row);
-    });
+            let row = `
+                <tr>
+                    <td>${item.displayName || ''}</td>
+                    <td>${item.module || ''}</td>
+                    <td>${item.pageUrl || ''}</td>
+                    <td>${activeBadge}</td>
+                    <td>
+                        <button class="action-btn edit-btn btn-outline" data-id="${item.id}">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="action-btn delete-btn" data-id="${item.id}">
+                            <i class="fas fa-times"></i> Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+            tbody.append(row);
+        });
+    }
+
+    initFeatureDataTable();
 }
 
 function bindFeatureDropdown(data) {
     let dropdown = $("#featurePermissionParentKeyDropdown");
-    dropdown.empty(); // clear old options
-
-    // Optional default option
+    dropdown.empty();
     dropdown.append(`<option value="">-- Select Feature --</option>`);
 
-    data.forEach(item => {
-        if (item.permissionKey && item.permissionKey.trim() !== "") {
-            let option = `<option value="${item.permissionKey}">${item.displayName}</option>`;
-            dropdown.append(option);
-        }
-    });
+    if (Array.isArray(data)) {
+        data.forEach(item => {
+            if (item.permissionKey && item.permissionKey.trim() !== "") {
+                let option = `<option value="${item.permissionKey}">${item.displayName}</option>`;
+                dropdown.append(option);
+            }
+        });
+    }
 }
-let ddldataFeaturePermissions;
 
 function getFeatureList() {
-
     let data = {
         searchGUID: null,
         searchTextParam1: "",
@@ -179,9 +198,12 @@ function getFeatureList() {
         searchNumParam1: null,
         searchBoolParam1: null
     };
+
     secureApiCall("Admin/GetFeaturePermissions", "POST", JSON.stringify(data))
         .then(response => {
             if (response.isValid) {
+                debugger;
+                console.log(response);
                 bindFeaturePages(response.lastCallData)
                 ddldataFeaturePermissions =response.lastCallData;
             } else {
@@ -191,9 +213,8 @@ function getFeatureList() {
         .catch(error => {
             console.error("API Error:", error);
         });
-
-
 }
+
 function GetFeatureById(featureId) {
     let url = "Admin/GetFeaturePermissionsById?Id=" + featureId;
     secureApiCall(url, "POST", {})
@@ -201,7 +222,6 @@ function GetFeatureById(featureId) {
             if (response.isValid) {
                 var res = response.lastCallData;
                 if (res) {
-                    // Fill basic form fields
                     $("#PermissionKey").val(res.permissionKey);
                     $("#UniqueAccessCode").val(res.uniqueAccessCode);
                     $("#featurePermissionParentKeyDropdown").val(res.permissionParentKey);
@@ -211,20 +231,18 @@ function GetFeatureById(featureId) {
                     $("#Description").val(res.description);
                     $("#IsActive").val(res.isActive ? "1" : "0");
                     $("#hdnFeatureId").val(res.id);
-                    if (res.iconsPath != '') {
+
+                    if (res.iconsPath && res.iconsPath !== '') {
                         let url = API_BASE_URLUploadedFiles + res.iconsPath;
                         $("#IconsPreview").attr("src", url).show();
                     } else {
                         $("#IconsPreview").hide();
                     }
+
                     $('#currentEdit').text("Menu Edit - " + res.displayName);
-                
                     $("#featuresaveBtn").text("Update");
-                    $('#edit_feature').addClass('show')
+                    $('#edit_feature').addClass('show');
                 }
-
-
-
             } else {
                 alert(response.errorMsg || 'Something went wrong');
             }
@@ -232,16 +250,17 @@ function GetFeatureById(featureId) {
         .catch(error => {
             console.error("API Error:", error);
         });
-
-
 }
+
 function validateField(field) {
     const $el = $('#' + field.id);
     let errorDiv = $('#' + field.id + '-error');
     let value = $el.val();
     let hasError = false;
+
     $el.removeClass('is-invalid');
     errorDiv.text('').hide();
+
     if (field.type === 'select' && (value === '' || value === null)) {
         hasError = true;
         $el.addClass('is-invalid');
@@ -256,27 +275,25 @@ function validateField(field) {
     }
     return !hasError;
 }
+
 function SaveFeature() {
-    // Clear previous errors
     $("#PermissionKey, #UniqueAccessCode, #featurePermissionParentKeyDropdown, #DisplayName, #Module, #PageUrl, #Description, #IsActive").removeClass("is-invalid");
     $(".invalid-feedback").text("").hide();
-    // Define required fields for validation
+
     const requiredFields = [
         { id: 'PermissionKey', type: 'text', errorMessage: 'Permission Key is required.' },
-        //{ id: 'UniqueAccessCode', type: 'text', errorMessage: 'Unique Access Code is required.' },
-        //{ id: 'PermissionParentKey', type: 'text', errorMessage: 'Permission Parent Key is required.' },
         { id: 'DisplayName', type: 'text', errorMessage: 'Display Name is required.' },
         { id: 'Module', type: 'text', errorMessage: 'Module is required.' },
         { id: 'PageUrl', type: 'text', errorMessage: 'Page URL is required.' },
         { id: 'Description', type: 'text', errorMessage: 'Description is required.' },
         { id: 'IsActive', type: 'select', errorMessage: 'Status is required.' }
     ];
+
     let isValid = true;
     requiredFields.forEach(field => {
         if (!validateField(field)) isValid = false;
     });
     if (!isValid) return;
-
 
     let featureRequest = {
         Id: $("#hdnFeatureId").val() || 0,
@@ -288,26 +305,18 @@ function SaveFeature() {
         PageUrl: $("#PageUrl").val(),
         Description: $("#Description").val(),
         IsActive: $("#IsActive").val() == 1 ? true : false,
-        IconsPath: iconsBase64, // <-- pass base64 string
+        IconsPath: iconsBase64,
         ModifiedBy: parseInt(localStorage.getItem('UspUserid'))
     };
+
     secureApiCall("Admin/SaveFeaturePermission", "POST", JSON.stringify(featureRequest))
         .then(response => {
             if (response.isValid) {
                 $('#edit_feature').removeClass('show');
-                let alertmsg = 'The record has been saved successfully.';
-                if (featureRequest.Id > 0) {
-                    alertmsg = 'The record has been updated successfully.';
-                }
-                //Swal.fire({
-                //    title: alertmsg,
-                //    showCancelButton: false,
-                //    confirmButtonText: `OK`
-                //}).then((result) => {
-                //    if (result.isConfirmed) {
-                //        getFeatureList();
-                //    }
-                //})
+                let alertmsg = featureRequest.Id > 0
+                    ? 'The record has been updated successfully.'
+                    : 'The record has been saved successfully.';
+
                 iziToast.success({
                     title: 'Success',
                     message: alertmsg,
@@ -326,24 +335,21 @@ function SaveFeature() {
             console.error("API Error:", error);
         });
 }
+
 function DeleteFeature(permissionId) {
     let url = "Admin/DeleteFeaturePermission?permissionId=" + permissionId;
     secureApiCall(url, "PATCH", {})
         .then(response => {
             if (response.isValid) {
-
                 Swal.fire({
                     title: "Deleted successfully!",
                     showCancelButton: false,
                     confirmButtonText: `OK`
-
                 }).then((result) => {
                     if (result.isConfirmed) {
                         getFeatureList();
-
                     }
-                })
-
+                });
             } else {
                 alert(response.errorMsg || 'Something went wrong');
             }
@@ -351,6 +357,4 @@ function DeleteFeature(permissionId) {
         .catch(error => {
             console.error("API Error:", error);
         });
-
-
 }

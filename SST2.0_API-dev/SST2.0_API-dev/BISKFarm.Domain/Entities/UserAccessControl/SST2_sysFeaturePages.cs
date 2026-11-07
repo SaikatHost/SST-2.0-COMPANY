@@ -12,15 +12,15 @@ namespace BISKFarm.Domain.Entities.UserAccessControl
         [Key]
         public int Id { get; set; }
 
-        public string PermissionKey { get; set; } = string.Empty;
+        public string? PermissionKey { get; set; } = string.Empty;
 
         public string? UniqueAccessCode { get; set; }  // Now nullable
 
         public string? PermissionParentKey { get; set; }
 
-        public string DisplayName { get; set; } = string.Empty;
+        public string? DisplayName { get; set; } = string.Empty;
 
-        public string Module { get; set; } = string.Empty;
+        public string? Module { get; set; } = string.Empty;
 
         public string? PageUrl { get; set; }
 
@@ -35,6 +35,7 @@ namespace BISKFarm.Domain.Entities.UserAccessControl
         public int? ModifiedBy { get; set; }
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public int? CreatedBy { get; set; }
-        public string IconsPath { get; set; } = string.Empty;
+        public string? IconsPath { get; set; } = string.Empty;
+        public int? DisplayOrder { get; set; }
     }
 }

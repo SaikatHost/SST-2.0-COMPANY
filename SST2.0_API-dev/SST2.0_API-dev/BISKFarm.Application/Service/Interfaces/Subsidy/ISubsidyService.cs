@@ -8,15 +8,15 @@ namespace BISKFarm.Application.Service.Interfaces.Subsidy
     {
         List<SubsidyResponseModel> GetSubsidies(SubsidyRequest model);
 
-        string SaveData(SubsidyResponseModel business);
+        string? SaveData(SubsidyResponseModel business);
 
         List<RtmResponse> GetRtmData(RtmRequest request);
 
-        string ProcessApproveReject(ApproveRejectRequest request);
+        string? ProcessApproveReject(ApproveRejectRequest request);
 
-        List<RdsDropdownResponse> GetRdsDropdownList(string soId, int rdsId);
+        List<RdsDropdownResponse> GetRdsDropdownList(string? soId, int rdsId);
 
-        List<RdsDetailsDto> GetRdsDetails(string soId, int rdsId);
+        List<RdsDetailsDto> GetRdsDetails(string? soId, int rdsId);
 
 
     }

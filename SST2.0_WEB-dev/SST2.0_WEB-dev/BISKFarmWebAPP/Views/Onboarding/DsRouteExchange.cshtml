@@ -1,0 +1,396 @@
+@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "DS Route Exchange";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+<link rel="stylesheet" href="~/css/Onboarding/DsRouteExchange.css" asp-append-version="true" />
+
+<div class="rex-app">
+
+    <!-- ============================================================
+         PAGE HEADER
+    ============================================================= -->
+    <div class="rex-page-header-div">
+        <div class="rex-page-header">
+            <div class="rex-page-title">
+                <div class="rex-title-icon">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                </div>
+                <div>
+                    <h1>DS Route Exchange</h1>
+                    <p>Distributor Salesman Route Swap &amp; Reassignment &middot; Sales &amp; Distribution System</p>
+                </div>
+            </div>
+
+            <div class="rex-page-actions">
+                <span class="rex-guarantee-pill" title="All route visit schedules, delivery days, and order days remain completely intact">
+                    <i class="fa-solid fa-shield-halved"></i> Route Visit Schedule Preserved
+                </span>
+                <button type="button" class="btn-rex-header" id="btnPageReset" title="Reset everything on this page">
+                    <i class="fa-solid fa-rotate"></i> Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="rex-container">
+
+        <!-- ============================================================
+             SECTION 1: REPORTING HIERARCHY SELECTOR
+        ============================================================= -->
+        <div class="rex-card">
+            <div class="rex-card-header">
+                <div class="rex-card-header-left">
+                    <div class="rex-card-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <div>
+                        <h3 class="rex-card-title">1. Territory &amp; Reporting Hierarchy</h3>
+                        <p class="rex-card-subtitle">Select the Business Unit and Rural Distributor (RDS) to manage salesman routes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rex-card-body">
+                <div class="rex-hierarchy-grid">
+                    <div class="rex-field-group">
+                        <label>Business Manager (BM) <span class="req">*</span></label>
+                        <select class="form-select rex-select2" id="selBM">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="rex-field-group">
+                        <label>State <span class="req">*</span></label>
+                        <select class="form-select rex-select2" id="selState" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="rex-field-group">
+                        <label>Area Sales Manager (ASM) <span class="req">*</span></label>
+                        <select class="form-select rex-select2" id="selASM" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="rex-field-group">
+                        <label>Sales Officer (SO) <span class="req">*</span></label>
+                        <select class="form-select rex-select2" id="selSO" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="rex-field-group">
+                        <label>Distributor (RDS) <span class="req">*</span></label>
+                        <select class="form-select rex-select2" id="selRDS" disabled>
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Active RDS Context Bar -->
+                <div class="rex-rds-context-banner" id="rdsContextBanner" style="display:none;">
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <div class="rex-context-item">
+                            <i class="fa-solid fa-store text-success"></i>
+                            <span>Distributor: <strong id="ctxRdsName">-</strong> (<span id="ctxRdsCode" class="text-monospace">-</span>)</span>
+                        </div>
+                        <div class="rex-context-item">
+                            <i class="fa-solid fa-location-dot text-primary"></i>
+                            <span>HQ / Town: <strong id="ctxRdsTown">-</strong></span>
+                        </div>
+                    </div>
+                    <div class="rex-context-item">
+                        <i class="fa-solid fa-users text-info"></i>
+                        <span>Salesmen under RDS: <strong id="ctxDsCount">0</strong> Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SECTION 2: SALESMEN SELECTION & PROFILE OVERVIEW
+        ============================================================= -->
+        <div class="rex-card" id="salesmenSection" style="display:none;">
+            <div class="rex-card-header">
+                <div class="rex-card-header-left">
+                    <div class="rex-card-icon"><i class="fa-solid fa-user-group"></i></div>
+                    <div>
+                        <h3 class="rex-card-title">2. Select Distributor Salesmen for Exchange</h3>
+                        <p class="rex-card-subtitle">Choose Source Salesman (DS A) and Target Salesman (DS B) to reallocate routes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rex-card-body">
+                <div class="rex-parties-grid">
+
+                    <!-- PARTY A (DS A) -->
+                    <div class="rex-party-card party-dsA" id="cardDsA">
+                        <div class="rex-party-head">
+                            <span class="rex-party-badge"><i class="fa-solid fa-user"></i> Salesman A (Source DS)</span>
+                            <span class="badge bg-primary rounded-pill" id="dsABadgeRoutes">0 Routes</span>
+                        </div>
+                        <div class="rex-field-group">
+                            <label>Select Salesman A <span class="req">*</span></label>
+                            <select class="form-select rex-select2" id="selDsA">
+                                <option value="">-- Choose Salesman A --</option>
+                            </select>
+                        </div>
+                        <div class="rex-profile-details" id="profileDsA" style="display:none;">
+                            <div class="rex-avatar" id="avatarDsA">A</div>
+                            <div class="rex-profile-info">
+                                <h4 id="nameDsA">-</h4>
+                                <div class="rex-profile-meta">
+                                    <span><i class="fa-solid fa-id-badge"></i> ID: <strong id="idDsA">-</strong></span>
+                                    <span><i class="fa-solid fa-phone"></i> <span id="phoneDsA">-</span></span>
+                                    <span><i class="fa-solid fa-location-dot"></i> <span id="townDsA">-</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rex-party-stats" id="statsDsA" style="display:none;">
+                            <div class="rex-stat-box">
+                                <div class="rex-stat-value text-primary" id="statRoutesDsA">0</div>
+                                <div class="rex-stat-label">Assigned Routes</div>
+                            </div>
+                            <div class="rex-stat-box">
+                                <div class="rex-stat-value text-success" id="statVisitsDsA">0</div>
+                                <div class="rex-stat-label">Weekly Visit Slots</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PARTY B (DS B) -->
+                    <div class="rex-party-card party-dsB" id="cardDsB">
+                        <div class="rex-party-head">
+                            <span class="rex-party-badge"><i class="fa-solid fa-user-check"></i> Salesman B (Target DS)</span>
+                            <span class="badge bg-teal text-white rounded-pill" style="background:#0d9488;" id="dsBBadgeRoutes">0 Routes</span>
+                        </div>
+                        <div class="rex-field-group">
+                            <label>Select Salesman B <span class="req">*</span></label>
+                            <select class="form-select rex-select2" id="selDsB">
+                                <option value="">-- Choose Salesman B --</option>
+                            </select>
+                        </div>
+                        <div class="rex-profile-details" id="profileDsB" style="display:none;">
+                            <div class="rex-avatar" id="avatarDsB">B</div>
+                            <div class="rex-profile-info">
+                                <h4 id="nameDsB">-</h4>
+                                <div class="rex-profile-meta">
+                                    <span><i class="fa-solid fa-id-badge"></i> ID: <strong id="idDsB">-</strong></span>
+                                    <span><i class="fa-solid fa-phone"></i> <span id="phoneDsB">-</span></span>
+                                    <span><i class="fa-solid fa-location-dot"></i> <span id="townDsB">-</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rex-party-stats" id="statsDsB" style="display:none;">
+                            <div class="rex-stat-box">
+                                <div class="rex-stat-value" style="color:#0d9488;" id="statRoutesDsB">0</div>
+                                <div class="rex-stat-label">Assigned Routes</div>
+                            </div>
+                            <div class="rex-stat-box">
+                                <div class="rex-stat-value text-success" id="statVisitsDsB">0</div>
+                                <div class="rex-stat-label">Weekly Visit Slots</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SECTION 3: INTERACTIVE DUAL-PANEL ROUTE EXCHANGE WORKBENCH
+        ============================================================= -->
+        <div class="rex-card" id="workbenchSection" style="display:none;">
+            <div class="rex-card-header">
+                <div class="rex-card-header-left">
+                    <div class="rex-card-icon"><i class="fa-solid fa-route"></i></div>
+                    <div>
+                        <h3 class="rex-card-title">3. Interactive Route Exchange Workbench</h3>
+                        <p class="rex-card-subtitle">Select routes from either salesman and transfer or swap them using the center action controls</p>
+                    </div>
+                </div>
+            </div>
+            <div class="rex-card-body">
+                <div class="rex-workbench-wrap">
+
+                    <!-- LEFT PANEL: DS A ROUTES -->
+                    <div class="rex-panel">
+                        <div class="rex-panel-header">
+                            <div class="rex-panel-title text-primary">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span id="panelTitleDsA">DS A Routes</span>
+                            </div>
+                            <span class="badge bg-primary" id="panelBadgeDsA">0 Assigned</span>
+                        </div>
+                        <div class="rex-panel-toolbar">
+                            <div class="rex-search-wrap">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" class="rex-search-input" id="searchDsA" placeholder="Search routes by name/code/pin...">
+                            </div>
+                            <div class="form-check ms-2 mb-0 d-flex align-items-center gap-1">
+                                <input class="form-check-input" type="checkbox" id="chkSelectAllA">
+                                <label class="form-check-label small fw-bold" for="chkSelectAllA">All</label>
+                            </div>
+                        </div>
+                        <div class="rex-route-list-body" id="listDsA">
+                            <div class="rex-empty-state">
+                                <i class="fa-solid fa-route"></i>
+                                <h6>No routes loaded</h6>
+                                <p>Select Salesman A above to view assigned routes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MIDDLE ACTION CONTROLS -->
+                    <div class="rex-action-hub">
+                        <button type="button" class="btn-rex-action" id="btnMoveRight" title="Move selected routes from DS A to DS B" disabled>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button type="button" class="btn-rex-action" id="btnMoveLeft" title="Move selected routes from DS B to DS A" disabled>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button type="button" class="btn-rex-action action-swap" id="btnSwapSelected" title="Swap selected routes between DS A and DS B" disabled>
+                            <i class="fa-solid fa-right-left"></i>
+                        </button>
+                        <button type="button" class="btn-rex-action action-swap" id="btnSwapAll" title="Swap all routes between both salesmen" disabled>
+                            <i class="fa-solid fa-arrows-spin"></i>
+                        </button>
+                        <button type="button" class="btn-rex-action action-reset" id="btnResetWorkbench" title="Reset all staged transfers back to original" disabled>
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+
+                    <!-- RIGHT PANEL: DS B ROUTES -->
+                    <div class="rex-panel">
+                        <div class="rex-panel-header">
+                            <div class="rex-panel-title" style="color:#0d9488;">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                                <span id="panelTitleDsB">DS B Routes</span>
+                            </div>
+                            <span class="badge" style="background:#0d9488;" id="panelBadgeDsB">0 Assigned</span>
+                        </div>
+                        <div class="rex-panel-toolbar">
+                            <div class="rex-search-wrap">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" class="rex-search-input" id="searchDsB" placeholder="Search routes by name/code/pin...">
+                            </div>
+                            <div class="form-check ms-2 mb-0 d-flex align-items-center gap-1">
+                                <input class="form-check-input" type="checkbox" id="chkSelectAllB">
+                                <label class="form-check-label small fw-bold" for="chkSelectAllB">All</label>
+                            </div>
+                        </div>
+                        <div class="rex-route-list-body" id="listDsB">
+                            <div class="rex-empty-state">
+                                <i class="fa-solid fa-route"></i>
+                                <h6>No routes loaded</h6>
+                                <p>Select Salesman B above to view assigned routes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             SECTION 4: INTERACTIVE ROUTE VISIT ENTRY & SCHEDULE MATRIX
+        ============================================================= -->
+        <div class="rex-card" id="visitMatrixSection" style="display:none;">
+            <div class="rex-card-header">
+                <div class="rex-card-header-left">
+                    <div class="rex-card-icon" style="background:#ecfdf5;color:#059669;"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div>
+                        <h3 class="rex-card-title">4. Route Visit Entry &amp; Schedule Matrix</h3>
+                        <p class="rex-card-subtitle">Review, enter, and adjust weekly market visit schedules (Monday to Sunday) for both salesmen</p>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="btnAutoMapVisits" title="Auto-populate visit schedules from route history">
+                        <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Auto-Populate from Routes
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnClearVisits" title="Clear visit selections for both salesmen">
+                        <i class="fa-solid fa-eraser me-1"></i> Clear
+                    </button>
+                    <span class="rex-guarantee-pill">
+                        <i class="fa-solid fa-pen-to-square"></i> Live Editable Entry
+                    </span>
+                </div>
+            </div>
+            <div class="rex-card-body">
+
+                <!-- Notice Banner -->
+                <div class="rex-preservation-notice">
+                    <i class="fa-solid fa-circle-info rex-notice-icon"></i>
+                    <div class="rex-notice-text">
+                        <h5>Interactive Weekly Visit Schedule Entry</h5>
+                        <p>
+                            Select the <strong>Delivery Route</strong> and <strong>Order Booking Route</strong> for each day of the week (Monday to Sunday) for both salesmen. 
+                            Dropdown options dynamically reflect the routes currently assigned in the Workbench above. 
+                            Transferred routes automatically retain their designated market days while allowing full manual customization here.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 7-Day Live Matrix Table -->
+                <div class="rex-matrix-table-wrap">
+                    <table class="rex-matrix-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 13%;">Day of Week</th>
+                                <th style="width: 41%; background:#eff6ff; color:#1e40af;">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span><i class="fa-solid fa-user me-1"></i> <span id="matrixDsAName">DS A</span> Route Visit Entry</span>
+                                        <span class="badge bg-primary rounded-pill fw-normal" id="matrixCountDsA">0/7 Set</span>
+                                    </div>
+                                </th>
+                                <th style="width: 41%; background:#f0fdfa; color:#0f766e;">
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <span><i class="fa-solid fa-user-check me-1"></i> <span id="matrixDsBName">DS B</span> Route Visit Entry</span>
+                                        <span class="badge rounded-pill fw-normal" style="background:#0d9488;" id="matrixCountDsB">0/7 Set</span>
+                                    </div>
+                                </th>
+                                <th style="width: 5%; text-align:center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixTableBody">
+                            <!-- Rows generated dynamically by JS for Mon -> Sun -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============================================================
+         FLOATING STICKY EXECUTION BAR
+    ============================================================= -->
+    <div class="rex-sticky-bar" id="stickyBar" style="display:none;">
+        <div class="rex-sticky-content">
+            <div class="rex-summary-stats">
+                <span class="rex-summary-chip highlight" id="chipNetDsA">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i> DS A: <strong>0 Routes</strong>
+                </span>
+                <span class="rex-summary-chip highlight" id="chipNetDsB">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i> DS B: <strong>0 Routes</strong>
+                </span>
+                <span class="rex-summary-chip" id="chipTransferredCount">
+                    <i class="fa-solid fa-arrows-turn-to-dots"></i> Transferred: <strong>0 Routes</strong>
+                </span>
+                <span class="rex-summary-chip" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;">
+                    <i class="fa-solid fa-shield-check"></i> Visit Plans Intact
+                </span>
+            </div>
+
+            <div class="rex-sticky-actions">
+                <button type="button" class="btn-rex-primary" id="btnExecuteExchange" disabled>
+                    <i class="fa-solid fa-check-double"></i> Confirm &amp; Execute Route Exchange
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Select2 & Custom JS Script -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="~/js/Onboarding/DsRouteExchange/DsRouteExchange.js" asp-append-version="true"></script>

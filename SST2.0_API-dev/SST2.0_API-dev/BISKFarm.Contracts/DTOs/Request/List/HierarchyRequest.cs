@@ -14,5 +14,7 @@ public class HierarchyRequest
         public long? ParentId { get; set; }
 
         public string? State { get; set; }
+        public string USP_USER_IDN { get; set; }
+        public string USP_USER_GROUP_CODE { get; set; }
     }
 

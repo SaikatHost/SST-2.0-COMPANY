@@ -9,11 +9,11 @@ namespace BISKFarm.Infrastructure.Service
 {
     public class EncryptionService
     {
-        public static string Encrypt(string input, string key = "SecretBISKFarmKeyForEncryption")
+        public static string? Encrypt(string? input, string? key = "SecretBISKFarmKeyForEncryption")
         {
             try
             {
-                // Get the bytes of the string  
+                // Get the bytes of the string?  
                 byte[] bytesToBeEncrypted = Encoding.UTF8.GetBytes(input);
                 byte[] passwordBytes = Encoding.UTF8.GetBytes(key);
                 // Hash the password with SHA256  
@@ -26,16 +26,16 @@ namespace BISKFarm.Infrastructure.Service
                 throw;
             }
         }
-        public static string Decrypt(string input, string key = "SecretBISKFarmKeyForEncryption")
+        public static string? Decrypt(string? input, string? key = "SecretBISKFarmKeyForEncryption")
         {
             try
             {
-                // Get the bytes of the string  
+                // Get the bytes of the string?  
                 byte[] bytesToBeDecrypted = Convert.FromBase64String(input);
                 byte[] passwordBytes = Encoding.UTF8.GetBytes(key);
                 passwordBytes = SHA256.Create().ComputeHash(passwordBytes);
                 byte[] bytesDecrypted = AES_Decrypt(bytesToBeDecrypted, passwordBytes);
-                string result = Encoding.UTF8.GetString(bytesDecrypted);
+                string? result = Encoding.UTF8.GetString(bytesDecrypted);
                 return result;
             }
             catch (Exception)

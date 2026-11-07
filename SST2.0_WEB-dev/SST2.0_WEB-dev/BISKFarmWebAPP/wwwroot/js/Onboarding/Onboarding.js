@@ -19,7 +19,7 @@ let loginUserId = "";
 $(document).ready(function () {
     loginUserId = localStorage.getItem('UspUserid');
     loginUserCode = localStorage.getItem('UspUseridUserCode');
-    // console.log(loginUserCode);
+     console.log(loginUserCode);
     if (loginUserCode == "VP" || loginUserCode == "BM") {
         $(".create-onboarding-div").hide();
     }
@@ -28,22 +28,58 @@ $(document).ready(function () {
         loginUserCode = "SYSADMIN";
         loginUserId = "1999999999";
     }
-    function getActionButtons(record) {
-        const id = record.rdsSuperProfileId;
-        const url = `/Onboarding/OnboardingCreate?rdsSuperProfileId=${id}`; 
-        const urlroi = `/Onboarding/RDSBusinessProposal?rdsSuperProfileId=${id}`; 
+    function shouldShowTagRds(record) {
+        const channelType = parseInt(record.channel_Type);
+        const approvalStatus = record.approvalStatus;
+        const approvalStatusBusiness = record.approvalStatus_Business;
 
-        return `
-     
-        <button onclick="window.location.href='${url}'" title="RDS / Super Profile" class="action-btn edit-btn" style="text-align:left;">
-            <i class="fas fa-edit"></i> <span>Profile</span>
-        </button>
+        if (channelType === 1 || channelType === 3) {
+            return approvalStatus === "HOS ACCEPTED";
+        }
+        if (channelType === 2) {
+            return approvalStatus === "HOS ACCEPTED" && approvalStatusBusiness === "HOS ACCEPTED";
+        }
+        return false;
+    }
+
+    function getActionButtons(record) {
+    
+
+        const id = record.rdsSuperProfileId;
+
+        const url = `/Onboarding/OnboardingCreate?rdsSuperProfileId=${id}`;
+        const urlroi = `/Onboarding/RDSBusinessProposal?rdsSuperProfileId=${id}`;
+
+        const roiButton = parseInt(record.channel_Type) === 2 ? `
           <button onclick="window.location.href='${urlroi}'" title="Business/ ROI Profile" class="action-btn edit-btn" style="
                 margin-top: 5px;
                 text-align: left;
           ">
             <i class="fas fa-edit"></i> <span>Business / ROI</span>
+        </button>` : '';
+
+        // NOTE: ACT_RDS_ID is not in SST2GetDataViewRdsSuperProfileListResponseModel yet
+        // (checked: not present as of this change). Reading it here as record.aCT_RDS_ID
+        // following this app's existing camelCase convention (BM_NAME -> bM_NAME, etc.) -
+        // it will come through as undefined until that field is added on the API side.
+        const safeRdsSuperName = (record.rdsSuperName || '').replace(/'/g, "\\'");
+        
+        const actRdsId = record.acT_RDS_ID ?? '';
+        const tagRdsButton = shouldShowTagRds(record) && parseInt(localStorage.getItem('RoleHierarchyIndex')) === 0 ? `
+          <button title="Tag RDS ID" class="action-btn edit-btn" style="
+                margin-top: 5px;
+                text-align: left;
+          " onclick="getDetailsFromtbl(${id}, ${record.soId ?? 'null'}, '${actRdsId}', '${safeRdsSuperName}')">
+            <i class="fas fa-edit"></i> <span>Tag RDS</span>
+        </button>` : '';
+
+        return `
+
+        <button onclick="window.location.href='${url}'" title="RDS / Super Profile" class="action-btn edit-btn" style="text-align:left;">
+            <i class="fas fa-edit"></i> <span>Profile</span>
         </button>
+        ${roiButton}
+        ${tagRdsButton}
     `;
     }
 
@@ -56,27 +92,39 @@ $(document).ready(function () {
     function getreasonForAppointment(value) {
         return reasonForAppointments[value] || "Unknown";
     }
-    function formatStatus(status, approvalStatus_Business) {
+
+    function getChannelTypeProfile(value) {
+        switch (parseInt(value)) {
+            case 1: return "Super Stockist";
+            case 2: return "RDS";
+            case 3: return "MT";
+            default: return "--NA--";
+        }
+    }
+    function formatStatus(status, approvalStatus_Business, channel_Type) {
         if (typeof status === 'string') {
             const profilecolor = getStatusColor(status);
             const businessColor = getStatusColor(approvalStatus_Business);
+
+            const businessProfileStatus = parseInt(channel_Type) === 2 ?
+                `<div class="nested_row_tbl">
+                <!--<div class="nested_col_left">RDS Business proposal:</div>-->
+                <div class="nested_col_left">Proposal:</div>
+                <div class="nested_col_right"><small style="color:${businessColor};">${approvalStatus_Business}</small></div>
+            </div>`:'';
+
             return ` 
             <div class="nested_row_tbl">
                 <div class="nested_col_left">Profile:</div>
                 <div class="nested_col_right" style="color:${profilecolor};"><small>${status}</small></div>
             </div>
-            <div class="nested_row_tbl">
-                <!--<div class="nested_col_left">RDS Business proposal:</div>-->
-                <div class="nested_col_left">Proposal:</div>
-                <div class="nested_col_right"><small style="color:${businessColor};">${approvalStatus_Business}</small></div>
-            </div>
+            ${businessProfileStatus}
             
             `;
         }
 
     }
 
-    //  Use native DataTables data option
     let dtrdsTable;
     function initializeRdsTable(recordData) {
         dtrdsTable = $('#rdsTable').DataTable({
@@ -108,11 +156,16 @@ $(document).ready(function () {
                                 <div class="nested_col_right"><small style="color:red">${usertype}</small></div>
                             </div>-->
                             <div class="nested_row_tbl">
+                                <div class="nested_col_left">Profile:</div>
+                                <div class="nested_col_right"><small style="color:red">${getChannelTypeProfile(row.channel_Type)}</small></div>
+                            </div>
+                            <div class="nested_row_tbl">
                                 <div class="nested_col_left">Reason:</div>
                                 <div class="nested_col_right">
                                     <small style="color:green">${getreasonForAppointment(row.reasonForAppointment)} </small>
                                 </div>
                             </div>
+                            
                            `
 
                         return htmlrdsSuperName;
@@ -129,7 +182,7 @@ $(document).ready(function () {
                     data: 'approvalStatus',
                     defaultContent: '',
                     render: function (data, type, row) {
-                        return formatStatus(data, row.approvalStatus_Business);
+                        return formatStatus(data, row.approvalStatus_Business, row.channel_Type);
                     }
                 },
                 {
@@ -181,13 +234,113 @@ $(document).ready(function () {
     });
 
 
+    //  Tag RDS modal
+    $('#selectRDSTag').select2({
+        dropdownParent: $('#modalRDS'),
+        width: '100%',
+        placeholder: 'Select RDS name'
+    });
+
+    function populateRdsTagDropdown(soId, selectedRdsId) {
+        const $select = $('#selectRDSTag');
+        $select.empty().append('<option value=""></option>');
+
+        secureApiCall(`RDSOnboarding/get-rds-list-by-soId?soID=${soId}`, "GET")
+            .then(response => {
+                const rdsList = Array.isArray(response) ? response : [];
+                rdsList.forEach(item => {
+                    $select.append(`<option value="${item.RDS_ID}">${item.RDS_NAME}</option>`);
+                });
+                $select.val(selectedRdsId || '').trigger('change');
+            })
+            .catch(error => {
+                console.error("API Error:", error);
+            });
+    }
+
+    function openTagRdsModal(rdsSuperProfileId, soId, actRdsId, rdsSuperName) {
+        $('#profile_rds_name').text((rdsSuperName + `(${rdsSuperProfileId})`)|| '');
+        $('#profile_rds_id').text(rdsSuperProfileId || '');
+        $('#act_rds_id').text(actRdsId || '');
+        $('#modalRDS').data('rdsSuperProfileId', rdsSuperProfileId);
+
+        populateRdsTagDropdown(soId, actRdsId);
+
+        $('#modalRDS').addClass('show').css('display', 'block');
+    }
+
+    function closeTagRdsModal() {
+        $('#modalRDS').removeClass('show').css('display', 'none');
+    }
+
+    // Called from the "Tag RDS" button rendered in getActionButtons()
+    window.getDetailsFromtbl = function (rdsSuperProfileId, soId, actRdsId, rdsSuperName) {
+        openTagRdsModal(rdsSuperProfileId, soId, actRdsId, rdsSuperName);
+    };
+
+    $(document).on('click', '#modalRDS [data-dismiss="modal"]', function () {
+        closeTagRdsModal();
+    });
+
+    $('#btnRDSTagging').on('click', function () {
+        const selectedRdsId = $('#selectRDSTag').val();
+        if (!selectedRdsId) {
+            alert('Please select an RDS name.');
+            return;
+        }
+        const rdsSuperProfileId = $('#modalRDS').data('rdsSuperProfileId');
+        const $saveButton = $(this).prop('disabled', true);
+
+        secureApiCall(`RDSOnboarding/tagged-erp-rds-transfer-replacement?profile_rds_id=${rdsSuperProfileId}&tagged_RDS_ID=${selectedRdsId}`, "POST", {}, true)
+            .then(response => {
+                // result.Success ? Ok(result) : BadRequest(result) on the API side means
+                // a "true" success always lands here, but keep the check for safety.
+                debugger;
+                if (response && response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'RDS tagged',
+                        text: response.message || 'RDS tagged successfully.'
+                    });
+                    closeTagRdsModal();
+                    getOnboardingData();
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Tagging failed',
+                        text: (response && response.message) || 'Something went wrong.'
+                    });
+                }
+            })
+            .catch(error => {
+                debugger;
+                console.error("API Error:", error);
+                // Business failures (e.g. "Already an ID is taken...") come back as
+                // BadRequest(result) from the API, so jQuery treats them as an ajax
+                // error, not a success - the SaveDSResponse body is still in here.
+                const body = error && error.responseJSON
+                    ? error.responseJSON
+                    : (function () {
+                        try { return JSON.parse(error.responseText); } catch (e) { return null; }
+                    })();
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Tagging failed',
+                    text: (body && body.message) || 'Something went wrong.'
+                });
+            })
+            .finally(() => {
+                $saveButton.prop('disabled', false);
+            });
+    });
+
     getOnboardingData();
     function getOnboardingData() {
-        console.log(loginUserCode);
-        console.log(loginUserId);
+       
         var statusFilter = $("#ddlstatusFilter").val();
         let data = { USERTYPE: loginUserCode , USER_CODE: loginUserId, STATUS: statusFilter };
-        console.log(data); 
+     
         
         secureApiCall("RDSOnboarding/getAllRDSSuperProfileList", "POST", JSON.stringify(data))
             .then(response => {

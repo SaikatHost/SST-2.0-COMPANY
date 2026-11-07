@@ -1,0 +1,263 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "ISR/SI & Route Approval";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+
+<style>
+    /* Select2 hierarchy filters — match .custom-select */
+    #filterRow .select2-container {
+        width: 100% !important;
+    }
+
+        #filterRow .select2-container .select2-selection--single {
+            height: 42px;
+            border: 1px solid #d7dbe1;
+            border-radius: .5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        #filterRow .select2-container .select2-selection__rendered {
+            padding-left: 1rem;
+            padding-right: 2.25rem;
+            color: #333;
+            font-size: .875rem;
+        }
+
+        #filterRow .select2-container .select2-selection__arrow {
+            height: 40px;
+            right: 8px;
+        }
+
+    #filterRow .select2-container--focus .select2-selection--single,
+    #filterRow .select2-container--open .select2-selection--single {
+        border-color: #f69503;
+    }
+
+    #filterRow .select2-container--disabled .select2-selection--single {
+        background-color: #f1f5f9;
+        cursor: not-allowed;
+    }
+
+    /* From / To date — match .custom-select */
+    #filterRow input[type="date"] {
+        width: 100%;
+        height: 42px;
+        border: 1px solid #d7dbe1;
+        border-radius: .5rem;
+        padding: 0 1rem;
+        color: #333;
+        font-size: .875rem;
+    }
+
+        #filterRow input[type="date"]:focus {
+            border-color: #f69503;
+            outline: none;
+            box-shadow: none;
+        }
+
+    #tblApproval th.col-check,
+    #tblApproval td.col-check {
+        width: 44px;
+        min-width: 44px !important;
+        padding-right: .5rem !important;
+        text-align: center;
+    }
+
+    #tblApproval tbody tr.js-data-row {
+        cursor: pointer;
+    }
+
+    #tblApproval tbody tr.is-selected td {
+        background-color: #fefce8;
+    }
+
+    #tblApproval input[type="checkbox"] {
+        width: 15px;
+        height: 15px;
+        accent-color: #ca8a04;
+        cursor: pointer;
+        vertical-align: middle;
+        margin: 0;
+    }
+
+    .section-custom h4 i {
+        color: #ca8a04;
+        margin-right: 6px;
+    }
+
+    .btn-reject {
+        color: #e53e3e;
+        border-color: #e53e3e;
+        background-color: #fff;
+    }
+
+        .btn-reject:hover:not(:disabled) {
+            background: #e53e3e;
+            border-color: #e53e3e;
+            color: #fff;
+        }
+
+        .btn-reject:disabled {
+            opacity: .6;
+            cursor: auto;
+        }
+
+    .approve-head {
+        gap: 10px;
+        margin-bottom: 1rem;
+    }
+
+    .approve-actions {
+        gap: 8px;
+    }
+
+    .approve-empty {
+        padding: 40px 0;
+        text-align: center;
+        color: #64748b;
+        font-size: .8rem;
+    }
+
+        .approve-empty i {
+            display: block;
+            font-size: 1.75rem;
+            color: #cbd5e1;
+            margin-bottom: .5rem;
+        }
+
+    @@media (max-width: 575.98px) {
+        .approve-actions,
+        .approve-actions .btn {
+            width: 100%;
+        }
+
+            .approve-actions .btn {
+                flex: 1;
+            }
+    }
+</style>
+
+<!-- Page header -->
+<div class="page-header-div">
+    <div class="page-header">
+        <i class="fa-solid fa-clipboard-check"></i>
+        <div class="page-header-text">
+            <h1>ISR/SI &amp; Route MIS Approval</h1>
+            <p>Approve or reject ISR/SI, route and route-visit requests raised by SOs.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<section class="section-custom">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4><i class="fa-solid fa-filter"></i>Filters</h4>
+        <button type="button" class="btn btn-outline" id="btnReset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+    </div>
+
+    <div class="row g-3 mb-0" id="filterRow">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="selBM">BM</label>
+                <select id="selBM" class="form-select ap-select2"><option value=""></option></select>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="selState">State</label>
+                <select id="selState" class="form-select ap-select2" disabled><option value=""></option></select>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="selASM">ASM</label>
+                <select id="selASM" class="form-select ap-select2" disabled><option value=""></option></select>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="ddlProfile">Profile</label>
+                <select id="ddlProfile" class="custom-select">
+                    <option value="ISR">ISR</option>
+                    <option value="SI">SI</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="ddlDataType">Data Type</label>
+                <select id="ddlDataType" class="custom-select">
+                    <option value="0">Profile</option>
+                    <option value="1">Route</option>
+                    <option value="2">Route Visit</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="ddlStatus">Status</label>
+                <select id="ddlStatus" class="custom-select">
+                    <option value="0">Pending</option>
+                    <option value="1">Approved</option>
+                    <option value="2">Rejected</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="txtFromDate">From Date (Submitted)</label>
+                <input type="date" id="txtFromDate" class="form-control" />
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="form-group">
+                <label class="form-label" for="txtToDate">To Date (Submitted)</label>
+                <input type="date" id="txtToDate" class="form-control" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Grid + Approve / Reject -->
+<section class="section-custom">
+    <div class="approve-head d-flex justify-content-between align-items-center flex-wrap">
+        <h4><i class="fa-solid fa-list-check"></i><span id="gridTitle">DS Approval</span></h4>
+        <div class="d-flex align-items-center flex-wrap" style="gap:10px">
+            <div class="table_badges">
+                <span id="badgeStatus">Pending</span>
+                <span><b id="badgeCount">0</b> record(s)</span>
+            </div>
+            <button type="button" class="btn btn-outline" id="btnExportExcel">
+                <i class="fa-solid fa-file-excel" style="color:#1d6f42;"></i> Export Excel
+            </button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-report mb-0" id="tblApproval">
+            <thead></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="section-custom-footer d-flex justify-content-between align-items-center flex-wrap" style="gap:10px">
+        <p class="table-footer-text"><strong id="selCount">0</strong> of <span id="totalCount">0</span> selected</p>
+        <div class="approve-actions d-flex">
+            <button type="button" class="btn btn-success js-act" data-cmd="Approve" disabled>
+                <i class="fa-solid fa-check"></i> Approve
+            </button>
+            <button type="button" class="btn btn-reject js-act" data-cmd="Reject" disabled>
+                <i class="fa-solid fa-xmark"></i> Reject
+            </button>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="~/js/onboarding/isr_sionboarding/isrsiapproveunapprovedmisscript.js" asp-append-version="true"></script>
+}
+

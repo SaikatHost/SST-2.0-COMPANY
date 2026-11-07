@@ -187,16 +187,20 @@ namespace BISKFarm.Domain.Entities.RDSOnboarding
         public string? replacementRDSId { get; set; } = string.Empty;
         public string? UserCode { get; set; } = string.Empty;
         public string? soId { get; set; } = string.Empty;
-        public bool? rdApproved { get; set; } = false;
+        public bool? rdApproved { get; set; } = null;
         public DateTime FST_USER_ENTRY_DATETIME { get; set; } = DateTime.MinValue;
         public string? SEC_USER_GROUP_CODE { get; set; } = string.Empty;
         public string? SEC_USER_CODE { get; set; } = string.Empty;
-        public DateTime SEC_USER_ENTRY_DATETIME { get; set; } = DateTime.MinValue;
-        public bool? SEC_USER_ENTRY_STATUS { get; set; } = false;
+        //public DateTime SEC_USER_ENTRY_DATETIME { get; set; } = DateTime.MinValue;
+        public DateTime? SEC_USER_ENTRY_DATETIME { get; set; }
+
+        public Nullable<bool> SEC_USER_ENTRY_STATUS { get; set; }=null;
         public string? SEC_USER_REMARKS { get; set; } = string.Empty;
         public string? THRD_USER_GROUP_CODE { get; set; } = string.Empty;
         public string? THRD_USER_CODE { get; set; } = string.Empty;
-        public DateTime THRD_USER_ENTRY_DATETIME { get; set; } = DateTime.MinValue;
+        //public DateTime THRD_USER_ENTRY_DATETIME { get; set; } = DateTime.MinValue;
+
+        public DateTime? THRD_USER_ENTRY_DATETIME { get; set; }
         public bool? THRD_USER_ENTRY_STATUS { get; set; } = false;
         public string? THRD_USER_REMARKS { get; set; } = string.Empty;
         public string? ApprovalStatus { get; set; } = string.Empty;
@@ -208,6 +212,7 @@ namespace BISKFarm.Domain.Entities.RDSOnboarding
         public string? POP_GROUP { get; set; } = string.Empty;
         public long? SALESMAN_SALARY { get; set; } = 0;
         public int? isFormSubmited { get; set; } = 0;
+       
     }
 
 }

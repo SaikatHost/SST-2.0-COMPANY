@@ -47,6 +47,32 @@
           }
         }
       },
+      "CsvHelper/33.1.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/CsvHelper.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/CsvHelper.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Dapper/2.0.151": {
+        "type": "package",
+        "compile": {
+          "lib/net5.0/Dapper.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net5.0/Dapper.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Microsoft.AspNetCore.Authentication.JwtBearer/8.0.17": {
         "type": "package",
         "dependencies": {
@@ -982,6 +1008,7 @@
         "dependencies": {
           "BISKFarm.Application": "1.0.0",
           "BISKFarm.Domain": "1.0.0",
+          "Dapper": "2.0.151",
           "Microsoft.Data.SqlClient": "6.0.2",
           "Microsoft.EntityFrameworkCore": "9.0.5",
           "Microsoft.EntityFrameworkCore.SqlServer": "9.0.5",
@@ -1038,6 +1065,32 @@
         },
         "runtime": {
           "lib/netstandard2.0/Azure.Identity.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "CsvHelper/33.1.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/CsvHelper.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/CsvHelper.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "Dapper/2.0.151": {
+        "type": "package",
+        "compile": {
+          "lib/net5.0/Dapper.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net5.0/Dapper.dll": {
             "related": ".xml"
           }
         }
@@ -1933,6 +1986,7 @@
         "dependencies": {
           "BISKFarm.Application": "1.0.0",
           "BISKFarm.Domain": "1.0.0",
+          "Dapper": "2.0.151",
           "Microsoft.Data.SqlClient": "6.0.2",
           "Microsoft.EntityFrameworkCore": "9.0.5",
           "Microsoft.EntityFrameworkCore.SqlServer": "9.0.5",
@@ -1985,6 +2039,50 @@
         "azureicon.png",
         "lib/netstandard2.0/Azure.Identity.dll",
         "lib/netstandard2.0/Azure.Identity.xml"
+      ]
+    },
+    "CsvHelper/33.1.0": {
+      "sha512": "kqfTOZGrn7NarNeXgjh86JcpTHUoeQDMB8t9NVa/ZtlSYiV1rxfRnQ49WaJsob4AiGrbK0XDzpyKkBwai4F8eg==",
+      "type": "package",
+      "path": "csvhelper/33.1.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "csvhelper.33.1.0.nupkg.sha512",
+        "csvhelper.nuspec",
+        "lib/net462/CsvHelper.dll",
+        "lib/net462/CsvHelper.xml",
+        "lib/net47/CsvHelper.dll",
+        "lib/net47/CsvHelper.xml",
+        "lib/net48/CsvHelper.dll",
+        "lib/net48/CsvHelper.xml",
+        "lib/net8.0/CsvHelper.dll",
+        "lib/net8.0/CsvHelper.xml",
+        "lib/net9.0/CsvHelper.dll",
+        "lib/net9.0/CsvHelper.xml",
+        "lib/netstandard2.0/CsvHelper.dll",
+        "lib/netstandard2.0/CsvHelper.xml",
+        "lib/netstandard2.1/CsvHelper.dll",
+        "lib/netstandard2.1/CsvHelper.xml"
+      ]
+    },
+    "Dapper/2.0.151": {
+      "sha512": "mMcZgx1lim0/i1Ozu+lgnBM4GwNIHpCuxV6BV2ovsEfZAXRAq4jb6RIhxGDcVjtmXMLPpdp85jHPdDjBMMwejw==",
+      "type": "package",
+      "path": "dapper/2.0.151",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Dapper.png",
+        "dapper.2.0.151.nupkg.sha512",
+        "dapper.nuspec",
+        "lib/net461/Dapper.dll",
+        "lib/net461/Dapper.xml",
+        "lib/net5.0/Dapper.dll",
+        "lib/net5.0/Dapper.xml",
+        "lib/netstandard2.0/Dapper.dll",
+        "lib/netstandard2.0/Dapper.xml"
       ]
     },
     "Microsoft.AspNetCore.Authentication.JwtBearer/8.0.17": {
@@ -3598,29 +3696,32 @@
       "BISKFarm.Contracts >= 1.0.0",
       "BISKFarm.Domain >= 1.0.0",
       "BISKFarm.Infrastructure >= 1.0.0",
+      "CsvHelper >= 33.1.0",
+      "Dapper >= 2.0.151",
       "Microsoft.AspNetCore.Authentication.JwtBearer >= 8.0.17",
       "Swashbuckle.AspNetCore >= 6.4.0",
       "System.IdentityModel.Tokens.Jwt >= 8.12.0"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Sourav\\.nuget\\packages\\": {},
-    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
+    "C:\\Users\\Lenovo\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarmWebAPI\\BISKFarm.WebApi.csproj",
+      "projectUniqueName": "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarmWebAPI\\BISKFarm.WebApi.csproj",
       "projectName": "BISKFarm.WebApi",
-      "projectPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarmWebAPI\\BISKFarm.WebApi.csproj",
-      "packagesPath": "C:\\Users\\Sourav\\.nuget\\packages\\",
-      "outputPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarmWebAPI\\obj\\publish\\win-x64\\",
+      "projectPath": "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarmWebAPI\\BISKFarm.WebApi.csproj",
+      "packagesPath": "C:\\Users\\Lenovo\\.nuget\\packages\\",
+      "outputPath": "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarmWebAPI\\obj\\publish\\win-x64\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Sourav\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Lenovo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -3628,24 +3729,23 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Application\\BISKFarm.Application.csproj": {
-              "projectPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Application\\BISKFarm.Application.csproj"
+            "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Application\\BISKFarm.Application.csproj": {
+              "projectPath": "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Application\\BISKFarm.Application.csproj"
             },
-            "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Contracts\\BISKFarm.Contracts.csproj": {
-              "projectPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Contracts\\BISKFarm.Contracts.csproj"
+            "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Contracts\\BISKFarm.Contracts.csproj": {
+              "projectPath": "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Contracts\\BISKFarm.Contracts.csproj"
             },
-            "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Domain\\BISKFarm.Domain.csproj": {
-              "projectPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Domain\\BISKFarm.Domain.csproj"
+            "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Domain\\BISKFarm.Domain.csproj": {
+              "projectPath": "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Domain\\BISKFarm.Domain.csproj"
             },
-            "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Infrastructure\\BISKFarm.Infrastructure.csproj": {
-              "projectPath": "D:\\Bisk Farm\\Projects\\Production Deployment\\BiskFarmAPI\\BISKFarm.Infrastructure\\BISKFarm.Infrastructure.csproj"
+            "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Infrastructure\\BISKFarm.Infrastructure.csproj": {
+              "projectPath": "D:\\BiskfarmIT\\r-Test_bf_branch\\SST2.0_API\\BISKFarm.Infrastructure\\BISKFarm.Infrastructure.csproj"
             }
           }
         }
@@ -3659,12 +3759,21 @@
         "enableAudit": "true",
         "auditLevel": "low",
         "auditMode": "direct"
-      }
+      },
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net8.0": {
         "targetAlias": "net8.0",
         "dependencies": {
+          "CsvHelper": {
+            "target": "Package",
+            "version": "[33.1.0, )"
+          },
+          "Dapper": {
+            "target": "Package",
+            "version": "[2.0.151, )"
+          },
           "Microsoft.AspNetCore.Authentication.JwtBearer": {
             "target": "Package",
             "version": "[8.0.17, )"
@@ -3697,7 +3806,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.416/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
       }
     },
     "runtimes": {

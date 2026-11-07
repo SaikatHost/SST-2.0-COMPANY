@@ -2,6 +2,15 @@
 const API_DROPDOWN_DATA_ENDPOINT = 'ReportGeneration/getAllReportFilterDropdownData';
 const API_REPORT_DATA_ENDPOINT =  'ReportGeneration/getAllReportGenerationData';
 
+// localStorage keeps IS_CRA as a string ("true"/"false"/"null"); the API's IS_CRA is bool?,
+// and sending a string makes model binding fail with 400.
+function getIsCra() {
+    const v = String(localStorage.getItem("IS_CRA") || "").trim().toLowerCase();
+    if (v === "true" || v === "1") return true;
+    if (v === "false" || v === "0") return false;
+    return null;
+}
+
 // Placeholder for DataTables instance
 let reportDataTable = null; // Initialize as null
 // Show the long-wait loader after 10 seconds
@@ -45,7 +54,6 @@ populateExportColumns();
             $('#sku-to-date').val('');
         }
     }
-
     // Initialize all multiple select dropdowns with their respective onClose handlers for cascading
     //initializeMultipleSelect('rsm', triggerRegionsCascade);
     initializeMultipleSelect('regions', triggerStatesCascade);
@@ -83,8 +91,12 @@ $(document).on('click', '#clearAll', function () {
         const $dropdownToClear = $('#' + dropdownIdToClear);
         $dropdownToClear.empty();
         $dropdownToClear.multipleSelect('refresh');
+        $dropdownToClear.multipleSelect('enable');
         $dropdownToClear.multipleSelect('setSelects', []);
     }
+    // Reload top-level dropdown so single-row (locked) dropdowns are auto-selected and locked again
+    dropdownRSM();
+    dropdownItemBrand($('#brand_type').val() || 'ALL');
     // Clear single select dropdowns
     $('#outlet-period').val('');
     $('#sourcedata').val('');
@@ -229,9 +241,32 @@ function populateDropdown(selectorId, items, valueKey, textKey) {
 
     // Refresh multipleSelect UI and clear current selections for cascading behavior
     $dropdown.multipleSelect('refresh');
+    $dropdown.multipleSelect('enable');
     $dropdown.multipleSelect('setSelects', []); // Clear selections when new options are loaded
     previousSelections[selectorId] = ''; // Clear previous selection for the current dropdown
+
+    // Only one row returned: auto-select it and lock the dropdown so the user cannot change/uncheck it
+    if (items && items.length === 1) {
+        const singleValue = $dropdown.find('option:first').val();
+        $dropdown.multipleSelect('setSelects', [singleValue]);
+        $dropdown.multipleSelect('disable');
+        previousSelections[selectorId] = singleValue;
+
+        // onClose never fires on a disabled dropdown, so trigger the next cascade step here
+        const nextCascadeFunction = cascadeTriggers[selectorId];
+        if (typeof nextCascadeFunction === 'function') {
+            nextCascadeFunction();
+        }
+    }
 }
+
+// Next cascade step for each dropdown (must match initializeMultipleSelect calls)
+const cascadeTriggers = {
+    'regions': () => triggerStatesCascade(),
+    'states': () => triggerASMCascade(),
+    'asm': () => triggerSOCascade(),
+    'sales-officer': () => triggerRDSCascade()
+};
 
 /**
  * Initializes a multipleSelect dropdown with common options and a custom onClose handler.
@@ -284,6 +319,7 @@ function clearDownstreamDropdowns(sourceId) {
             const $dropdownToClear = $('#' + dropdownIdToClear);
             $dropdownToClear.empty();
             $dropdownToClear.multipleSelect('refresh');
+            $dropdownToClear.multipleSelect('enable');
             $dropdownToClear.multipleSelect('setSelects', []);
             previousSelections[dropdownIdToClear] = ''; // Clear stored selection
             console.log(`Cleared dropdown: #${dropdownIdToClear}`);
@@ -320,9 +356,13 @@ function fetchAndPopulateCascadingDropdown(targetSelectId, sourceSelectId, searc
         SearchTextParam1 = sourceSelectedValues.map(extractIdFromOption).join(',');
     }
 
+    debugger;
     //console.log({ searchNumParam1: searchNumParam, SearchTextParam1: SearchTextParam1 });
+   const USP_USER_IDN =localStorage.getItem("USP_USER_IDN")
+   const USP_GROUP_CODE =localStorage.getItem("USP_GROUP_CODE")
+   const IS_CRA = getIsCra()
 
-    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ searchNumParam1: searchNumParam, SearchTextParam1: SearchTextParam1 }))
+    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ searchNumParam1: searchNumParam, SearchTextParam1: SearchTextParam1, USP_USER_IDN: USP_USER_IDN, USP_USER_GROUP_CODE: USP_GROUP_CODE, iS_CRA: IS_CRA }))
         .then(response => {
             if (response.isValid && response.lastCallData) {
                 populateDropdown(targetSelectId, response.lastCallData, 'ddReturnValue', 'ddReturnText');
@@ -343,7 +383,11 @@ function fetchAndPopulateCascadingDropdown(targetSelectId, sourceSelectId, searc
 
 // Initial trigger for the top-level dropdown: RSM (called once on page load)
 function dropdownRSM() {
-    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ searchNumParam1: 8 }))
+    const USP_USER_IDN =localStorage.getItem("USP_USER_IDN")
+   const USP_GROUP_CODE =localStorage.getItem("USP_GROUP_CODE")
+    const IS_CRA = getIsCra()
+
+    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ searchNumParam1: 8, USP_USER_IDN: USP_USER_IDN, USP_USER_GROUP_CODE: USP_GROUP_CODE, iS_CRA: IS_CRA }))
         .then(response => {
             if (response.isValid && response.lastCallData) {
                 //populateDropdown('rsm', response.lastCallData, 'ddReturnValue', 'ddReturnText');
@@ -401,7 +445,13 @@ $(document).ready(function () {
 })
 
 function dropdownItemBrand(brand_type) {
-    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ SearchTextParam1: "ITEM_BRAND", SearchTextParam2: brand_type }))
+    debugger;
+    const USP_USER_IDN =localStorage.getItem("USP_USER_IDN")
+    const USP_GROUP_CODE = localStorage.getItem("USP_GROUP_CODE")
+    const IS_CRA = getIsCra()
+
+
+    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ SearchTextParam1: "ITEM_BRAND", SearchTextParam2: brand_type, USP_USER_IDN: USP_USER_IDN, USP_USER_GROUP_CODE: USP_GROUP_CODE, iS_CRA: IS_CRA }))
         .then(response => {
             if (response.isValid && response.lastCallData) {
                 //populateDropdown('rsm', response.lastCallData, 'ddReturnValue', 'ddReturnText');

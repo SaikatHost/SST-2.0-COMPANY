@@ -1,40 +1,41 @@
+﻿
 
-
-<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
 
 <style>
     .investment-box {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    margin-bottom: 22px;
-}
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 22px;
+    }
 
-.investment-title {
-    margin-bottom: 0;
-    white-space: nowrap;
-}
+    .investment-title {
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
 
-.investment-options {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
+    .investment-options {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
 
-.investment-options .icheck-success {
-    display: flex !important;
-    align-items: center;
-    gap: 5px;
-}
-
-.investment-options label {
-    margin-bottom: 0;
-    cursor: pointer;
-}
-     .select2-container--default .select2-selection--single {
-            height: 42px !important;
-            border: 1px solid #ced4da;
+        .investment-options .icheck-success {
+            display: flex !important;
+            align-items: center;
+            gap: 5px;
         }
+
+        .investment-options label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+    .select2-container--default .select2-selection--single {
+        height: 42px !important;
+        border: 1px solid #ced4da;
+    }
 
         .select2-container--default .select2-selection--single .select2-selection__rendered {
             line-height: 44px !important;
@@ -44,50 +45,211 @@
         .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 38px !important;
         }
-    .green { color: green; }
-    .red { color: red; }
-    
+
+    .green {
+        color: green;
+    }
+
+    .red {
+        color: red;
+    }
+
     #loader {
-        display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-        background-color: rgba(255, 255, 255, 0.7); z-index: 9999;
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.7);
+        z-index: 9999;
     }
+
     .spinner {
-        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
     }
-    .spinner i { color: #007bff; font-size: 50px; }
-    .spinner p { margin-top: 10px; font-weight: bold; color: #343a40; }
 
-    .step-content { display: none !important; }
-    .step-content.active { display: block !important; animation: fadeIn 0.3s ease-in-out; }
+        .spinner i {
+            color: #007bff;
+            font-size: 50px;
+        }
 
-    .section-progress { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    .step-badge { background: #007bff; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: 600; }
-    .step-title { margin-top: 8px !important; font-weight: 600; color: #333; }
-    .step-progress-text { font-size: 24px; font-weight: 700; color: #007bff; }
-    .preogress-bar { width: 100%; height: 8px; background: #e9ecef; border-radius: 4px; overflow: hidden; margin-top: 10px; }
-    .preogress-bar .progress { height: 100%; background: #28a745; border-radius: 4px; transition: width 0.4s ease-in-out; }
+        .spinner p {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #343a40;
+        }
+
+    .step-content {
+        display: none !important;
+    }
+
+        .step-content.active {
+            display: block !important;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+    .section-progress {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+    .step-badge {
+        background: #007bff;
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .step-title {
+        margin-top: 8px !important;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .step-progress-text {
+        font-size: 24px;
+        font-weight: 700;
+        color: #007bff;
+    }
+
+    .preogress-bar {
+        width: 100%;
+        height: 8px;
+        background: #e9ecef;
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 10px;
+    }
+
+        .preogress-bar .progress {
+            height: 100%;
+            background: #28a745;
+            border-radius: 4px;
+            transition: width 0.4s ease-in-out;
+        }
 
     .custom-modal-overlay {
-        display: none; position: fixed; z-index: 10000; left: 0; top: 0; width: 100%; height: 100%;
-        overflow: auto; background-color: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center;
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.5);
+        justify-content: center;
+        align-items: center;
     }
+
     .custom-modal-content {
-        background-color: #fff; margin: auto; padding: 0; border: 1px solid #ddd; width: 90%; max-width: 800px;
-        border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); animation: modalFadeIn 0.3s ease-out;
+        background-color: #fff;
+        margin: auto;
+        padding: 0;
+        border: 1px solid #ddd;
+        width: 90%;
+        max-width: 800px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        animation: modalFadeIn 0.3s ease-out;
     }
+
     .custom-modal-header {
-        padding: 15px 20px; background-color: #f8f9fa; border-bottom: 1px solid #dee2e6;
-        border-top-left-radius: 8px; border-top-right-radius: 8px; display: flex; justify-content: space-between; align-items: center;
+        padding: 15px 20px;
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
-    .custom-modal-header h4 { margin: 0; font-size: 1.25rem; font-weight: 600; color: #333; }
-    .custom-close { color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; border: none; background: none; line-height: 1; }
-    .custom-close:hover { color: #000; }
-    .custom-modal-body { padding: 20px; max-height: 70vh; overflow-y: auto; }
-    .custom-modal-body .col-md-12 { margin-bottom: 10px; display: flex; align-items: baseline; }
-    .custom-modal-body label:first-child { font-weight: 600; margin-right: 8px; min-width: 80px; color: #555; }
-    .custom-modal-footer { padding: 15px 20px; border-top: 1px solid #dee2e6; text-align: right; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
-    .custom-btn { padding: 8px 20px; border: 1px solid #ccc; background-color: #f8f9fa; color: #333; border-radius: 4px; cursor: pointer; font-size: 14px; transition: background-color 0.2s; }
-    .custom-btn:hover { background-color: #e2e6ea; }
+
+        .custom-modal-header h4 {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+    .custom-close {
+        color: #aaa;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        background: none;
+        line-height: 1;
+    }
+
+        .custom-close:hover {
+            color: #000;
+        }
+
+    .custom-modal-body {
+        padding: 20px;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+        .custom-modal-body .col-md-12 {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .custom-modal-body label:first-child {
+            font-weight: 600;
+            margin-right: 8px;
+            min-width: 80px;
+            color: #555;
+        }
+
+    .custom-modal-footer {
+        padding: 15px 20px;
+        border-top: 1px solid #dee2e6;
+        text-align: right;
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+    }
+
+    .custom-btn {
+        padding: 8px 20px;
+        border: 1px solid #ccc;
+        background-color: #f8f9fa;
+        color: #333;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.2s;
+    }
+
+        .custom-btn:hover {
+            background-color: #e2e6ea;
+        }
+
+    .town-service-table th,
+    .town-service-table td {
+        vertical-align: middle;
+    }
+
+    .town-service-table thead tr:nth-child(2) th {
+        font-size: 14px;
+    }
+
+    .town-service-table td {
+        min-width: 120px;
+    }
 </style>
 
 <section class="content">
@@ -98,7 +260,6 @@
         </div>
     </div>
 
-    <!-- Custom Modals -->
     <div id="modalifsc" class="custom-modal-overlay">
         <div class="custom-modal-content">
             <div class="custom-modal-header">
@@ -169,15 +330,15 @@
         <div class="card card-primary">
             <div class="card-body" id="mainDiv">
                 <form role="form" class="parsley-examples" id="materialForm">
-                    
+
                     <div class="step-content active" id="step-1">
                         <div class="row g-3">
                             <div class="col-sm-5">
                                 <div class="form-group">
                                     <label>Name of Super Stockist <span style="color:red">*</span></label>
-                                      <select name="rdsSuperName" id="rdsSuperName" class="form-control select2" placeholder="Select" onchange="getDetails(this);">
+                                    <select name="rdsSuperName" id="rdsSuperName" class="form-control select2" placeholder="Select" onchange="getDetails(this);">
                                         <option value="0" selected>--Select--</option>
-                                        @* <option value="89911">Ashok</option> *@
+                                        @* <option value="333835">Ashok</option> *@
                                     </select>
                                 </div>
                             </div>
@@ -258,12 +419,12 @@
                                 <div class="col-sm-8">
                                     <div class="form-group" id="subStockistDivText">
                                         <label>Sub Stockist Principal Company Name <span style="color:red">*</span></label>
-                                        <input type="hidden" name="soId" id="soId" value="@ViewBag.SO_ID" />
                                         <input type="text" required class="form-control" name="principalCo" placeholder="Principal Company" id="principalCo">
+                                       
                                         <input type="hidden" id="distributorsList" name="distributorsList" />
                                         <input type="hidden" id="SubStockist" name="SubStockist" />
                                     </div>
-                                    <input type="hidden" id="principleCoName"/>
+                                    <input type="hidden" id="principleCoName" />
                                     <input type="hidden" id="principleCoID" />
                                 </div>
                                 <div class="col-sm-4">
@@ -305,13 +466,13 @@
                                 <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Contact Number 1 <span style="color:red">*</span></label>
-                                        <input type="tel" required class="form-control" name="contactNo1" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" maxlength="12" placeholder="Contact Number 1" id="contactNo1">
+                                        <input type="tel" required class="form-control" name="contactNo1" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="Contact Number 1" id="contactNo1" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="form-group">
                                         <label>Contact Number 2</label>
-                                        <input type="tel" required class="form-control" name="contactNo2" placeholder="Contact Number 2" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" maxlength="12" id="contactNo2">
+                                        <input type="tel" class="form-control" name="contactNo2" placeholder="Contact Number 2" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" id="contactNo2" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
                                     </div>
                                 </div>
                             </div>
@@ -353,7 +514,7 @@
                                 <div class="col-sm-4">
                                     <label>Location <span style="color:red">*</span></label>
                                     <div class="col-11">
-                                        <select name="town" id="townCode" class="form-control select2" placeholder="Select">
+                                        <select name="town" id="townCode" class="form-control" placeholder="Select">
                                             <option value="0" selected>Select the Location</option>
                                         </select>
                                     </div>
@@ -363,7 +524,7 @@
                                 <div class="col-sm-4">
                                     <div class="form-group">
                                         <label>District <span style="color:red">*</span></label>
-                                        <select name="district" id="district" class="form-control select2" placeholder="Select District">
+                                        <select name="district" id="district" class="form-control" placeholder="Select District">
                                             <option value="">Select District</option>
                                         </select>
                                     </div>
@@ -382,11 +543,11 @@
                                 </div>
                                 <div class="col-sm-4">
                                     <div class="form-group">
-                                       <div class="d-flex justify-baseline">
-                                         <label>Census Town <span style="color:red">*</span></label>
-                                        <i class="fas fa-info-circle text-primary ml-1" id="censusinfo" title="Info for Census town" style="cursor: pointer;"></i>
-                                       </div>
-                                      <select name="town" id="town" class="form-control select2" placeholder="Select">
+                                        <div class="d-flex justify-baseline">
+                                            <label>Census Town <span style="color:red">*</span></label>
+                                            <i class="fas fa-info-circle text-primary ml-1" id="censusinfo" title="Info for Census town" style="cursor: pointer;"></i>
+                                        </div>
+                                        <select name="town" id="town" class="form-control select2" placeholder="Select">
                                             <option value="0" selected>Loading Towns...</option>
                                         </select>
                                     </div>
@@ -421,60 +582,124 @@
                         </div>
                     </div>
 
-                     <div class="step-content" id="step-3">
+                    <div class="step-content" id="step-3">
                         <div class="form-group row">
                             <div class="col-sm-12">
                                 <div class="card">
-                                    <div class="card-body table-responsive p-0">
-                                        <table class="table table-hover text-nowrap table-striped">
-                                            <thead>
-                                                <tr>
-                                                    <th><a href="https://censusindia.gov.in/census.website/data/data-visualizations/PopulationSearch_PCA_Indicators" target="_blank" rel="noreferrer">Town Population Checking Link</a></th>
-                                                    <th>No. of Markets / Town / Village to Service</th>
-                                                    <th>No. of Routes / Sub Stockists to Service</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody>
-                                                <tr>
-                                                    <td width="30%">
-                                                        <table class="table table-hover text-nowrap table-striped">
-                                                            <thead><tr><th style="width: 10px">Population of Town</th><th style="width: 10px">Town Classification</th><th>Exp. Monthly Business</th></tr></thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td width="30%"><input type="number" class="form-control" name="populationOfTown" placeholder="From Census DB" id="populationOfTown"></td>
-                                                                    <td width="30%"><input type="text" class="form-control" name="townClass" placeholder="Town Classification" id="townClass" readonly></td>
-                                                                    <td width="30%"><input type="number" class="form-control" name="expectedMonthlyBusiness" placeholder="Expected Monthly Business" id="expectedMonthlyBusiness"></td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    </td>
-                                                    <td width="60%">
-                                                        <table class="table table-hover text-nowrap table-striped">
-                                                            <thead><tr><th>Local Town</th><th>Ex- Town (upcountry / rural)</th><th>Total Calculation</th></tr></thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td><input type="number" min="0" class="form-control" name="nofMarketsLocalTown" placeholder="No. of Markets in Local Town" id="nofMarketsLocalTown"></td>
-                                                                    <td><input type="number" min="0" class="form-control" name="nofExTown" placeholder="No. of ExTown" id="nofExTown"></td>
-                                                                    <td><input type="number" min="0" class="form-control" readonly placeholder="Total" id="totNofMarkets" name="totNofMarkets"></td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    </td>
-                                                    <td width="60%">
-                                                        <table class="table table-hover text-nowrap table-striped">
-                                                            <thead><tr><th>Local Town</th><th>Ex- Town (upcountry / rural)</th><th>Total Calculation</th></tr></thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td width="30%"><input type="number" min="0" class="form-control" name="nofRoutesLocalTown" placeholder="No. of Routes in Local Town" id="nofRoutesLocalTown"></td>
-                                                                    <td width="30%"><input type="number" min="0" class="form-control" name="nofRoutesExTown" placeholder="No. of Routes ExTown" id="nofRoutesExTown"></td>
-                                                                    <td width="30%"><input type="number" min="0" class="form-control" placeholder="Total" readonly id="totNofRoutes" name="totNofRoutes"></td>
-                                                                </tr>
-                                                            </tbody>
-                                                        </table>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
+                                    <div class="card-body">
+
+                                        <!-- Town Population / Markets / Routes : single table so all three sections share one row and align -->
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-striped town-service-table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <!-- Town Population -->
+                                                        <th colspan="3" class="text-center">
+                                                            <a href="https://censusindia.gov.in/census.website/data/data-visualizations/PopulationSearch_PCA_Indicators"
+                                                               target="_blank">
+                                                                Town Population Checking Link
+                                                            </a>
+                                                        </th>
+                                                        <!-- Markets -->
+                                                        <th colspan="3" class="text-center">
+                                                            No. of Markets / Town / Village to Service
+                                                        </th>
+                                                        <!-- Routes -->
+                                                        <th colspan="3" class="text-center">
+                                                            No. of Routes / Sub Stockists to Service
+                                                        </th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th>Population of Town</th>
+                                                        <th>Town Classification</th>
+                                                        <th>Exp. Monthly Business</th>
+                                                        <th>Local Town</th>
+                                                        <th>Ex-Town (Upcountry / Rural)</th>
+                                                        <th>Total Calculation</th>
+                                                        <th>Local Town</th>
+                                                        <th>Ex-Town (Upcountry / Rural)</th>
+                                                        <th>Total Calculation</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           class="form-control"
+                                                                           id="populationOfTown"
+                                                                           name="populationOfTown"
+                                                                           placeholder="Population">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="text"
+                                                                           class="form-control"
+                                                                           id="townClass"
+                                                                           name="townClass"
+                                                                           placeholder="Classification"
+                                                                           readonly>
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           class="form-control"
+                                                                           id="expectedMonthlyBusiness"
+                                                                           name="expectedMonthlyBusiness"
+                                                                           placeholder="Monthly Business">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           min="0"
+                                                                           class="form-control"
+                                                                           id="nofMarketsLocalTown"
+                                                                           name="nofMarketsLocalTown"
+                                                                           placeholder="Local Town">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           min="0"
+                                                                           class="form-control"
+                                                                           id="nofExTown"
+                                                                           name="nofExTown"
+                                                                           placeholder="Ex-Town">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           min="0"
+                                                                           class="form-control"
+                                                                           id="totNofMarkets"
+                                                                           name="totNofMarkets"
+                                                                           placeholder="Total"
+                                                                           readonly>
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           min="0"
+                                                                           class="form-control"
+                                                                           id="nofRoutesLocalTown"
+                                                                           name="nofRoutesLocalTown"
+                                                                           placeholder="Local Town">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           min="0"
+                                                                           class="form-control"
+                                                                           id="nofRoutesExTown"
+                                                                           name="nofRoutesExTown"
+                                                                           placeholder="Ex-Town">
+                                                                </td>
+                                                                <td>
+                                                                    <input type="number"
+                                                                           min="0"
+                                                                           class="form-control"
+                                                                           id="totNofRoutes"
+                                                                           name="totNofRoutes"
+                                                                           placeholder="Total"
+                                                                           readonly>
+                                                                </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
                                     </div>
                                 </div>
                             </div>
@@ -482,7 +707,7 @@
                     </div>
 
                     <div class="step-content" id="step-4">
-                        <div class="form-group row">    
+                        <div class="form-group row">
                             <div class="col-sm-12">
                                 <div class="" id="divBusinessDtls">
                                     <div class="card-header mb-2">
@@ -594,7 +819,13 @@
                                                 <label>Schedule day of Primary invoicing (PDP) <span style="color:red">*</span></label>
                                                 <div class="col-12">
                                                     <select name="scheduleDayOfPrimaryInvoicing" id="scheduleDayOfPrimaryInvoicing" class="form-control" placeholder="Select">
-                                                        <option value="1" selected>Sunday</option><option value="2">Monday</option><option value="3">Tuesday</option><option value="4">Wednesday</option><option value="5">Thursday</option><option value="6">Friday</option><option value="7">Saturday</option>
+                                                        <option value="1" selected>Sunday</option>
+                                                        <option value="2">Monday</option>
+                                                        <option value="3">Tuesday</option>
+                                                        <option value="4">Wednesday</option>
+                                                        <option value="5">Thursday</option>
+                                                        <option value="6">Friday</option>
+                                                        <option value="7">Saturday</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -640,7 +871,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                   <div class="row">
+                                    <div class="row">
                                         <div class="col-sm-6">
                                             <div class="investment-box">
                                                 <label class="investment-title">
@@ -685,14 +916,22 @@
                                             <div class="col-12"><textarea class="form-control" rows="3" placeholder="BM Feedback on (New Sub)" id="bmFeedback" name="bmFeedback"></textarea></div>
                                         </div>
                                     </div>
-                                    
+
                                     <div id="RDSRoutedetails" class="d-none">
                                         <div class="card-header"><h3 class="card-title">RDS ROUTE DETAILS</h3></div>
                                         <div class="card-body table-responsive p-0">
                                             <table class="table table-hover text-nowrap table-striped" id="tblRDSRoute" name="tblRDSRoute">
                                                 <thead>
                                                     <tr>
-                                                        <th>RDS ID</th><th>SUB ID</th><th>ROUTE ID</th><th>Name of Sub Route</th><th>Frequency of visit by SO/ISR</th><th>Distance from Super</th><th>Expected Business</th><th># Outlets</th><th>Route Type</th>
+                                                        <th>RDS ID</th>
+                                                        <th>SUB ID</th>
+                                                        <th>ROUTE ID</th>
+                                                        <th>Name of Sub Route</th>
+                                                        <th>Frequency of visit by SO/ISR</th>
+                                                        <th>Distance from Super</th>
+                                                        <th>Expected Business</th>
+                                                        <th># Outlets</th>
+                                                        <th>Route Type</th>
                                                         <th><button type="button" class="btn btn-sm btn-success" onclick="BtnRDSRouteAdd()">+</button></th>
                                                     </tr>
                                                 </thead>
@@ -704,7 +943,14 @@
                                                         <td><input type="text" class="form-control" name="nameOfRouteSubStockist" placeholder="Name of RDS Route" id="nameOfRouteSubStockist"></td>
                                                         <td>
                                                             <select name="freqOfVisit" id="freqOfVisit" class="form-control" placeholder="Select">
-                                                                <option value="0" selected>Select</option><option value="1">Daily</option><option value="2">Alternative Day</option><option value="3">Weekly</option><option value="4">Bi-Weekly</option><option value="5">Fortnightly</option><option value="6">Monthly</option><option value="7">Bi-Monthly</option>
+                                                                <option value="0" selected>Select</option>
+                                                                <option value="1">Daily</option>
+                                                                <option value="2">Alternative Day</option>
+                                                                <option value="3">Weekly</option>
+                                                                <option value="4">Bi-Weekly</option>
+                                                                <option value="5">Fortnightly</option>
+                                                                <option value="6">Monthly</option>
+                                                                <option value="7">Bi-Monthly</option>
                                                             </select>
                                                         </td>
                                                         <td><input type="text" class="form-control" name="distanceFromRDS" placeholder="Distance From Super" id="distanceFromRDS"></td>
@@ -724,7 +970,15 @@
                                             <table class="table table-hover text-nowrap table-striped" id="tblSubStockist" name="tblSubStockist">
                                                 <thead>
                                                     <tr>
-                                                        <th>RDS ID</th><th>SUB ID</th><th>ROUTE ID</th><th>Name of Sub Route</th><th>Frequency of visit by SO/ISR</th><th>Distance from Super</th><th>Expected Business</th><th># Outlets</th><th>Route Type</th>
+                                                        <th>RDS ID</th>
+                                                        <th>SUB ID</th>
+                                                        <th>ROUTE ID</th>
+                                                        <th>Name of Sub Route</th>
+                                                        <th>Frequency of visit by SO/ISR</th>
+                                                        <th>Distance from Super</th>
+                                                        <th>Expected Business</th>
+                                                        <th># Outlets</th>
+                                                        <th>Route Type</th>
                                                         <th><button type="button" class="btn btn-sm btn-success" onclick="BtnRoutesAdd()">+</button></th>
                                                     </tr>
                                                 </thead>
@@ -736,7 +990,14 @@
                                                         <td><input type="text" class="form-control" name="nameOfRouteSubStockist" placeholder="Sub Stockist town name" id="nameOfRouteSubStockist"></td>
                                                         <td>
                                                             <select name="freqOfVisit" id="freqOfVisit" class="form-control" placeholder="Select">
-                                                                <option value="0" selected>Select</option><option value="1">Daily</option><option value="2">Alternative Day</option><option value="3">Weekly</option><option value="4">Bi-Weekly</option><option value="5">Fortnightly</option><option value="6">Monthly</option><option value="7">Bi-Monthly</option>
+                                                                <option value="0" selected>Select</option>
+                                                                <option value="1">Daily</option>
+                                                                <option value="2">Alternative Day</option>
+                                                                <option value="3">Weekly</option>
+                                                                <option value="4">Bi-Weekly</option>
+                                                                <option value="5">Fortnightly</option>
+                                                                <option value="6">Monthly</option>
+                                                                <option value="7">Bi-Monthly</option>
                                                             </select>
                                                         </td>
                                                         <td><input type="text" class="form-control" name="distanceFromRDS" placeholder="Distance from RDS" id="distanceFromRDS"></td>
@@ -773,7 +1034,8 @@
                                                 <label>Type (Proprietorship/Partnership) <span style="color:red">*</span></label>
                                                 <div class="col-12">
                                                     <select name="typeOfOwnership" id="typeOfOwnership" class="form-control" placeholder="Select">
-                                                        <option value="1">Proprietorship</option><option value="2">Partnership</option>
+                                                        <option value="1">Proprietorship</option>
+                                                        <option value="2">Partnership</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -868,7 +1130,9 @@
                                                 <label>Type of A/C (Current/Cash Credit) <span style="color:red">*</span></label>
                                                 <div class="col-12">
                                                     <select name="typeOfAC" id="typeOfAC" class="form-control" placeholder="Select">
-                                                        <option value="1">Cash</option><option value="2">Current</option><option value="3">Credit</option>
+                                                        <option value="1">Cash</option>
+                                                        <option value="2">Current</option>
+                                                        <option value="3">Credit</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -880,7 +1144,8 @@
                                                 <label>Payment Mode <span style="color:red">*</span></label>
                                                 <div class="col-12">
                                                     <select name="paymentMode" id="paymentMode" class="form-control" placeholder="Select">
-                                                        <option value="1">Cash</option><option value="2">Internet Banking</option>
+                                                        <option value="1">Cash</option>
+                                                        <option value="2">Internet Banking</option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -945,7 +1210,7 @@
                             <div class="col offset-4">
                                 <center>
                                     <button type="button" id="btnSave" class="btn btn-primary waves-effect waves-light mr-1"><i class="fas fa-save"></i> Submit</button>
-                                   
+
                                 </center>
                             </div>
                         </div>
@@ -971,16 +1236,18 @@
     </div>
 </section>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js">
 
-<script>
-    $(document).ready(function () {
-        $('#town').select2({
-            placeholder: 'Select the Census Town',
-            allowClear: true,
-            width: '100%'
+    <script>
+        $(document).ready(function () {
+            $('#town, #townCode, #district').select2({
+                placeholder: 'Select the Census Town',
+                allowClear: true,
+                width: '100%'
+            });
         });
-    });
 </script>
+
+
 <script src="~/js/SubOnboarding/SubOnboardingCreate.js"></script>

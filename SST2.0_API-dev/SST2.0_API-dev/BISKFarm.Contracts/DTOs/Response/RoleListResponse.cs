@@ -10,7 +10,7 @@ namespace BISKFarm.Contracts.DTOs.Response
     public class RoleListResponse
     {
         public int RoleId { get; set; }
-        public string RoleName { get; set; } = string.Empty;
+        public string? RoleName { get; set; } = string.Empty;
         public string? Title { get; set; }
         public string? Description { get; set; }
         public bool IsActive { get; set; } = true;
@@ -25,15 +25,15 @@ namespace BISKFarm.Contracts.DTOs.Response
     {
         public int Id { get; set; }
 
-        public string PermissionKey { get; set; } = string.Empty;
+        public string? PermissionKey { get; set; } = string.Empty;
 
         public string? UniqueAccessCode { get; set; }  // Now nullable
 
         public string? PermissionParentKey { get; set; }
 
-        public string DisplayName { get; set; } = string.Empty;
+        public string? DisplayName { get; set; } = string.Empty;
 
-        public string Module { get; set; } = string.Empty;
+        public string? Module { get; set; } = string.Empty;
 
         public string? PageUrl { get; set; }
 
@@ -43,6 +43,6 @@ namespace BISKFarm.Contracts.DTOs.Response
         public bool IsDeleted { get; set; } = false;
         public DateTime? DeletedOn { get; set; }
         public int? ModifiedBy { get; set; }
-        public string IconsPath { get; set; } = string.Empty;
+        public string? IconsPath { get; set; } = string.Empty;
     }
 }

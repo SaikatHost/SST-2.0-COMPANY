@@ -191,3 +191,28 @@ D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Contracts\obj\
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Contracts\obj\Debug\net8.0\refint\BISKFarm.Contracts.dll
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.pdb
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Contracts\obj\Debug\net8.0\ref\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.sourcelink.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\bin\Debug\net8.0\BISKFarm.Contracts.deps.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\bin\Debug\net8.0\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\bin\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.csproj.AssemblyReference.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.AssemblyInfoInputs.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.AssemblyInfo.cs
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.csproj.CoreCompileInputs.cache
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.sourcelink.json
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\refint\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.Contracts.pdb
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\ref\BISKFarm.Contracts.dll
+D:\PROJECT\SST 2.0 Git collaboration\SST2.0_API-dev\SST2.0_API\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.6E979DF3.Up2Date
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Contracts.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Contracts.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstbuild\BISKFarm.Contracts.pdb
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Contracts.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Contracts.dll
+C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-dev-SST2-0-WEB-dev\a5f0759c-8d22-401c-9c8c-e343dd94d24f\scratchpad\apibuild\BISKFarm.Contracts.pdb
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Contracts.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Contracts.dll
+C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Contracts.pdb
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.6E979DF3.Up2Date

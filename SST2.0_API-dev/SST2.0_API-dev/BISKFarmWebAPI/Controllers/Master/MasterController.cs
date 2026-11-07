@@ -22,7 +22,7 @@ namespace BISKFarm.WebApi.Controllers.Master
         }
 
         [HttpPost("GetHierarchy")]
-        [Authorize]
+        //[Authorize]
         public async Task<IActionResult> GetHierarchy( [FromBody] HierarchyRequest request)
         {
             var result = await _service.GetHierarchyList(request);

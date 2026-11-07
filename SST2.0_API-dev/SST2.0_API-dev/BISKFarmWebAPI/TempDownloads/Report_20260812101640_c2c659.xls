@@ -1,0 +1,11 @@
+<<<<<<< HEAD
+<html xmlns:x='urn:schemas-microsoft-com:office:excel'>
+<head><style> td { mso-number-format:'\@'; } th { background-color: #D3D3D3; font-weight: bold; } </style></head>
+<body><table border='1'>
+<tr><th>MON_NO</th><th>YEAR_NO</th><th>ZONE_STATE</th><th>RDS_ID</th><th>RDS_NAME</th><th>RDS_STATE_TYPE</th><th>SOURCE_DATA</th><th>START_DATE</th><th>LYSM_GSV</th><th>L2M_AVG_GSV</th><th>CURR_GSV</th><th>GROWTH_ON_LYSM</th><th>GROWTH_ON_LYSM_AVG</th><th>FINAL_GROWTH</th><th>DS_ID</th><th>DS_NAME</th><th>DS_CREATION_DATE</th><th>PRODUCTIVE_CALL</th><th>ACTIVE_ROUTES</th><th>SFA_ACTIVE_DS</th><th>SFA_MANDAYS_NORM</th><th>MANDAYS_CURRENT_MONTH</th><th>BILL_CUT_NORMS</th><th>BILL_CUT</th><th>RDSSUBSIDYAPPROVED</th><th>APPROVED_SUBSIDY_DS_AS_PER_MASTER</th><th>APPROVED_SUBSIDY_VAN_OTHER</th><th>TOTAL_APPROVED_BUDGET</th><th>PERC_DEDUCTED</th><th>CLAIMABLE_AMOUNT</th><th>ASM_PROPOSED_AMT</th><th>FINAL_APPROVED_AMT</th><th>CREDIT_AMOUNT</th><th>BM_APPROVED_NOT</th><th>BM_REMARKS</th><th>HOS_REMARKS</th></tr></table></body></html>
+=======
+<html xmlns:x='urn:schemas-microsoft-com:office:excel'>
+<head><style> td { mso-number-format:'\@'; } th { background-color: #D3D3D3; font-weight: bold; } </style></head>
+<body><table border='1'>
+<tr><th>MON_NO</th><th>YEAR_NO</th><th>ZONE_STATE</th><th>RDS_ID</th><th>RDS_NAME</th><th>RDS_STATE_TYPE</th><th>SOURCE_DATA</th><th>START_DATE</th><th>LYSM_GSV</th><th>L2M_AVG_GSV</th><th>CURR_GSV</th><th>GROWTH_ON_LYSM</th><th>GROWTH_ON_LYSM_AVG</th><th>FINAL_GROWTH</th><th>DS_ID</th><th>DS_NAME</th><th>DS_CREATION_DATE</th><th>PRODUCTIVE_CALL</th><th>ACTIVE_ROUTES</th><th>SFA_ACTIVE_DS</th><th>SFA_MANDAYS_NORM</th><th>MANDAYS_CURRENT_MONTH</th><th>BILL_CUT_NORMS</th><th>BILL_CUT</th><th>RDSSUBSIDYAPPROVED</th><th>APPROVED_SUBSIDY_DS_AS_PER_MASTER</th><th>APPROVED_SUBSIDY_VAN_OTHER</th><th>TOTAL_APPROVED_BUDGET</th><th>PERC_DEDUCTED</th><th>CLAIMABLE_AMOUNT</th><th>ASM_PROPOSED_AMT</th><th>FINAL_APPROVED_AMT</th><th>CREDIT_AMOUNT</th><th>BM_APPROVED_NOT</th><th>BM_REMARKS</th><th>HOS_REMARKS</th></tr></table></body></html>
+>>>>>>> dev

@@ -40,6 +40,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -63,7 +64,7 @@ namespace BISKFarm.WebApi.Controllers
                
                 //if (Data.EXCEL_FILE != null)
                 //{
-                //    //string PANFileName = this.UploadFileRDSSuperProfile(Data.EXCEL_FILE);
+                //    //string? PANFileName = this.UploadFileRDSSuperProfile(Data.EXCEL_FILE);
                     
                 //}
 
@@ -78,28 +79,28 @@ namespace BISKFarm.WebApi.Controllers
         }
 
 
-        private string UploadFileRDSSuperProfile(IFormFile file)
+        private string? UploadFileRDSSuperProfile(IFormFile file)
         {
             if (file == null || file.Length == 0)
                 return null;
 
-            string rootUploadPath = Path.Combine(Directory.GetCurrentDirectory(), "UploadedFiles/target");
-            string monthlyFolder = DateTime.Now.ToString("yyyy-MM");
-            string uploadPath = Path.Combine(rootUploadPath, monthlyFolder);
+            string? rootUploadPath = Path.Combine(Directory.GetCurrentDirectory(), "UploadedFiles/target");
+            string? monthlyFolder = DateTime.Now.ToString("yyyy-MM");
+            string? uploadPath = Path.Combine(rootUploadPath, monthlyFolder);
 
             if (!Directory.Exists(uploadPath))
                 Directory.CreateDirectory(uploadPath);
 
-            string fileExtension = Path.GetExtension(file.FileName);
-            string uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
-            string fullPath = Path.Combine(uploadPath, uniqueFileName);
+            string? fileExtension = Path.GetExtension(file.FileName);
+            string? uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
+            string? fullPath = Path.Combine(uploadPath, uniqueFileName);
 
             using (var stream = new FileStream(fullPath, FileMode.Create))
             {
                 file.CopyTo(stream);
             }
 
-            string relativePath = Path.Combine(monthlyFolder, uniqueFileName).Replace("\\", "/");
+            string? relativePath = Path.Combine(monthlyFolder, uniqueFileName).Replace("\\", "/");
             return relativePath;
         }
     }

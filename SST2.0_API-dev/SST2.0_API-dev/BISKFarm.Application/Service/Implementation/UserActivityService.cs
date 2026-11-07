@@ -55,7 +55,7 @@ namespace BISKFarm.Application.Service.Implementation
             var UserData = _iUserActivityRepository.getUserDetailsByEmailAddress(data.EmailAddress);
             if (UserData != null)
             {
-                string UserAccessToken = _iTokenService.GenerateToken(new UserTokenBuilderModel()
+                string? UserAccessToken = _iTokenService.GenerateToken(new UserTokenBuilderModel()
                 {
                     UserId = UserData.UserId,
                     IsAdmin = UserData.IsAdmin,
@@ -67,12 +67,12 @@ namespace BISKFarm.Application.Service.Implementation
                 SST2_sysEmailTemplates? request = _iEmailTemplate.GetEmailTemplate("ForgotPasswordEmailTemplate");
                 if (request != null)
                 {
-                    string appAbsolutePath = _configuration["APPSetting:Client_URL"] ?? string.Empty;
-                    string changePasswordPageLink = appAbsolutePath + "Login/ChangePassword?accesstoken=" + UserAccessToken;
+                    string? appAbsolutePath = _configuration["APPSetting:Client_URL"] ?? string.Empty;
+                    string? changePasswordPageLink = appAbsolutePath + "Login/ChangePassword?accesstoken=" + UserAccessToken;
                     var EmailRequest = new EmailRequest()
                     {
-                        Body = request.BodyHtml.Replace("{UserName}", UserData.FirstName + " " + UserData.LastName).Replace("{changePasswordPageLink}", changePasswordPageLink),
-                        Subject = request.Subject,
+                        Body = request?.BodyHtml?.Replace("{UserName}", UserData.FirstName + " " + UserData.LastName).Replace("{changePasswordPageLink}", changePasswordPageLink),
+                        Subject = request?.Subject,
                         To = data.EmailAddress
                     };
                     Task.Run(async () =>
@@ -98,21 +98,9 @@ namespace BISKFarm.Application.Service.Implementation
         /// </summary>
         /// <param name="data">Extended filter model for login user search.</param>
         /// <returns>List of filtered users wrapped in response model.</returns>
-        public ResponseEntityModel FilterLoginUserData(SPFilterEntityModelExtended data)
+        public ResponseEntityModel FilterLoginUserData(DataTableFilterRequest data)
         {
-            ResponseEntityModel responseData = new ResponseEntityModel();
-            var UserList = _iUserActivityRepository.FilterLoginUserData(data);
-            if (UserList != null && UserList.Count > 0)
-            {
-                responseData.LastCallData = UserList;
-                responseData.IsValid = true;
-            }
-            else
-            {
-                responseData.IsValid = false;
-                responseData.ErrorMsg = SysMessage.NoRecordFound;
-            }
-            return responseData;
+            return _iUserActivityRepository.FilterLoginUserData(data);
         }
 
         /// <summary>
@@ -178,21 +166,27 @@ namespace BISKFarm.Application.Service.Implementation
                 MiddleName = Data.userRequest.MiddleName,
                 ModifiedBy = Data.userRequest.ModifiedBy
             };
+
             var (IsSaved, UserId) = _iUserActivityRepository.SaveLoginUser(SST2_sysLoginUsers);
+
             if (IsSaved)
             {
-                /*
-                if (Data.IsRoleModified)
-                {
-                    _iRoleBasedAccessControlRepository.UpdateUserRoles(UserId, Data.RoleIds, SST2_sysLoginUsers.ModifiedBy ?? 0);
-                }
-                */
+               
                 if (Data.IsDeptModified)
                 {
                     _iRoleBasedAccessControlRepository.UpdateUserDepartment(UserId, Data.DeptIds, SST2_sysLoginUsers.ModifiedBy ?? 0);
                 }
                 responseData.SuccessMsg = SysMessage.UserSavedMessage;
             }
+            else if (UserId == -1)
+            {
+                responseData.ErrorMsg = $"Employee ID '{Data.userRequest.UspUserId}' already exists!";
+            }
+            else if (UserId == -2)
+            {
+                responseData.ErrorMsg = $"Email Address '{Data.userRequest.EmailAddress}' already exists!";
+            }
+
             responseData.IsValid = IsSaved;
             return responseData;
         }
@@ -239,7 +233,7 @@ namespace BISKFarm.Application.Service.Implementation
         /// <param name="UserId">The user ID.</param>
         /// <param name="Password">The new password.</param>
         /// <returns>Response indicating whether the update succeeded.</returns>
-        public ResponseEntityModel UpdateUserPassword(int UserId, string Password)
+        public ResponseEntityModel UpdateUserPassword(int UserId, string? Password)
         {
             ResponseEntityModel responseData = new ResponseEntityModel();
             bool IsUpdated = _iUserActivityRepository.UpdateUserPassword(UserId, Password);
@@ -253,6 +247,46 @@ namespace BISKFarm.Application.Service.Implementation
             }
             responseData.IsValid = IsUpdated;
             return responseData;
+        }
+
+        public ResponseEntityModel UpdateUserContactDetails(UpdateContactDetailsRequest request)
+        {
+            ResponseEntityModel response = new ResponseEntityModel();
+            try
+            {
+                if (request == null || string.IsNullOrWhiteSpace(request.UspUserId))
+                {
+                    response.IsValid = false;
+                    response.ErrorMsg = "Invalid User ID.";
+                    return response;
+                }
+
+                bool isUpdated = _iUserActivityRepository.UpdateUserContactDetails(request);
+
+                if (isUpdated)
+                {
+                    response.IsValid = true;
+                    response.SuccessMsg = "Contact details updated successfully.";
+                }
+                else
+                {
+                    response.IsValid = false;
+                    response.ErrorMsg = "Failed to update contact details in database.";
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                response.IsValid = false;
+                response.ErrorMsg = "Error: " + ex.Message;
+            }
+
+            return response;
+        }
+
+        public bool IsContactDetailsPending(int userId)
+        {
+            return _iUserActivityRepository.IsContactDetailsPending(userId);
         }
     }
 }

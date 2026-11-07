@@ -16,7 +16,7 @@ namespace BISKFarm.Contracts.DTOs.Response
     public class CompanyAnnouncementImageResponse
     {
         public int AnnouncementImageId { get; set; }
-        public string ImageFilePath { get; set; } = string.Empty;
+        public string? ImageFilePath { get; set; } = string.Empty;
         public bool IsActive { get; set; }
     }
 }

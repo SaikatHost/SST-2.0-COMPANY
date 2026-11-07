@@ -10,6 +10,6 @@ namespace BISKFarm.Domain.Interfaces.DataAccess
 {
     public interface IStoredProcedureExecutor
     {
-        (List<T>, TOut) ExecuteStoredProcedure<T, TOut>(string storedProcedureName, object parameters, bool isOutputParams = true) where T : new() where TOut : new();
+        (List<T>, TOut) ExecuteStoredProcedure<T, TOut>(string? storedProcedureName, object parameters, bool isOutputParams = true) where T : new() where TOut : new();
     }
 }

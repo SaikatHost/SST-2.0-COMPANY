@@ -8,7 +8,7 @@ namespace BISKFarm.Contracts.DTOs.Request.DSOnboarding
 {
     public class RouteUpdateItem
     {
-        public string RouteCode { get; set; } = string.Empty;
+        public string ? RouteCode { get; set; } = string.Empty;
         public string RouteName { get; set; } = string.Empty;
 
         public int DsId { get; set; }
@@ -17,8 +17,6 @@ namespace BISKFarm.Contracts.DTOs.Request.DSOnboarding
 
         public bool IsActive { get; set; }
         public bool IsVanMarket { get; set; }
-
-        public DateTime? StartDate { get; set; }
     }
     public class RouteUpdateRequest
     {

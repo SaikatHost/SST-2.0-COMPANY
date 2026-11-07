@@ -10,10 +10,14 @@ wwwroot\assets\icons\users.svg
 wwwroot\assets\icons\user_plus.svg
 wwwroot\assets\login-bg.jpg
 wwwroot\assets\No-Image-Placeholder.PNG
+wwwroot\assets\Report_20260811083648_f74f48.xlsx
 wwwroot\css\custom.css
 wwwroot\css\Department\Department.css
 wwwroot\css\DsOnboarding\DsOnboardingCreate.cshtml
+wwwroot\css\DsOnboarding\DsOnboardingCreate.css
 wwwroot\css\feed.css
+wwwroot\css\ISR_SIOnboarding\ISR_SIOnboardingCreate.css
+wwwroot\css\Onboarding\DsRouteExchange.css
 wwwroot\css\pop-up.css
 wwwroot\css\RDSBusinessProposal.css
 wwwroot\css\site.css
@@ -32,7 +36,13 @@ wwwroot\js\FeaturePage\FeaturePage.js
 wwwroot\js\Home\CompanyAnnouncementFeed.js
 wwwroot\js\Login\login-auth.js
 wwwroot\js\new-dropdown.js
-wwwroot\js\Onboarding\DsOnboarding\DsOnboardingCreate.js
+wwwroot\js\Onboarding\DsOnboarding\dsapproveunapprovedmdmscript.js
+wwwroot\js\Onboarding\DsOnboarding\DsApproveUnapprovedMisScript.js
+wwwroot\js\Onboarding\DsOnboarding\dsonboardingcreate.js
+wwwroot\js\Onboarding\DsRouteExchange\DsRouteExchange.js
+wwwroot\js\Onboarding\ISR_SIOnboarding\IsrSiApproveUnapprovedMDMScript.js
+wwwroot\js\Onboarding\ISR_SIOnboarding\isrsiapproveunapprovedmisscript.js
+wwwroot\js\Onboarding\ISR_SIOnboarding\ISR_SIOnboarding.js
 wwwroot\js\Onboarding\Onboarding.js
 wwwroot\js\Onboarding\RDSBusinessProposal.js
 wwwroot\js\Onboarding\RDSBusinessProposalCalculation.js
@@ -56,6 +66,7 @@ wwwroot\js\SubOnboarding\SubOnboarding.js
 wwwroot\js\SubOnboarding\SubOnboardingCreate.js
 wwwroot\js\SubOnboarding\SubOnboardingUpdate.js
 wwwroot\js\Subsidy\Subsidy.js
+wwwroot\js\Subsidy\SubsidyCalculation.js
 wwwroot\js\Target\Target.js
 wwwroot\js\UserDepartmentRoleMapping\UserDepartmentRoleMapping.js
 wwwroot\js\User\User.js
@@ -65,4 +76,4 @@ wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
 wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
 wwwroot\lib\jquery-validation\LICENSE.md
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\css\DsOnboarding\DsOnboardingCreate.css
+wwwroot\js\Onboarding\ISR_SIOnboarding\IsrSiRouteRequestScript.js

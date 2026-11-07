@@ -11,12 +11,15 @@ let previousSelections = {};
 
 $(function () {
     RangeDatepicker();
-    populateExportColumns();
+populateExportColumns();
+
     $("#btnExport").prop("disabled", true);
     $('#outlet-period').change(function () {
         toggleCustomDates();
     });
-
+    $('#sku_period').change(function () {
+        toggleSkuPeriodCustomDates();
+    });
     function toggleCustomDates() {
         var period = $('#outlet-period').val();
         if (period === '9') {
@@ -27,66 +30,42 @@ $(function () {
             $('#outlet-to-date').val('');
         }
     }
+    function toggleSkuPeriodCustomDates() {
+        var period = $('#sku_period').val();
+        if (12 >= period) {
+            $('.sku-year').show();
+        } else {
+            $('.sku-year').hide();
+        }
+        if (period === '109') {
+            $('.sku-period-dates-selection').show();
+        } else {
+            $('.sku-period-dates-selection').hide();
+            $('#sku-from-date').val('');
+            $('#sku-to-date').val('');
+        }
+    }
 
     // Initialize all multiple select dropdowns with their respective onClose handlers for cascading
-    initializeMultipleSelect('rsm', triggerRegionsCascade);
+    //initializeMultipleSelect('rsm', triggerRegionsCascade);
     initializeMultipleSelect('regions', triggerStatesCascade);
-    initializeMultipleSelect('states', triggerBMCascade);
-    initializeMultipleSelect('business-manager', triggerASMCascade);
+    //initializeMultipleSelect('states', triggerBMCascade);
+    initializeMultipleSelect('states', triggerASMCascade);
+    //initializeMultipleSelect('business-manager', triggerASMCascade);
     initializeMultipleSelect('asm', triggerSOCascade);
     initializeMultipleSelect('sales-officer', triggerRDSCascade);
     initializeMultipleSelect('rds', null);
+    initializeMultipleSelect('channel_type', null);
+    initializeMultipleSelect('sale_type', null);
+    initializeMultipleSelect('item_brand', null);
+    //initializeMultipleSelect('brand_type', null);
 
     // Initial population of the top-level dropdown: RSM
     dropdownRSM();
 
     // No manual pagination button listeners needed here, DataTables handles it.
 
-    //$('.exportDropdown').on('click', function () {
    
-    //    //var format = $(this).attr('data-value');
-    //    //if (reportDataTable != null) {
-    //    //    if (format) {
-
-    //    //        if (format == "csv" || format == "excel") {
-    //    //            exportInExcelAndCsV(format);
-    //    //        }
-    //    //        else {
-    //    //            reportDataTable.button('.buttons-' + format).trigger(); // trigger export
-    //    //        }
-    //    //        if (format == "copy" || format == "print") {
-    //    //            if (format == "copy") {
-    //    //                // Swal.fire(format + " Copy to Clipboard successfuly.");
-    //    //                iziToast.success({
-    //    //                    // title: format,
-    //    //                    message: 'Copy to Clipboard successfuly.',
-    //    //                });
-    //    //            }
-
-    //    //        }
-    //    //        else {
-    //    //            // Swal.fire(format + " downloaded successfuly.");
-    //    //            iziToast.success({
-    //    //                title: format,
-    //    //                message: 'downloaded successfuly.',
-    //    //            });
-    //    //        }
-
-    //    //    }
-    //    //} else {
-    //    //    $(this).val(''); // reset dropdown
-    //    //    // Swal.fire({
-    //    //    //     icon: "error",
-    //    //    //     title: "No Data Available",
-    //    //    //     text: "Please select all required field(S) and click apply filters button."
-    //    //    // });
-    //    //    iziToast.error({
-    //    //        title: 'No Data Available',
-    //    //        message: 'Please select all required field(S) and click apply filters button.',
-    //    //    });
-    //    //}
-
-    //});
 });
 
 // Event listener for the "Apply Filters" button
@@ -97,7 +76,8 @@ $(document).on('click', '#clearAll', function () {
         $(this).multipleSelect('refresh'); // Refresh UI (for multiple-select plugin)
     });
     previousSelections = {};
-    const dropdownOrder = ['regions', 'states', 'business-manager', 'asm', 'sales-officer', 'rds'];
+    //'business-manager',
+    const dropdownOrder = ['regions', 'states',  'asm', 'sales-officer', 'rds'];
     for (let i = 0; i < dropdownOrder.length; i++) {
         const dropdownIdToClear = dropdownOrder[i];
         const $dropdownToClear = $('#' + dropdownIdToClear);
@@ -121,18 +101,21 @@ $(document).on('click', '#clearAll', function () {
     $("#btnExport").prop("disabled", true);
 });
 
-//$(document).on('click', '#applyfilters', function () {
-//    Swal.fire({
-//        icon: "error",
-//        title: "Required Field(S) Validation Error !",
-//        text: "All field(S) are required !"
 
-//    });
-//    fetchReportData();
-//});
 $(document).on('click', '#applyfilters', function (e) {
     let isValid = true;
     let errorMessages = [];
+    let report_type = $("#ReportType").val();
+
+    if (report_type == 'SFA') {
+        let dataType = $("#data_type").val();
+        allColumns = {};
+        allColumns = excelColumns.find(p => p.report_type == reportType);
+        allColumns = allColumns?.columns.find(p => p.data_type == dataType);
+        allColumns = allColumns.child_columns;
+        populateExportColumns();
+    }
+    
 
     function isMultiSelectEmpty(selector, label) {
         const selected = $(selector).val();
@@ -142,48 +125,60 @@ $(document).on('click', '#applyfilters', function (e) {
         }
     }
 
-    isMultiSelectEmpty('#rsm', 'RSM');
-    isMultiSelectEmpty('#regions', 'Region');
-    isMultiSelectEmpty('#states', 'State');
-    isMultiSelectEmpty('#business-manager', 'Business Manager');
-    isMultiSelectEmpty('#asm', 'ASM');
-    isMultiSelectEmpty('#sales-officer', 'Sales Officer');
-    isMultiSelectEmpty('#rds', 'RDS');
-    isMultiSelectEmpty('#filter', 'Filter');
+    //isMultiSelectEmpty('#rsm', 'RSM');
+
+    //isMultiSelectEmpty('#business-manager', 'Business Manager');
+    if (reportType!='SKU') {
+        isMultiSelectEmpty('#asm', 'ASM');
+        isMultiSelectEmpty('#regions', 'Region');
+        isMultiSelectEmpty('#states', 'State');
+        isMultiSelectEmpty('#sales-officer', 'Sales Officer');
+    }
+ 
+    if (reportType != 'RDSO' && reportType != 'SKU') {
+        isMultiSelectEmpty('#rds', 'RDS');
+    }
     isMultiSelectEmpty('#ColumnSelectForExport', 'Select Column For Export');
-    const period = $('#outlet-period').val();
-    if (!period) {
-        errorMessages.push('Period is required');
-        isValid = false;
-    }
 
-    if (period === '9') {
-        const fromDate = $('#outlet-from-date').val();
-        const toDate = $('#outlet-to-date').val();
+    
+    if (report_type == 'SFA') {
 
-        if (!fromDate) {
-            errorMessages.push('From Date is required for custom period');
+        
+
+        const period = $('#outlet-period').val();
+        if (!period) {
+            errorMessages.push('Period is required');
             isValid = false;
         }
-        if (!toDate) {
-            errorMessages.push('To Date is required for custom period');
-            isValid = false;
+
+        if (period === '9') {
+            const fromDate = $('#outlet-from-date').val();
+            const toDate = $('#outlet-to-date').val();
+
+            if (!fromDate) {
+                errorMessages.push('From Date is required for custom period');
+                isValid = false;
+            }
+            if (!toDate) {
+                errorMessages.push('To Date is required for custom period');
+                isValid = false;
+            }
         }
     }
-
-    const sourceData = $('#sourcedata').val();
-    if (!sourceData) {
-        errorMessages.push('Source Data is required');
-        isValid = false;
+    
+    if (report_type == 'UFSO') {
+        isMultiSelectEmpty('#filter', 'Filter');
+        const sourceData = $('#sourcedata').val();
+        if (!sourceData) {
+            errorMessages.push('Source Data is required');
+            isValid = false;
+        }
+        
     }
+    
 
     if (!isValid) {
         e.preventDefault();
-        // Swal.fire({
-        //     icon: "error",
-        //     title: "Validation Error!",
-        //     html: "Please fill all required fields:<br><br>" + errorMessages.join("<br>")
-        // });
 
         iziToast.error({
             title: 'Validation Error!',
@@ -192,7 +187,6 @@ $(document).on('click', '#applyfilters', function (e) {
 
         return false;
     }
-
     fetchReportData();
 });
 
@@ -207,6 +201,7 @@ $(document).on('click', '#applyfilters', function (e) {
  * @param {string} valueKey The key in each item object for the option's value.
  * @param {string} textKey The key in each item object for the option's display text.
  */
+
 function populateDropdown(selectorId, items, valueKey, textKey) {
     const $dropdown = $('#' + selectorId);
     $dropdown.empty(); // Clear existing options
@@ -244,6 +239,7 @@ function populateDropdown(selectorId, items, valueKey, textKey) {
  * @param {Function|null} nextCascadeFunction A function to call for the next step in the cascade.
  */
 function initializeMultipleSelect(selectorId, nextCascadeFunction) {
+
     $('#' + selectorId).multipleSelect({
         placeholder: `<i class="fa fa-search"></i> Search options...`,
         filter: true,
@@ -278,7 +274,8 @@ function initializeMultipleSelect(selectorId, nextCascadeFunction) {
  * @param {string} sourceId The ID of the dropdown that just had its selection cleared.
  */
 function clearDownstreamDropdowns(sourceId) {
-    const dropdownOrder = ['rsm', 'regions', 'states', 'business-manager', 'asm', 'sales-officer', 'rds'];
+    //'business-manager',
+    const dropdownOrder = ['rsm', 'regions', 'states',  'asm', 'sales-officer', 'rds'];
     const startIndex = dropdownOrder.indexOf(sourceId);
 
     if (startIndex !== -1) {
@@ -307,7 +304,9 @@ function clearDownstreamDropdowns(sourceId) {
  */
 function fetchAndPopulateCascadingDropdown(targetSelectId, sourceSelectId, searchNumParam, nextCascadeFunction) {
     let SearchTextParam1 = "";
+    
     const sourceSelectedValues = $('#' + sourceSelectId).multipleSelect('getSelects');
+    console.log(sourceSelectedValues);
 
     // If the source dropdown has no selection, clear the target and subsequent dropdowns
     // and stop the cascade down this path.
@@ -321,29 +320,7 @@ function fetchAndPopulateCascadingDropdown(targetSelectId, sourceSelectId, searc
         SearchTextParam1 = sourceSelectedValues.map(extractIdFromOption).join(',');
     }
 
-    //$.ajax({
-    //    url: API_DROPDOWN_DATA_ENDPOINT,
-    //    type: 'POST',
-    //    contentType: 'application/json',
-    //    data: JSON.stringify({ searchNumParam1: searchNumParam, SearchTextParam1: SearchTextParam1 }),
-    //    beforeSend: function () {
-    //        showLoader();
-    //    },
-    //    success: function (response) {
-    //        if (response.isValid && response.lastCallData) {
-    //            populateDropdown(targetSelectId, response.lastCallData, 'ddReturnValue', 'ddReturnText');
-    //        } else {
-    //            populateDropdown(targetSelectId, [], '', ''); // Clear if no data
-    //            showError(`No data for #${targetSelectId} dropdown.`);
-    //        }
-    //        hideLoader();
-    //    },
-    //    error: function () {
-    //        showError(`AJAX Error fetching data for #${targetSelectId} dropdown.`);
-    //        populateDropdown(targetSelectId, [], '', ''); // Clear on error
-    //        hideLoader();
-    //    }
-    //});
+    //console.log({ searchNumParam1: searchNumParam, SearchTextParam1: SearchTextParam1 });
 
     secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ searchNumParam1: searchNumParam, SearchTextParam1: SearchTextParam1 }))
         .then(response => {
@@ -366,34 +343,14 @@ function fetchAndPopulateCascadingDropdown(targetSelectId, sourceSelectId, searc
 
 // Initial trigger for the top-level dropdown: RSM (called once on page load)
 function dropdownRSM() {
-    //$.ajax({
-    //    url: API_DROPDOWN_DATA_ENDPOINT,
-    //    type: 'POST',
-    //    contentType: 'application/json',
-    //    beforeSend: function () {
-    //        showLoader();
-    //    },
-    //    data: JSON.stringify({ searchNumParam1: 1 }),
-    //    success: function (response) {
-    //        if (response.isValid && response.lastCallData) {
-    //            populateDropdown('rsm', response.lastCallData, 'ddReturnValue', 'ddReturnText');
-    //        } else {
-    //            $('#rsm').empty().append('<option value="">No data available</option>');
-    //        }
-    //        hideLoader();
-    //    },
-    //    error: function () {
-    //        alert("Failed to fetch RSM");
-    //        hideLoader();
-    //    }
-    //});
-
-    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ searchNumParam1: 1 }))
+    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ searchNumParam1: 8 }))
         .then(response => {
             if (response.isValid && response.lastCallData) {
-                populateDropdown('rsm', response.lastCallData, 'ddReturnValue', 'ddReturnText');
+                //populateDropdown('rsm', response.lastCallData, 'ddReturnValue', 'ddReturnText');
+                populateDropdown('regions', response.lastCallData, 'ddReturnValue', 'ddReturnText');
             } else {
-                $('#rsm').empty().append('<option value="">No data available</option>');
+                //$('#rsm').empty().append('<option value="">No data available</option>');
+                $('#regions').empty().append('<option value="">No data available</option>');
             }
             hideLoader();
         })
@@ -420,7 +377,8 @@ function triggerBMCascade() {
 
 // Triggered when Business Manager dropdown closes
 function triggerASMCascade() {
-    fetchAndPopulateCascadingDropdown('asm', 'business-manager', 5, null);
+    //fetchAndPopulateCascadingDropdown('asm', 'business-manager', 5, null);
+    fetchAndPopulateCascadingDropdown('asm', 'states', 9, null);
 }
 
 // Triggered when ASM dropdown closes
@@ -430,9 +388,35 @@ function triggerSOCascade() {
 
 // Triggered when Sales Officer dropdown closes
 function triggerRDSCascade() {
+    let report_type = $("#ReportType").val();
+    if (report_type !='RDSO')
     fetchAndPopulateCascadingDropdown('rds', 'sales-officer', 7, null);
 }
 
+$(document).ready(function () {
+    $("#brand_type").on('change', function () {
+        dropdownItemBrand($(this).val());
+    })
+    dropdownItemBrand('ALL');
+})
+
+function dropdownItemBrand(brand_type) {
+    secureApiCall(API_DROPDOWN_DATA_ENDPOINT, "POST", JSON.stringify({ SearchTextParam1: "ITEM_BRAND", SearchTextParam2: brand_type }))
+        .then(response => {
+            if (response.isValid && response.lastCallData) {
+                //populateDropdown('rsm', response.lastCallData, 'ddReturnValue', 'ddReturnText');
+                populateDropdown('item_brand', response.lastCallData, 'ddReturnText', 'ddReturnText');
+            } else {
+                //$('#rsm').empty().append('<option value="">No data available</option>');
+                $('#item_brand').empty().append('<option value="">No data available</option>');
+            }
+            hideLoader();
+        })
+        .catch(error => {
+            alert("Failed to fetch Item Brand: " + error);
+            hideLoader();
+        });
+}
 // Icon definitions (keep these as they are)
 const greenCheckIcon = `
 <svg enable-background="new 0 0 24 24" height="14" width="14" viewBox="0 0 24 24" xml:space="preserve">
@@ -607,51 +591,89 @@ function populateDataTable(data) {
 }
 
 function extractIdFromOption(optionValue) {
-    const parts = optionValue.split(' - ');
-    return parts[0];
+    //const parts = optionValue.split(' - ');
+    //return parts[0];
+    return optionValue;
 }
 
 let originalDataForExport = []; // store full data
-const allColumns = {
-    "FROM DATE": "froM_DATE",
-    "TO DATE": "tO_DATE",
-    "DATA SOURCE": "datA_SOURCE",
-    "REGION": "region",
-    "ZONE STATE": "zonE_STATE",
-    "RSM NAME": "rsM_NAME",
-    "RSM ID": "rsM_ID",
-    "BM NAME": "bM_NAME",
-    "BM ID": "bM_ID",
-    "ASM NAME": "asM_NAME",
-    "ASM ID": "asM_ID",
-    "SO NAME": "sO_NAME",
-    "SO ID": "sO_ID",
-    "RDS ID": "rdS_ID",
-    "RDS NAME": "rdS_NAME",
-    "ROUTE CODE": "routE_CODE",
-    "ROUTE NAME": "routE_NAME",
-    "RETAIL CODE": "retaiL_CODE",
-    "RETAIL NAME": "retaiL_NAME",
-    "RETAIL STATUS": "retaiL_STAT",
-    "KEY OUTLET": "iS_KEY_OUTLET",
-    "NET AMOUNT": "cI_NET_AMT",
-    "SUPER(Y/N)": "rdS_TYPE",
-    "CHANNEL TYPE": "channeL_TYPE",
-    "RETAIL TYPE": "retaiL_TYPE",
-    "UNBILLED OUTLET(Y/N)": "billinG_TYPE"
-};
-function populateExportColumns() {
-    let select = $("#ColumnSelectForExport");
-    select.empty(); // clear old options if any
+const reportType = $("#ReportType").val();
+let allColumns = {};
 
+if (reportType == 'SFA') {
+    allColumns = excelColumns.find(p => p.report_type == reportType);
+    allColumns = allColumns?.columns[0];
+    allColumns.columns = allColumns.child_columns;
+
+    
+} else {
+    allColumns = excelColumns.find(p => p.report_type == reportType);
+}
+if (allColumns) {
+    allColumns = allColumns.columns;
+} else {
+    allColumns = {
+        "FROM DATE": "froM_DATE",
+        "TO DATE": "tO_DATE",
+        "DATA SOURCE": "datA_SOURCE",
+        "REGION": "region",
+        "ZONE STATE": "zonE_STATE",
+        "RSM NAME": "rsM_NAME",
+        "RSM ID": "rsM_ID",
+        "BM NAME": "bM_NAME",
+        "BM ID": "bM_ID",
+        "ASM NAME": "asM_NAME",
+        "ASM ID": "asM_ID",
+        "SO NAME": "sO_NAME",
+        "SO ID": "sO_ID",
+        "RDS ID": "rdS_ID",
+        "RDS NAME": "rdS_NAME",
+        "ROUTE CODE": "routE_CODE",
+        "ROUTE NAME": "routE_NAME",
+        "RETAIL CODE": "retaiL_CODE",
+        "RETAIL NAME": "retaiL_NAME",
+        "RETAIL STATUS": "retaiL_STAT",
+        "KEY OUTLET": "iS_KEY_OUTLET",
+        "NET AMOUNT": "cI_NET_AMT",
+        "SUPER(Y/N)": "rdS_TYPE",
+        "CHANNEL TYPE": "channeL_TYPE",
+        "RETAIL TYPE": "retaiL_TYPE",
+        "UNBILLED OUTLET(Y/N)": "billinG_TYPE"
+    };
+}
+
+
+//console.log(allColumns);
+function populateExportColumns() {
+   
+   
+    
+    let select = $("#ColumnSelectForExport");
+    //let thead = $("#masterReportTable thead");
+    if (select.data('multipleSelect')) {
+        select.multipleSelect('destroy');
+    }
+    select.empty(); // clear old options if any
+    //thead.empty();
+    //let row = `<tr>`;
     Object.keys(allColumns).forEach(col => {
         select.append(`<option value="${allColumns[col]}" selected>${col}</option>`);
+        
+        // row += `
+        //    <th>${col}</th>
+        //`;
+    
+        
     });
+    //row += `</tr>`;
+    //thead.append(row);
     select.multipleSelect({
         placeholder: `<i class="fa fa-search"></i> Search options...`,
         filter: true,
         selectAll: true,
     });
+    
+
 }
 function getSelectedColumns() {
     let selected = $("#ColumnSelectForExport").val(); // gives array of values (keys from allColumns)
@@ -666,7 +688,6 @@ function getSelectedColumns() {
 
     return cols; // e.g. { "FROM DATE": "froM_DATE", "TO DATE": "tO_DATE" }
 }
-
 function exportInExcelAndCsV(type) {
     if (originalDataForExport.length === 0) {
         iziToast.error({
@@ -676,16 +697,20 @@ function exportInExcelAndCsV(type) {
         return;
     }
 
-    let selectedCols = getSelectedColumns();
+    //let selectedCols = getSelectedColumns();
 
-    const exportData = originalDataForExport.map(row => {
-        let obj = {};
-        Object.entries(selectedCols).forEach(([colName, key]) => {
-            obj[colName] = row[key];
-        });
-        return obj;
-    });
-
+    //const exportData = originalDataForExport.map(row => {
+    //    let obj = {};
+    //    //row.ordeR_VALUE = (row.ordeR_VALUE) ? row.ordeR_VALUE : row.neT_ORDER_VALUE;
+    //    Object.entries(selectedCols).forEach(([colName, key]) => {
+    //        obj[colName] = row[key];
+    //    });
+        
+    //    return obj;
+    //});
+    const exportData = originalDataForExport.map(
+        ({ CNT, ...rest }) => rest
+    );
     const ws = XLSX.utils.json_to_sheet(exportData);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, "Report");
@@ -761,36 +786,57 @@ $(document).on('click', '#btnExport', function () {
 
 function fetchReportData() {
     showLoader();
+    
     // Get selected values from filters
-    const rsm = $('#rsm').multipleSelect('getSelects').join('~');
+    //const rsm = $('#rsm').multipleSelect('getSelects').join('~');
     const region = $('#regions').multipleSelect('getSelects').join('~');
     const zoneState = $('#states').multipleSelect('getSelects').join('~');
-    const bm = $('#business-manager').multipleSelect('getSelects').join('~');
+    //const bm = $('#business-manager').multipleSelect('getSelects').join('~');
     const asm = $('#asm').multipleSelect('getSelects').join('~');
     const so = $('#sales-officer').multipleSelect('getSelects').join('~');
-    const rds = $('#rds').multipleSelect('getSelects').join('~');
-    const filterType = $('#filter').multipleSelect('getSelects').join('~');
+    const rds = ($('#rds').val())?$('#rds').multipleSelect('getSelects').join('~'):'';
+    const filterType = ($('#filter').val()) ? $('#filter').multipleSelect('getSelects').join('~') : '';
+    const channelType = ($('#channel_type').val()) ? $('#channel_type').multipleSelect('getSelects').join('~') : '';
+    const itemBrand = ($('#item_brand').val()) ? $('#item_brand').multipleSelect('getSelects').join('~') : '';
     const sourceType = $('#sourcedata').val();
     const period = $('#outlet-period').val();
     const fromDate = $('#outlet-from-date').val();
     const toDate = $('#outlet-to-date').val();
     const viewName = $("#ReportType").val();
+    const month = $("#Month").val();
+    const year = $("#Year").val();
+    const dataSource = $("#data_source").val();
+    const dataType = $("#data_type").val();
+    const brandType = $("#brand_type").val();
+    const skuPeriod = $("#sku_period").val();
+    const keyOutlet = $("#key_outlet").val();
+    const saleType = $("#sale_type").val();
+    console.log("sale-type:-",saleType);
     // Construct the API parameters dynamically
     const requestParams = {
         "View_Name": viewName, // This seems to be fixed as per your CHTML for 'UOL' or 'Outlet Wise'
         "Region": region,
         "Zone_State": zoneState,
-        "RSM_ID": rsm,
-        "BM_ID": bm,
+        "RSM_ID": '',
+        "BM_ID": '',
         "ASM_ID": asm,
         "SO_ID": so,
         "RDS_ID": rds,
         "From_Date": fromDate,
         "TO_Date": toDate,
         "Filter_Type": filterType,
-        "Date_Type": period,
+        "Date_Type": period || skuPeriod ,
         "IS_ONLY_SUB": (viewName == "UOL") ? true : false,
-        "Data_Source": sourceType
+        "Data_Source": dataSource ||sourceType,
+        "Month": month || 0,
+        "Year": year || 0,  
+        "Data_Type": dataType || filterType,
+        "Brand_Type": brandType,
+        "Channel_Type": channelType,
+        "Key_Outlet": keyOutlet,
+        "Item_Brand": itemBrand,
+        "IS_SKU_WISE": (saleType?.includes('SKU_WISE')) ?true:false,
+        "IS_OUTLET_WISE": (saleType?.includes('OUTLET_WISE')) ? true : false
     };
     RetrieveReportData(requestParams);
     //$.ajax({
@@ -878,16 +924,21 @@ function RetrieveReportData(requestParams) {
 
     $('#longWaitLoader').data('timeout-id', timeoutId);
 
+    console.log(requestParams);
+
     // Use generic API call
     secureApiCall(API_REPORT_DATA_ENDPOINT, "POST", JSON.stringify(requestParams))
         .then(response => {
+
             clearTimeout($('#longWaitLoader').data('timeout-id'));
             hidelongWaitLoader();
 
             if (response.isValid && response.lastCallData?.length) {
+                //console.log(response.lastCallData);
                 // populateDataTable(response.lastCallData);
                 originalDataForExport = response.lastCallData;
                 exportInExcelAndCsV("csv");
+                bindReportPages(response.lastCallData);
             } else {
                 // populateDataTable([]);
                 originalDataForExport = [];
@@ -897,6 +948,7 @@ function RetrieveReportData(requestParams) {
             hideLoader();
         })
         .catch(error => {
+            console.log(error);
             clearTimeout($('#longWaitLoader').data('timeout-id'));
             hidelongWaitLoader();
 
@@ -906,17 +958,34 @@ function RetrieveReportData(requestParams) {
             hideLoader();
         });
 }
+function bindReportPages(data) {
+    //data = data.slice(0, 100);
+    //let tbody = $("#masterReportTable tbody");
+    //tbody.empty();
+    //let selectedCols = getSelectedColumns();
 
+    //const exportData = data.map(row => {
+    //    let obj = {};
+    //    Object.entries(selectedCols).forEach(([colName, key]) => {
+    //        obj[colName] = row[key];
+    //    });
+    //    return obj;
+    //});
+    
+    //exportData.forEach(item => {
+
+    //    let row = `<tr>
+    //        ${Object.keys(item).map(key => {
+    //        return `<td>${item[key] ?? "NA"}</td>`;
+    //    }).join("")}
+    //    </tr>`;
+
+    //    tbody.append(row);
+    //});
+}
 
 function showError(message) {
-    // Swal.fire({
-    //     icon: "error",
-    //     title: "Oops...",
-    //     text: message,
-
-    // });
-
-    iziToast.error({
+      iziToast.error({
         title: 'Oops...',
         message: message,
     });

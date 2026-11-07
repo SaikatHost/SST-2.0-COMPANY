@@ -1,19 +1,23 @@
 ﻿using Azure.Core;
-
 using BISKFarm.Application.Service.Interfaces;
 using BISKFarm.Contracts.DTOs.Request;
 using BISKFarm.Contracts.DTOs.Request.Common;
 using BISKFarm.Contracts.DTOs.Response;
 using BISKFarm.Contracts.DTOs.Response.Common;
+using BISKFarm.Contracts.DTOs.Response.DSOnboarding;
+using BISKFarm.Domain.Interfaces.Repositories;
 using BISKFarm.WebApi.Controllers.Base;
-
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using System;
+using System.Collections;
+using System.IO;
+using System.Security.Claims;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-
 namespace BISKFarm.WebApi.Controllers
 {
     [Route("api/[controller]")]
@@ -22,14 +26,23 @@ namespace BISKFarm.WebApi.Controllers
     {
         private readonly IConfiguration _configuration;
         private readonly IRDSOnboardingService _iRDSOnboardingService;
+        private readonly IRDSOnboardingRepository _iRDSOnboardingRepository;
+        private readonly IWebHostEnvironment _env; // 👈 YE 1 LINE ADD KAREIN
+
+        private static readonly string[] AllowedGroups = { "BM", "ASM", "SYSADMIN" };
+
+        private const string GroupCodeClaim = "USP_GROUP_CODE";
+        private const string UserIdClaim = "UserIDN";
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RDSOnboardingController"/> class.
         /// </summary>
-        public RDSOnboardingController(IConfiguration configuration, IRDSOnboardingService iRDSOnboardingService)
+        public RDSOnboardingController(IConfiguration configuration, IRDSOnboardingService iRDSOnboardingService, IRDSOnboardingRepository rDSOnboardingRepository, IWebHostEnvironment env)
         {
             _configuration = configuration;
             _iRDSOnboardingService = iRDSOnboardingService;
+            _iRDSOnboardingRepository = rDSOnboardingRepository;
+            _env = env; // 👈 YE 1 LINE ADD KAREIN
         }
 
         /// <summary>
@@ -96,13 +109,20 @@ namespace BISKFarm.WebApi.Controllers
                 options.Converters.Add(new EmptyStringToNullConverter<decimal>());
                 options.Converters.Add(new EmptyStringToNullConverter<double>());
 
-                var RDSSuperProfileFormRequest = JsonSerializer.Deserialize<RDSSuperProfileFormRequest>(Data.rDSSuperProfileFormRequest, options);
+                //var RDSSuperProfileFormRequest = JsonSerializer.Deserialize<RDSSuperProfileFormRequest>(Data.rDSSuperProfileFormRequest, options);
+
+                var RDSSuperProfileFormRequest = string.IsNullOrEmpty(Data.rDSSuperProfileFormRequest)
+                  ? null
+                  : JsonSerializer.Deserialize<RDSSuperProfileFormRequest>(
+                      Data.rDSSuperProfileFormRequest,
+                      options
+                  );
 
                 List<RDSSUPER_PROFILE_DOC> rDSSUPER_PROFILE_DOCList = new List<RDSSUPER_PROFILE_DOC>();
 
                 if (Data.PAN != null)
                 {
-                    string PANFileName = this.UploadFileRDSSuperProfile(Data.PAN);
+                    string? PANFileName = UploadFileRDSSuperProfile(Data.PAN);
                     RDSSUPER_PROFILE_DOC rDSSUPER_PROFILE_DOCPAN = new RDSSUPER_PROFILE_DOC()
                     {
                         IMAGETYPE = "PAN",
@@ -113,7 +133,7 @@ namespace BISKFarm.WebApi.Controllers
 
                 if (Data.FSSAI != null && Data.GST != null && Data.BANK != null && Data.DOC != null)
                 {
-                    string FSSAIFileName = this.UploadFileRDSSuperProfile(Data.FSSAI);
+                    string? FSSAIFileName = UploadFileRDSSuperProfile(Data.FSSAI);
                     RDSSUPER_PROFILE_DOC rDSSUPER_PROFILE_DOCFSSAI = new RDSSUPER_PROFILE_DOC()
                     {
                         IMAGETYPE = "FSSAI",
@@ -121,7 +141,7 @@ namespace BISKFarm.WebApi.Controllers
                     };
                     rDSSUPER_PROFILE_DOCList.Add(rDSSUPER_PROFILE_DOCFSSAI);
 
-                    string GSTFileName = this.UploadFileRDSSuperProfile(Data.GST);
+                    string? GSTFileName = UploadFileRDSSuperProfile(Data.GST);
                     RDSSUPER_PROFILE_DOC rDSSUPER_PROFILE_DOCGST = new RDSSUPER_PROFILE_DOC()
                     {
                         IMAGETYPE = "GST",
@@ -132,7 +152,7 @@ namespace BISKFarm.WebApi.Controllers
 
                 if (Data.GST != null)
                 {
-                    string GSTFileName = this.UploadFileRDSSuperProfile(Data.GST);
+                    string? GSTFileName = UploadFileRDSSuperProfile(Data.GST);
                     RDSSUPER_PROFILE_DOC rDSSUPER_PROFILE_DOCGST = new RDSSUPER_PROFILE_DOC()
                     {
                         IMAGETYPE = "GST",
@@ -143,7 +163,7 @@ namespace BISKFarm.WebApi.Controllers
 
                 if (Data.BANK != null)
                 {
-                    string BANKFileName = this.UploadFileRDSSuperProfile(Data.BANK);
+                    string? BANKFileName = UploadFileRDSSuperProfile(Data.BANK);
                     RDSSUPER_PROFILE_DOC rDSSUPER_PROFILE_DOCBANK = new RDSSUPER_PROFILE_DOC()
                     {
                         IMAGETYPE = "BANK",
@@ -154,7 +174,7 @@ namespace BISKFarm.WebApi.Controllers
 
                 if (Data.DOC != null)
                 {
-                    string DOCFileName = this.UploadFileRDSSuperProfile(Data.DOC);
+                    string? DOCFileName = UploadFileRDSSuperProfile(Data?.DOC);
                     RDSSUPER_PROFILE_DOC rDSSUPER_PROFILE_DOCBANKName = new RDSSUPER_PROFILE_DOC()
                     {
                         IMAGETYPE = "DOC",
@@ -176,28 +196,28 @@ namespace BISKFarm.WebApi.Controllers
         /// <summary>
         /// Uploads a file for RDS Super Profile and stores it in the server.
         /// </summary>
-        private string UploadFileRDSSuperProfile(IFormFile file)
+        private string? UploadFileRDSSuperProfile(IFormFile? file =null)
         {
             if (file == null || file.Length == 0)
                 return null;
 
-            string rootUploadPath = Path.Combine(Directory.GetCurrentDirectory(), "UploadedFiles");
-            string monthlyFolder = DateTime.Now.ToString("yyyy-MM");
-            string uploadPath = Path.Combine(rootUploadPath, monthlyFolder);
+            string? rootUploadPath = Path.Combine(Directory.GetCurrentDirectory(), "UploadedFiles");
+            string? monthlyFolder = DateTime.Now.ToString("yyyy-MM");
+            string? uploadPath = Path.Combine(rootUploadPath, monthlyFolder);
 
             if (!Directory.Exists(uploadPath))
                 Directory.CreateDirectory(uploadPath);
 
-            string fileExtension = Path.GetExtension(file.FileName);
-            string uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
-            string fullPath = Path.Combine(uploadPath, uniqueFileName);
+            string? fileExtension = Path.GetExtension(file.FileName);
+            string? uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
+            string? fullPath = Path.Combine(uploadPath, uniqueFileName);
 
             using (var stream = new FileStream(fullPath, FileMode.Create))
             {
                 file.CopyTo(stream);
             }
 
-            string relativePath = Path.Combine(monthlyFolder, uniqueFileName).Replace("\\", "/");
+            string? relativePath = Path.Combine(monthlyFolder, uniqueFileName).Replace("\\", "/");
             return relativePath;
         }
 
@@ -218,15 +238,45 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
         }
+        //Saikat Mondal start
+        [HttpGet("get-rds-list-by-soId")]
+        //[Authorize]
+        public async Task<IActionResult> GetRdsListBySoId([FromQuery] int soID)
+        {
+            var result = await _iRDSOnboardingService.GetRdsListBySoId(soID);
+            return Ok(result);
+        }
 
-       
+
+        [HttpPost("tagged-erp-rds-transfer-replacement")]
+        //[Authorize]
+        public async Task<IActionResult> taggedRDSTrasnferReplacement(
+            [FromQuery] int profile_rds_id, [FromQuery] int tagged_RDS_ID)
+        {
+            if (profile_rds_id <= 0 || tagged_RDS_ID <= 0)
+            {
+                return BadRequest(new SaveDSResponse
+                {
+                    Success = false,
+                    Message = "profile_rds_id and tagged_RDS_ID must be greater than 0."
+                });
+            }
+
+            var result = await _iRDSOnboardingService.taggedRDSTrasnferReplacement(
+                profile_rds_id, tagged_RDS_ID);
+
+            return result.Success ? Ok(result) : BadRequest(result);
+        }
+        //Saikat Mondal end
+
         [HttpGet]
         [Route("getRDSSuperProfileByrdsSuperProfileId")]
-        [Authorize]
+       
         public IActionResult getRDSSuperProfileByrdsSuperProfileId([FromQuery] int rdsSuperProfileId)
         {
             ResponseEntityModel result = new ResponseEntityModel();
@@ -238,6 +288,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -260,6 +311,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -270,18 +322,19 @@ namespace BISKFarm.WebApi.Controllers
         /// </summary>
         [HttpGet]
         [Route("getAllCensusTown")]
-        [Authorize]
-        public IActionResult getAllCensusTown()
+        //[Authorize]
+        public IActionResult getAllCensusTown([FromQuery] string? state)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                var AllCensusTownList = _iRDSOnboardingService.GetAllCensusTown();
+                var AllCensusTownList = _iRDSOnboardingService.GetAllCensusTown(state);
                 result.LastCallData = AllCensusTownList;
                 result.IsValid = true;
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -304,6 +357,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -326,6 +380,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -348,6 +403,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -357,13 +413,13 @@ namespace BISKFarm.WebApi.Controllers
         [Route("GetProfileById/{id}")]
         [Authorize]
         public IActionResult GetProfileById(int id)
-        {
+               {
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string soId = "0";
-                string userName = "";
-                string zoneState = "";
+                string? soId = "0";
+                string? userName = "";
+                string? zoneState = "";
 
                 Console.WriteLine($"🔍 [DEBUG] GetProfileById called with ID: {id}");
 
@@ -413,6 +469,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -435,6 +492,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -466,8 +524,9 @@ namespace BISKFarm.WebApi.Controllers
         /// </summary>
         [HttpGet]
         [Route("GetBusinessProposalById")]
-        [Authorize]
+        //[Authorize]
         public IActionResult GetBusinessProposalById([FromQuery] int id)
+        
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -478,6 +537,7 @@ namespace BISKFarm.WebApi.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine(ex.Message);
                 throw;
             }
             return Ok(result);
@@ -563,7 +623,7 @@ namespace BISKFarm.WebApi.Controllers
             return Ok(result);
         }
 
-        [HttpDelete]
+        [HttpGet]
         [Route("DeleteDraft")]
         [Authorize]
         public IActionResult DeleteDraft([FromQuery] int rdsSuperProfileId)
@@ -585,7 +645,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("GetSubStockistList")]
         [Authorize]
-        public IActionResult GetSubStockistList([FromQuery] string userType, [FromQuery] string userCode)
+        public IActionResult GetSubStockistList([FromQuery] string? userType, [FromQuery] string? userCode)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -600,6 +660,7 @@ namespace BISKFarm.WebApi.Controllers
                 result.IsValid = false;
                 result.ErrorMsg = ex.Message;
             }
+            
             return Ok(result);
         }
 
@@ -607,12 +668,12 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("GetSuperSubAllData")]
         [Authorize]
-        public IActionResult GetSuperSubAllData([FromQuery] string soId, [FromQuery] string rds_id, [FromQuery] string ch_Type)
+        public IActionResult GetSuperSubAllData([FromQuery] string? soId, [FromQuery] string? rds_id, [FromQuery] string? ch_Type)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string finalSoId = soId ?? "0";
+                string? finalSoId = soId ?? "0";
 
                 var data = _iRDSOnboardingService.GetSuperSubAllData(finalSoId, rds_id ?? "0", ch_Type ?? "");
 
@@ -629,23 +690,25 @@ namespace BISKFarm.WebApi.Controllers
 
 
 
+
+
         [HttpPost]
         [Route("SaveData")]
         [Authorize]
-        public IActionResult SaveData([FromForm] SaveSubSuperProfileRequest request, string ChangeMode = "Save")
+        public IActionResult SaveData([FromForm] SaveSubSuperProfileRequest request, string? ChangeMode = "Save")
 
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string soId = request.soId ?? "0";
-                string userGroupCode = request.userGroupCode ?? "SO";
-                string panFile = this.UploadFileRDSSuperProfile(request.upldPAN);
-                string fssaiFile = this.UploadFileRDSSuperProfile(request.upldFSSAI);
-                string bankFile = this.UploadFileRDSSuperProfile(request.upldBANK);
-                string gstFile = this.UploadFileRDSSuperProfile(request.upldGST);
+                string? soId = request.soId ?? "0";
+                string? userGroupCode = request.userGroupCode ?? "SO";
+                string? panFile = UploadFileRDSSuperProfile(request.upldPAN);
+                string? fssaiFile = UploadFileRDSSuperProfile(request.upldFSSAI);
+                string? bankFile = UploadFileRDSSuperProfile(request.upldBANK);
+                string? gstFile = UploadFileRDSSuperProfile(request.upldGST);
 
-                string savedId = _iRDSOnboardingService.SaveSubSuperProfile(
+                string? savedId = _iRDSOnboardingService.SaveSubSuperProfile(
                     request, soId, userGroupCode, panFile, fssaiFile, bankFile, gstFile, ChangeMode);
 
                 if (!string.IsNullOrEmpty(savedId) && !savedId.StartsWith("Error:"))
@@ -671,6 +734,73 @@ namespace BISKFarm.WebApi.Controllers
             return Ok(result);
         }
 
+
+
+        [HttpPost]
+        [Route("UpdateData")]
+        [Authorize]
+        public IActionResult UpdateData([FromForm] SaveSubSuperProfileRequest request)
+        {
+            ResponseEntityModel result = new ResponseEntityModel();
+            try
+            {
+                string? soId = request.soId ?? "0";
+                string? userGroupCode = request.userGroupCode ?? "SO";
+                string? panFile = UploadFileRDSSuperProfile(request.upldPAN);
+                string? fssaiFile = UploadFileRDSSuperProfile(request.upldFSSAI);
+                string? bankFile = UploadFileRDSSuperProfile(request.upldBANK);
+                string? gstFile = UploadFileRDSSuperProfile(request.upldGST);
+
+                string? updatedId = _iRDSOnboardingService.UpdateSubSuperProfile(
+                    request, soId, userGroupCode, panFile, fssaiFile, bankFile, gstFile);
+
+                if (!string.IsNullOrEmpty(updatedId) && !updatedId.StartsWith("Error:"))
+                {
+                    result.LastCallData = updatedId;
+                    result.IsValid = true;
+                    result.SuccessMsg = "Data Updated Successfully";
+                }
+                else
+                {
+                    result.IsValid = false;
+                    result.ErrorMsg = updatedId ?? "Unknown error occurred";
+                }
+            }
+            catch (Exception ex)
+            {
+                result.IsValid = false;
+                result.ErrorMsg = ex.InnerException != null
+                    ? $"{ex.Message} | Inner: {ex.InnerException.Message}"
+                    : ex.Message;
+            }
+
+            return Ok(result);
+        }
+
+
+        [HttpPost("ApproveRejectSubSuperProfile")]
+        [Authorize]
+        public async Task<IActionResult> ApproveRejectSubSuperProfile(
+          [FromBody] ApproveRejectDataRequest request)
+        {
+            if (request == null)
+                return BadRequest(new { success = false, message = "Invalid request." });
+                var result = await _iRDSOnboardingRepository.ApproveRejectSubSuperProfile(request);
+
+                if (result == null || !result.Any())
+                    return Ok(new { success = false, message = "Save failed." });
+
+                return Ok(new
+                {
+                    success = true,
+                    message = "Saved successfully and mail sent.",
+                    data = result
+                });
+          
+            
+        }
+
+
         [HttpPost]
         [Route("GetSuperSubAllDataRoute")]
         [Authorize]
@@ -679,7 +809,7 @@ namespace BISKFarm.WebApi.Controllers
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string finalSoId = request?.soId ?? "0";
+                string? finalSoId = request?.soId ?? "0";
                 int rdsId = request?.rds_id ?? 0;
                 int subId = request?.sub_id ?? 0;
 
@@ -699,7 +829,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("GetCreateFormData")]
         [Authorize]
-        public IActionResult GetCreateFormData([FromQuery] string soId, [FromQuery] string zoneState)
+        public IActionResult GetCreateFormData([FromQuery] string? soId, [FromQuery] string? zoneState)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -721,7 +851,7 @@ namespace BISKFarm.WebApi.Controllers
         [HttpGet]
         [Route("GetSuperDetails")]
         [Authorize]
-        public IActionResult GetSuperDetails([FromQuery] int rds_id, [FromQuery] string soId)
+        public IActionResult GetSuperDetails([FromQuery] int rds_id, [FromQuery] string? soId)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
@@ -741,12 +871,12 @@ namespace BISKFarm.WebApi.Controllers
 
         [HttpGet]
         [Route("CheckDuplicatePinCode")]
-        public IActionResult CheckDuplicatePinCode([FromQuery] string pinCode)
+        public IActionResult CheckDuplicatePinCode([FromQuery] string? pinCode)
         {
             ResponseEntityModel result = new ResponseEntityModel();
             try
             {
-                string isDuplicate = _iRDSOnboardingService.CheckDuplicatePinCode(pinCode);
+                string? isDuplicate = _iRDSOnboardingService.CheckDuplicatePinCode(pinCode);
 
                 result.LastCallData = isDuplicate;
                 result.IsValid = true;
@@ -778,6 +908,178 @@ namespace BISKFarm.WebApi.Controllers
         }
 
 
+        [HttpPost]
+        [Route("clsGetData")]
+        [Authorize]
+        public IActionResult clsGetData([FromBody] InfraRoiGenerateRequestModel request)
+        {
+            ResponseEntityModel result = new ResponseEntityModel();
+            try
+            {
+                string fileName = _iRDSOnboardingService.GenerateInfraRoiExcel(request);
+                result.LastCallData = fileName;
+                result.IsValid = true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                result.IsValid = false;
+                result.ErrorMsg = ex.Message;
+            }
+            return Ok(result);
+        }
+        //
+        [HttpGet("get-proc-page-config-infra-subsiday")]
+        //[Authorize]
+        public async Task<IActionResult> GetProcPageConfigInfraSubsidy( [FromQuery] string PAGE_CODE)
+        {
+            var result = await _iRDSOnboardingService.GetProcPageConfigInfraSubsidy(PAGE_CODE);
+            return Ok(result);
+        }
+
+        /// <summary>
+        /// Downloads the generated Infra ROI Excel file.
+        /// </summary>
+        [HttpGet]
+        [Route("DownloadFile")]
+        [Authorize]
+        public IActionResult DownloadFile([FromQuery] string fileName)
+        {
+            try
+            {
+                string rootPath = _env.WebRootPath ?? Directory.GetCurrentDirectory();
+                string folder = Path.Combine(rootPath, "TempDownloads");
+                string filePath = Path.Combine(folder, fileName);
+
+                if (!System.IO.File.Exists(filePath))
+                {
+                    return NotFound("File not found on server.");
+                }
+
+                var fileBytes = System.IO.File.ReadAllBytes(filePath);
+                var contentType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+                return File(fileBytes, contentType, fileName);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                return BadRequest("Error downloading file: " + ex.Message);
+            }
+        }
+
+        //[HttpPost]
+        //[Route("UploadExcel")]
+        //[Authorize]
+        //public IActionResult UploadExcel([FromForm] InfraRoiUploadRequest request)
+        //{
+        //    ResponseEntityModel result = new ResponseEntityModel();
+        //    try
+        //    {
+        //        if (request.excelFile == null || request.excelFile.Length == 0)
+        //        {
+        //            result.IsValid = false;
+        //            result.ErrorMsg = "Please select an Excel (.xlsx) file.";
+        //            return Ok(result);
+        //        }
+
+        //        if (string.IsNullOrEmpty(request.Month_No) || string.IsNullOrEmpty(request.Year_No) ||
+        //            string.IsNullOrEmpty(request.USER_CODE) || string.IsNullOrEmpty(request.USERTYPE))
+        //        {
+        //            result.IsValid = false;
+        //            result.ErrorMsg = "Missing required fields: Month_No, Year_No, USER_CODE, USERTYPE";
+        //            return Ok(result);
+        //        }
+
+        //        byte[] fileBytes;
+        //        using (var ms = new MemoryStream())
+        //        {
+        //            request.excelFile.CopyTo(ms);
+        //            fileBytes = ms.ToArray();
+        //        }
+
+        //        result = _iRDSOnboardingService.UploadInfraRoiData(
+        //              fileBytes,
+        //              request.excelFile.FileName,
+        //              request.Month_No,
+        //              request.Year_No,
+        //              request.USER_CODE,
+        //              request.USERTYPE
+        //          );
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        result.IsValid = false;
+        //        result.ErrorMsg = ex.Message;
+        //    }
+        //    return Ok(result);
+        //}
+
+
+
+        //Saikat start 
+        [HttpPost("UploadExcel")]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> UploadExcel([FromForm] InfraRoiUploadRequest request)
+        {
+            if (request.ExcelFile is null)
+                return PlainText(StatusCodes.Status400BadRequest, "No file uploaded.");
+
+            if (request.ExcelFile.Length == 0)
+                return PlainText(StatusCodes.Status400BadRequest, "Empty file.");
+
+            if (string.IsNullOrWhiteSpace(request.MonthNo))
+                return PlainText(StatusCodes.Status400BadRequest, "Month No is required.");
+
+            // ↓↓ values now come from the request, not the JWT
+            string userId = request.USER_CODE?.Trim() ?? string.Empty;
+            string groupCode = request.USERTYPE?.Trim().ToUpperInvariant() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(userId))
+                return PlainText(StatusCodes.Status400BadRequest, "User Id is required.");
+
+            if (string.IsNullOrWhiteSpace(groupCode) || !AllowedGroups.Contains(groupCode))
+                return PlainText(StatusCodes.Status400BadRequest,
+                    $"Upload file is not accessible for {groupCode} user...");
+
+            // 1. Validate the file.
+            ParseResult parsed = await _iRDSOnboardingService.ParseAndValidateAsync(
+                request.ExcelFile, request.MonthNo, groupCode);
+
+            if (!parsed.IsValid)
+                return PlainText(parsed.StatusCode, parsed.Message);
+
+            if (parsed.Data!.Rows.Count == 0)
+                return PlainText(StatusCodes.Status400BadRequest, "No valid data rows found to upload.");
+
+            // 2. Save to DB.
+            try
+            {
+                string dbResult = await _iRDSOnboardingRepository.SaveInfraRoiDataAsync(
+                    parsed.Data, groupCode, userId);
+
+                if (dbResult.Contains("sucess", StringComparison.OrdinalIgnoreCase) ||
+                    dbResult.Contains("success", StringComparison.OrdinalIgnoreCase))
+                    return PlainText(StatusCodes.Status200OK, "Excel file uploaded and processed successfully!");
+
+                return PlainText(StatusCodes.Status400BadRequest, "Error: " + dbResult);
+            }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                return PlainText(StatusCodes.Status500InternalServerError, "Server Error: " + ex.Message);
+            }
+        }
+        private static ContentResult PlainText(int statusCode, string message) => new()
+        {
+            StatusCode = statusCode,
+            ContentType = "text/plain; charset=utf-8",
+            Content = message
+        };
+        //Saikat end 
         public class EmptyStringToNullConverter<T> : JsonConverter<T?> where T : struct
         {
             public override T? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
@@ -831,7 +1133,7 @@ namespace BISKFarm.WebApi.Controllers
             }
 
 
-          
+
 
 
         }

@@ -24,12 +24,12 @@ namespace BISKFarm.Infrastructure.Service
             _settings = options.Value;
         }
 
-        public string GenerateToken(UserTokenBuilderModel data)
+        public string? GenerateToken(UserTokenBuilderModel data)
         {
             var claims = new[]
             {
                 new Claim("UserId", data.UserId.ToString()),
-                new Claim("UserName", data.UserName),
+                new Claim("UserName", value: data.UserName),
                 new Claim("RoleIds", data.RoleIds),
                 new Claim("IsAdmin", data.IsAdmin.ToString()),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())

@@ -72,3 +72,27 @@ D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Contracts\obj\R
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Contracts\obj\Release\net8.0\refint\BISKFarm.Contracts.dll
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.pdb
 D:\Bisk Farm\Projects\Production Deployment\BiskFarmAPI\BISKFarm.Contracts\obj\Release\net8.0\ref\BISKFarm.Contracts.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\bin\Release\net8.0\BISKFarm.Contracts.deps.json
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.csproj.AssemblyReference.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.AssemblyInfoInputs.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.AssemblyInfo.cs
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.csproj.CoreCompileInputs.cache
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\refint\BISKFarm.Contracts.dll
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\roshan\SST2.0_API-Dev\BISKFarm.Contracts\obj\Release\net8.0\ref\BISKFarm.Contracts.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\bin\Release\net8.0\BISKFarm.Contracts.deps.json
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\bin\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\bin\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.csproj.AssemblyReference.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.AssemblyInfoInputs.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.AssemblyInfo.cs
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.csproj.CoreCompileInputs.cache
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\refint\BISKFarm.Contracts.dll
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\BISKFarm.Contracts.pdb
+D:\BiskfarmIT\r-Test_bf_branch\SST2.0_API\BISKFarm.Contracts\obj\Release\net8.0\ref\BISKFarm.Contracts.dll

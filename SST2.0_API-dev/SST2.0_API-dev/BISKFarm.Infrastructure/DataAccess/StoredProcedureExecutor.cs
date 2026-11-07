@@ -24,7 +24,7 @@ namespace BISKFarm.Infrastructure.DataAccess
             this.timeout = int.TryParse(configuration["SQLCommandTimeout:TimeoutInSec"], out var t) ? t : 30;
         }
 
-        public (List<T>, TOut) ExecuteStoredProcedure<T, TOut>(string storedProcedureName, object parameters, bool isOutputParams = true) where T : new() where TOut : new()
+        public (List<T>, TOut) ExecuteStoredProcedure<T, TOut>(string? storedProcedureName, object parameters, bool isOutputParams = true) where T : new() where TOut : new()
         {
             var results = new List<T>();
             var outputObject = new TOut();

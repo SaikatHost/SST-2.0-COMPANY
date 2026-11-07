@@ -107,12 +107,13 @@ namespace BISKFarm.Contracts.DTOs.Response
         public string? img_BANK { get; set; }
         public string? img_GST { get; set; }
 
-        public List<DistributorViewDto> distributorsList { get; set; }
-        public List<SubStockistViewDto> SubStockist { get; set; }
-        public List<CensusTownViewDto> census_Towns { get; set; }
-        public List<SubStockistSysMasterViewDto> StockistSys_Masters { get; set; }
-        public List<RsdVmViewDto> RSDVMs { get; set; }
-        public List<SuperSubDetailsViewDto> superSubDetails { get; set; }
+        public List<DistributorViewDto> distributorsList { get; set; } = new List<DistributorViewDto>();
+        public List<SubStockistViewDto> SubStockist { get; set; } = new List<SubStockistViewDto>();
+        public List<CensusTownViewDto> census_Towns { get; set; } = new List<CensusTownViewDto>();
+        public List<SubStockistSysMasterViewDto> StockistSys_Masters { get; set; } = new List<SubStockistSysMasterViewDto>();
+        public List<RsdVmViewDto> RSDVMs { get; set; } = new List<RsdVmViewDto>();
+        public List<SuperSubDetailsViewDto> superSubDetails { get; set; } = new List<SuperSubDetailsViewDto>();
+        public string? UserCode { get; set; } = string.Empty;
     }
 
     public class DistributorViewDto
