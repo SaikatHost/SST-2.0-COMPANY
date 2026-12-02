@@ -1,7 +1,16 @@
-﻿@{
+﻿@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnv
+@{
     ViewData["Title"] = "Department Management - Biskfarm Sales Nexus";
     Layout = "_LayoutCard";
 
+    // Read all files uploaded into wwwroot/SOP
+    var sopFolder = System.IO.Path.Combine(HostEnv.WebRootPath ?? "", "SOP");
+    var sopFiles = System.IO.Directory.Exists(sopFolder)
+        ? new System.IO.DirectoryInfo(sopFolder).GetFiles()
+            .Where(f => !f.Name.StartsWith("."))
+            .OrderBy(f => f.Name)
+            .ToList()
+        : new List<System.IO.FileInfo>();
 }
 <section class="login-section department-page new-look">
     <div class="dp_mg_header">
@@ -21,6 +30,28 @@
                 </div> *@
                 <div class="col-auto">
                     <div class="navbar-top-right">
+                        <div class="sop-menu">
+                            <button type="button" class="sop-toggle" id="sopToggle">
+                                <i class="fas fa-file-alt"></i> SOP <i class="fas fa-caret-down"></i>
+                            </button>
+                            <ul class="sop-list" id="sopList">
+                                @if (sopFiles.Any())
+                                {
+                                    foreach (var file in sopFiles)
+                                    {
+                                        <li>
+                                            <a href="@Url.Content("~/SOP/" + Uri.EscapeDataString(file.Name))" target="_blank" title="@file.Name">
+                                                <i class="fas fa-file"></i> @System.IO.Path.GetFileNameWithoutExtension(file.Name)
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                                else
+                                {
+                                    <li class="sop-empty">No SOP files available</li>
+                                }
+                            </ul>
+                        </div>
                         <div class="user-profile pointer">
                             <i class="fas fa-user"></i>
                             <div class="user-profile-text">
@@ -31,7 +62,7 @@
                         <div id="user-dropdown-container">
                             <div id="user-dropdown" style="position: absolute; top: 60px; right: 0px; background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px; border-radius: 5px; width: 260px; font-family: sans-serif; z-index: 999;">
                                 <div style="padding: 15px; border-bottom: 1px solid #eee;">
-                                    <strong style="font-size: 16px;"<span id="profileUserName"></span></strong>
+                                    <strong style="font-size: 16px;"><span id="profileUserName"></span></strong>
                                     <div style="font-size: 14px; color: #888;padding-top: 10px;
     font-weight: bold;"><span id="profileUser"></span></div>
                                     @* <div style="margin-top: 0px;">
@@ -99,4 +130,29 @@
 .dp_card_footer {
     margin-top: auto; /* pushes footer to bottom */
 }
+
+.department-page .navbar-top-right { display: flex; align-items: center; gap: 15px; }
+.sop-menu { position: relative; }
+.sop-toggle { background: #eef2f7; border: none; border-radius: 5px; padding: 6px 12px; cursor: pointer; font-size: 14px; color: #333; }
+.sop-toggle i { margin-right: 4px; }
+.sop-list { display: none; position: absolute; top: 40px; right: 0; min-width: 240px; max-height: 350px; overflow-y: auto; margin: 0; padding: 6px 0; list-style: none; background: #fff; box-shadow: rgba(0,0,0,0.1) 0 4px 12px; border-radius: 5px; z-index: 1000; }
+.sop-list.show { display: block; }
+.sop-list li a { display: block; padding: 8px 15px; color: #333; font-size: 14px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sop-list li a:hover { background: #f5f7fa; }
+.sop-list li a i { margin-right: 8px; color: #888; }
+.sop-list li.sop-empty { padding: 8px 15px; color: #888; font-size: 14px; }
   </style>
+<script>
+    (function () {
+        var toggle = document.getElementById('sopToggle');
+        var list = document.getElementById('sopList');
+        if (!toggle || !list) return;
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            list.classList.toggle('show');
+        });
+        document.addEventListener('click', function (e) {
+            if (!list.contains(e.target)) list.classList.remove('show');
+        });
+    })();
+</script>

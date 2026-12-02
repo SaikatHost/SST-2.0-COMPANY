@@ -1900,6 +1900,728 @@
         }
       }
     },
+    "/api/FareChartMaster/get-rds-town-list": {
+      "get": {
+        "tags": [
+          "FareChartMaster"
+        ],
+        "parameters": [
+          {
+            "name": "bmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FareChartMaster/get-fare-chart": {
+      "get": {
+        "tags": [
+          "FareChartMaster"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "groupCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "bmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "isrId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FareChartMaster/save-fare-chart": {
+      "post": {
+        "tags": [
+          "FareChartMaster"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartSaveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartSaveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartSaveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FareChartMaster/fare-chart-approve": {
+      "post": {
+        "tags": [
+          "FareChartMaster"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FareChartMaster/fare-chart-unlock": {
+      "post": {
+        "tags": [
+          "FareChartMaster"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FareChartMaster/fare-chart-bike-approve": {
+      "post": {
+        "tags": [
+          "FareChartMaster"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FareChartApproveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FareChartMaster/get-active-isr-si-by-asm": {
+      "get": {
+        "tags": [
+          "FareChartMaster"
+        ],
+        "parameters": [
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-fjp-month-plans": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "MonthNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "YearNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "bmID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "isrID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-head-qtr": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "State",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "BM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SO_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "MonthNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "YearNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-da-ta-bm-asm-so-isr": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "FromTown",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ToTown",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "NightTown",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "RDS_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IsLeave",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "HomeTownName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SO_Relocation",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "SO_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ASM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "BM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ISR_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-rds-super-byso": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "superOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-super-sub-town-by-super": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "rdsId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-active-route-by-rds": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "rdsId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-last-fjp-contact-by-rds": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "rdsId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-leave-type-list": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/save-fjp": {
+      "post": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveFjpRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveFjpRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveFjpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/delete-fjp-day-plan": {
+      "delete": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "fjpDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "monthNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "yearNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "bmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "isrId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
     "/api/ISRSIOnboarding/get-town-List-by-asm": {
       "get": {
         "tags": [
@@ -5478,6 +6200,226 @@
         }
       }
     },
+    "/api/RDSOrderEntry/get-rds-order-no": {
+      "get": {
+        "tags": [
+          "RDSOrderEntry"
+        ],
+        "parameters": [
+          {
+            "name": "MonthNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "YearNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rdsID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IsUpload",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOrderEntry/get-rds-sch-b-days": {
+      "get": {
+        "tags": [
+          "RDSOrderEntry"
+        ],
+        "parameters": [
+          {
+            "name": "rdsID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOrderEntry/get-rds-order-view": {
+      "get": {
+        "tags": [
+          "RDSOrderEntry"
+        ],
+        "parameters": [
+          {
+            "name": "orderNo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "rdsID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOrderEntry/get-rds-order-entry": {
+      "get": {
+        "tags": [
+          "RDSOrderEntry"
+        ],
+        "parameters": [
+          {
+            "name": "RDS_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "NormDays",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOrderEntry/save-rds-order": {
+      "post": {
+        "tags": [
+          "RDSOrderEntry"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderSaveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderSaveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderSaveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOrderEntry/submit-rds-order": {
+      "post": {
+        "tags": [
+          "RDSOrderEntry"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderSaveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderSaveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderSaveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/RDSOrderEntry/resend-rds-order-mail": {
+      "post": {
+        "tags": [
+          "RDSOrderEntry"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderResendRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderResendRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RdsOrderResendRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
     "/api/ReportGeneration/getAllReportFilterDropdownData": {
       "post": {
         "tags": [
@@ -6764,6 +7706,159 @@
         },
         "additionalProperties": false
       },
+      "FareChartApproveRequest": {
+        "type": "object",
+        "properties": {
+          "fcId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "asmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "soId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isrId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "bikeApprove": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "FareChartRow": {
+        "type": "object",
+        "properties": {
+          "fc_id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "from_town": {
+            "type": "string",
+            "nullable": true
+          },
+          "dest_town": {
+            "type": "string",
+            "nullable": true
+          },
+          "dist_km": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "f_taxi": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "f_train": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "f_auto": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "f_bus": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "f_air": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "f_oth": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "f_tot": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hq_os": {
+            "type": "string",
+            "nullable": true
+          },
+          "night_halt": {
+            "type": "string",
+            "nullable": true
+          },
+          "time_hr": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "time_min": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FareChartSaveRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "nullable": true
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "groupCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "bmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "asmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "soId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isrId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "fcId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bikeAllowApply": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "fareChart": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FareChartRow"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "FilterDeptRoleAccessEntityModel": {
         "type": "object",
         "properties": {
@@ -6994,6 +8089,11 @@
             "type": "integer",
             "format": "int32"
           },
+          "week": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "iteM_BRAND": {
             "type": "string",
             "nullable": true
@@ -7019,6 +8119,128 @@
           },
           "iS_OUTLET_WISE": {
             "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "FjpRowDto": {
+        "type": "object",
+        "properties": {
+          "fjp_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "particular": {
+            "type": "string",
+            "nullable": true
+          },
+          "from_town": {
+            "type": "string",
+            "nullable": true
+          },
+          "to_town": {
+            "type": "string",
+            "nullable": true
+          },
+          "rds_id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "rds_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "cont_person": {
+            "type": "string",
+            "nullable": true
+          },
+          "cont_no": {
+            "type": "string",
+            "nullable": true
+          },
+          "route_code": {
+            "type": "string",
+            "nullable": true
+          },
+          "route_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "so_id": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "so_name": {
+            "type": "string",
+            "nullable": true
+          },
+          "night_hlt_town": {
+            "type": "string",
+            "nullable": true
+          },
+          "dam_des_date": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "dist": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "os": {
+            "type": "string",
+            "nullable": true
+          },
+          "town_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "auto_fare": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "bus_fare": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "train_fare": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "taxi_fare": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "other_fare": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "air_fare": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "tot_fare": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "fare_type": {
+            "type": "string",
+            "nullable": true
+          },
+          "da_amt": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -7320,6 +8542,179 @@
           },
           "step7_RdsBussinessProposalForm": {
             "$ref": "#/components/schemas/Step7_RdsBussinessProposalForm"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RdsOrderItem": {
+        "required": [
+          "itemCode"
+        ],
+        "type": "object",
+        "properties": {
+          "itemCode": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "itemSubCat": {
+            "type": "string",
+            "nullable": true
+          },
+          "itemDesc": {
+            "type": "string",
+            "nullable": true
+          },
+          "pack": {
+            "type": "string",
+            "nullable": true
+          },
+          "mrp": {
+            "type": "number",
+            "format": "double"
+          },
+          "rate": {
+            "type": "number",
+            "format": "double"
+          },
+          "volume": {
+            "type": "number",
+            "format": "double"
+          },
+          "lmSale": {
+            "type": "number",
+            "format": "double"
+          },
+          "cmSale": {
+            "type": "number",
+            "format": "double"
+          },
+          "norms": {
+            "type": "number",
+            "format": "double"
+          },
+          "closingStock": {
+            "type": "number",
+            "format": "double"
+          },
+          "requirement": {
+            "type": "number",
+            "format": "double"
+          },
+          "actOrder": {
+            "type": "number",
+            "format": "double"
+          },
+          "remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "bmPlan": {
+            "type": "number",
+            "format": "double"
+          },
+          "balanceCm": {
+            "type": "number",
+            "format": "double"
+          },
+          "balanceLm": {
+            "type": "number",
+            "format": "double"
+          },
+          "adjusted": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RdsOrderResendRequest": {
+        "required": [
+          "rdsId",
+          "rdsOrderNo"
+        ],
+        "type": "object",
+        "properties": {
+          "rdsId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "rdsOrderNo": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RdsOrderSaveRequest": {
+        "required": [
+          "bmId",
+          "items",
+          "rdsId"
+        ],
+        "type": "object",
+        "properties": {
+          "rdsId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "rdsName": {
+            "type": "string",
+            "nullable": true
+          },
+          "bmId": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "bmName": {
+            "type": "string",
+            "nullable": true
+          },
+          "asmName": {
+            "type": "string",
+            "nullable": true
+          },
+          "soName": {
+            "type": "string",
+            "nullable": true
+          },
+          "normDays": {
+            "type": "string",
+            "nullable": true
+          },
+          "isNewOrder": {
+            "type": "boolean"
+          },
+          "rdsOrderNo": {
+            "type": "string",
+            "nullable": true
+          },
+          "remittanceAmt": {
+            "type": "number",
+            "format": "double"
+          },
+          "upiNo": {
+            "type": "string",
+            "nullable": true
+          },
+          "upiDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "creditNoteAmt": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "headerRemarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "items": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RdsOrderItem"
+            }
           }
         },
         "additionalProperties": false
@@ -7679,6 +9074,59 @@
           "modifiedBy": {
             "type": "integer",
             "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SaveFjpRequest": {
+        "type": "object",
+        "properties": {
+          "bmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "asmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "soId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isrId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "monthNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "yearNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "homeTownName": {
+            "type": "string",
+            "nullable": true
+          },
+          "homeTown": {
+            "type": "string",
+            "nullable": true
+          },
+          "excludeRoutes": {
+            "type": "string",
+            "nullable": true
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FjpRowDto"
+            },
             "nullable": true
           }
         },

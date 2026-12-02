@@ -76,22 +76,9 @@ builder.Services.AddAuthentication(options =>
 });
 
 builder.Services.AddAuthorization();
-//Saikat Mondal start
-builder.Services.AddScoped<IMasterService, MasterService>();
-builder.Services.AddScoped<IMasterRepositories, MasterRepositories>();
-builder.Services.AddScoped<IDSOnboardingRepository, DSOnboardingRepository>();
-builder.Services.AddScoped<IISRSIOnboardingRepository, ISRSIOnboardingRepository>();
-builder.Services.AddScoped<IFileStorageService, FileStorageService>();
-//Saikat Mondal end
 
 #endregion 
 
-//Saikat Mondal start
-builder.Services.AddScoped<IMasterService, MasterService>();
-builder.Services.AddScoped<IMasterRepositories, MasterRepositories>();
-builder.Services.AddScoped<IDSOnboardingRepository, DSOnboardingRepository>();
-//builder.Services.AddScoped<IISRSIOnboardingRepository, ISRSIOnboardingRepository>();
-builder.Services.AddScoped<IFileStorageService, FileStorageService>();
 //Saikat Mondal end
 
 var app = builder.Build();

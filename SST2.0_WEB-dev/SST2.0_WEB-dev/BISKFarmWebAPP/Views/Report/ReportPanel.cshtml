@@ -239,7 +239,7 @@
                         </select>
                     </div>
                     <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
-                        <label for="item_brand">Item Brand * <span style="color:red">(Limit: 20 items per SKU/Outlet wise)</span></label>
+                        <label for="item_brand">Item Brand * </label>
                         <div class="custom-multiple-select-container">
                             <select multiple="multiple" class="custom-multiple-select" id="item_brand">
                                
@@ -249,6 +249,115 @@
                 }
             }
             
+
+               @{
+                string[] skumView = { "SKUM" };
+                string? skumViewName = skumView.FirstOrDefault(obj => obj==ReportType);
+                if (skumViewName!="" && skumViewName != null)
+                {
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="brand_type" class="required">Brand Type</label>
+                            <select class="custom-select" id="brand_type">
+                                <option selected="selected" value="All">All Brand Type</option>
+                                <option value="Top 5 Brand">Top 5 Brand</option>
+                                <option value="Top Developing Brand">Top Developing Brand</option>
+                                <option value="New Product">NPD Brand</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="channel_type" class="required">Channel Type</label>
+                        <div class="custom-multiple-select-container">
+                            <select multiple="multiple" class="custom-multiple-select" id="channel_type">
+                                <option selected="selected" value="GENERAL TRADE">GENERAL TRADE</option>
+                                <option selected="selected" value="MODERN TRADE">MODERN TRADE</option>
+                                <option selected="selected" value="SSO">SSO</option>
+                                <option selected="selected" value="Sub Stockist">Sub Stockist</option>
+                                <option selected="selected" value="WHOLESALE">WHOLESALE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="key_outlet" class="required">Key Outlet Types</label>
+                            <select class="custom-select" id="key_outlet">
+                                <option selected="selected" value="All">All</option>
+                                <option value="1">Key Outlets</option>
+                                <option value="0">Non- key Outlets</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="sale_type" class="required">Type</label>
+                        <div class="custom-multiple-select-container">
+                            <select multiple="multiple" class="custom-multiple-select" id="sale_type">
+                                <option  value="SKU_WISE">SKU Wise</option>
+                                <option  value="OUTLET_WISE">Outlet Wise</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="sku_period" class="required">Period</label>
+                            <select class="custom-select" id="sku_period">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                                <option value="101">Last One Month (From Today)</option>
+                                <option value="103">Last 3 Months (From Today)</option>
+                                <option value="106">Last 6 Months (From Today)</option>
+                                <option value="109">Custom Date Range</option>
+                            </select>
+                        </div>
+                    </div>
+                  
+                    <div style="display:none;" class="col-lg-8 col-md-12 col-sm-12 sku-period-dates-selection">
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="sku-from-date" class="required">From Date</label>
+                                    <input type="text" class="form-control" id="sku-from-date" autocomplete="off" placeholder="Enter From Date">
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-sm-12">
+                                <div class="form-group">
+                                    <label for="sku-to-date" class="required">To Date</label>
+                                    <input type="text" autocomplete="off" class="form-control" id="sku-to-date" placeholder="Enter To Date">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="sourcedata" class="required"> Source Data</label>
+                        <select id="sourcedata" class="custom-select">
+                            <option value=""> --Select Source Data ---</option>
+                            <option value="D">DMS (Botree DMS Data)</option>
+                            <option value="N">Non - DMS(Derived Secondary)</option>
+                            <option value="S">SFA (Mobile Application)</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <label for="item_brand">Item Brand * </label>
+                        <div class="custom-multiple-select-container">
+                            <select multiple="multiple" class="custom-multiple-select" id="item_brand">
+                               
+                            </select>
+                        </div>
+                    </div>
+                }
+            }
+
             @{
                 string[] masterView = { "UFSO" };
                 string? viewName = masterView.FirstOrDefault(obj => obj==ReportType);
@@ -350,32 +459,64 @@
                     </div>
             }
             @{
-                string[] uolView = { "UOL" };
+                string[] uolView = { "CLO" };
                 string? uolViewName = uolView.FirstOrDefault(obj => obj==ReportType);
                 if ((viewName!="" && viewName != null) || (uolViewName!="" && uolViewName!=null))
                 {
 
                     <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
-                        <label for="filter" class="required"> Filter</label>
-                        <div class="custom-multiple-select-container">
-                            <select id="filter" multiple="multiple" class="custom-multiple-select">
-                                <option value="B"> Billed</option>
-                                <option value="U"> Un-billed</option>
+                        <div class="form-group">
+                            <label for="Year" class="required">Year</label>
+                            <select class="custom-select" id="Year">
+                                <option value="">Select Year</option>
+                                <option value="2026">2026</option>
+                                <option value="2025">2025</option>
+                                <option value="2024">2024</option>
+                                <option value="2023">2023</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
+                        <div class="form-group">
+                            <label for="month" class="required">Month</label>
+                            <select class="custom-select" id="Month">
+                                <option value="">Select Month</option>
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
                             </select>
                         </div>
                     </div>
                     <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
-                        <label for="sourcedata" class="required"> Source Data</label>
-                        <select id="sourcedata" class="custom-select">
-                            <option value=""> --Select Source Data ---</option>
-                            <option value="D"> DMS (CDMS/ Purnam Data)</option>
-                            <option value="S"> SFA (Mobile Application)</option>
-                        </select>
+                        <div class="form-group">
+                            <label for="month" class="required">Select Week</label>
+                            <select class="custom-select" id="Week">
+                                <option value="">Select Week</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>                           
+                            </select>
+                        </div>
                     </div>
 
                  }
              }
-            
+
+
+           
+
+
             <div class="col-lg-4 col-md-6 col-sm-12 col-xxl-3">
                 <label for="filter" class="required">Select Column For Export</label>
                 <div class="custom-multiple-select-container">

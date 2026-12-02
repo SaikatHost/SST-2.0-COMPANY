@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BISKFarm.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4634f980f2170b1d0ef50b4ae77a42d5bc214423")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e77bb427e896dd7ad5797bb9c60539fc05e5f058")]
 [assembly: System.Reflection.AssemblyProductAttribute("BISKFarm.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BISKFarm.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

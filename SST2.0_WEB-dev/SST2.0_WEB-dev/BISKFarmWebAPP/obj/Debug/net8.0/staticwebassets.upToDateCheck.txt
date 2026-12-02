@@ -15,7 +15,9 @@ wwwroot\css\custom.css
 wwwroot\css\Department\Department.css
 wwwroot\css\DsOnboarding\DsOnboardingCreate.cshtml
 wwwroot\css\DsOnboarding\DsOnboardingCreate.css
+wwwroot\css\FareChart\FareChartStyleSheet.css
 wwwroot\css\feed.css
+wwwroot\css\FJPEntry\FJPEntrySheet.css
 wwwroot\css\ISR_SIOnboarding\ISR_SIOnboardingCreate.css
 wwwroot\css\Onboarding\DsRouteExchange.css
 wwwroot\css\pop-up.css
@@ -32,6 +34,7 @@ wwwroot\js\custom.js
 wwwroot\js\DepartmentCardManagement\DepartmentCardManagement.js
 wwwroot\js\Department\Department.js
 wwwroot\js\excel-columns.js
+wwwroot\js\FareChart\FareChartScript.js
 wwwroot\js\FeaturePage\FeaturePage.js
 wwwroot\js\Home\CompanyAnnouncementFeed.js
 wwwroot\js\Login\login-auth.js
@@ -42,6 +45,7 @@ wwwroot\js\Onboarding\DsOnboarding\dsonboardingcreate.js
 wwwroot\js\Onboarding\DsRouteExchange\DsRouteExchange.js
 wwwroot\js\Onboarding\ISR_SIOnboarding\IsrSiApproveUnapprovedMDMScript.js
 wwwroot\js\Onboarding\ISR_SIOnboarding\isrsiapproveunapprovedmisscript.js
+wwwroot\js\Onboarding\ISR_SIOnboarding\IsrSiRouteRequestScript.js
 wwwroot\js\Onboarding\ISR_SIOnboarding\ISR_SIOnboarding.js
 wwwroot\js\Onboarding\Onboarding.js
 wwwroot\js\Onboarding\RDSBusinessProposal.js
@@ -51,6 +55,7 @@ wwwroot\js\Onboarding\RDSSuperProfileback.js
 wwwroot\js\Onboarding\RDSSuperProfileDraft.js
 wwwroot\js\pagination.js
 wwwroot\js\Product\Product.js
+wwwroot\js\RDSOrderEntry\RDSOrderEntry.js
 wwwroot\js\Report\master\MasterPanel.js
 wwwroot\js\Report\ReportPanel.js
 wwwroot\js\Role\Role.js
@@ -60,6 +65,7 @@ wwwroot\js\Score\ScoreCardAttribute.js
 wwwroot\js\Score\ScoreMatrix.js
 wwwroot\js\Score\Segment.js
 wwwroot\js\script.js
+wwwroot\js\Shared\HierarchyDropdowns.js
 wwwroot\js\sidebar.js
 wwwroot\js\site.js
 wwwroot\js\SubOnboarding\SubOnboarding.js
@@ -76,4 +82,15 @@ wwwroot\lib\jquery-validation-unobtrusive\jquery.validate.unobtrusive.min.js
 wwwroot\lib\jquery-validation-unobtrusive\LICENSE.txt
 wwwroot\lib\jquery-validation\LICENSE.md
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\js\Onboarding\ISR_SIOnboarding\IsrSiRouteRequestScript.js
+wwwroot\SOP\Amended SOP for Non-Standard Damage - 290126.pdf
+wwwroot\SOP\SOP for DS On-Boarding - 200525.docx.pdf
+wwwroot\SOP\SOP for FJP CREATION 010525.docx
+wwwroot\SOP\SOP for Incentive Guideline 010425.docx
+wwwroot\SOP\SOP for ISR Onboarding - 200525.pdf
+wwwroot\SOP\SOP for Non-Standard Damage - 010525.pdf
+wwwroot\SOP\SOP for RDS ROI Subsidy - 180425.docx
+wwwroot\SOP\SOP for Super Stockist - Sub Distributor Strategy.pdf
+wwwroot\SOP\SOP for Ways of Working - 100525.docx
+wwwroot\SOP\SOP of Ageing Stock Liquidation-190425.pdf
+wwwroot\SOP\SOP ON FOCUS SKU Planning-010525.pdf
+wwwroot\js\FJPEntry\FjpCalendarScript.js

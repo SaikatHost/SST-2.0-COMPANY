@@ -1,0 +1,68 @@
+@*
+    Reusable BM -> State -> ASM -> SO dropdowns (Select2 + Master/GetHierarchy).
+
+    Usage in a view:
+        <partial name="_HierarchyDropdowns" />
+        (optional) <partial name="_HierarchyDropdowns" view-data='new ViewDataDictionary(ViewData) { { "HierarchyColClass", "col-12 col-md-3" } }' />
+
+    In @section Scripts add:
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <script src="~/js/Shared/HierarchyDropdowns.js" asp-append-version="true"></script>
+
+    Then in the page script call HierarchyDropdowns.init({ ... }) — see HierarchyDropdowns.js.
+*@
+@{
+    var colClass = ViewData["HierarchyColClass"] as string ?? "col-12 col-sm-6 col-lg-3";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<style>
+    .select2-container--default .select2-selection--single {
+        height: 38px !important;
+        border: 1px solid #ced4da;
+    }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 36px !important;
+            padding-left: 12px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
+        }
+</style>
+
+<div class="row g-3">
+    <div class="@colClass">
+        <div class="form-group">
+            <label class="form-label" for="ddlBM">Business Manager (BM) <span style="color:red">*</span></label>
+            <select id="ddlBM" class="form-control hierarchy-select2" style="width:100%;">
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="@colClass">
+        <div class="form-group">
+            <label class="form-label" for="ddlState">State <span style="color:red">*</span></label>
+            <select id="ddlState" class="form-control hierarchy-select2" style="width:100%;" disabled>
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="@colClass">
+        <div class="form-group">
+            <label class="form-label" for="ddlASM">Area Sales Manager (ASM) <span style="color:red">*</span></label>
+            <select id="ddlASM" class="form-control hierarchy-select2" style="width:100%;" disabled>
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+    <div class="@colClass">
+        <div class="form-group">
+            <label class="form-label" for="ddlSO">Sales Officer (SO) <span style="color:red">*</span></label>
+            <select id="ddlSO" class="form-control hierarchy-select2" style="width:100%;" disabled>
+                <option value=""></option>
+            </select>
+        </div>
+    </div>
+</div>

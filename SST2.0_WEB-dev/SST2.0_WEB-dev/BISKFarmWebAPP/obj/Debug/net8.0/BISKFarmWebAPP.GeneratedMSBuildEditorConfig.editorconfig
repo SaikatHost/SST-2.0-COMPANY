@@ -51,8 +51,16 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGVwYXJ0bWVudFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/FareChart/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmFyZUNoYXJ0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/FeaturePage/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRmVhdHVyZVBhZ2VcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/FJP/FJPEntry.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRkpQXEZKUEVudHJ5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Home/Index.cshtml]
@@ -143,6 +151,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdFxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/RDSOrderEntry/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUkRTT3JkZXJFbnRyeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Report/MasterPanel.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0XE1hc3RlclBhbmVsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -185,6 +197,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Shared/_HierarchyDropdowns.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9IaWVyYXJjaHlEcm9wZG93bnMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/PROJECT/SST 2.0 Develop/SST2.0_WEB-dev/SST2.0_WEB-dev/BISKFarmWebAPP/Views/Shared/_ValidationScriptsPartial.cshtml]

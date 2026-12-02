@@ -1231,6 +1231,473 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FareChartMasterController",
+    "Method": "Approve",
+    "RelativePath": "api/FareChartMaster/fare-chart-approve",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "BISKFarm.Contracts.DTOs.Request.FareChart.FareChartApproveRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FareChartMasterController",
+    "Method": "BikeApproveUnapprove",
+    "RelativePath": "api/FareChartMaster/fare-chart-bike-approve",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "BISKFarm.Contracts.DTOs.Request.FareChart.FareChartApproveRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FareChartMasterController",
+    "Method": "Unlock",
+    "RelativePath": "api/FareChartMaster/fare-chart-unlock",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "BISKFarm.Contracts.DTOs.Request.FareChart.FareChartApproveRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FareChartMasterController",
+    "Method": "GetActiveIsrSiByAsmAsy",
+    "RelativePath": "api/FareChartMaster/get-active-isr-si-by-asm",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "asmId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "action",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FareChartMasterController",
+    "Method": "GetFareChart",
+    "RelativePath": "api/FareChartMaster/get-fare-chart",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "groupCode",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "bmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "asmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "soId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "isrId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FareChartMasterController",
+    "Method": "GetRDSTownListBmAsmSo",
+    "RelativePath": "api/FareChartMaster/get-rds-town-list",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "bmId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "asmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "soId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FareChartMasterController",
+    "Method": "SaveFareChart",
+    "RelativePath": "api/FareChartMaster/save-fare-chart",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.FareChart.FareChartSaveRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "DeleteFjpDayPlan",
+    "RelativePath": "api/FJPEntry/delete-fjp-day-plan",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "fjpDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "monthNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "yearNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "bmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "asmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "soId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "isrId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetActiveRouteByRDS",
+    "RelativePath": "api/FJPEntry/get-active-route-by-rds",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetDaTa",
+    "RelativePath": "api/FJPEntry/get-da-ta-bm-asm-so-isr",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "FromTown",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "ToTown",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "NightTown",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "RDS_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsLeave",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "HomeTownName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SO_Relocation",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "SO_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "ASM_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "BM_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "ISR_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetFJPMonthPlans",
+    "RelativePath": "api/FJPEntry/get-fjp-month-plans",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "MonthNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "YearNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "bmID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "asmID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "soID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "isrID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetHeadQtr",
+    "RelativePath": "api/FJPEntry/get-head-qtr",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "State",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "BM_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "ASM_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "SO_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "MonthNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "YearNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetLastFjpContactByRDS",
+    "RelativePath": "api/FJPEntry/get-last-fjp-contact-by-rds",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "asmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "soId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetLeaveTypeList",
+    "RelativePath": "api/FJPEntry/get-leave-type-list",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "asmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "soId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetRdsSuperBySO",
+    "RelativePath": "api/FJPEntry/get-rds-super-byso",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "soId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "superOnly",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetRdsSubTownByRDS",
+    "RelativePath": "api/FJPEntry/get-super-sub-town-by-super",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "SaveFjp",
+    "RelativePath": "api/FJPEntry/save-fjp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Fjp.SaveFjpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "BISKFarm.WebApi.Controllers.ISRSIOnboarding.ISRSIOnboardingController",
     "Method": "GetRouteRequestReport",
     "RelativePath": "api/ISRSIOnboarding/get-asm-route-status-report",
@@ -3721,6 +4188,143 @@
         "Name": "USERTYPE",
         "Type": "System.String",
         "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOrderEntry.RDSOrderEntryController",
+    "Method": "GetRDSSchBDays",
+    "RelativePath": "api/RDSOrderEntry/get-rds-order-entry",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "RDS_ID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "NormDays",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOrderEntry.RDSOrderEntryController",
+    "Method": "GetRDSOrderNo",
+    "RelativePath": "api/RDSOrderEntry/get-rds-order-no",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "MonthNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "YearNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "rdsID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsUpload",
+        "Type": "System.Nullable\u00601[[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOrderEntry.RDSOrderEntryController",
+    "Method": "GetRDSOrderView",
+    "RelativePath": "api/RDSOrderEntry/get-rds-order-view",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "orderNo",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "rdsID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOrderEntry.RDSOrderEntryController",
+    "Method": "GetRDSSchBDays",
+    "RelativePath": "api/RDSOrderEntry/get-rds-sch-b-days",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "rdsID",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOrderEntry.RDSOrderEntryController",
+    "Method": "ResendRdsOrderMail",
+    "RelativePath": "api/RDSOrderEntry/resend-rds-order-mail",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.RdsOrderSave.RdsOrderResendRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOrderEntry.RDSOrderEntryController",
+    "Method": "SaveRdsOrder",
+    "RelativePath": "api/RDSOrderEntry/save-rds-order",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.RdsOrderSave.RdsOrderSaveRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.RDSOrderEntry.RDSOrderEntryController",
+    "Method": "SubmitRdsOrder",
+    "RelativePath": "api/RDSOrderEntry/submit-rds-order",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.RdsOrderSave.RdsOrderSaveRequest",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []

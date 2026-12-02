@@ -1820,4 +1820,32 @@ C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.WebApi.deps.json
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.WebApi.runtimeconfig.json
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.WebApi.dll
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.WebApi.pdb
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\BISKFarm.WebApi.staticwebassets.runtime.json
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\BISKFarm.WebApi.runtimeconfig.dev.json
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.lib.module.js
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.js
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\HotReload\Microsoft.NET.Sdk.BlazorWeb.HotReload.BrowserTools.Config.js
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\HotReload\browser-tools-key.public.json
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\HotReload\browser-tools-key.private.json
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\jsmodules\jsmodules.build.manifest.json
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\scopedcss\scopedcss.cache
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\ClosedXML.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\ClosedXML.Parser.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\DocumentFormat.OpenXml.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\DocumentFormat.OpenXml.Framework.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\ExcelNumberFormat.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\RBush.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\SixLabors.Fonts.dll
+D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\bin\Debug\net8.0\System.IO.Packaging.dll
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\appsettings.Development.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\appsettings.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\RdsBussinessProposalForm.default.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.staticwebassets.runtime.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.staticwebassets.endpoints.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.exe
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.runtimeconfig.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.runtimeconfig.dev.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.dll
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.WebApi.pdb
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarmWebAPI\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

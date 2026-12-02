@@ -1,0 +1,359 @@
+﻿.d-none {
+    display: none !important;
+}
+
+.fc-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #facc15;
+    color: #111827;
+    font-size: .75rem;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.fc-sec-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+    .fc-sec-head h4 {
+        margin-right: auto;
+    }
+
+.fc-pin {
+    font-size: .7rem;
+    color: #64748b;
+    min-height: 16px;
+    margin-top: 3px;
+}
+
+.fc-row-tight {
+    margin-bottom: 0 !important;
+}
+
+.fc-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: .7rem;
+    font-weight: 600;
+}
+
+    .fc-status.draft {
+        background: #fefcbf;
+        color: #b7791f;
+    }
+
+    .fc-status.saved {
+        background: #ebf8ff;
+        color: #2b6cb0;
+    }
+
+    .fc-status.submitted {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+.fc-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: .65rem;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+    .fc-tag.os {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .fc-tag.hq {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .fc-tag.new {
+        background: #facc15;
+        color: #111827;
+    }
+
+    .fc-tag.edited {
+        background: #fef9c3;
+        color: #854d0e;
+    }
+
+.fc-input-group {
+    display: flex;
+    align-items: stretch;
+}
+
+    .fc-input-group .form-control {
+        border-radius: .25rem 0 0 .25rem;
+        min-width: 0;
+    }
+
+    .fc-input-group .fc-addon {
+        display: flex;
+        align-items: center;
+        padding: 0 .75rem;
+        font-size: .75rem;
+        color: #475569;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-left: 0;
+        white-space: nowrap;
+    }
+
+        .fc-input-group .fc-addon:last-child {
+            border-radius: 0 .25rem .25rem 0;
+        }
+
+    .fc-input-group .form-control + .fc-addon + .form-control {
+        border-radius: 0;
+        border-left: 0;
+    }
+
+    .fc-input-group .btn {
+        border-radius: 0 .25rem .25rem 0;
+    }
+
+.fc-fare-label {
+    font-size: .75rem;
+    font-weight: 500;
+    color: #2d3748;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .fc-fare-label i {
+        color: #ca8a04;
+        width: 14px;
+    }
+
+.fc-btn-swap {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    padding: 0;
+    margin-top: 22px;
+    background: #fff;
+    border: 1px solid #d7dbe1;
+    color: #475569;
+}
+
+    .fc-btn-swap:hover {
+        background: #fef9c3;
+        border-color: #facc15;
+    }
+
+.fc-summary {
+    position: sticky;
+    top: 85px;
+}
+
+.fc-total {
+    background: #111827;
+    color: #fff;
+    border-radius: .5rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+}
+
+    .fc-total small {
+        color: #cbd5e1;
+        font-size: .7rem;
+    }
+
+    .fc-total .amt {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #facc15;
+        line-height: 1.3;
+    }
+
+    .fc-total .route {
+        font-size: .75rem;
+        color: #e2e8f0;
+    }
+
+.fc-check {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+}
+
+    .fc-check li {
+        font-size: .75rem;
+        color: #64748b;
+        padding: 4px 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+        .fc-check li.ok {
+            color: #16a34a;
+        }
+
+.fc-warn {
+    font-size: .7rem;
+    color: #d97706;
+    min-height: 16px;
+    margin-top: 3px;
+}
+
+.fc-hint {
+    font-size: .7rem;
+    color: #64748b;
+    margin-top: .75rem;
+    line-height: 1.5;
+}
+
+.fc-table td.num, .fc-table th.num {
+    text-align: right;
+}
+
+.fc-table tr.row-edit td {
+    background: #fefce8 !important;
+}
+
+.fc-empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 2rem 0;
+    font-size: .8rem;
+}
+
+.fc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+    .fc-actions .fc-msg {
+        font-size: .75rem;
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+.btn-unlock {
+    background: #fff;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+    .btn-unlock:hover {
+        background: #dc2626;
+        color: #fff;
+    }
+
+.btn[disabled] {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.fc-search {
+    max-width: 240px;
+    min-height: 38px !important;
+    height: 38px !important;
+}
+
+/* ---------- Saved routes pagination ---------- */
+.fc-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 2px 0;
+    font-size: .8rem;
+    color: #64748b;
+}
+
+.fc-pager-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fc-page-size {
+    width: auto !important;
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 2px 8px !important;
+    font-size: .8rem;
+}
+
+.fc-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+    .fc-pages button {
+        min-width: 32px;
+        height: 32px;
+        padding: 0 8px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: #fff;
+        color: #334155;
+        font-size: .8rem;
+        cursor: pointer;
+    }
+
+        .fc-pages button:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+
+        .fc-pages button.active {
+            background: #ca8a04;
+            border-color: #ca8a04;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .fc-pages button:disabled {
+            opacity: .45;
+            cursor: default;
+        }
+
+    .fc-pages .gap {
+        padding: 0 4px;
+        line-height: 32px;
+    }
+
+@media (max-width: 991px) {
+    .fc-summary {
+        position: static;
+    }
+}
+
+/* ---------- Town dropdowns (Select2): red border when invalid ---------- */
+select.fc-town.is-invalid + .select2-container .select2-selection {
+    border-color: #dc3545 !important;
+}
+
+/* ---------- Approved label ---------- */
+.fc-status.approved {
+    background: #dcfce7;
+    color: #15803d;
+}

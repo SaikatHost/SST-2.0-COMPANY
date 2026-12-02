@@ -150,6 +150,19 @@ $(document).on('click', '#applyfilters', function (e) {
     if (reportType != 'RDSO' && reportType != 'SKU') {
         isMultiSelectEmpty('#rds', 'RDS');
     }
+
+     //isMultiSelectEmpty('#business-manager', 'Business Manager');
+    if (reportType!='SKUM') {
+        isMultiSelectEmpty('#asm', 'ASM');
+        isMultiSelectEmpty('#regions', 'Region');
+        isMultiSelectEmpty('#states', 'State');
+        isMultiSelectEmpty('#sales-officer', 'Sales Officer');
+    }
+ 
+    if (reportType != 'RDSO' && reportType != 'SKUM') {
+        isMultiSelectEmpty('#rds', 'RDS');
+    }
+
     isMultiSelectEmpty('#ColumnSelectForExport', 'Select Column For Export');
 
     
@@ -356,7 +369,7 @@ function fetchAndPopulateCascadingDropdown(targetSelectId, sourceSelectId, searc
         SearchTextParam1 = sourceSelectedValues.map(extractIdFromOption).join(',');
     }
 
-    debugger;
+
     //console.log({ searchNumParam1: searchNumParam, SearchTextParam1: SearchTextParam1 });
    const USP_USER_IDN =localStorage.getItem("USP_USER_IDN")
    const USP_GROUP_CODE =localStorage.getItem("USP_GROUP_CODE")
@@ -445,7 +458,7 @@ $(document).ready(function () {
 })
 
 function dropdownItemBrand(brand_type) {
-    debugger;
+   
     const USP_USER_IDN =localStorage.getItem("USP_USER_IDN")
     const USP_GROUP_CODE = localStorage.getItem("USP_GROUP_CODE")
     const IS_CRA = getIsCra()
@@ -854,6 +867,7 @@ function fetchReportData() {
     const toDate = $('#outlet-to-date').val();
     const viewName = $("#ReportType").val();
     const month = $("#Month").val();
+    const week = $("#Week").val();
     const year = $("#Year").val();
     const dataSource = $("#data_source").val();
     const dataType = $("#data_type").val();
@@ -879,6 +893,7 @@ function fetchReportData() {
         "IS_ONLY_SUB": (viewName == "UOL") ? true : false,
         "Data_Source": dataSource ||sourceType,
         "Month": month || 0,
+        "Week": week || 0,
         "Year": year || 0,  
         "Data_Type": dataType || filterType,
         "Brand_Type": brandType,

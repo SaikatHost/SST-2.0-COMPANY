@@ -235,7 +235,71 @@ namespace BISKFarm.WebApi.Controllers
                     result.LastCallData = dataList;
                     result.IsValid = true;
                 }
-                else
+                else if (body.View_Name == "SKUM")
+                {
+                        FilterSkuEntityModel filterObj = new FilterSkuEntityModel();
+
+                        filterObj.REGION = body.REGION;
+                        filterObj.ZONE_STATE = body.ZONE_STATE;
+                        filterObj.ASM_ID = body.ASM_ID;
+                        filterObj.SO_ID = body.SO_ID;
+                        filterObj.RDS_ID = body.RDS_ID;
+                        filterObj.FROM_DATE = body.FROM_DATE;
+                        filterObj.TO_DATE = body.TO_DATE;
+                        filterObj.DATE_TYPE = body.DATE_TYPE;
+                        filterObj.BRAND_TYPE = body.BRAND_TYPE;
+                        filterObj.CHANNEL_TYPE = body.CHANNEL_TYPE;
+                        filterObj.KEY_OUTLET = body.KEY_OUTLET;
+                        filterObj.YEAR = Year;
+                        filterObj.DATA_SOURCE = body.DATA_SOURCE;
+                        filterObj.ITEM_BRAND = (body.ITEM_BRAND != null) ? body.ITEM_BRAND : "";
+                        filterObj.IS_SKU_WISE = (body.IS_SKU_WISE) ? 1 : 0;
+                        filterObj.IS_OUTLET_WISE = (body.IS_OUTLET_WISE) ? 1 : 0;
+                       
+                        
+                        
+                      
+                        //filterObj.VIEW_NAME = body.View_Name;
+                        //filterObj.FILTER_TYPE = body.FILTER_TYPE;
+                        //filterObj.IS_ONLY_SUB = false;
+                        //List<SkuDumpDataResponseEntity> dataList = _reportGenerationServices.getAllSkuReportMasterData(filterObj);
+                        //List<SkuDumpDataResponseEntity> dataList = _reportGenerationServices.getAllSkuReportMasterData(filterObj);
+                        //var dataList = _reportRepository.GetSkuReports(filterObj);
+                        var repo = new ReportRepository(_configuration);
+                        var dataList = repo.getAllSkuReportMT(filterObj);
+                        result.LastCallData = dataList;
+                        result.IsValid = true;
+                    }
+                else if (body.View_Name == "CLO")
+                   {
+                        //ClosingStockSalesFilterModel
+
+                        ClosingStockSalesFilterModel filterObj = new ClosingStockSalesFilterModel();
+
+                        filterObj.View_ID = body.View_Name;
+                        filterObj.RDS_ID = body.RDS_ID;
+                        filterObj.MONTH_NO = body.MONTH;
+                        filterObj.YEAR_NO = body.YEAR;
+                        filterObj.WEEK_NO = body.WEEK;
+                        
+
+
+
+                        //filterObj.VIEW_NAME = body.View_Name;
+                        //filterObj.FILTER_TYPE = body.FILTER_TYPE;
+                        //filterObj.IS_ONLY_SUB = false;
+                        //List<SkuDumpDataResponseEntity> dataList = _reportGenerationServices.getAllSkuReportMasterData(filterObj);
+                        //List<SkuDumpDataResponseEntity> dataList = _reportGenerationServices.getAllSkuReportMasterData(filterObj);
+                        //var dataList = _reportRepository.GetSkuReports(filterObj);
+                        var repo = new ReportRepository(_configuration);
+                        var dataList = repo.getClosingStockSalseReport(filterObj);
+                        result.LastCallData = dataList;
+                        result.IsValid = true;
+
+
+                    } 
+                    
+               else
                 {
                     //List<UnbilledDumpDataResponseEntity> dataList = _reportGenerationServices.getAllReportGenerationData(body);
                     var repo = new ReportRepository(_configuration);

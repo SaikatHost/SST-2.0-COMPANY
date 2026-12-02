@@ -5,8 +5,10 @@ using BISKFarm.Contracts.DTOs.Common;
 using BISKFarm.Contracts.DTOs.Request.Common;
 using BISKFarm.Contracts.DTOs.Request.DSOnboarding;
 using BISKFarm.Contracts.DTOs.Request.ISR_SIOnboarding;
+using BISKFarm.Contracts.DTOs.Request.RdsOrderSave;
 using BISKFarm.Domain.Entities;
 using BISKFarm.Domain.Interfaces.Repositories;
+using ClosedXML.Excel;
 using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -14,6 +16,8 @@ using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
@@ -2474,6 +2478,607 @@ namespace BISKFarm.Infrastructure.Service
             return retValue;
         }
 
+        //RDS ORDER ENTRY START
+        private static HashSet<string> ParseMailIds(string? raw)
+        {
+            var mails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (string.IsNullOrWhiteSpace(raw)) return mails;
+
+            foreach (var part in raw.Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var id = part.Trim();
+                if (id.Length > 0 && MailAddress.TryCreate(id, out _))
+                    mails.Add(id);
+            }
+            return mails;
+        }
+        private static string SafeFileName(string value)
+        {
+            // RDS_ORDER_NO looks like 20/11/2026/1023/03-14:25 -> 20-11-2026-1023-03-14-25
+            var invalid = Path.GetInvalidFileNameChars().Concat(new[] { '/', '\\', ':' }).ToHashSet();
+            return new string(value.Select(c => invalid.Contains(c) ? '-' : c).ToArray());
+        }
+
+        public async Task<string> RdsOrderSubmitMail(RdsOrderSaveRequest request, RdsOrderSubmitResult result)
+        {
+            var retValue = "";
+            try
+            {
+                if (request == null || result == null || string.IsNullOrWhiteSpace(result.RDS_ORDER_NO))
+                    return "No data to send";
+
+                // ---------------- Only items actually ordered ----------------
+                var items = (request.Items ?? new List<RdsOrderItem>())
+                    .Where(i => i.ActOrder > 0)
+                    .ToList();
+
+                if (items.Count == 0)
+                    return "No order items to send";
+
+                const string statusText = "Submitted";
+                const string statusIcon = "&#128230;";      // 📦
+                const string statusColor = "#1d4ed8";       // blue
+                const string statusBg = "#dbeafe";
+
+                string orderDate = DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt");
+
+                string rdsOrderNo = result.RDS_ORDER_NO.Trim();
+                string rdsId = request.RdsId?.Trim() ?? "";
+                string rdsName = request.RdsName?.Trim() ?? "";
+                string bmName = request.BmName?.Trim() ?? "";
+                string asmName = request.AsmName?.Trim() ?? "";
+                string soName = request.SoName?.Trim() ?? "";
+
+                string rdsOrderNoHtml = WebUtility.HtmlEncode(rdsOrderNo);
+                string rdsIdHtml = WebUtility.HtmlEncode(rdsId);
+                string rdsNameHtml = WebUtility.HtmlEncode(rdsName);
+
+                decimal totalQty = items.Sum(i => i.ActOrder);
+                decimal totalValue = items.Sum(i => i.ActOrder * i.Rate);
+
+                // ---------------- Remarks (optional) ----------------
+                string remarks = request.HeaderRemarks?.Trim() ?? "";
+                bool hasRemarks = remarks.Length > 0;
+
+                // ---------------- Mail lists (valid, no duplicates) ----------------
+                var depotMails = ParseMailIds(result.TO_EMAIL);
+                var ccMails = ParseMailIds(result.CC_EMAIL);
+                ccMails.ExceptWith(depotMails);             // don't CC someone already in To
+
+                if (depotMails.Count == 0)
+                    return $"Depot mail ID not found (RDS ID - {rdsId})";
+
+                var sb = new StringBuilder();
+
+                sb.Append("<html><body style='font-family:Arial; font-size:12px;'>");
+                sb.Append("Dear Depot Team,<br><br>");
+
+                // ---------- Body text ----------
+                sb.Append($"A new order has been <b style='color:{statusColor};'>{statusText}</b> for RDS " +
+                          $"<b>{rdsNameHtml}</b> (ID - {rdsIdHtml}). " +
+                          $"Order number: <b>{rdsOrderNoHtml}</b>. " +
+                          "Please find the order item details in the attached Excel file and process the dispatch accordingly.<br><br>");
+
+                // ---------- Status banner ----------
+                sb.Append($"<table cellpadding='8' cellspacing='0' style='border-collapse:collapse; margin-bottom:16px; " +
+                          $"background-color:{statusBg}; border-left:5px solid {statusColor}; font-size:13px;'>");
+                sb.Append($"<tr><td style='color:{statusColor}; font-size:16px; font-weight:bold;'>{statusIcon} RDS ORDER {statusText.ToUpper()}</td></tr>");
+                sb.Append($"<tr><td><b>Order No:</b> {rdsOrderNoHtml}</td></tr>");
+                sb.Append($"<tr><td><b>{statusText} On:</b> {orderDate}</td></tr>");
+                sb.Append("</table>");
+
+                // ---------- Remarks (only if provided) ----------
+                if (hasRemarks)
+                {
+                    string remarksHtml = WebUtility.HtmlEncode(remarks)
+                        .Replace("\r\n", "<br>")
+                        .Replace("\n", "<br>");
+
+                    sb.Append("<table cellpadding='8' cellspacing='0' style='border-collapse:collapse; margin-bottom:16px; " +
+                              "background-color:#f1f5f9; border-left:5px solid #475569; font-size:13px; max-width:800px;'>");
+                    sb.Append("<tr><td style='font-weight:bold; color:#334155;'>Remarks:</td></tr>");
+                    sb.Append($"<tr><td style='color:#0f172a;'>{remarksHtml}</td></tr>");
+                    sb.Append("</table>");
+                }
+
+                // ---------- Order summary table ----------
+                var summary = new List<(string Label, string Value)>
+        {
+            ("Order No",       rdsOrderNo),
+            ("RDS ID",         rdsId),
+            ("RDS Name",       rdsName),
+            ("BM",             bmName),
+            ("ASM",            asmName),
+            ("SO",             soName),
+            ("No. of Items",   items.Count.ToString()),
+            ("Total Order Qty", totalQty.ToString("0.##")),
+            ("Total Order Value", totalValue.ToString("N2")),
+            ("Total Volume",   result.TOTAL_VOLUME.ToString("0.###")),
+            ("Vehicle",        result.VEHICLE_TYPE ?? "-"),
+            ("Remittance Amt", request.RemittanceAmt.ToString("N2")),
+            ("UPI No",         request.UpiNo ?? "-"),
+            ("UPI Date",       request.UpiDate?.ToString("dd-MMM-yyyy") ?? "-")
+        };
+
+                if (request.CreditNoteAmt.HasValue)
+                    summary.Add(("Credit Note Amt", request.CreditNoteAmt.Value.ToString("N2")));
+
+                sb.Append("<b>Order Summary</b><br>");
+                sb.Append("<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse; font-size:12px; margin-bottom:16px;'>");
+                foreach (var (label, value) in summary)
+                {
+                    sb.Append($"<tr><th style='text-align:left; background-color:#facc15;'>{WebUtility.HtmlEncode(label)}</th>" +
+                              $"<td>{WebUtility.HtmlEncode(value)}</td></tr>");
+                }
+                sb.Append($"<tr><th style='text-align:left; background-color:#facc15;'>Status</th>" +
+                          $"<td style='background-color:{statusBg}; color:{statusColor}; font-weight:bold;'>{statusIcon} {statusText}</td></tr>");
+                sb.Append("</table>");
+
+                sb.Append("<p><b>Attachment:</b> Order item details (Excel).</p>");
+                sb.Append("<p>Please find the below link:- </p>");
+                sb.Append("<a href=https://analytics.biskfarm.com target=\"_blank\" style=\"background-color: #007BFF; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; text-decoration:none;\">Click Here</a>");
+                sb.Append("<br /><br />");
+                sb.Append("<span style='color:red; background-color:yellow;width:50%;font-weight:bold;'><b>N.B: This is a system generated mail, Please do not reply.</b></span>");
+                sb.Append("</body></html>");
+
+                using var mail = new MailMessage();
+
+                // ---------------- Recipients ----------------
+                // Live: To = Depot, CC = ASM + SO
+                //foreach (var m in depotMails) mail.To.Add(m);
+                //foreach (var m in ccMails) mail.CC.Add(m);
+
+                // Testing recipients
+                mail.To.Add(new MailAddress("saikat.mondal@biskfarm.com"));
+                //mail.CC.Add(new MailAddress("imman.bhattacharya@biskfarm.com"));
+                //mail.CC.Add(new MailAddress("sougata.das@biskfarm.com"));
+
+                mail.From = new MailAddress(_smtpSettings.SenderEmail,
+                    $"RDS ORDER || {statusText.ToUpper()}", Encoding.UTF8);
+
+                mail.Subject = $"RDS Order {statusText} - {rdsName} (RDS ID - {rdsId}) || Order No - {rdsOrderNo}";
+
+                mail.Body = sb.ToString();
+                mail.BodyEncoding = Encoding.UTF8;
+                mail.SubjectEncoding = Encoding.UTF8;
+                mail.IsBodyHtml = true;
+                mail.Priority = MailPriority.Normal;
+
+                // ---------------- Excel attachment ----------------
+                // Same layout as the old Purnam "RDS_Order_Report_<rds>_<yyyyMMdd>_<hhmmsstt>" file
+                using var excelStream = BuildRdsOrderExcel(request, result);
+                string fileName = $"RDS_Order_Report_{SafeFileName(rdsId)}_{DateTime.Now.ToString("yyyyMMdd_hhmmsstt", CultureInfo.InvariantCulture)}.xlsx";
+                mail.Attachments.Add(new Attachment(excelStream, fileName,
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+
+                using var client = new SmtpClient(_smtpSettings.Host, _smtpSettings.Port)
+                {
+                    UseDefaultCredentials = false,
+                    Credentials = new NetworkCredential(_smtpSettings.Username, _smtpSettings.Password),
+                    EnableSsl = _smtpSettings.EnableSsl,
+                    DeliveryMethod = SmtpDeliveryMethod.Network,
+                    Timeout = 100000
+                };
+
+                await client.SendMailAsync(mail);
+                retValue = "OK";
+            }
+            catch (Exception ex)
+            {
+                _commonRepository.addSysLog(new SST2_sysLog()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace
+                });
+                retValue = ex.Message;
+            }
+
+            return retValue;
+        }
+
+
+
+        public async Task<string> RdsOrderSubmitMail(RdsOrderSaveRequest request, RdsOrderSubmitResult result, bool isResend = false)
+        {
+            var retValue = "";
+            try
+            {
+                if (request == null || result == null || string.IsNullOrWhiteSpace(result.RDS_ORDER_NO))
+                    return "No data to send";
+
+                // ---------------- Only items actually ordered ----------------
+                var items = (request.Items ?? new List<RdsOrderItem>())
+                    .Where(i => i.ActOrder > 0)
+                    .ToList();
+
+                if (items.Count == 0)
+                    return "No order items to send";
+
+                const string statusText = "Submitted";
+                const string statusIcon = "&#128230;";      // 📦
+                const string statusColor = "#1d4ed8";       // blue
+                const string statusBg = "#dbeafe";
+
+                string orderDate = DateTime.Now.ToString("dd-MMM-yyyy hh:mm tt");
+                string resendTag = isResend ? " (Resent)" : "";
+
+                string rdsOrderNo = result.RDS_ORDER_NO.Trim();
+                string rdsId = request.RdsId?.Trim() ?? "";
+                string rdsName = request.RdsName?.Trim() ?? "";
+                string bmName = request.BmName?.Trim() ?? "";
+                string asmName = request.AsmName?.Trim() ?? "";
+                string soName = request.SoName?.Trim() ?? "";
+
+                string rdsOrderNoHtml = WebUtility.HtmlEncode(rdsOrderNo);
+                string rdsIdHtml = WebUtility.HtmlEncode(rdsId);
+                string rdsNameHtml = WebUtility.HtmlEncode(rdsName);
+
+                decimal totalQty = items.Sum(i => i.ActOrder);
+                decimal totalValue = items.Sum(i => i.ActOrder * i.Rate);
+
+                // ---------------- Remarks (optional) ----------------
+                string remarks = request.HeaderRemarks?.Trim() ?? "";
+                bool hasRemarks = remarks.Length > 0;
+
+                // ---------------- Mail lists (valid, no duplicates) ----------------
+                var depotMails = ParseMailIds(result.TO_EMAIL);
+                var ccMails = ParseMailIds(result.CC_EMAIL);
+                ccMails.ExceptWith(depotMails);             // don't CC someone already in To
+
+                if (depotMails.Count == 0)
+                    return $"Depot mail ID not found (RDS ID - {rdsId})";
+
+                var sb = new StringBuilder();
+
+                sb.Append("<html><body style='font-family:Arial; font-size:12px;'>");
+                sb.Append("Dear Depot Team,<br><br>");
+
+                // ---------- Body text ----------
+                sb.Append($"A new order has been <b style='color:{statusColor};'>{statusText}</b> for RDS " +
+                          $"<b>{rdsNameHtml}</b> (ID - {rdsIdHtml}). " +
+                          $"Order number: <b>{rdsOrderNoHtml}</b>. " +
+                          "Please find the order item details in the attached Excel file and process the dispatch accordingly.<br><br>");
+
+                // ---------- Status banner ----------
+                sb.Append($"<table cellpadding='8' cellspacing='0' style='border-collapse:collapse; margin-bottom:16px; " +
+                          $"background-color:{statusBg}; border-left:5px solid {statusColor}; font-size:13px;'>");
+                sb.Append($"<tr><td style='color:{statusColor}; font-size:16px; font-weight:bold;'>{statusIcon} RDS ORDER {statusText.ToUpper()}{resendTag.ToUpper()}</td></tr>");
+                sb.Append($"<tr><td><b>Order No:</b> {rdsOrderNoHtml}</td></tr>");
+                sb.Append($"<tr><td><b>{(isResend ? "Mail Re-sent On" : statusText + " On")}:</b> {orderDate}</td></tr>");
+                sb.Append("</table>");
+
+                // ---------- Remarks (only if provided) ----------
+                if (hasRemarks)
+                {
+                    string remarksHtml = WebUtility.HtmlEncode(remarks)
+                        .Replace("\r\n", "<br>")
+                        .Replace("\n", "<br>");
+
+                    sb.Append("<table cellpadding='8' cellspacing='0' style='border-collapse:collapse; margin-bottom:16px; " +
+                              "background-color:#f1f5f9; border-left:5px solid #475569; font-size:13px; max-width:800px;'>");
+                    sb.Append("<tr><td style='font-weight:bold; color:#334155;'>Remarks:</td></tr>");
+                    sb.Append($"<tr><td style='color:#0f172a;'>{remarksHtml}</td></tr>");
+                    sb.Append("</table>");
+                }
+
+                // ---------- Order summary table ----------
+                var summary = new List<(string Label, string Value)>
+        {
+            ("Order No",       rdsOrderNo),
+            ("RDS ID",         rdsId),
+            ("RDS Name",       rdsName),
+            ("BM",             bmName),
+            ("ASM",            asmName),
+            ("SO",             soName),
+            ("No. of Items",   items.Count.ToString()),
+            ("Total Order Qty", totalQty.ToString("0.##")),
+            ("Total Order Value", totalValue.ToString("N2")),
+            ("Total Volume",   result.TOTAL_VOLUME.ToString("0.###")),
+            ("Vehicle",        result.VEHICLE_TYPE ?? "-"),
+            ("Remittance Amt", request.RemittanceAmt.ToString("N2")),
+            ("UPI No",         request.UpiNo ?? "-"),
+            ("UPI Date",       request.UpiDate?.ToString("dd-MMM-yyyy") ?? "-")
+        };
+
+                if (request.CreditNoteAmt.HasValue)
+                    summary.Add(("Credit Note Amt", request.CreditNoteAmt.Value.ToString("N2")));
+
+                sb.Append("<b>Order Summary</b><br>");
+                sb.Append("<table border='1' cellpadding='5' cellspacing='0' style='border-collapse:collapse; font-size:12px; margin-bottom:16px;'>");
+                foreach (var (label, value) in summary)
+                {
+                    sb.Append($"<tr><th style='text-align:left; background-color:#facc15;'>{WebUtility.HtmlEncode(label)}</th>" +
+                              $"<td>{WebUtility.HtmlEncode(value)}</td></tr>");
+                }
+                sb.Append($"<tr><th style='text-align:left; background-color:#facc15;'>Status</th>" +
+                          $"<td style='background-color:{statusBg}; color:{statusColor}; font-weight:bold;'>{statusIcon} {statusText}</td></tr>");
+                sb.Append("</table>");
+
+                sb.Append("<p><b>Attachment:</b> Order item details (Excel).</p>");
+                sb.Append("<p>Please find the below link:- </p>");
+                sb.Append("<a href=https://analytics.biskfarm.com target=\"_blank\" style=\"background-color: #007BFF; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 8px; text-decoration:none;\">Click Here</a>");
+                sb.Append("<br /><br />");
+                sb.Append("<span style='color:red; background-color:yellow;width:50%;font-weight:bold;'><b>N.B: This is a system generated mail, Please do not reply.</b></span>");
+                sb.Append("</body></html>");
+
+                using var mail = new MailMessage();
+
+                // ---------------- Recipients ----------------
+                // Live: To = Depot, CC = ASM + SO
+                foreach (var m in depotMails) mail.To.Add(m);
+                foreach (var m in ccMails) mail.CC.Add(m);
+
+                // Testing recipients
+                //mail.To.Add(new MailAddress("saikat.mondal@biskfarm.com"));
+                //mail.CC.Add(new MailAddress("imman.bhattacharya@biskfarm.com"));
+
+                mail.From = new MailAddress(_smtpSettings.SenderEmail,
+                    $"RDS ORDER || {statusText.ToUpper()}", Encoding.UTF8);
+
+                mail.Subject = $"RDS Order {statusText}{resendTag} - {rdsName} (RDS ID - {rdsId}) || Order No - {rdsOrderNo}";
+
+                mail.Body = sb.ToString();
+                mail.BodyEncoding = Encoding.UTF8;
+                mail.SubjectEncoding = Encoding.UTF8;
+                mail.IsBodyHtml = true;
+                mail.Priority = MailPriority.Normal;
+
+                // ---------------- Excel attachment ----------------
+                // Same layout as the old Purnam "RDS_Order_Report_<rds>_<yyyyMMdd>_<hhmmsstt>" file
+                using var excelStream = BuildRdsOrderExcel(request, result);
+                string fileName = $"RDS_Order_Report_{SafeFileName(rdsId)}_{DateTime.Now.ToString("yyyyMMdd_hhmmsstt", CultureInfo.InvariantCulture)}.xlsx";
+                mail.Attachments.Add(new Attachment(excelStream, fileName,
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+
+                using var client = new SmtpClient(_smtpSettings.Host, _smtpSettings.Port)
+                {
+                    UseDefaultCredentials = false,
+                    Credentials = new NetworkCredential(_smtpSettings.Username, _smtpSettings.Password),
+                    EnableSsl = _smtpSettings.EnableSsl,
+                    DeliveryMethod = SmtpDeliveryMethod.Network,
+                    Timeout = 100000
+                };
+
+                await client.SendMailAsync(mail);
+                retValue = "OK";
+            }
+            catch (Exception ex)
+            {
+                _commonRepository.addSysLog(new SST2_sysLog()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace
+                });
+                retValue = ex.Message;
+            }
+
+            return retValue;
+        }
+
+        private static MemoryStream BuildRdsOrderExcel(RdsOrderSaveRequest request, RdsOrderSubmitResult result)
+        {
+            var inv = CultureInfo.InvariantCulture;
+            var blue = XLColor.FromHtml("#ADD8E6");
+            const int lastCol = 19;                                   // A..S
+
+            using var wb = new XLWorkbook();
+            var ws = wb.Worksheets.Add("Sheet1");
+            ws.Style.Font.FontName = "Calibri";
+            ws.Style.Font.FontSize = 11;
+
+            // ---------- Column widths (same as original) ----------
+            double[] widths = { 5, 30, 50, 8, 8, 9, 9, 7, 9, 8.86, 9, 8, 15, 10, 10, 10, 11, 20, 20 };
+            for (int c = 1; c <= lastCol; c++)
+                ws.Column(c).Width = widths[c - 1];
+
+            // ---------- Row 1 : column letters ----------
+            for (int c = 1; c <= lastCol; c++)
+            {
+                var cell = ws.Cell(1, c);
+                cell.Value = ((char)('A' + c - 1)).ToString();
+                cell.Style.Font.Bold = true;
+                cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                cell.Style.Alignment.Vertical = XLAlignmentVerticalValues.Top;
+            }
+
+            // ---------- Row 2 : title ----------
+            BoldText(ws.Cell("F2"), "RDS ORDER (PURNAM)  ( VERSION 8.1 DTD. 09/09/2016 )");
+
+            // ---------- Rows 4-8 : header block ----------
+            static string WithId(string? name, string? id) =>
+                string.IsNullOrWhiteSpace(id) ? (name ?? "") : $"{name} - {id}";
+
+            BoldText(ws.Cell("B4"), "BM NAME :" + WithId(request.BmName, request.BmId));
+            BoldText(ws.Cell("K4"), "YEAR-MONTH :" + (result.YEAR_MONTH ?? $"{DateTime.Now.Year}-{DateTime.Now.Month}"));
+
+            BoldText(ws.Cell("B5"), "ASM NAME :" + WithId(request.AsmName, result.ASM_ID));
+            BoldText(ws.Cell("K5"), "DATE OF GENERATION : " + DateTime.Now.ToString("dd-MMM-yyyy", inv));
+            BoldText(ws.Cell("R5"), "UTR NO : " + (request.UpiNo ?? ""));
+
+            BoldText(ws.Cell("B6"), "SO NAME :" + WithId(request.SoName, result.SO_ID));
+            BoldText(ws.Cell("R6"), "UTR Date : " + (request.UpiDate?.ToString("dd/MMM/yyyy", inv) ?? ""));
+
+            BoldText(ws.Cell("B7"), "RDS NAME :" + (request.RdsName ?? ""));
+            BoldText(ws.Cell("K7"), $"Remittance Amount : {request.RemittanceAmt.ToString("0.##", inv)} Rs.");
+            BoldText(ws.Cell("R7"), "Vehicle Type : " + (result.VEHICLE_TYPE ?? ""));
+
+            BoldText(ws.Cell("B8"), "Order No : ");
+            BoldText(ws.Cell("C8"), result.RDS_ORDER_NO);
+            BoldText(ws.Cell("R8"), "Remarks : " + (request.HeaderRemarks ?? ""));
+
+            // ---------- Row 9 : column headers ----------
+            string normDays = string.IsNullOrWhiteSpace(request.NormDays) ? "" : request.NormDays.Trim();
+            string[] headers =
+            {
+        "Sl No", "ITEM CODE", "Item Description", "Packing", "MRP", "RDS Rate",
+        "Volume (In Cb Mtr.)", "LM Primary Sale", "CM Primary Sale Till Date",
+        $"Norms ({normDays} Days) on LM Sale ", "Closing Stock as on", "Requirement",
+        "Order", "Remarks", "CM Sales Plan", "Balance To Match CM Sales Plan", "",
+        "Order Number", "Adjustment"
+    };
+            for (int c = 1; c <= lastCol; c++)
+            {
+                var cell = ws.Cell(9, c);
+                cell.Value = headers[c - 1];
+                if (c == 1) continue;                                  // A9 plain (as original)
+                if (c == 15) { cell.Style.Alignment.WrapText = true; continue; }   // O9 plain + wrap (as original)
+                cell.Style.Font.Bold = true;
+                cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                cell.Style.Alignment.Vertical = XLAlignmentVerticalValues.Top;
+                if (c >= 7) cell.Style.Alignment.WrapText = true;
+            }
+
+            // ---------- Row 10 : blank first row (ranges start here, as original) ----------
+            const int firstDataRow = 10;
+            StyleBodyRow(ws, firstDataRow, blue);
+            SetRowFormulas(ws, firstDataRow);
+            ws.Cell(firstDataRow, 1).Style.Font.Bold = true;
+            ws.Cell(firstDataRow, 15).Style.Font.Bold = true;
+
+            // ---------- Items grouped by Sub-category (screen order kept) ----------
+            static string Label(string? v) => string.IsNullOrWhiteSpace(v) ? "OTHERS" : v.Trim();
+
+            var items = result.Items.OrderBy(i => i.SEQ_NO).ToList();
+            var subCats = items.Select(i => Label(i.ITEM_SUB_CAT)).Distinct().ToList();
+
+            string[] sumCols = { "H", "I", "J", "K", "M", "O" };       // L, P, Q are row formulas
+
+            int row = firstDataRow + 1;
+            int sl = 1;
+            bool firstBlock = true;
+            var allSubTotalRows = new List<int>();
+
+            foreach (var sub in subCats)
+            {
+                int start = firstBlock ? firstDataRow : row;           // first block includes blank row 10
+                firstBlock = false;
+
+                foreach (var i in items.Where(x => Label(x.ITEM_SUB_CAT) == sub))
+                {
+                    StyleBodyRow(ws, row, blue);
+
+                    ws.Cell(row, 1).Value = sl++;
+                    ws.Cell(row, 2).Value = i.ITEM_CODE;
+                    ws.Cell(row, 3).Value = i.ITEM_DESC ?? "";
+                    ws.Cell(row, 4).Value = i.PACK ?? "";
+                    ws.Cell(row, 5).Value = i.MRP.ToString("0.##", inv);      // text, as original
+                    ws.Cell(row, 6).Value = i.RATE;
+                    ws.Cell(row, 7).Value = i.VOLUME;
+                    ws.Cell(row, 8).Value = i.LM_SALE;
+                    ws.Cell(row, 9).Value = i.CM_SALE;
+                    ws.Cell(row, 10).Value = i.NORMS;
+                    ws.Cell(row, 11).Value = i.CLOSING_STOCK;
+                    ws.Cell(row, 13).Value = i.ACT_ORDER;
+                    ws.Cell(row, 14).Value = i.REMARKS ?? "";
+                    ws.Cell(row, 15).Value = i.BM_PLAN;
+                    ws.Cell(row, 18).Value = result.RDS_ORDER_NO;
+                    ws.Cell(row, 19).Value = i.ADJUSTED ? "Yes" : "No";
+                    SetRowFormulas(ws, row);
+                    row++;
+                }
+
+                int end = row - 1;
+
+                // Sub-category total row (e.g. SEMI SWEET)
+                StyleBodyRow(ws, row, blue);
+                ws.Cell(row, 3).Value = sub;
+                foreach (var col in sumCols)
+                    ws.Cell($"{col}{row}").FormulaA1 = $"SUM({col}{start}:{col}{end})";
+                SetRowFormulas(ws, row);
+                BoldTotals(ws, row, includeRemarksCol: true);
+
+                allSubTotalRows.Add(row);
+                row++;
+            }
+
+            // ---------- Total CBB ----------
+            int cbbRow = row;
+            StyleBodyRow(ws, cbbRow, blue);
+            ws.Cell(cbbRow, 3).Value = "Total CBB";
+            foreach (var col in sumCols)
+                ws.Cell($"{col}{cbbRow}").FormulaA1 = string.Join("+", allSubTotalRows.Select(r => $"{col}{r}"));
+            SetRowFormulas(ws, cbbRow);
+            BoldTotals(ws, cbbRow, includeRemarksCol: false);
+
+            int lastBodyRow = cbbRow - 1;   // total rows have blank F/G, so they add 0 to SUMPRODUCT
+
+            // ---------- Total Value (qty x RDS Rate) ----------
+            int valueRow = cbbRow + 1;
+            BoldText(ws.Cell(valueRow, 3), "Total Value");
+            foreach (var col in new[] { "H", "I", "J", "K", "L", "M", "O", "P", "Q" })
+            {
+                var cell = ws.Cell($"{col}{valueRow}");
+                cell.FormulaA1 = $"ROUND(SUMPRODUCT({col}{firstDataRow}:{col}{lastBodyRow},$F${firstDataRow}:$F${lastBodyRow}),0)";
+                CenterTopBold(cell);
+            }
+
+            // ---------- Total Volume (order x volume) ----------
+            int volRow = valueRow + 1;
+            BoldText(ws.Cell(volRow, 3), "Total Volume ( In Cubic Metre)");
+            var volCell = ws.Cell($"M{volRow}");
+            volCell.FormulaA1 = $"ROUND(SUMPRODUCT(M{firstDataRow}:M{lastBodyRow},$G${firstDataRow}:$G${lastBodyRow}),0)";
+            CenterTopBold(volCell);
+
+            // ---------- Freeze panes at C10 + protect sheet (Order / Remarks / Adjustment editable) ----------
+            ws.SheetView.Freeze(9, 2);
+            ws.Protect();
+
+            var stream = new MemoryStream();
+            wb.SaveAs(stream);
+            stream.Position = 0;
+            return stream;     // caller disposes (after mail is sent)
+        }
+
+        // ---- Excel style helpers ----
+
+        private static void BoldText(IXLCell cell, string text)
+        {
+            cell.Value = text;
+            cell.Style.Font.Bold = true;
+        }
+
+        private static void CenterTopBold(IXLCell cell)
+        {
+            cell.Style.Font.Bold = true;
+            cell.Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+            cell.Style.Alignment.Vertical = XLAlignmentVerticalValues.Top;
+        }
+
+        /// Body row look: A, D..Q, S centred; O, P, Q light blue; M, N, S unlocked.
+        private static void StyleBodyRow(IXLWorksheet ws, int row, XLColor blue)
+        {
+            foreach (int c in new[] { 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19 })
+            {
+                ws.Cell(row, c).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+                ws.Cell(row, c).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+            }
+
+            ws.Range(row, 15, row, 17).Style.Fill.BackgroundColor = blue;          // O, P, Q
+
+            ws.Cell(row, 13).Style.Protection.Locked = false;                       // M Order
+            ws.Cell(row, 14).Style.Protection.Locked = false;                       // N Remarks
+            ws.Cell(row, 19).Style.Protection.Locked = false;                       // S Adjustment
+        }
+
+        /// L = Requirement (Norms - Closing), P = CM plan - CM sale, Q = LM sale - CM sale
+        private static void SetRowFormulas(IXLWorksheet ws, int row)
+        {
+            ws.Cell($"L{row}").FormulaA1 = $"J{row}-K{row}";
+            ws.Cell($"P{row}").FormulaA1 = $"O{row}-I{row}";
+            ws.Cell($"Q{row}").FormulaA1 = $"H{row}-I{row}";
+        }
+
+        /// Total rows: C and H..Q bold (N only on sub-category rows, as original)
+        private static void BoldTotals(IXLWorksheet ws, int row, bool includeRemarksCol)
+        {
+            ws.Cell(row, 3).Style.Font.Bold = true;
+            for (int c = 8; c <= 17; c++)
+            {
+                if (c == 14 && !includeRemarksCol) continue;
+                ws.Cell(row, c).Style.Font.Bold = true;
+            }
+        }
+        //RDS ORDER ENTRY SEND
 
     }
 }

@@ -92,6 +92,32 @@ namespace BISKFarm.Contracts.Constants
         public const string SST2_ISR_SI_ROUTE_REQUEST_ACTION = "SST2_ISR_SI_ROUTE_REQUEST_ACTION";
         public const string SST2_SP_REPORT_ASM_ROUTE_STATUS = "SST2_SP_REPORT_ASM_ROUTE_STATUS";
         public const string SST2_SP_REPORT_DS_ROUTE_STATUS = "SST2_SP_REPORT_DS_ROUTE_STATUS";
+        public const string DUMP_DATA_SKU_WISE_DETAILS_MT_TEST = "DUMP_DATA_SKU_WISE_DETAILS_MT_TEST";
+        public const string DUMP_GET_CLOSING_STOCK_DETAILS = "DUMP_GET_CLOSING_STOCK_DETAILS";
+        public const string SST2_USP_Get_RDS_Sch_B_Days = "SST2_USP_Get_RDS_Sch_B_Days";
+        public const string SST2_USP_Get_RDS_Order_No = "SST2_USP_Get_RDS_Order_No";
+        public const string SST2_RDS_Order_View = "SST2_RDS_Order_View";
+        public const string RDS_ORDER_ENTRY = "RDS_ORDER_ENTRY";
+        public const string SST2_USP_Save_RDS_Order = "SST2_USP_Save_RDS_Order";
+        public const string SST2_USP_Submit_RDS_Order = "SST2_USP_Submit_RDS_Order";
+        public const string SST2_USP_Get_RDS_Order_For_Mail = "SST2_USP_Get_RDS_Order_For_Mail";
+        public const string SST2_GET_RDS_TOWN_LIST_BY_BM = "SST2_GET_RDS_TOWN_LIST_BY_BM";
+        public const string ST2_GET_FareChart = "ST2_GET_FareChart";
+        public const string ST2_SAVE_FareChart = "ST2_SAVE_FareChart";
+        public const string ST2_FareChart_BMApprove = "ST2_FareChart_BMApprove";
+        public const string ST2_FareChart_BMAUnlock = "ST2_FareChart_BMAUnlock";
+        public const string ST2_FareChart_BMBikeApprove = "ST2_FareChart_BMBikeApprove";
+        public const string SST2_SP_GET_ACTIVE_ISR_SI_BY_ASM = "SST2_SP_GET_ACTIVE_ISR_SI_BY_ASM";
+        public const string SST2_FJP_BM_ASM_SO_ISR_GetMonthPlans = "SST2_FJP_BM_ASM_SO_ISR_GetMonthPlans";
+        public const string SST2_FJP_GetHeadQtr = "SST2_FJP_GetHeadQtr";
+        public const string SST2_FJP_GetDaTa = "SST2_FJP_GetDaTa";
+        public const string SST2_GET_RDS_SUPER_BY_SO = "SST2_GET_RDS_SUPER_BY_SO";
+        public const string SST2_GetRdsSubTownBySUPER = "SST2_GetRdsSubTownBySUPER";
+        public const string SST2_GetActiveRouteByRDS = "SST2_GetActiveRouteByRDS";
+        public const string SST2_GetLastFjpContactByRDS = "SST2_GetLastFjpContactByRDS";
+        public const string SST2_GetLeaveTypeList = "SST2_GetLeaveTypeList";
+        public const string SST2_SaveFjp = "SST2_SaveFjp";
+        public const string SST2_DELETE_FJP_DAY_PLAN = "SST2_DELETE_FJP_DAY_PLAN";
 
 
 

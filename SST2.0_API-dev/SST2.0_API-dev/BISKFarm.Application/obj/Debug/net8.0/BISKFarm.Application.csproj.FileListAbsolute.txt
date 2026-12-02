@@ -300,3 +300,6 @@ C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-d
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Application.deps.json
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Application.dll
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Application.pdb
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Application.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Application.dll
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Application.pdb

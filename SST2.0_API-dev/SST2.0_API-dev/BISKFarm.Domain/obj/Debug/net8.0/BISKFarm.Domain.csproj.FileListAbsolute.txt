@@ -266,3 +266,6 @@ C:\Users\ADMIN\AppData\Local\Temp\claude\d--PROJECT-SST-2-0-Develop-SST2-0-WEB-d
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Domain.deps.json
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Domain.dll
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Domain.pdb
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Domain.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Domain.dll
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Domain.pdb

@@ -1,0 +1,340 @@
+﻿@{
+    ViewData["Title"] = "Fare Chart Master Entry";
+}
+
+
+<link href="~/css/farechart/farechartstylesheet.css" rel="stylesheet" />
+<!-- ===== Page header ===== -->
+<div class="page-header-div new-look">
+    <div class="page-header">
+        <i class="fas fa-route"></i>
+        <div class="page-header-text">
+            <h1>Fare Chart Master Entry</h1>
+            <div class="text-sm text-gray-600">Add one-way town-to-town fares for a Sales Officer, then Save and Submit for approval.</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== STEP 1 : Sales Officer ===== -->
+<section class="section-custom">
+    <div class="fc-sec-head">
+        <h4><span class="fc-step">1</span>Select Sales Officer</h4>
+        <span id="lblStatus" class="fc-status saved"></span>
+    </div>
+
+    <partial name="_HierarchyDropdowns" />
+
+    <!-- ISR Fare Chart: tick to pick an ISR under the selected ASM -->
+    <div class="row g-3 align-items-end">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="remember-me" style="margin-bottom:1rem;">
+                <input type="checkbox" id="chkISR">
+                <label for="chkISR">ISR Fare Chart</label>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3 d-none" id="isrCol">
+            <div class="form-group">
+                <label class="form-label" for="ddlISR">ISR <span style="color:red">*</span></label>
+                <select id="ddlISR" class="form-control" style="width:100%;" data-placeholder="Select ISR" disabled>
+                    <option value=""></option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center" style="gap:16px;">
+        <span style="font-size:.8rem;">
+            <i class="fas fa-map-marker-alt" style="color:#dc2626;"></i>
+            HQ Town: <b id="lblHQ">–</b>
+        </span>
+
+        <div class="remember-me">
+            <input type="checkbox" id="chkBike">
+            <label for="chkBike">Bike Allowance</label>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnApproveBike" disabled>
+            <i class="fas fa-motorcycle"></i> Approve Bike Allowance
+        </button>
+
+        <div class="d-flex" style="gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-outline d-none" id="btnLocalReport"><i class="fas fa-file-alt"></i> Local Fare Report</button>
+            <button type="button" class="btn btn-outline d-none" id="btnBlankReport"><i class="far fa-file"></i> Blank Fare Report</button>
+            <button type="button" class="btn btn-outline" id="btnPrint"><i class="fas fa-print"></i> Print</button>
+        </div>
+    </div>
+</section>
+
+<form id="frmFare" novalidate autocomplete="off">
+    <!-- Shown when the fare chart is submitted: the entry form (town lists, Km, fares) is locked -->
+    <div id="lockBanner" class="d-none" style="display:flex;align-items:center;gap:8px;padding:10px 14px;margin-bottom:12px;border-radius:6px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:.8rem;">
+        <i class="fas fa-lock"></i>
+        <span id="lockBannerText">This fare chart is submitted, so the form is locked.</span>
+    </div>
+    <div class="row g-3">
+
+        <!-- ===== LEFT : steps 2–4 ===== -->
+        <div class="col-12 col-lg-8">
+
+            <!-- STEP 2 : Route -->
+            <section class="section-custom">
+                <div class="fc-sec-head">
+                    <h4><span class="fc-step">2</span>Route (one way)</h4>
+                    <span id="lblEditing" class="fc-status draft d-none"><i class="fas fa-pen"></i> Editing</span>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-5">
+                        <div class="form-group">
+                            <label class="form-label" for="txtFrom">From Town *</label>
+                            <select id="txtFrom" class="form-control fc-town" style="width:100%;" data-placeholder="Select From town"><option value=""></option></select>
+                            <div class="fc-pin" id="pinFrom"></div>
+                            <div class="invalid-feedback">Select From town</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-2 text-center">
+                        <button type="button" class="btn fc-btn-swap" id="btnSwap" title="Swap From / To">
+                            <i class="fas fa-exchange-alt"></i>
+                        </button>
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <div class="form-group">
+                            <label class="form-label" for="txtTo">To Town *</label>
+                            <select id="txtTo" class="form-control fc-town" style="width:100%;" data-placeholder="Select To town"><option value=""></option></select>
+                            <div class="fc-pin" id="pinTo"></div>
+                            <div class="invalid-feedback">Select To town</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 fc-row-tight">
+                    <div class="col-12 col-md-5">
+                        <div class="form-group">
+                            <label class="form-label" for="txtHalt">Night Halt Town *</label>
+                            <select id="txtHalt" class="form-control fc-town" style="width:100%;" data-placeholder="Where SO stays overnight"><option value=""></option></select>
+                            <div class="fc-pin" id="pinHalt"></div>
+                            <div class="invalid-feedback">Night halt town is required</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-7 d-flex align-items-center" style="gap:14px; padding-top:10px;">
+                        <div class="remember-me">
+                            <input type="checkbox" id="chkOS">
+                            <label for="chkOS"><i class="fas fa-suitcase-rolling"></i> Outstation</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3 : Distance & time -->
+            <section class="section-custom">
+                <div class="fc-sec-head">
+                    <h4><span class="fc-step">3</span>Distance &amp; Travel Time</h4>
+                </div>
+                <div class="row g-3 fc-row-tight">
+                    <div class="col-12 col-md-5">
+                        <div class="form-group">
+                            <label class="form-label" for="txtKm">Distance *</label>
+                            <div class="fc-input-group">
+                                <input type="text" inputmode="numeric" id="txtKm" class="form-control fc-num" placeholder="0"
+                                       data-url="@Url.Action("GetDistance", "FareChart")" readonly>
+                                <span class="fc-addon">Km</span>
+                            </div>
+                            <div class="fc-warn" id="warnKm"></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <div class="form-group">
+                            <label class="form-label" for="txtHr">Travel Time *</label>
+                            <div class="fc-input-group">
+                                <input type="text" inputmode="numeric" id="txtHr" class="form-control fc-num" placeholder="0" maxlength="2">
+                                <span class="fc-addon">Hr</span>
+                                <input type="text" inputmode="numeric" id="txtMin" class="form-control fc-num" placeholder="0" maxlength="2">
+                                <span class="fc-addon">Min</span>
+                            </div>
+                            <div class="fc-warn" id="warnTime"></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3 d-flex align-items-center" style="padding-top:12px;">
+                        <span style="font-size:.75rem; color:#64748b;"><i class="fas fa-tachometer-alt"></i> Avg speed: <b id="lblSpeed">–</b></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 4 : Fares -->
+            <section class="section-custom">
+                <div class="fc-sec-head">
+                    <h4><span class="fc-step">4</span>Fare (Rs.) — fill only what applies</h4>
+                </div>
+                <div class="row g-3 fc-row-tight">
+                    <div class="col-6 col-md-4">
+                        <div class="form-group">
+                            <div class="fc-fare-label"><i class="fas fa-bus"></i> Bus</div>
+                            <input type="text" inputmode="decimal" id="fBus" class="form-control fc-fare" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="form-group">
+                            <div class="fc-fare-label"><i class="fas fa-train"></i> Train</div>
+                            <input type="text" inputmode="decimal" id="fTrain" class="form-control fc-fare" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="form-group">
+                            <div class="fc-fare-label"><i class="fas fa-taxi"></i> S/ Taxi</div>
+                            <input type="text" inputmode="decimal" id="fTaxi" class="form-control fc-fare" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="form-group">
+                            <div class="fc-fare-label"><i class="fas fa-car-side"></i> Auto</div>
+                            <input type="text" inputmode="decimal" id="fAuto" class="form-control fc-fare" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="form-group">
+                            <div class="fc-fare-label"><i class="fas fa-plane"></i> Air</div>
+                            <input type="text" inputmode="decimal" id="fAir" class="form-control fc-fare" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="form-group">
+                            <div class="fc-fare-label"><i class="fas fa-ellipsis-h"></i> Others</div>
+                            <input type="text" inputmode="decimal" id="fOthers" class="form-control fc-fare" placeholder="0">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ===== RIGHT : summary ===== -->
+        <div class="col-12 col-lg-4">
+            <div class="fc-summary">
+                <section class="section-custom">
+                    <div class="fc-total">
+                        <small>Total Fare (one way)</small>
+                        <div class="amt">₹ <span id="lblTotal">0</span></div>
+                        <div class="route" id="lblRoute">Pick a route</div>
+                    </div>
+
+                    <ul class="fc-check" id="fcChecklist">
+                        <li data-k="route"><i class="far fa-circle"></i> Route selected</li>
+                        <li data-k="halt"><i class="far fa-circle"></i> Night halt town</li>
+                        <li data-k="km"><i class="far fa-circle"></i> Distance entered</li>
+                        <li data-k="time"><i class="far fa-circle"></i> Travel time entered</li>
+                        <li data-k="fare"><i class="far fa-circle"></i> At least one fare</li>
+                    </ul>
+
+                    <div class="d-flex flex-column" style="gap:8px;">
+                        <button type="submit" class="btn btn-primary w-full" id="btnSaveRoute">
+                            <i class="fas fa-plus-circle"></i> <span>Save Route</span>
+                        </button>
+                        <button type="button" class="btn btn-outline w-full" id="btnClear">
+                            <i class="fas fa-undo"></i> Clear
+                        </button>
+                    </div>
+                    <div class="fc-hint">
+                        <i class="fas fa-info-circle"></i>
+                        <b>Save Route</b> only adds the route to the list below.
+                        Click <b>Save</b> under the list to store it in the database.
+                    </div>
+                </section>
+
+                <div class="important_notice">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Remember</h5>
+                    <div style="font-size:.75rem; color:#a16207; line-height:1.6;">
+                        • Fare is <b>town to town</b> only.<br>
+                        • Fare is <b>one way</b> — don't add the return trip.<br>
+                        • Mention the <b>night halt town</b> clearly in your TER in SS Tracker.
+                        Irregular TER entries will be taken seriously; no manual TER will be approved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<!-- ===== Saved routes ===== -->
+<section class="section-custom" style="margin-top:1.25rem;">
+    <div class="fc-sec-head">
+        <h4>
+            <i class="fas fa-table" style="color:#ca8a04;"></i> Saved Routes
+            <span class="fc-tag hq" id="lblCount">0</span>
+        </h4>
+        <div class="d-flex align-items-center" style="gap:8px;">
+            <input type="text" id="txtSearch" class="form-control fc-search" placeholder="Search town...">
+            <button type="button" class="btn btn-outline" id="btnCsv" title="Download as CSV">
+                <i class="fas fa-file-csv"></i> CSV
+            </button>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-report fc-table" id="tblFareChart">
+            <thead>
+                <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th class="num">Km</th>
+                    <th class="num">Taxi</th>
+                    <th class="num">Train</th>
+                    <th class="num">Auto</th>
+                    <th class="num">Bus</th>
+                    <th class="num">Air</th>
+                    <th class="num">Others</th>
+                    <th class="num">Total</th>
+                    <th>HQ / OS</th>
+                    <th>Night Halt</th>
+                    <th>Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="gridBody"></tbody>
+        </table>
+    </div>
+    <div class="fc-empty d-none" id="emptyGrid"><i class="fas fa-inbox" style="font-size:1.5rem;"></i><br>No routes yet</div>
+
+    <!-- Pagination -->
+    <div class="fc-pager d-none" id="gridPager">
+        <div class="fc-pager-info">
+            Show
+            <select id="ddlPageSize" class="form-control fc-page-size">
+                <option value="10">10</option>
+                <option value="25">25</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+            </select>
+            <span id="lblPageInfo"></span>
+        </div>
+        <ul class="fc-pages" id="pageLinks"></ul>
+    </div>
+
+    <!-- Save / Submit / Unlock : shown once the list has routes -->
+    <div class="section-custom-footer d-none" id="actionBar">
+        <div class="fc-actions">
+            <span class="fc-msg" id="msgDirty" style="color:#b45309;">
+                <i class="fas fa-exclamation-circle"></i> <b id="lblDirtyCount">0</b> change(s) not saved in database
+            </span>
+            <span class="fc-msg d-none" id="msgLocked" style="color:#dc2626;">
+                <i class="fas fa-lock"></i> Submitted — locked. Click Unlock to edit.
+            </span>
+            <span class="fc-msg d-none" id="msgSaved" style="color:#16a34a;">
+                <i class="fas fa-check-circle"></i> All changes saved
+            </span>
+
+            <button type="button" class="btn btn-success" id="btnSave"><i class="fas fa-save"></i> Save</button>
+            <button type="button" class="btn btn-primary" id="btnSubmit"><i class="fas fa-paper-plane"></i> Submit</button>
+            <button type="button" class="btn btn-unlock" id="btnUnlock"><i class="fas fa-unlock"></i> Unlock</button>
+
+            <!-- Approval (ASM approves SO, BM approves ASM) -->
+            <button type="button" class="btn btn-success d-none" id="btnApprove"><i class="fas fa-check"></i> Approve</button>
+            <span class="fc-status approved d-none" id="lblApproved"><i class="fas fa-check-double"></i> Approved</span>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="~/js/Shared/HierarchyDropdowns.js" asp-append-version="true"></script>
+    <script src="~/js/farechart/farechartscript.js" asp-append-version="true"></script>
+}

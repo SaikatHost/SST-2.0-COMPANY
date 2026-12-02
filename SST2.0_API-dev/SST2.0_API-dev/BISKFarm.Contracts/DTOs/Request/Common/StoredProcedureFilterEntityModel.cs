@@ -44,6 +44,7 @@ namespace BISKFarm.Contracts.DTOs.Request.Common
         public string? CHANNEL_TYPE { get; set; }
         public string? KEY_OUTLET { get; set; }
         public int MONTH { get; set; }
+        public int? WEEK { get; set; }
         public string? ITEM_BRAND { get; set; }
         public int YEAR { get; set; }
         public string View_Name { get; set; }=string.Empty;
@@ -225,6 +226,23 @@ namespace BISKFarm.Contracts.DTOs.Request.Common
         public string? ASM_ID { get; set; }
         public string? SO_ID { get; set; }
 
+    }
+
+    //
+    //Closing Stock Sales Database
+    public class ClosingStockSalesFilterModel
+    {
+        // Empty string → sent as DBNull
+        public string View_ID { get; set; } = "";
+
+        // "0" → sent as DBNull
+        public string ? RDS_ID { get; set; } = "0";
+
+        public int MONTH_NO { get; set; }
+        public int YEAR_NO { get; set; }
+        public int? WEEK_NO { get; set; }
+
+        
     }
 
 }

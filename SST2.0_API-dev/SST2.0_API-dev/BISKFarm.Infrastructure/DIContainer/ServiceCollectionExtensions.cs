@@ -52,9 +52,15 @@ namespace BISKFarm.Infrastructure.DIContainer
             services.AddScoped<IProductRepository, ProductRepository>();
             services.AddScoped<IScoreRepository, ScoreRepository>();
             services.AddScoped<ISubsidyRepository, SubsidyRepository>();
-
-
-
+            //Saikat Mondal start
+            services.AddScoped<IMasterRepositories, MasterRepositories>();
+            services.AddScoped<IDSOnboardingRepository, DSOnboardingRepository>();
+            services.AddScoped<IISRSIOnboardingRepository, ISRSIOnboardingRepository>();
+            services.AddScoped<IFileStorageService, FileStorageService>();
+            services.AddScoped<IRDSOrderEntryRepository, RDSOrderEntryRepository>();
+            services.AddScoped<IFareChartMasterRepository, FareChartMasterRepository>();
+            services.AddScoped<IFJPEntryRepository, FJPEntryRepository>();
+            //Saikat Mondal end
             return services;
         }
     }

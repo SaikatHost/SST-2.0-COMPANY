@@ -1,4 +1,5 @@
-﻿<header class="navbar-top">
+﻿@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment HostEnv
+<header class="navbar-top">
     <div class="navbar-top-left">
         <button class="sidebar-toggle">
             <!-- <i class="fas fa-bars"></i> -->
@@ -10,6 +11,42 @@
         <h3 class="breadcrumb">Sales Management Portal</h3>
     </div>
     <div class="navbar-top-right">
+        @{
+            // Read all files uploaded into wwwroot/SOP
+            var sopFolder = System.IO.Path.Combine(HostEnv.WebRootPath ?? "", "SOP");
+            var sopFiles = System.IO.Directory.Exists(sopFolder)
+                ? new System.IO.DirectoryInfo(sopFolder).GetFiles()
+                    .Where(f => !f.Name.StartsWith("."))
+                    .OrderBy(f => f.Name)
+                    .ToList()
+                : new List<System.IO.FileInfo>();
+        }
+
+        @* <button class="sst-navbar-icon-btn" id="sstFullScreenToggle" type="button" title="Full screen">
+            <i class="fa-solid fa-expand"></i>
+        </button> *@
+       @*  <div class="sop-menu">
+            <button type="button" class="sop-toggle" id="sopToggle">
+                <i class="fas fa-file-alt"></i> SOP <i class="fas fa-caret-down"></i>
+            </button>
+            <ul class="sop-list" id="sopList">
+                @if (sopFiles.Any())
+                {
+                    foreach (var file in sopFiles)
+                    {
+                        <li>
+                            <a href="@Url.Content("~/SOP/" + Uri.EscapeDataString(file.Name))" target="_blank" title="@file.Name">
+                                <i class="fas fa-file"></i> @System.IO.Path.GetFileNameWithoutExtension(file.Name)
+                            </a>
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="sop-empty">No SOP files available</li>
+                }
+            </ul>
+        </div> *@
         <div class="user-profile pointer">
             <i class="fas fa-user"></i>
             <div class="user-profile-text">
@@ -58,3 +95,30 @@
         </div>
     </div>
 </header>
+
+<style>
+    .navbar-top-right { display: flex; align-items: center; gap: 15px; }
+    .sop-menu { position: relative; }
+    .sop-toggle { background: #eef2f7; border: none; border-radius: 5px; padding: 6px 12px; cursor: pointer; font-size: 14px; color: #333; }
+    .sop-toggle i { margin-right: 4px; }
+    .sop-list { display: none; position: absolute; top: 40px; right: 0; min-width: 240px; max-height: 350px; overflow-y: auto; margin: 0; padding: 6px 0; list-style: none; background: #fff; box-shadow: rgba(0,0,0,0.1) 0 4px 12px; border-radius: 5px; z-index: 1000; }
+    .sop-list.show { display: block; }
+    .sop-list li a { display: block; padding: 8px 15px; color: #333; font-size: 14px; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sop-list li a:hover { background: #f5f7fa; }
+    .sop-list li a i { margin-right: 8px; color: #888; }
+    .sop-list li.sop-empty { padding: 8px 15px; color: #888; font-size: 14px; }
+</style>
+<script>
+    (function () {
+        var toggle = document.getElementById('sopToggle');
+        var list = document.getElementById('sopList');
+        if (!toggle || !list) return; // SOP menu is currently disabled
+        toggle.addEventListener('click', function (e) {
+            e.stopPropagation();
+            list.classList.toggle('show');
+        });
+        document.addEventListener('click', function (e) {
+            if (!list.contains(e.target)) list.classList.remove('show');
+        });
+    })();
+</script>

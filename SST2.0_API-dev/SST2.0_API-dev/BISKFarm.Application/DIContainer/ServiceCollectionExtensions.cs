@@ -34,11 +34,7 @@ namespace BISKFarm.Application.DIContainer
 
 
             //Saikat Mondal start
-            //builder.Services.AddScoped<IMasterService, MasterService>();
-            //builder.Services.AddScoped<IMasterRepositories, MasterRepositories>();
-            //builder.Services.AddScoped<IDSOnboardingRepository, DSOnboardingRepository>();
-            //builder.Services.AddScoped<IISRSIOnboardingRepository, ISRSIOnboardingRepository>();
-            //builder.Services.AddScoped<IFileStorageService, FileStorageService>();
+            services.AddScoped<IMasterService, MasterService>();
             //Saikat Mondal end
 
 

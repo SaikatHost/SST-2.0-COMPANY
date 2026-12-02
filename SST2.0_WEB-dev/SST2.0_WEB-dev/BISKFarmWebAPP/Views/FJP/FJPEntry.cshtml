@@ -1,0 +1,341 @@
+﻿
+@{
+    ViewData["Title"] = "FJP Entry Form";
+    var today = DateTime.Today;
+    var monthNames = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.MonthNames;
+}
+<link rel="stylesheet" href="~/css/FJPEntry/FJPEntrySheet.css" asp-append-version="true" />
+
+
+<div class="fjp-app" id="fjpApp">
+
+    <!-- ============ Page header ============ -->
+    <div class="fjp-page-head">
+        <div>
+            <h1 class="fjp-title"><i class="fa-solid fa-route"></i> FJP Planner</h1>
+            <span class="fjp-subtitle">Field Journey Plan · choose the team and month, then click a date to plan the day</span>
+        </div>
+        <div class="fjp-view-toggle" role="tablist">
+            <button type="button" class="fjp-toggle-btn active" data-view="calendar"><i class="fa-regular fa-calendar"></i> Calendar</button>
+            <button type="button" class="fjp-toggle-btn" data-view="list"><i class="fa-solid fa-list"></i> Month list</button>
+        </div>
+    </div>
+
+    <!-- ============ Filters ============ -->
+    <section class="fjp-card fjp-filters">
+        <!-- BM -> State -> ASM -> SO (same Select2 cascading dropdowns as Fare Chart) -->
+        <partial name="_HierarchyDropdowns" />
+
+        <div class="fjp-filter-grid fjp-filter-grid-2">
+            <div class="fjp-field fjp-field-isr-chk">
+                <label class="fjp-check" for="chkISR"><input type="checkbox" id="chkISR" /> ISR FJP</label>
+            </div>
+            <div class="fjp-field" id="isrCol" hidden>
+                <label for="ddlISR">ISR <span style="color:red">*</span></label>
+                <select id="ddlISR" name="ISR" class="form-control" style="width:100%;" data-placeholder="Select ISR" disabled>
+                    <option value=""></option>
+                </select>
+            </div>
+            <div class="fjp-field fjp-field-sm">
+                <label for="ddlMonth">Month</label>
+                <select id="ddlMonth" name="Month" class="fjp-select">
+                    @for (int m = 1; m <= 12; m++)
+                    {
+                        <option value="@m" selected="@(m == today.Month)">@monthNames[m - 1]</option>
+                    }
+                </select>
+            </div>
+            <div class="fjp-field fjp-field-sm">
+                <label for="ddlYear">Year</label>
+                <select id="ddlYear" name="Year" class="fjp-select">
+                    @for (int y = today.Year - 1; y <= today.Year + 1; y++)
+                    {
+                        <option value="@y" selected="@(y == today.Year)">@y</option>
+                    }
+                </select>
+            </div>
+            <div class="fjp-field fjp-field-btn">
+                <button type="button" id="btnShow" class="btn btn-primary fjp-btn"><i class="fa-solid fa-magnifying-glass"></i> Show</button>
+            </div>
+        </div>
+
+        <div class="fjp-filter-foot">
+            <div class="fjp-report-opts">
+                <span class="fjp-opts-label">Report</span>
+                <label class="fjp-check"><input type="checkbox" id="chkFJPAllSO" name="FJPAllSO" /> FJP for all SO</label>
+                <label class="fjp-check"><input type="radio" name="FJPException" id="rdoExcSO" value="SO" /> Exception (SO)</label>
+                <label class="fjp-check"><input type="radio" name="FJPException" id="rdoExcASM" value="ASM" /> Exception (ASM)</label>
+                <label class="fjp-check"><input type="radio" name="FJPException" id="rdoExcBM" value="BM" /> Exception (BM)</label>
+            </div>
+            <button type="button" id="btnSubmitFJP" class="btn btn-primary fjp-btn" hidden style="display:none"><i class="fa-solid fa-paper-plane"></i> Submit FJP</button>
+            <button type="button" id="btnPrint" class="btn btn-outline fjp-btn"><i class="fa-solid fa-print"></i> Print</button>
+        </div>
+
+        <div class="fjp-info-strip">
+            <div class="fjp-info"><span>SO HQ Town</span><strong id="lblHQTown">—</strong></div>
+            <div class="fjp-info"><span>Home Town</span><strong id="lblHomeTown">—</strong></div>
+            <div class="fjp-info"><span>FJP Period</span><strong id="lblFJPPeriod">—</strong></div>
+            <div class="fjp-info"><span>Bike Allowance</span><strong><span id="lblBikeAllowance" class="fjp-badge">—</span></strong></div>
+            <div class="fjp-info fjp-info-note" id="lblBikeNote" hidden>
+                <i class="fa-solid fa-circle-info"></i> TA will be negligible when Bike Allowance is approved.
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Month summary ============ -->
+    <section class="fjp-stats">
+        <div class="fjp-stat"><span class="fjp-stat-label">Planned days</span><span class="fjp-stat-value" id="statDays">0</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Working days</span><span class="fjp-stat-value" id="statWorkDays">0</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Head Quarter</span><span class="fjp-stat-value" id="statHQ">0</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Out Station</span><span class="fjp-stat-value" id="statOS">0</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Activities</span><span class="fjp-stat-value" id="statPlans">0</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Leave days</span><span class="fjp-stat-value" id="statLeave">0</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Distance</span><span class="fjp-stat-value" id="statDistance">0 km</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Total fare</span><span class="fjp-stat-value" id="statFare">₹0</span></div>
+        <div class="fjp-stat"><span class="fjp-stat-label">Total D.A</span><span class="fjp-stat-value" id="statDA">₹0</span></div>
+    </section>
+
+    <!-- Shown when get-fjp-month-plans says the FJP period is not defined: adding plans is locked -->
+    <div class="fjp-lock-banner" id="fjpLockBanner" hidden>
+        <i class="fa-solid fa-lock"></i> <span></span>
+    </div>
+
+    <!-- ============ Calendar view ============ -->
+    <section class="fjp-card fjp-calendar-card" id="fjpCalendarView">
+        <div class="fjp-cal-toolbar">
+            <div class="fjp-cal-nav">
+                <button type="button" class="fjp-icon-btn" id="btnPrevMonth" title="Previous month">&#8249;</button>
+                <h2 class="fjp-cal-title" id="fjpCalTitle">Month Year</h2>
+                <button type="button" class="fjp-icon-btn" id="btnNextMonth" title="Next month">&#8250;</button>
+                <button type="button" class="fjp-chip-btn" id="btnToday">Today</button>
+            </div>
+            <div class="fjp-legend" id="fjpLegend"></div>
+        </div>
+
+        <div class="fjp-cal-wrap">
+            <div class="fjp-cal-head">
+                <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div class="fjp-sun">Sun</div>
+            </div>
+            <div class="fjp-cal-grid" id="fjpCalGrid"></div>
+            <div class="fjp-loading" id="fjpCalLoading" hidden><span class="fjp-spinner"></span> Loading plans…</div>
+        </div>
+    </section>
+
+    <!-- ============ Month list view (all original columns) ============ -->
+    <section class="fjp-card fjp-list-card" id="fjpListView" hidden>
+        <div class="fjp-list-scroll">
+            <table class="fjp-table" id="tblFJPMonth">
+                <thead>
+                    <tr>
+                        <th>Date</th><th>Particular</th><th>From Town</th><th>To Town</th><th>Night Halt</th>
+                        <th>RDS/Super Name</th><th>Cont. Person</th><th>Cont. No.</th><th>SO Name</th><th>Route Name</th>
+                        <th class="num">Dist</th><th>OS</th><th>Town Type</th><th class="num">Auto</th><th class="num">Bus</th>
+                        <th class="num">Taxi</th><th class="num">Train</th><th class="num">Other</th><th class="num">Total Fare</th>
+                        <th>Fare Type</th><th class="num">D.A Amt</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="fjp-notice">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <div>
+            <strong>Please update your TER in SS Tracker</strong>, clearly mentioning the name of the night halt town.
+            Any irregularities regarding TER entries in SS Tracker will be viewed very seriously and no manual TER will be approved.
+        </div>
+    </div>
+</div>
+
+<!-- ============ Day panel (side drawer) ============ -->
+<div class="fjp-drawer" id="fjpDrawer" aria-hidden="true">
+    <div class="fjp-drawer-backdrop" data-close="drawer"></div>
+    <aside class="fjp-drawer-panel" role="dialog" aria-labelledby="fjpDrawerDate">
+        <header class="fjp-drawer-head">
+            <button type="button" class="fjp-icon-btn" id="btnPrevDay" title="Previous day">&#8249;</button>
+            <div class="fjp-drawer-date">
+                <span class="fjp-drawer-weekday" id="fjpDrawerWeekday">Monday</span>
+                <span class="fjp-drawer-day" id="fjpDrawerDate">1 November 2026</span>
+            </div>
+            <button type="button" class="fjp-icon-btn" id="btnNextDay" title="Next day">&#8250;</button>
+            <button type="button" class="fjp-icon-btn fjp-close" data-close="drawer" title="Close">&#215;</button>
+        </header>
+
+        <div class="fjp-drawer-body">
+            <!-- Daily totals -->
+            <div class="fjp-day-stats">
+                <div><span>Activities</span><strong id="dayPlans">0</strong></div>
+                <div><span>Distance</span><strong id="dayDistance">0 km</strong></div>
+                <div><span>Fare</span><strong id="dayFare">₹0</strong></div>
+                <div><span>D.A</span><strong id="dayDA">₹0</strong></div>
+            </div>
+
+            <!-- Saved plans -->
+            <div class="fjp-section-head">
+                <h3>Saved plans</h3>
+                <button type="button" class="fjp-chip-btn" id="btnAddPlan"><i class="fa-solid fa-plus"></i> Add plan</button>
+            </div>
+            <div id="fjpDayPlans" class="fjp-plan-list"></div>
+
+            <!-- Pending (Add List) items, not yet saved -->
+            <div id="fjpPendingWrap" hidden>
+                <div class="fjp-section-head"><h3>Added to list · not saved yet</h3></div>
+                <div id="fjpPending" class="fjp-plan-list"></div>
+            </div>
+
+            <!-- Entry form -->
+            <form id="fjpPlanForm" class="fjp-plan-form" autocomplete="off" novalidate hidden>
+                <input type="hidden" id="hdnFJPDate" name="FJPDate" />
+                <input type="hidden" id="hdnFJPId" name="FJPId" />
+
+                <div class="fjp-section-head">
+                    <h3 id="fjpFormTitle">New plan</h3>
+                </div>
+
+                <div class="fjp-type-picker" id="fjpTypePicker"><!-- plan type chips rendered by JS --></div>
+                <div class="fjp-type-hint" id="fjpTypeHint">Select a plan type to see its fields.</div>
+                <label class="fjp-transit-toggle" id="fjpTransitToggle" hidden>
+                    <input type="checkbox" id="chkTransit" name="WithTransit" />
+                    <span>Add Transit <small>(transit fare is added to Total Fare; D.A stays as per the plan)</small></span>
+                </label>
+
+                <div class="fjp-form-grid" id="fjpFields" hidden>
+                    <div class="fjp-field" data-field="fromTown">
+                        <label for="ddlFromTown">From Town <em>*</em></label>
+                        <select id="ddlFromTown" name="FromTown" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="closingTown">
+                        <label for="ddlClosingTown">MRM / P. Closing Town <em>*</em></label>
+                        <select id="ddlClosingTown" name="ClosingTown" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="soName">
+                        <label for="ddlSOName">SO Name <em>*</em></label>
+                        <select id="ddlSOName" name="SOName" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="rdsName">
+                        <label for="ddlRDSName">RDS/SUPER Name <em>*</em></label>
+                        <select id="ddlRDSName" name="RDSName" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <!-- Shown only when the selected RDS is a Super (Super_Tag = 'Y') -->
+                    <div class="fjp-field" data-field="subTown" hidden>
+                        <label for="ddlSubTown">Sub Town (Super) <em>*</em></label>
+                        <select id="ddlSubTown" name="SubTown" class="fjp-select" required disabled><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="marketName">
+                        <label for="ddlMarketName">Market Name <em>*</em></label>
+                        <select id="ddlMarketName" name="MarketName" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="newTown">
+                        <label for="txtNewTown">New Town <em>*</em></label>
+                        <input type="text" id="txtNewTown" name="NewTown" class="fjp-input" maxlength="100" required />
+                    </div>
+                    <div class="fjp-field" data-field="nightHalt">
+                        <label for="ddlNightHalt">Night Halt Town <em>*</em></label>
+                        <select id="ddlNightHalt" name="NightHaltTown" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="contactPerson">
+                        <label for="txtContactPerson">Contact Person</label>
+                        <input type="text" id="txtContactPerson" name="ContactPerson" class="fjp-input" maxlength="100" />
+                    </div>
+                    <div class="fjp-field" data-field="contactNo">
+                        <label for="txtContactNo">Contact No</label>
+                        <input type="tel" id="txtContactNo" name="ContactNo" class="fjp-input" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" />
+                    </div>
+                    <div class="fjp-field" data-field="damDestDate">
+                        <label for="txtDamDestDate">Dam. Dest. Date</label>
+                        <input type="date" id="txtDamDestDate" name="DamDesDate" class="fjp-input" />
+                    </div>
+                    <div class="fjp-field" data-field="transitFrom">
+                        <label for="ddlTransitFrom">Transit From <em>*</em></label>
+                        <select id="ddlTransitFrom" name="TransitFrom" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="transitTo">
+                        <label for="ddlTransitTo">Transit To <em>*</em></label>
+                        <select id="ddlTransitTo" name="TransitTo" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="transitNightHalt">
+                        <label for="ddlTransitNightHalt">Transit Night Halt <em>*</em></label>
+                        <select id="ddlTransitNightHalt" name="TransitNightHalt" class="fjp-select" required><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="leaveType">
+                        <label for="ddlLeaveType">Leave Type <em>*</em></label>
+                        <select id="ddlLeaveType" name="LeaveType" class="fjp-select" required>
+                            <option value="">Select</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- TA / DA (values come from your existing Get TA & DA logic – not calculated here) -->
+                <div class="fjp-tada" id="fjpTADA" hidden>
+                    <div class="fjp-section-head">
+                        <h3>TA &amp; DA</h3>
+                        <button type="button" id="btnGetTADA" class="fjp-chip-btn"><i class="fa-solid fa-calculator"></i> Get TA &amp; DA</button>
+                    </div>
+                    <div class="fjp-tada-msg" id="tdMessage" hidden></div>
+                    <div class="fjp-tada-grid">
+                        <div><span>From Town</span><strong id="tdFromTown">—</strong></div>
+                        <div><span>To Town</span><strong id="tdToTown">—</strong></div>
+                        <div><span>Night Halt</span><strong id="tdNightTown">—</strong></div>
+                        <div><span>Head Qtr</span><strong id="tdHeadQtr">—</strong></div>
+                        <div><span>Designation</span><strong id="tdDesignation">—</strong></div>
+                        <div><span>Distance</span><strong id="tdDistance">0</strong></div>
+                        <div>
+                            <span>OS (Y/N)</span>
+                            <strong id="tdOS">N</strong>
+                            <input type="hidden" id="ddlOS" name="OS" value="N" />
+                        </div>
+                        <div><span>Town Type</span><strong id="tdTownType">—</strong></div>
+                        <div><span>Auto Fare</span><strong id="tdAutoFare">0</strong></div>
+                        <div><span>Bus Fare</span><strong id="tdBusFare">0</strong></div>
+                        <div><span>S/Taxi Fare</span><strong id="tdTaxiFare">0</strong></div>
+                        <div><span>Train Fare</span><strong id="tdTrainFare">0</strong></div>
+                        <div><span>Other Fare</span><strong id="tdOtherFare">0</strong></div>
+                        <div>
+                            <span>Air Fare</span>
+                            <input type="number" id="txtAirFare" name="AirFare" class="fjp-input fjp-input-xs" min="0" value="0" />
+                        </div>
+                        <div id="tdTransitFareBox" hidden><span>Transit Fare (incl.)</span><strong id="tdTransitFare">0</strong></div>
+                        <div class="fjp-tada-total"><span>Total Fare</span><strong id="tdTotalFare">0</strong></div>
+                        <div><span>Fare Type</span><strong id="tdFareType">—</strong></div>
+                        <div class="fjp-tada-total"><span>D.A</span><strong id="tdDA">0</strong></div>
+                        <div><span>BM Approved</span><strong id="tdBmApproved">—</strong></div>
+                    </div>
+                </div>
+
+                <div class="fjp-form-actions">
+                    <button type="button" id="btnCancelPlan" class="btn btn-outline fjp-btn">Cancel</button>
+                    <button type="button" id="btnAddList" class="btn btn-outline fjp-btn"><i class="fa-solid fa-list-check"></i> Add to list</button>
+                    <button type="button" id="btnSavePlan" class="btn btn-primary fjp-btn"><i class="fa-solid fa-floppy-disk"></i> <span>Save</span></button>
+                </div>
+            </form>
+        </div>
+    </aside>
+</div>
+
+@section Scripts {
+    <script>
+        // Point these at your EXISTING controller actions / API routes.
+        // Leave a value null and the page uses sample data for that call (design preview only).
+        window.FJP_CONFIG = {
+            urls: {
+                getSuperSubTowns: 'FJPEntry/get-super-sub-town-by-super', // API: ?rdsId= -> [{ RDS_ID, RDS_TOWNSUB, RDS_IDSUB }] (only for Super RDS)
+                getLeaveTypes: 'FJPEntry/get-leave-type-list',  // API: ?userId= (logged-in user) [&asmId=] [&soId=] -> [{ LEAVE_TYPE }]
+                getLastContact: 'FJPEntry/get-last-fjp-contact-by-rds',  // API: ?rdsId=&soId= | &asmId= (BM: rdsId only) -> { cont_person, cont_no }
+                getRDSBySO:    'FJPEntry/get-rds-super-byso',   // API: ?soId= (omitted when no SO) -> [{ RDS_ID, RDS_NAME, SO_ID, RDS_DISPLAY, Super_Tag }]
+                getHeadQtr:    'FJPEntry/get-head-qtr',          // API: ?State=&BM_ID=&ASM_ID=&SO_ID=&MonthNo=&YearNo= -> { header, towns[] } (From / Closing / Night Halt towns)
+                getMonthPlans: 'FJPEntry/get-fjp-month-plans',   // API (via secureApiCall): ?MonthNo=&YearNo=&bmID|asmID|soID|isrID= -> { bikeAllowance, period, plans[] }
+                submitMonth:   null,   // API POST for "Submit FJP": { bmId|asmId|soId|isrId, monthNo, yearNo } -> { success, message }  (URL not given yet)
+                savePlans:     'FJPEntry/save-fjp',   // API POST: { bmId|asmId|soId|isrId, monthNo, yearNo, homeTownName, homeTown, excludeRoutes, rows[] } -> { success, message }
+                updatePlan:    null,   // e.g. '@Url.Action("UpdateFJP", "FJP")'
+                deletePlan:    'FJPEntry/delete-fjp-day-plan',   // API DELETE: ?fjpDate=&monthNo=&yearNo=&bmId|asmId|soId|isrId= -> { success, message }
+                getTADA:       'FJPEntry/get-da-ta-bm-asm-so-isr'   // API: ?FromTown=&ToTown=&NightTown=&RDS_ID=&HomeTownName=&SO_Relocation= + one of SO_ID|ASM_ID|BM_ID|ISR_ID
+            },
+            // Business rule from your existing app: can one date hold more than one plan?
+            allowMultiplePerDay: true
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="~/js/Shared/HierarchyDropdowns.js" asp-append-version="true"></script>
+    <script src="~/js/FJPEntry/FjpCalendarScript.js" asp-append-version="true"></script>
+}

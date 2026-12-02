@@ -216,3 +216,6 @@ C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Contracts.deps.json
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Contracts.dll
 C:\Users\ADMIN\AppData\Local\Temp\sstapi_build\BISKFarm.Contracts.pdb
 D:\PROJECT\SST 2.0 Develop\SST2.0_API-dev\SST2.0_API-dev\BISKFarm.Contracts\obj\Debug\net8.0\BISKFarm.6E979DF3.Up2Date
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Contracts.deps.json
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Contracts.dll
+C:\Users\ADMIN\AppData\Local\Temp\apibuild\BISKFarm.Contracts.pdb

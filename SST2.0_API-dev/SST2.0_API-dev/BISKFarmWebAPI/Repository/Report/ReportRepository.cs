@@ -31,6 +31,22 @@ namespace BISKFarm.WebApi.Repository.Report
 
             return result.ToList();
         }
+        public dynamic getAllSkuReportMT(FilterSkuEntityModel skuEntityModel)
+        {
+            using var connection = new SqlConnection(
+                _configuration.GetConnectionString("DefaultConnection"));
+
+            var result = connection.Query(
+                StoredProceduresName.DUMP_DATA_SKU_WISE_DETAILS_MT_TEST,
+                skuEntityModel,
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: 0
+            );
+
+            return result.ToList();
+        }
+
+
         public dynamic getAllReportMasterData(FilterMasterDataEntityModel data)
         {
             using var connection = new SqlConnection(
@@ -121,10 +137,22 @@ namespace BISKFarm.WebApi.Repository.Report
             return result.ToList();
 
         }
+        public dynamic getClosingStockSalseReport(ClosingStockSalesFilterModel skuEntityModel)
+        {
+            using var connection = new SqlConnection(
+                _configuration.GetConnectionString("DefaultConnection"));
+
+            var result = connection.Query(
+                StoredProceduresName.DUMP_GET_CLOSING_STOCK_DETAILS,
+                skuEntityModel,
+                commandType: CommandType.StoredProcedure,
+                commandTimeout: 0
+            );
+
+            return result.ToList();
+        }
 
 
 
-
-        
     }
 }

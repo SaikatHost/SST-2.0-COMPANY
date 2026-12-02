@@ -1,0 +1,517 @@
+@{
+    ViewData["Title"] = "RDS Order Entry";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<style>
+    .select2-container--default .select2-selection--single {
+        height: 38px !important;
+        border: 1px solid #ced4da;
+    }
+
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 36px !important;
+            padding-left: 12px;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__arrow {
+            height: 36px !important;
+        }
+
+    .rds-card-title {
+        margin-bottom: 16px;
+    }
+
+    .rds-filter-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px 20px;
+    }
+
+        .rds-filter-grid .form-group {
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .rds-filter-grid label {
+            display: block;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    /* ---------- Order header details ---------- */
+    .rds-header-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px 20px;
+    }
+
+    .rds-header-item {
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: #f9fafb;
+        min-width: 0;
+    }
+
+        .rds-header-item .rds-hd-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 2px;
+        }
+
+        .rds-header-item .rds-hd-value {
+            font-weight: 600;
+            color: #111827;
+            overflow-wrap: anywhere;
+        }
+
+    /* ---------- Items table: fixed header, scrolling rows ---------- */
+    .rds-items-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+    }
+
+    .rds-table-wrap {
+        max-height: 60vh;
+        overflow: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+    }
+
+    #orderItemsTable {
+        margin-bottom: 0;
+        font-size: 13px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        #orderItemsTable thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #343a40;
+            color: #fff;
+            /* Long headers wrap onto 2 lines so they don't widen the column */
+            white-space: normal;
+            min-width: 60px;
+            max-width: 120px;
+            line-height: 1.2;
+            vertical-align: middle;
+            border-bottom: 0;
+        }
+
+        /* Frozen columns (#, Item Category, Item Code, Item Description) - set from JS */
+        #orderItemsTable .sticky-col {
+            position: sticky;
+            z-index: 1;
+            background-color: #fff;
+        }
+
+        #orderItemsTable.table-striped tbody tr:nth-of-type(odd) .sticky-col {
+            background-color: #f2f2f2;
+        }
+
+        #orderItemsTable tbody tr:hover .sticky-col {
+            background-color: #e9ecef;
+        }
+
+        #orderItemsTable tbody tr.rds-row-blocked .sticky-col {
+            background-color: #fff5f5;
+        }
+
+        #orderItemsTable thead th.sticky-col {
+            z-index: 3;   /* above body cells and the other sticky headers */
+            background-color: #343a40;
+        }
+
+        #orderItemsTable .sticky-last {
+            box-shadow: 3px 0 4px -2px rgba(0, 0, 0, .25);
+        }
+
+        /* Long descriptions are cut with "..." (full text on hover) */
+        #orderItemsTable tbody td:nth-child(4) {
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Compact cells: less padding = smaller gap between columns */
+        #orderItemsTable th,
+        #orderItemsTable td {
+            padding: 4px 6px;
+        }
+
+        #orderItemsTable td {
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        #orderItemsTable .num {
+            text-align: right;
+        }
+
+        #orderItemsTable .neg {
+            color: #dc3545;
+        }
+
+        /* Order Qty input (generated order) */
+        #orderItemsTable .order-qty-input {
+            width: 70px;
+            min-width: 70px;
+            height: 28px;
+            padding: 2px 6px;
+            margin-left: auto;
+            text-align: right;
+        }
+
+            #orderItemsTable .order-qty-input:disabled {
+                background: #f1f1f1;
+                cursor: not-allowed;
+            }
+
+        #orderItemsTable .adjust-chk {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            vertical-align: middle;
+        }
+
+        #orderItemsTable .remarks-input {
+            min-width: 160px;
+            height: 28px;
+            padding: 2px 6px;
+        }
+
+        /* Item with negative Requirement: cannot be ordered */
+        #orderItemsTable tr.rds-row-blocked td {
+            background-color: #fff5f5;
+        }
+
+    @@media (max-width: 1399.98px) {
+        .rds-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @@media (max-width: 991.98px) {
+        .rds-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @@media (max-width: 575.98px) {
+        .rds-filter-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- Collapse / expand ---------- */
+    .rds-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .rds-card-head-body {
+        padding-top: 16px;
+    }
+
+    .rds-collapse-btn {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        background: #fff;
+        color: #6b7280;
+        cursor: pointer;
+        align-self: center;
+    }
+
+        .rds-collapse-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .rds-collapse-btn i {
+            transition: transform .2s ease;
+        }
+
+        .rds-collapse-btn.collapsed i {
+            transform: rotate(180deg);
+        }
+
+    /* ---------- Tabs ---------- */
+    .rds-tabs {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 0 16px;
+        border-bottom: 1px solid #dee2e6;
+        overflow-x: auto;
+    }
+
+    .rds-tab {
+        background: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        padding: 12px 16px;
+        font-weight: 600;
+        color: #6b7280;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+        .rds-tab:hover {
+            color: #111827;
+        }
+
+        .rds-tab.active {
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+    .rds-tab-pane {
+        display: none;
+    }
+
+        .rds-tab-pane.active {
+            display: block;
+        }
+
+    .rds-radio-group {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-height: 38px;
+    }
+
+        .rds-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+</style>
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>RDS Order Entry</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <form id="rdsOrderForm" autocomplete="off">
+
+            <!-- Order header -->
+            <div class="card">
+                <div class="card-body">
+                    <h3 class="card-title rds-card-title">Order Details</h3>
+                    <div class="rds-filter-grid">
+                        <div class="form-group">
+                            <label for="selBM">Business Manager (BM) <span style="color:red">*</span></label>
+                            <select id="selBM" class="form-control hierarchy-select2" style="width:100%;">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selState">State <span style="color:red">*</span></label>
+                            <select id="selState" class="form-control hierarchy-select2" style="width:100%;" disabled>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selASM">Area Sales Manager (ASM) <span style="color:red">*</span></label>
+                            <select id="selASM" class="form-control hierarchy-select2" style="width:100%;" disabled>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selSO">Sales Officer (SO) <span style="color:red">*</span></label>
+                            <select id="selSO" class="form-control hierarchy-select2" style="width:100%;" disabled>
+                                <option value=""></option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selRDS">RDS <span style="color:red">*</span></label>
+                            <select id="selRDS" class="form-control hierarchy-select2" style="width:100%;" disabled>
+                                <option value=""></option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="selYear">Year <span style="color:red">*</span></label>
+                            <select id="selYear" class="form-control basic-select2" style="width:100%;"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="selOrderMonth">Order Month <span style="color:red">*</span></label>
+                            <select id="selOrderMonth" class="form-control basic-select2" style="width:100%;"></select>
+                        </div>
+                        <div class="form-group d-none">
+                            <label for="selPdpDay">PDP Day <span style="color:red">*</span></label>
+                            <select id="selPdpDay" class="form-control basic-select2" style="width:100%;"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="card">
+                <div class="rds-tabs" role="tablist">
+                    <button type="button" class="rds-tab active" role="tab" data-tab="uploaded" aria-selected="true">
+                        <i class="fas fa-cloud-upload-alt"></i> Uploaded Orders
+                    </button>
+                    <button type="button" class="rds-tab" role="tab" data-tab="new" aria-selected="false">
+                        <i class="fas fa-plus-circle"></i> New Order
+                    </button>
+                    <button type="button" class="rds-collapse-btn ml-auto ms-auto" data-target="#tabsBody"
+                            title="Collapse" aria-expanded="true" aria-controls="tabsBody">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+
+                <div class="card-body" id="tabsBody">
+                    <!-- Tab 1: uploaded orders (IsUpload=true) -->
+                    <div class="rds-tab-pane active" id="tabUploaded" data-pane="uploaded">
+                        <div class="rds-filter-grid">
+                            <div class="form-group">
+                                <label for="selOrderNo">Order No</label>
+                                <select id="selOrderNo" class="form-control basic-select2" style="width:100%;">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="d-none d-sm-block">&nbsp;</label>
+                                <button type="button" id="btnResendMail" class="btn btn-info w-100" disabled
+                                        title="Select an Order No first">
+                                    <i class="fas fa-envelope"></i> Re-Send Mail
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: generate new order + saved list (IsUpload=false) -->
+                    <div class="rds-tab-pane" id="tabNew" data-pane="new">
+                        <div class="rds-filter-grid">
+                            <div class="form-group">
+                                <label>Norm Days <span style="color:red">*</span></label>
+                                <div class="rds-radio-group">
+                                    <label><input type="radio" name="NormDays" value="10" /> 10</label>
+                                    <label><input type="radio" name="NormDays" value="12" checked /> 12</label>
+                                    <label><input type="radio" name="NormDays" value="15" /> 15</label>
+                                    <label><input type="radio" name="NormDays" value="21"  /> 21</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="d-none d-sm-block">&nbsp;</label>
+                                <button type="button" id="btnGenerateOrder" class="btn btn-primary w-100">
+                                    <i class="fas fa-magic"></i> Generate New Order
+                                </button>
+                            </div>
+                            <div class="form-group">
+                                <label for="selSavedOrderNo">Saved Orders</label>
+                                <select id="selSavedOrderNo" class="form-control basic-select2" style="width:100%;">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Selected order: header + items -->
+            <div id="orderViewSection" style="display:none;">
+                <div class="card" id="orderHeaderCard">
+                    <div class="card-body">
+                        <div class="rds-card-head">
+                            <h3 class="card-title mb-0" id="orderHeaderTitle">Order Header</h3>
+                            <button type="button" class="rds-collapse-btn" data-target="#orderHeaderBody"
+                                    title="Collapse" aria-expanded="true" aria-controls="orderHeaderBody">
+                                <i class="fas fa-chevron-up"></i>
+                            </button>
+                        </div>
+                        <div id="orderHeaderBody" class="rds-card-head-body">
+                            <div class="rds-header-grid" id="orderHeaderGrid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remittance details + Save (generated order only) -->
+                <div class="card" id="orderSaveCard" style="display:none;">
+                    <div class="card-body">
+                        <h3 class="card-title rds-card-title">Remittance Details</h3>
+                        <div class="rds-filter-grid">
+                            <div class="form-group">
+                                <label for="txtRemittanceAmt">Remittance Amount (Rs.)</label>
+                                <input type="text" inputmode="decimal" id="txtRemittanceAmt" class="form-control" placeholder="0.00" />
+                            </div>
+                            <div class="form-group">
+                                <label for="txtUpiNo">UTR No <span id="utrRequiredMark" style="color:red; display:none;">*</span></label>
+                                <input type="text" id="txtUpiNo" class="form-control" maxlength="50" />
+                            </div>
+                            <div class="form-group">
+                                <label for="txtUpiDate">UTR Date</label>
+                                <input type="date" id="txtUpiDate" class="form-control" />
+                            </div>
+                            <div class="form-group">
+                                <label for="chkCreditNote">
+                                    <input type="checkbox" id="chkCreditNote" /> Credit Note Adjusted
+                                </label>
+                                <input type="text" inputmode="decimal" id="txtCreditNoteAmt" class="form-control"
+                                       placeholder="Credit Note Amount" style="display:none;" />
+                            </div>
+                            <div class="form-group">
+                                <label for="txtHeaderRemarks">Remarks</label>
+                                <input type="text" id="txtHeaderRemarks" class="form-control" maxlength="250" />
+                            </div>
+                        </div>
+                        <div class="text-right text-end mt-3">
+                            <button type="button" id="btnSaveOrder" class="btn btn-success">
+                                <i class="fas fa-save"></i> Save Order
+                            </button>
+                            <button type="button" id="btnSubmitOrder" class="btn btn-primary ml-2 ms-2">
+                                <i class="fas fa-paper-plane"></i> Submit Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="rds-items-toolbar">
+                            <h3 class="card-title mb-0">Order Items <span class="text-muted" id="orderItemsCount"></span></h3>
+                            <span id="adjustCount" class="font-weight-bold fw-bold ml-auto ms-auto"></span>
+                            <button type="button" id="btnDownloadCsv" class="btn btn-success btn-sm">
+                                <i class="fas fa-file-csv"></i> Download CSV
+                            </button>
+                        </div>
+                        <div class="rds-table-wrap">
+                            <table class="table table-bordered table-striped table-hover" id="orderItemsTable">
+                                <thead><tr id="orderItemsHead"></tr></thead>
+                                <tbody id="orderItemsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="~/js/RDSOrderEntry/RDSOrderEntry.js" asp-append-version="true"></script>
+}
