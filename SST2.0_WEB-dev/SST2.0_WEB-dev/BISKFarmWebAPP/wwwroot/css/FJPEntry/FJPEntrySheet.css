@@ -203,7 +203,7 @@
 
 .fjp-filter-foot {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;   /* Report options removed: buttons stay right-aligned */
     align-items: center;
     gap: .75rem;
     flex-wrap: wrap;
@@ -1332,4 +1332,11 @@
 .fjp-transit-toggle small { font-weight: 400; opacity: .75; }
 
 /* Submit FJP: shown only while period.IsSubmit = 0 (.btn display must not override [hidden]) */
-#btnSubmitFJP[hidden] { display: none !important; }
+#btnSubmitFJP[hidden], #btnUnlockFJP[hidden] { display: none !important; }
+
+/* BM FJP + ISR FJP checkboxes side by side */
+.fjp-filter-grid-2 > .fjp-field-isr-chk { flex-direction: row; align-items: center; gap: 16px; }
+
+/* BM FJP: fare inputs / read-only values swap via [hidden] */
+#fjpTADA [hidden] { display: none !important; }
+#fjpTADA .fjp-fare-edit { margin-top: 2px; }

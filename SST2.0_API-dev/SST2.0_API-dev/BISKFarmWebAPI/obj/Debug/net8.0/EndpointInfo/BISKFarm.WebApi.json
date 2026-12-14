@@ -2175,6 +2175,14 @@
             }
           },
           {
+            "name": "rsmID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
             "name": "bmID",
             "in": "query",
             "schema": {
@@ -2229,6 +2237,14 @@
           },
           {
             "name": "BM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "RSM_ID",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -2349,6 +2365,14 @@
           },
           {
             "name": "BM_ID",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "RSM_ID",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -2583,6 +2607,14 @@
             }
           },
           {
+            "name": "rsmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
             "name": "bmId",
             "in": "query",
             "schema": {
@@ -2608,6 +2640,400 @@
           },
           {
             "name": "isrId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-asm-market-work-by-date": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "fjpDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "monthNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "yearNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/submit-fjp": {
+      "post": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitFjpRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitFjpRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitFjpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/unlock-fjp": {
+      "post": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnlockFjpRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnlockFjpRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnlockFjpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-misc-expense": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "monthNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "yearNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "rsmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "bmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "asmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "soId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-miscellaneous-expenses-type": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "GroupCode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/insert-update-delete-submit-MiscExpense": {
+      "post": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MiscellaneousEntryRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MiscellaneousEntryRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MiscellaneousEntryRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-ter-report": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "RsmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "BmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "AsmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SoId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Month",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Year",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IsPassed",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerReportResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerReportResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TerReportResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/FJPEntry/get-bm-market-work-by-date": {
+      "get": {
+        "tags": [
+          "FJPEntry"
+        ],
+        "parameters": [
+          {
+            "name": "bmId",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "fjpDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "monthNo",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "yearNo",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -8397,6 +8823,80 @@
         },
         "additionalProperties": false
       },
+      "MiscellaneousEntryRequest": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "nullable": true
+          },
+          "rsmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "bmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "asmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "soId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "monthNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "yearNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "acctType": {
+            "type": "string",
+            "nullable": true
+          },
+          "allowAmt": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": { }
+      },
       "RDSSuperExitFormRequest": {
         "type": "object",
         "properties": {
@@ -9082,6 +9582,11 @@
       "SaveFjpRequest": {
         "type": "object",
         "properties": {
+          "rsmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "bmId": {
             "type": "integer",
             "format": "int32",
@@ -10140,6 +10645,45 @@
         },
         "additionalProperties": false
       },
+      "SubmitFjpRequest": {
+        "type": "object",
+        "properties": {
+          "rsmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "bmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "asmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "soId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isrId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "monthNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "yearNo": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
       "SubsidyRequest": {
         "type": "object",
         "properties": {
@@ -10766,6 +11310,437 @@
             "format": "int32"
           },
           "fullY_REJETCED_BM": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TerReportDay": {
+        "type": "object",
+        "properties": {
+          "reportDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "townCovered": {
+            "type": "string",
+            "nullable": true
+          },
+          "marketAsPerFjp": {
+            "type": "string",
+            "nullable": true
+          },
+          "marketAsPerPunch": {
+            "type": "string",
+            "nullable": true
+          },
+          "dssMarketName": {
+            "type": "string",
+            "nullable": true
+          },
+          "productiveCalls": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastMonthSale": {
+            "type": "number",
+            "format": "double"
+          },
+          "currentMonthSale": {
+            "type": "number",
+            "format": "double"
+          },
+          "orderValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "travelFrom": {
+            "type": "string",
+            "nullable": true
+          },
+          "travelTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "nightHaltTown": {
+            "type": "string",
+            "nullable": true
+          },
+          "rdsTown": {
+            "type": "string",
+            "nullable": true
+          },
+          "isOutstation": {
+            "type": "string",
+            "nullable": true
+          },
+          "oneWayDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalDistance": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "bikeApprove": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "fareAuto": {
+            "type": "number",
+            "format": "double"
+          },
+          "fareBus": {
+            "type": "number",
+            "format": "double"
+          },
+          "fareTaxi": {
+            "type": "number",
+            "format": "double"
+          },
+          "fareTrain": {
+            "type": "number",
+            "format": "double"
+          },
+          "fareAir": {
+            "type": "number",
+            "format": "double"
+          },
+          "fareOther": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalFare": {
+            "type": "number",
+            "format": "double"
+          },
+          "daAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "osDa": {
+            "type": "number",
+            "format": "double"
+          },
+          "actualFare": {
+            "type": "number",
+            "format": "double"
+          },
+          "actualDa": {
+            "type": "number",
+            "format": "double"
+          },
+          "actualTelephone": {
+            "type": "number",
+            "format": "double"
+          },
+          "remarks": {
+            "type": "string",
+            "nullable": true
+          },
+          "leaveType": {
+            "type": "string",
+            "nullable": true
+          },
+          "isApproved": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "dayEndLocation": {
+            "type": "string",
+            "nullable": true
+          },
+          "mmtWalletUse": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "netAmtPassed": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "TerReportHeader": {
+        "type": "object",
+        "properties": {
+          "empType": {
+            "type": "string",
+            "nullable": true
+          },
+          "empId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "employeeName": {
+            "type": "string",
+            "nullable": true
+          },
+          "payrollId": {
+            "type": "string",
+            "nullable": true
+          },
+          "designation": {
+            "type": "string",
+            "nullable": true
+          },
+          "headQuarter": {
+            "type": "string",
+            "nullable": true
+          },
+          "homeTown": {
+            "type": "string",
+            "nullable": true
+          },
+          "monthNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "yearNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "monthName": {
+            "type": "string",
+            "nullable": true
+          },
+          "monthlyMiscAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "bikeRatePerKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "isPassed": {
+            "type": "boolean"
+          },
+          "dayCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TerReportMisc": {
+        "type": "object",
+        "properties": {
+          "hqBikeAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "relocationAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "printingAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "conveyanceAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "incentiveAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "meetingCharges": {
+            "type": "number",
+            "format": "double"
+          },
+          "samplingCharges": {
+            "type": "number",
+            "format": "double"
+          },
+          "specialAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "actHqBikeAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "actRelocationAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "actPrintingAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "actConveyanceAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "actIncentiveAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "actMeetingCharges": {
+            "type": "number",
+            "format": "double"
+          },
+          "actSamplingCharges": {
+            "type": "number",
+            "format": "double"
+          },
+          "actSpecialAllowance": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TerReportResponse": {
+        "type": "object",
+        "properties": {
+          "header": {
+            "$ref": "#/components/schemas/TerReportHeader"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TerReportDay"
+            },
+            "nullable": true
+          },
+          "misc": {
+            "$ref": "#/components/schemas/TerReportMisc"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/TerReportSummary"
+          }
+        },
+        "additionalProperties": false
+      },
+      "TerReportSummary": {
+        "type": "object",
+        "properties": {
+          "hqWorkingDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "outstationDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "leaveDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalOneWayDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalAuto": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalBus": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalTaxi": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalTrain": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalAir": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalFare": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalDa": {
+            "type": "number",
+            "format": "double"
+          },
+          "telephoneMisc": {
+            "type": "number",
+            "format": "double"
+          },
+          "relocationAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "printingAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "conveyanceAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "incentiveAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "meetingCharges": {
+            "type": "number",
+            "format": "double"
+          },
+          "specialAllowance": {
+            "type": "number",
+            "format": "double"
+          },
+          "fareCostPerKm": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalAmountClaimed": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UnlockFjpRequest": {
+        "type": "object",
+        "properties": {
+          "rsmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "bmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "asmId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "soId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "isrId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "monthNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "yearNo": {
             "type": "integer",
             "format": "int32"
           }

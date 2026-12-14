@@ -1,0 +1,728 @@
+﻿/* =====================================================================
+   Misc. Expense Entry – scoped under .mx-app
+   Same theme as the FJP Planner (Inter, #facc15 accent).
+   ===================================================================== */
+
+.mx-app {
+    --mx-accent: #facc15;
+    --mx-accent-soft: #fef9c3;
+    --mx-accent-ink: #854d0e;
+    --mx-ink: #111827;
+    --mx-ink-2: #4b5563;
+    --mx-muted: #64748b;
+    --mx-line: #e5e7eb;
+    --mx-line-2: #f1f5f9;
+    --mx-bg: #f7fafc;
+    --mx-radius: 10px;
+    color: var(--mx-ink);
+    font-size: .8rem;
+}
+
+    /* neutralise global element rules from style.css */
+    .mx-app label {
+        font-size: .72rem;
+        font-weight: 500;
+        color: var(--mx-ink-2);
+        margin-bottom: 4px;
+        line-height: 1.2;
+    }
+
+        .mx-app label em {
+            color: #dc2626;
+            font-style: normal;
+        }
+
+    .mx-app h1, .mx-app h2 {
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    .mx-app table {
+        margin-top: 0;
+    }
+
+    .mx-app .mx-select, .mx-app .mx-input {
+        width: 100%;
+        min-height: 38px;
+        height: 38px;
+        padding: 0 .7rem;
+        font-size: .8rem;
+        color: var(--mx-ink);
+        background-color: #fff;
+        border: 1px solid #d7dbe1;
+        border-radius: 6px;
+        transition: border-color .15s, box-shadow .15s;
+    }
+
+        .mx-app .mx-select:focus, .mx-app .mx-input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(250, 204, 21, .25);
+            outline: none;
+        }
+
+        .mx-app .mx-select:disabled, .mx-app .mx-input:disabled {
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+.mx-field.is-invalid .mx-select, .mx-field.is-invalid .mx-input {
+    border-color: #dc3545;
+}
+
+.mx-err {
+    color: #dc3545;
+    font-size: .68rem;
+    margin-top: 3px;
+}
+
+.mx-btn {
+    padding: .55rem 1rem !important;
+    font-size: .78rem !important;
+    height: 38px;
+    white-space: nowrap;
+    margin-bottom: 0 !important;
+}
+
+    .mx-btn[disabled] {
+        opacity: .55;
+        cursor: not-allowed;
+    }
+
+.mx-btn-submit {
+    background: #16a34a;
+    color: #fff;
+}
+
+    .mx-btn-submit:hover {
+        background: #15803d;
+        color: #fff;
+    }
+
+/* ------------------------------ Header ------------------------------ */
+.mx-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.mx-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+    .mx-title i {
+        color: #ca8a04;
+    }
+
+.mx-subtitle {
+    color: var(--mx-muted);
+    font-size: .78rem;
+}
+
+.mx-status {
+    font-size: .72rem;
+    font-weight: 600;
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: var(--mx-ink-2);
+}
+
+    .mx-status[data-status="draft"] {
+        background: var(--mx-accent-soft);
+        color: var(--mx-accent-ink);
+    }
+
+    .mx-status[data-status="submitted"] {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+/* ------------------------------ Cards ------------------------------ */
+.mx-card {
+    background: #fff;
+    border: 1px solid var(--mx-line);
+    border-radius: var(--mx-radius);
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.mx-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .8rem;
+}
+
+    .mx-card-head h2 {
+        font-size: .9rem;
+        font-weight: 600;
+    }
+
+.mx-link {
+    border: 0;
+    background: none;
+    color: #2563eb;
+    font-size: .74rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+    .mx-link[hidden] {
+        display: none;
+    }
+
+/* ------------------------------ Filters ------------------------------ */
+.mx-filter-grid {
+    display: grid;
+    gap: .75rem;
+    align-items: end;
+    grid-template-columns: repeat(5, minmax(130px, 1fr)) minmax(140px, .8fr) auto;
+}
+
+.mx-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.mx-field-btn .mx-btn {
+    width: 100%;
+}
+
+/* ------------------------------ Summary ------------------------------ */
+.mx-summary {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.mx-sum-item {
+    background: #fff;
+    border: 1px solid var(--mx-line);
+    border-radius: var(--mx-radius);
+    padding: .7rem .9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+    .mx-sum-item span {
+        font-size: .68rem;
+        color: var(--mx-muted);
+        text-transform: uppercase;
+        letter-spacing: .04em;
+    }
+
+    .mx-sum-item strong {
+        font-size: 1.05rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+.mx-sum-emp strong {
+    font-size: .9rem;
+}
+
+.mx-sum-total {
+    background: var(--mx-accent-soft);
+    border-color: #fde68a;
+}
+
+    .mx-sum-total strong {
+        font-size: 1.2rem;
+    }
+
+/* ------------------------------ Body ------------------------------ */
+.mx-body {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+    .mx-body .mx-card {
+        margin-bottom: 0;
+    }
+
+.mx-entry form {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+}
+
+.mx-entry.is-editing {
+    box-shadow: 0 0 0 2px #f59e0b;
+}
+
+.mx-hint {
+    font-size: .7rem;
+    color: var(--mx-accent-ink);
+    background: var(--mx-accent-soft);
+    border-radius: 6px;
+    padding: .35rem .55rem;
+    margin-top: 6px;
+}
+
+    .mx-hint[hidden] {
+        display: none;
+    }
+
+.mx-amount {
+    position: relative;
+}
+
+.mx-amount-prefix {
+    position: absolute;
+    left: .7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mx-muted);
+    font-size: .85rem;
+}
+
+.mx-app .mx-amount .mx-input {
+    padding-left: 1.6rem;
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.mx-amount input::-webkit-outer-spin-button, .mx-amount input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.mx-amount input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.mx-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+}
+
+.mx-submit-box {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--mx-line);
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+    .mx-submit-box strong {
+        display: block;
+        font-size: .78rem;
+    }
+
+    .mx-submit-box span {
+        display: block;
+        font-size: .7rem;
+        color: var(--mx-muted);
+        line-height: 1.4;
+    }
+
+    .mx-submit-box[hidden] {
+        display: none;
+    }
+
+.mx-locked {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    border-radius: 8px;
+    padding: .7rem .8rem;
+    font-size: .76rem;
+    line-height: 1.45;
+}
+
+    .mx-locked[hidden] {
+        display: none;
+    }
+
+    .mx-locked i {
+        margin-top: 2px;
+    }
+
+/* Admin-only Unlock button, right side of the "submitted" banner */
+.mx-btn-unlock {
+    margin-left: auto;
+    align-self: center;
+    flex: 0 0 auto;
+    background: #fff;
+    color: #b45309;
+    border: 1px solid #f59e0b;
+}
+
+    .mx-btn-unlock:hover {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .mx-btn-unlock i { margin-top: 0; }
+
+#btnUnlock[hidden] { display: none !important; }   /* .btn display must not override [hidden] */
+
+/* ------------------------------ Table ------------------------------ */
+.mx-table-wrap {
+    position: relative;
+    min-height: 120px;
+}
+
+.mx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .78rem;
+}
+
+    .mx-table th {
+        text-align: left;
+        font-size: .7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: var(--mx-muted);
+        padding: .55rem .6rem;
+        border-bottom: 1px solid var(--mx-line);
+        background: transparent;
+    }
+
+    .mx-table td {
+        padding: .65rem .6rem;
+        border-bottom: 1px solid var(--mx-line-2);
+        vertical-align: middle;
+    }
+
+    .mx-table .num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mx-table .act {
+        width: 1%;
+        white-space: nowrap;
+        text-align: right;
+    }
+
+    .mx-table tbody tr:hover td {
+        background: #fffdf0;
+    }
+
+    .mx-table tbody tr.is-editing td {
+        background: var(--mx-accent-soft);
+    }
+
+    .mx-table tfoot td {
+        font-weight: 700;
+        font-size: .85rem;
+        border-top: 2px solid var(--mx-line);
+        border-bottom: 0;
+        padding-top: .75rem;
+    }
+
+.mx-type {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+}
+
+.mx-type-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--mx-line-2);
+    color: var(--mx-ink-2);
+    font-size: .75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.mx-row-actions {
+    display: inline-flex;
+    gap: .3rem;
+}
+
+    .mx-row-actions button {
+        border: 1px solid var(--mx-line);
+        background: #fff;
+        border-radius: 6px;
+        height: 28px;
+        padding: 0 .55rem;
+        font-size: .72rem;
+        cursor: pointer;
+        color: var(--mx-ink-2);
+    }
+
+    .mx-row-actions .act-edit:hover {
+        background: #eff6ff;
+        color: #2563eb;
+        border-color: #bfdbfe;
+    }
+
+    .mx-row-actions .act-del:hover {
+        background: #fef2f2;
+        color: #dc2626;
+        border-color: #fecaca;
+    }
+
+.mx-empty td {
+    text-align: center;
+    color: var(--mx-muted);
+    padding: 2rem .5rem !important;
+}
+
+.mx-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.mx-loading {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    color: var(--mx-ink-2);
+}
+
+    .mx-loading[hidden] {
+        display: none;
+    }
+
+.mx-spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #e2e8f0;
+    border-top-color: #ca8a04;
+    animation: mxSpin .8s linear infinite;
+}
+
+@keyframes mxSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mx-toast {
+    position: fixed;
+    top: 84px;
+    right: 20px;
+    z-index: 1100;
+    color: #fff;
+    background: #111827;
+    padding: .6rem .9rem;
+    border-radius: 8px;
+    font-size: .78rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+    .mx-toast.success {
+        background: #16a34a;
+    }
+
+    .mx-toast.error {
+        background: #dc2626;
+    }
+
+/* ------------------------------ Responsive ------------------------------ */
+@media (max-width: 1200px) {
+    .mx-filter-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .mx-body {
+        grid-template-columns: 1fr;
+    }
+
+    .mx-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mx-sum-emp, .mx-sum-total {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575px) {
+    .mx-filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mx-field-btn {
+        grid-column: 1 / -1;
+    }
+
+    .mx-submit-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media print {
+    .mx-filter-grid .mx-field-btn, .mx-entry, .mx-row-actions {
+        display: none !important;
+    }
+
+    .mx-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Filters: shared RSM/BM/State/ASM/SO partial on top, Month + Show below
+   ========================================================================== */
+.mx-filter-grid.mx-filter-grid-2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+    margin-top: .9rem;
+}
+
+    .mx-filter-grid-2 > .mx-field-sm { flex: 0 1 200px; }
+    .mx-filter-grid-2 > .mx-field-btn { flex: 0 0 auto; }
+
+.mx-filters .form-label {
+    display: block;
+    width: 100%;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+/* Select2 skin (same look as DS Onboarding / FJP Entry).
+   !important on height/line-height overrides Select2's default theme. */
+.mx-app .select2-container {
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0 !important;
+}
+
+.mx-app .select2-container--default .select2-selection--single {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px !important;
+    display: flex;
+    align-items: center;
+    border-radius: 8px;
+    border: 1.5px solid #DFE6EF;
+    padding: 0 13px;
+    background-color: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+    .mx-app .select2-container--default .select2-selection--single .select2-selection__rendered {
+        display: block;
+        width: calc(100% - 25px);
+        padding: 0 !important;
+        line-height: 1 !important;
+        font-size: 13.5px;
+        color: #1B2530;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mx-app .select2-container--default .select2-selection--single .select2-selection__placeholder { color: #7C8AA0; }
+
+    .mx-app .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 40px !important;
+        right: 8px;
+    }
+
+.mx-app .select2-container--default.select2-container--focus .select2-selection--single,
+.mx-app .select2-container--default.select2-container--open .select2-selection--single {
+    border-color: #2D5FA3;
+    box-shadow: 0 0 0 3px #EAF1FB;
+}
+
+.mx-app select:disabled + .select2-container .select2-selection--single {
+    background-color: #EDF1F7;
+    color: #7C8AA0;
+}
+
+/* Month input matches the dropdown height */
+.mx-filters .mx-input { height: 42px; min-height: 42px; border-radius: 8px; }
+
+/* Open list attaches to <body>; this stylesheet loads only on this page */
+.select2-dropdown { border: 1.5px solid #DFE6EF; border-radius: 8px; overflow: hidden; }
+.select2-container--default .select2-search--dropdown .select2-search__field { border: 1.5px solid #DFE6EF; border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+.select2-container--default .select2-results__option { font-size: 13.5px; }
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable { background: #2D5FA3; color: #fff; }
+.select2-container--default .select2-results__option[aria-selected="true"],
+.select2-container--default .select2-results__option--selected { background: #EAF1FB; color: #24508C; }
+
+/* ==========================================================================
+   One row: RSM | BM | State | ASM | SO | Month/Year | Show
+   (own grid, so it doesn't depend on the Bootstrap col-* classes)
+   ========================================================================== */
+.mx-filters {
+    display: flex;
+    align-items: flex-end;
+    gap: .75rem;
+}
+
+    .mx-filters > .mx-hier-grid {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: grid;
+        grid-auto-flow: column;              /* one column per visible dropdown (RSM hidden -> 4) */
+        grid-auto-columns: minmax(0, 1fr);
+        gap: .75rem;
+    }
+
+        .mx-hier-grid > .mx-field { min-width: 0; }
+
+        .mx-hier-grid label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .mx-filters > .mx-filter-grid-2 {
+        flex: 0 0 auto;
+        margin-top: 0;
+        flex-wrap: nowrap;
+    }
+
+        .mx-filters > .mx-filter-grid-2 > .mx-field-sm { flex: 0 0 170px; }
+        .mx-filters .mx-field-btn .mx-btn { height: 42px; }
+
+/* Narrower screens: wrap */
+@media (max-width: 1200px) {
+    .mx-filters { flex-wrap: wrap; }
+    .mx-filters > .mx-hier-grid { flex-basis: 100%; }
+}
+
+@media (max-width: 768px) {
+    .mx-filters > .mx-hier-grid { grid-auto-flow: row; grid-template-columns: 1fr; }
+}

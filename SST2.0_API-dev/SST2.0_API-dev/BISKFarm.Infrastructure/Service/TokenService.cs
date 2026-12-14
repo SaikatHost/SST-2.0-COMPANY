@@ -32,7 +32,10 @@ namespace BISKFarm.Infrastructure.Service
                 new Claim("UserName", value: data.UserName),
                 new Claim("RoleIds", data.RoleIds),
                 new Claim("IsAdmin", data.IsAdmin.ToString()),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim("USP_GROUP_CODE", data.USP_GROUP_CODE ?? string.Empty),
+                new Claim("UspUserId", data.UspUserId ?? string.Empty),
+
             };
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.Key ?? string.Empty));

@@ -142,7 +142,7 @@ $(document).ready(function () {
                     localStorage[UserPassword] = password;
                     localStorage[IsRememberPassword] = rememberMe;
 
-                    debugger;
+
                     localStorage.setItem('USP_USER_ID', response.lastCallData.uspUserId);
                     localStorage.setItem('USP_USER_IDN', response.lastCallData.uspUserIdN);
                     localStorage.setItem('IS_CRA', response.lastCallData.iS_CRA);
@@ -155,6 +155,8 @@ $(document).ready(function () {
                     localStorage.setItem('ZONE_STATE', response.lastCallData.zoneState || "");
                     localStorage.setItem('REGION', response.lastCallData.region || "");
                     localStorage.setItem('USP_GROUP_CODE', response.lastCallData.usP_GROUP_CODE || "");
+                    
+                    localStorage.setItem('IS_ADMIN', response.lastCallData.isAdmin || "");
                     //localStorage.setItem('ROLE_HIERARCHY_INDEX', response.lastCallData.roleHierarchyIndex ?? "");
 
                     if (response.lastCallThirdData === true) {

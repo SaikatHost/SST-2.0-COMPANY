@@ -118,6 +118,14 @@ namespace BISKFarm.Contracts.Constants
         public const string SST2_GetLeaveTypeList = "SST2_GetLeaveTypeList";
         public const string SST2_SaveFjp = "SST2_SaveFjp";
         public const string SST2_DELETE_FJP_DAY_PLAN = "SST2_DELETE_FJP_DAY_PLAN";
+        public const string SST2_GET_ASM_MARKET_WORK_BY_DATE = "SST2_GET_ASM_MARKET_WORK_BY_DATE";
+        public const string SST2_SubmitFjp = "SST2_SubmitFjp";
+        public const string SST2_UNLOCK_FJP = "SST2_UNLOCK_FJP";
+        public const string SST2_GetMiscExpense = "SST2_GetMiscExpense";
+        public const string SST2_GetExpenseTypes = "SST2_GetExpenseTypes";
+        public const string SST2_SaveMiscExpense = "SST2_SaveMiscExpense";
+        public const string SST2_GetTerReport = "SST2_GetTerReport";
+        public const string SST2_GET_BM_MARKET_WORK_BY_DATE = "SST2_GET_BM_MARKET_WORK_BY_DATE";
 
 
 

@@ -64,7 +64,9 @@ namespace BISKFarm.WebApi.Controllers
                         UserId = userData.UserId,
                         IsAdmin = userData.IsAdmin,
                         UserName = userData.EmailAddress,
-                        RoleIds = _iRoleBasedAccessControlService.GetUserRoleIdsInString(userData.UserId)
+                        RoleIds = _iRoleBasedAccessControlService.GetUserRoleIdsInString(userData.UserId),
+                        USP_GROUP_CODE = userData.USP_GROUP_CODE,
+                        UspUserId = userData.UspUserId
                     });
 
                     result.LastCallSecondData = token;

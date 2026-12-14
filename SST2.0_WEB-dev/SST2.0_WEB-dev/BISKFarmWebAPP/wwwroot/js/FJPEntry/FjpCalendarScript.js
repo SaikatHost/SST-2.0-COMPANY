@@ -21,7 +21,7 @@
         primary: { label: 'Primary Closing', css: 'primary', bg: 'bg-primary-t', fields: ['fromTown', 'closingTown', 'nightHalt'] },
         mrm:     { label: 'MRM',             css: 'mrm',     bg: 'bg-mrm',       fields: ['fromTown', 'closingTown', 'nightHalt'] },
         mmrm:    { label: 'MMRM',            css: 'mmrm',    bg: 'bg-mmrm',      fields: ['fromTown', 'closingTown', 'nightHalt'] },
-        market:  { label: 'Market Work',     css: 'market',  bg: 'bg-market',    fields: ['fromTown', 'soName', 'rdsName', 'subTown', 'nightHalt', 'contactPerson', 'contactNo', 'damDestDate'] },   // subTown: only for a Super RDS
+        market:  { label: 'Market Work',     css: 'market',  bg: 'bg-market',    fields: ['fromTown', 'bmName', 'stateName', 'asmName', 'soName', 'rdsName', 'subTown', 'marketName','nightHalt', 'contactPerson', 'contactNo', 'damDestDate'] },   // subTown: only for a Super RDS
         leave:   { label: 'Leave',           css: 'leave',   bg: 'bg-leave',     fields: ['leaveType'], noTADA: true },
         transit: { label: 'Transit',         css: 'transit', bg: 'bg-transit',   fields: TRANSIT_FIELDS },   // only for old "Transit"-only records; can't be picked
         newarea: { label: 'New Area Explore',css: 'newarea', bg: 'bg-newarea',   fields: ['fromTown', 'newTown'] }   // New Town (free text) = To Town
@@ -181,7 +181,7 @@
     }
 
     /* ---------- Save: POST FJPEntry/save-fjp ----------
-       Body = { bmId | asmId | soId | isrId (only the lowest level selected), monthNo, yearNo,
+       Body = { rsmId (RSM FJP) | bmId | asmId | soId | isrId (only the lowest level selected), monthNo, yearNo,
                 homeTownName, homeTown, excludeRoutes, rows[] }  (SaveFjpRequest / FjpRowDto) */
     function intOrNull(v) { var n = parseInt(v, 10); return isNaN(n) ? null : n; }
 
@@ -219,7 +219,8 @@
 
     function buildSaveRequest(rows) {
         var f = getFilters(), h = state.header || {}, body = {};
-        if (f.isr)      body.isrId = intOrNull(f.isr);
+        if (f.rsmOnly)  { if (f.rsm) body.rsmId = intOrNull(f.rsm); }   // RSM FJP ticked -> only rsmId
+        else if (f.isr) body.isrId = intOrNull(f.isr);
         else if (f.so)  body.soId  = intOrNull(f.so);
         else if (f.asm) body.asmId = intOrNull(f.asm);
         else if (f.bm)  body.bmId  = intOrNull(f.bm);
@@ -242,11 +243,20 @@
        Server calls (fall back to sample data when URL is null)
        ================================================================= */
     function getFilters() {
+        // BM FJP ticked -> the FJP is the BM's own: ASM / SO / ISR are ignored, so every call sends only bmId
+        // RSM FJP ticked -> the FJP is the RSM's own: every call sends only rsmId
+        // (bm / state are still read: the Market Work drawer lists ASMs under them)
+        var rsmOnly = $('#chkRSMFJP').is(':checked');
+        var bmOnly = !rsmOnly && $('#chkBMFJP').is(':checked');
+        var mgr = bmOnly || rsmOnly;
         return {
-            bm: $('#ddlBM').val(), state: $('#ddlState').val(), asm: $('#ddlASM').val(), so: $('#ddlSO').val(),
-            isr: $('#chkISR').is(':checked') ? ($('#ddlISR').val() || null) : null,
-            month: +$('#ddlMonth').val(), year: +$('#ddlYear').val(),
-            allSO: $('#chkFJPAllSO').is(':checked'), exception: $('input[name="FJPException"]:checked').val() || ''
+            rsm: $('#ddlRSM').val() || null,
+            bm: $('#ddlBM').val(), state: $('#ddlState').val(),
+            asm: mgr ? null : $('#ddlASM').val(), so: mgr ? null : $('#ddlSO').val(),
+            isr: !mgr && $('#chkISR').is(':checked') ? ($('#ddlISR').val() || null) : null,
+            bmOnly: bmOnly,
+            rsmOnly: rsmOnly,
+            month: +$('#ddlMonth').val(), year: +$('#ddlYear').val()
         };
     }
 
@@ -255,12 +265,14 @@
     }
 
     // Same rule as the old page: the FJP shown is for the lowest level selected
-    // (ISR, else SO, else ASM, else BM). Only that one id is sent.
+    // (ISR, else SO, else ASM, else BM, else RSM). Only that one id is sent.
     function ownerQuery(f) {
+        if (f.rsmOnly) return f.rsm ? 'rsmID=' + encodeURIComponent(f.rsm) : null;   // RSM FJP ticked -> only rsmID
         if (f.isr) return 'isrID=' + encodeURIComponent(f.isr);
         if (f.so)  return 'soID=' + encodeURIComponent(f.so);
         if (f.asm) return 'asmID=' + encodeURIComponent(f.asm);
         if (f.bm)  return 'bmID=' + encodeURIComponent(f.bm);
+        if (f.rsm && !f.bmOnly) return 'rsmID=' + encodeURIComponent(f.rsm);   // BM FJP ticked -> needs a BM
         return null;
     }
 
@@ -289,11 +301,15 @@
             var pf = parseDate(pick(period, 'PeriodFrom')), pt = parseDate(pick(period, 'PeriodTo'));
             var fmt = function (d) { return d ? pad(d.getDate()) + ' ' + MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getFullYear() : '—'; };
             $('#lblFJPPeriod').text(fmt(pf) + ' – ' + fmt(pt));
+            state.period = pf && pt ? { from: pf, to: pt } : null;   // used by Print
         } else {
             $('#lblFJPPeriod').text('—');
+            state.period = null;
         }
         // period.IsSubmit = 0 -> FJP still open: Delete buttons + "Submit FJP" are shown
         var sub = period ? pick(period, 'IsSubmit') : '';
+        // IsSubmit = 1 -> month submitted: no Add plan either
+        state.submitted = sub === true || sub === 1 || String(sub) === '1' || String(sub).toLowerCase() === 'true';
         setMonthOpen(!!period && pick(period, 'PeriodFrom') !== '' && !(sub === true || sub === 1 || String(sub) === '1' || String(sub).toLowerCase() === 'true'));
     }
 
@@ -301,12 +317,16 @@
         state.monthOpen = !!open;
         // IsSubmit = 0 -> show, IsSubmit = 1 -> hide (inline display too, because .btn styles override [hidden])
         $('#btnSubmitFJP').prop('hidden', !state.monthOpen).css('display', state.monthOpen ? '' : 'none');
+        // IsSubmit = 1 -> Unlock FJP, only for IS_ADMIN = 1 (old page: CLAIM / BISKFARM users only)
+        var unlock = !!state.submitted && isAdminUser();
+        $('#btnUnlockFJP').prop('hidden', !unlock).css('display', unlock ? '' : 'none');
     }
 
     function resetMonthInfo() {
         $('#lblBikeAllowance').text('—').removeClass('ok');
         $('#lblBikeNote').prop('hidden', true);
         $('#lblFJPPeriod').text('—');
+        state.submitted = false;
         setMonthOpen(false);
     }
 
@@ -325,7 +345,7 @@
     /* ---------- SO Name (Market Work) = same list as the hierarchy SO dropdown (#ddlSO) ---------- */
     function syncSONames() {
         var $src = $('#ddlSO'), $dst = $('#ddlSOName');
-        if (!$src.length || !$dst.length) return;
+        if (!$src.length || !$dst.length || isBMFJP()) return;   // BM FJP: SO list comes from the drawer's ASM Name
         var keep = $dst.val();
         var opts = ['<option value=""></option>'];
         $src.find('option').each(function () {
@@ -339,10 +359,286 @@
         if ((pickVal || '') !== (keep || '')) loadRDS(pickVal || null);   // SO changed -> its RDS list
     }
 
+    /* ---------- BM FJP + Market Work: ASM Name -> SO Name -> RDS ----------
+       Same as FJPEntryFormBM (ddlASM -> FillSO / FillRDS). Lists come from Master/GetHierarchy
+       (ASM under the filter BM / State, SO under the picked ASM). Picking an ASM also pre-fills
+       From Town / SO / RDS from that ASM's Market Work on the same date
+       (FJPEntry/get-asm-market-work-by-date), like the old page. */
+    var asmNameSeq = 0, soNameSeq = 0;
+
+    // BM FJP or RSM FJP ticked: the drawer works the same for both (ASM Name -> SO Name, fares typed in)
+    function isBMFJP() { return $('#chkBMFJP').is(':checked') || $('#chkRSMFJP').is(':checked'); }
+
+    /* ---------- Market Name (route) for Market Work: FJPEntry/get-active-route-by-rds?rdsId= ----------
+       Mandatory for Market Work. value = route code, text = route name (old page: ddlmkt RT_CODE / ROUTE_NAME). */
+    var routeSeq = 0, routeCache = {};
+
+    function fillRoutes(list, keepCode, keepName) {
+        var seen = {}, opts = ['<option value=""></option>'];
+        $.each(list || [], function (_, x) {
+            var code = $.trim(String(pick(x, 'ROUTE_CODE', 'RT_CODE', 'route_code') || ''));
+            var name = $.trim(String(pick(x, 'ROUTE_NAME', 'route_name') || ''));
+            if (!code || seen[code.toUpperCase()]) return;
+            seen[code.toUpperCase()] = 1;
+            opts.push('<option value="' + esc(code) + '">' + esc(name || code) + '</option>');
+        });
+        var $s = $('#ddlMarketName').html(opts.join(''));
+        keepCode = $.trim(keepCode || '');
+        if (keepCode) {
+            var $o = $s.find('option').filter(function () { return this.value.toUpperCase() === keepCode.toUpperCase(); }).first();
+            if (!$o.length) $o = $('<option>').val(keepCode).text(keepName || keepCode).appendTo($s);   // saved route no longer active
+            $s.val($o.val());
+        } else $s.val('');
+        $s.trigger('change.select2');
+    }
+
+    function loadRoutes(rdsId, keepCode, keepName) {
+        var seq = ++routeSeq;
+        if (!CFG.urls.getRoutes || !rdsId || !/^\d+$/.test(String(rdsId))) { fillRoutes([], keepCode, keepName); return $.Deferred().resolve().promise(); }
+        if (routeCache[rdsId]) { fillRoutes(routeCache[rdsId], keepCode, keepName); return $.Deferred().resolve().promise(); }
+        $('#ddlMarketName').html('<option value="">Loading…</option>').trigger('change.select2');
+        return apiGet(CFG.urls.getRoutes + '?rdsId=' + encodeURIComponent(rdsId)).done(function (res) {
+            var list = $.isArray(res) ? res : (res && (res.data || res.Data)) || [];
+            routeCache[rdsId] = list;
+            if (seq === routeSeq) fillRoutes(list, keepCode, keepName);
+        }).fail(function () { if (seq === routeSeq) fillRoutes([], keepCode, keepName); });
+    }
+
+    function hierarchyList(action, parentId, stateName) {
+        var d = $.Deferred(), payload = {
+            action: action,
+            USP_USER_IDN: localStorage.getItem('USP_USER_IDN'),
+            USP_USER_GROUP_CODE: localStorage.getItem('USP_GROUP_CODE'),
+            parentId: parseInt(parentId, 10)
+        };
+        if (stateName) payload.state = stateName;
+        secureApiCall('Master/GetHierarchy', 'POST', JSON.stringify(payload), true).then(function (r) {
+            d.resolve($.isArray(r) ? r : (r && (r.data || r.result)) || []);
+        }, function () { d.resolve([]); });
+        return d.promise();
+    }
+
+    function fillIdName($s, list, keep) {
+        var opts = ['<option value=""></option>'];
+        $.each(list || [], function (_, x) {
+            var id = pick(x, 'Id');
+            if (id === '' || id == null) return;
+            opts.push('<option value="' + esc(id) + '">' + esc(pick(x, 'Name')) + '</option>');
+        });
+        $s.html(opts.join(''));
+        $s.val(keep && $s.find('option[value="' + keep + '"]').length ? keep : '').trigger('change.select2');
+    }
+
+    /* ---------- RSM FJP + Market Work: BM Name -> State -> ASM Name (drawer) ---------- */
+    var bmNameSeq = 0, stateNameSeq = 0;
+
+    function isRSMFJP() { return $('#chkRSMFJP').is(':checked'); }
+
+    // BM list for the filter RSM
+    function loadBMNames(keep) {
+        var seq = ++bmNameSeq, rsm = getFilters().rsm, $s = $('#ddlBMName');
+        if (!rsm) { fillIdName($s, [], null); return $.Deferred().resolve().promise(); }
+        $s.html('<option value="">Loading…</option>').trigger('change.select2');
+        return hierarchyList('BM', rsm).done(function (list) {
+            if (seq === bmNameSeq) fillIdName($s, list, keep);
+        });
+    }
+
+    // State list for the BM picked in the drawer
+    function loadStateNames(bmId, keep) {
+        var seq = ++stateNameSeq, $s = $('#ddlStateName');
+        if (!bmId) { fillIdName($s, [], null); return $.Deferred().resolve().promise(); }
+        $s.html('<option value="">Loading…</option>').trigger('change.select2');
+        return hierarchyList('STATE', bmId).done(function (list) {
+            if (seq === stateNameSeq) fillIdName($s, list, keep);
+        });
+    }
+
+    // Drawer BM picked -> State list; ASM / SO / RDS cleared, then pre-filled from the BM's Market Work that day
+    function onBMNameChanged() {
+        if (!isRSMFJP()) return;
+        var bmId = $('#ddlBMName').val() || '';
+        var statesReady = loadStateNames(bmId || null);
+        fillIdName($('#ddlASMName'), [], null);
+        fillIdName($('#ddlSOName'), [], null);
+        loadRDS(null);
+        if (bmId) applyBMMarketWork(bmId, statesReady);
+    }
+
+    // Drawer State picked -> ASM list for that BM + State; SO / RDS cleared
+    function onStateNameChanged() {
+        if (!isRSMFJP()) return;
+        loadASMNames(null);
+        fillIdName($('#ddlSOName'), [], null);
+        loadRDS(null);
+    }
+
+    // ASM list: BM FJP -> for the filter BM (and State, if picked);
+    //           RSM FJP -> for the BM + State picked in the drawer
+    function loadASMNames(keep) {
+        var seq = ++asmNameSeq, f = getFilters(), $s = $('#ddlASMName');
+        var bm = f.bm, st = f.state;
+        if (isRSMFJP()) {
+            bm = $('#ddlBMName').val() || null;
+            st = $('#ddlStateName').val() || null;
+            if (!st) bm = null;                               // RSM FJP: State is needed before the ASM list
+        }
+        if (!bm) { fillIdName($s, [], null); return $.Deferred().resolve().promise(); }
+        $s.html('<option value="">Loading…</option>').trigger('change.select2');
+        return hierarchyList('ASM', bm, st).done(function (list) {
+            if (seq === asmNameSeq) fillIdName($s, list, keep);
+        });
+    }
+
+    // SO list for the ASM picked in the drawer
+    function loadSONamesForASM(asmId, keep) {
+        var seq = ++soNameSeq, $s = $('#ddlSOName');
+        if (!asmId) { fillIdName($s, [], null); return $.Deferred().resolve().promise(); }
+        $s.html('<option value="">Loading…</option>').trigger('change.select2');
+        return hierarchyList('SO', asmId).done(function (list) {
+            if (seq === soNameSeq) fillIdName($s, list, keep);
+        });
+    }
+
+    // Market Work API response -> one row object (or null): accepts {...}, [ {...} ] or { data: ... }
+    function unwrapMarketWork(w) {
+        if ($.isArray(w)) w = w[0];
+        else if (w && (w.data || w.Data)) w = w.data || w.Data;
+        if ($.isArray(w)) w = w[0];
+        return (w && typeof w === 'object') ? w : null;
+    }
+
+    // GET <url>?<idParam>=&fjpDate=&monthNo=&yearNo= -> resolves with the Market Work row, or null
+    function fetchMarketWork(url, idParam, id) {
+        var mw = $.Deferred();
+        if (id && url && state.selected) {
+            var f = getFilters();
+            apiGet(url + '?' + idParam + '=' + encodeURIComponent(id) + '&fjpDate=' + state.selected +
+                   '&monthNo=' + f.month + '&yearNo=' + f.year)
+                .then(function (r) { mw.resolve(unwrapMarketWork(r)); }, function () { mw.resolve(null); });
+        } else mw.resolve(null);
+        return mw.promise();
+    }
+
+    // BM picked (RSM FJP): that BM's Market Work on this date pre-fills ASM -> SO -> RDS, towns, route, contact
+    // Select an option by value or by text (case-insensitive); adds it if missing. No 'change' -> no cascade.
+    function selectByValueOrText($s, val, text) {
+        val = $.trim(String(val || '')); text = $.trim(String(text || val));
+        if (!val) return;
+        var u = val.toUpperCase();
+        var $o = $s.find('option').filter(function () {
+            return this.value && (this.value.toUpperCase() === u || $.trim($(this).text()).toUpperCase() === u);
+        }).first();
+        if (!$o.length) $o = $('<option>').val(val).text(text).appendTo($s);
+        $s.val($o.val()).trigger('change.select2');
+    }
+
+    // statesReady: promise of the drawer's State list for this BM
+    function applyBMMarketWork(bmId, statesReady) {
+        $('#txtContactPerson, #txtContactNo').val('');
+        function sameBM() { return ($('#ddlBMName').val() || '') === bmId; }
+        $.when(fetchMarketWork(CFG.urls.getBmMarketWork, 'bmId', bmId), statesReady).done(function (w) {
+            if (!sameBM() || !w) return;                                      // BM changed meanwhile / no Market Work that day
+            var zone = $.trim(pick(w, 'ZONE_STATE', 'zone_state') || '');
+            var asmId = $.trim(String(pick(w, 'ASM_ID', 'asm_id') || ''));
+            var asmName = pick(w, 'ASM_NAME', 'asm_name') || asmId;
+            if (asmId === '0') asmId = '';
+
+            // State -> ASM list for BM + State (keeping the BM's ASM) -> SO list -> SO / RDS / towns / route / contact
+            if (zone) selectByValueOrText($('#ddlStateName'), zone);
+            var asmReady = zone ? loadASMNames(asmId || null) : $.Deferred().resolve().promise();
+            asmReady.always(function () {
+                if (!sameBM()) return;
+                if (asmId) selectByValueOrText($('#ddlASMName'), asmId, asmName);   // no 'change': skip the ASM's own Market Work call
+                var soReady = asmId ? loadSONamesForASM(asmId) : $.Deferred().resolve().promise();
+                soReady.always(function () {
+                    applyMarketWork(w, function () {
+                        return sameBM() && ($('#ddlASMName').val() || '') === asmId;
+                    });
+                });
+            });
+        });
+    }
+
+    // ASM picked (BM FJP): SO list -> RDS list, pre-filled from the ASM's Market Work on this date
+    function onASMNameChanged() {
+        var asmId = $('#ddlASMName').val() || '';
+        $('#txtContactPerson, #txtContactNo').val('');
+        var mw = fetchMarketWork(CFG.urls.getAsmMarketWork, 'asmId', asmId);
+
+        $.when(loadSONamesForASM(asmId), mw).done(function (_, w) {
+            if ($('#ddlASMName').val() !== asmId) return;            // ASM changed meanwhile
+            if (!w) { loadRDS(null); return; }                            // ASM has no Market Work that day
+            applyMarketWork(w, function () { return $('#ddlASMName').val() === asmId; });
+        });
+    }
+
+    // Fills towns, SO, RDS, route and contact from a Market Work row. stillValid() -> false once the user changed the pick.
+    function applyMarketWork(w, stillValid) {
+        var soId = $.trim(String(pick(w, 'so_id', 'SO_ID') || '')), rdsId = $.trim(String(pick(w, 'rds_id', 'RDS_ID') || ''));
+        var rdsName = $.trim(pick(w, 'rds_name', 'RDS_NAME') || '');
+        var from = pick(w, 'from_town', 'FROM_TOWN'), night = pick(w, 'night_hlt_town', 'NIGHT_HLT_TOWN');
+        var cPerson = $.trim(pick(w, 'cont_person') || ''), cNo = $.trim(pick(w, 'cont_no') || '');
+        var sup = String(pick(w, 'Super_Tag') || '').toUpperCase() === 'Y';
+        var rtCode = $.trim(pick(w, 'route_code') || ''), rtName = $.trim(pick(w, 'route_name') || '');
+        function setTownsFromMW() {
+            if (from) setTown('ddlFromTown', from);
+            if (night) setTown('ddlNightHalt', night);
+        }
+        setTownsFromMW();
+        if (soId && soId !== '0') setSOName({ soId: soId, soName: pick(w, 'so_name', 'SO_NAME') });
+        loadRDS($('#ddlSOName').val() || null, rdsId).always(function () {
+            if (!stillValid()) return;
+            var $r = $('#ddlRDSName');
+            if (rdsId && rdsId !== '0' && !$r.find('option[value="' + rdsId + '"]').length && rdsName) {
+                $r.append($('<option>').val(rdsId).attr('data-name', rdsName).attr('data-super', sup ? 'Y' : 'N')
+                    .text(rdsName + ' - ' + rdsId));   // RDS not in today's list
+            }
+            setTownsFromMW();   // again, in case the town lists were reloaded meanwhile
+            if (rdsId && rdsId !== '0') $r.val(rdsId).trigger('change.select2');
+            if ($r.val()) {
+                onRDSChanged(null);
+                loadRoutes($r.val(), rtCode, rtName);   // Market Name = the ASM's / BM's route that day
+                if (cPerson || cNo) { $('#txtContactPerson').val(cPerson); $('#txtContactNo').val(cNo); }
+                else loadLastContact();
+            }
+        });
+    }
+
+    // BM FJP ticked / unticked: switch the drawer's SO Name source
+    function refreshBMFJPForm() {
+        if (isRSMFJP()) {
+            loadBMNames(null);
+            fillIdName($('#ddlStateName'), [], null);
+            fillIdName($('#ddlASMName'), [], null);
+            fillIdName($('#ddlSOName'), [], null);
+        } else if (isBMFJP()) {
+            fillIdName($('#ddlBMName'), [], null);
+            fillIdName($('#ddlStateName'), [], null);
+            loadASMNames(null);
+            fillIdName($('#ddlSOName'), [], null);
+        } else {
+            fillIdName($('#ddlBMName'), [], null);
+            fillIdName($('#ddlStateName'), [], null);
+            $('#ddlASMName').html('<option value=""></option>').val('').trigger('change.select2');
+            syncSONames();
+        }
+        loadRDS($('#ddlSOName').val() || null);
+        applyType(currentType());
+    }
+
     function initSONameSelect() {
         if ($.fn.select2) {
             $('#ddlSOName').select2({ width: '100%', placeholder: 'Select', allowClear: true, dropdownParent: $('#fjpDrawer .fjp-drawer-panel') });
+            $('#ddlASMName').select2({ width: '100%', placeholder: 'Select', allowClear: true, dropdownParent: $('#fjpDrawer .fjp-drawer-panel') });
+            $('#ddlBMName, #ddlStateName').select2({ width: '100%', placeholder: 'Select', allowClear: true, dropdownParent: $('#fjpDrawer .fjp-drawer-panel') });
         }
+        $('#ddlASMName').on('change', onASMNameChanged);
+        $('#ddlBMName').on('change', onBMNameChanged);
+        $('#ddlStateName').on('change', onStateNameChanged);
+        $(document).on('input change', '#fjpTADA .fjp-fare-edit', onFareEdited);
+        $('#ddlBM, #ddlState').on('change', function () { if (isBMFJP() && !isRSMFJP()) loadASMNames(null); });
+        $('#ddlRSM').on('change', function () { if (isRSMFJP()) refreshBMFJPForm(); });   // RSM FJP: BM Name list follows the filter RSM
         var src = document.getElementById('ddlSO');
         if (src && window.MutationObserver) {
             // HierarchyDropdowns rebuilds #ddlSO's options asynchronously -> copy them whenever they change
@@ -368,7 +664,7 @@
         });
         var $s = $('#ddlRDSName').html(opts.join(''));
         $s.val(keep && $s.find('option[value="' + keep + '"]').length ? keep : '').trigger('change.select2');
-        if (!keep) toggleSubTown(false);                    // new RDS list -> no Super picked yet
+        if (!keep) { toggleSubTown(false); ++routeSeq; fillRoutes([], null); }   // new RDS list -> no Super / market picked yet
     }
 
     function loadRDS(soId, keep) {
@@ -452,9 +748,10 @@
             var $parent = $('#fjpDrawer .fjp-drawer-panel');
             $('#ddlRDSName').select2({ width: '100%', placeholder: 'Select', allowClear: true, dropdownParent: $parent });
             $('#ddlSubTown').select2({ width: '100%', placeholder: 'Select sub town', allowClear: true, dropdownParent: $parent });
+            $('#ddlMarketName').select2({ width: '100%', placeholder: 'Select market', allowClear: true, dropdownParent: $parent });
         }
         $('#ddlSOName').on('change', function () { loadRDS($(this).val() || null); });
-        $('#ddlRDSName').on('change', function () { onRDSChanged(null); loadLastContact(); });
+        $('#ddlRDSName').on('change', function () { onRDSChanged(null); loadLastContact(); loadRoutes($(this).val()); });
     }
 
     /* ---------- Leave Type: FJPEntry/get-leave-type-list?userId= ----------
@@ -478,7 +775,7 @@
 
     function loadLeaveTypes(keep) {
         var seq = ++leaveSeq, f = getFilters();
-        var userId = f.so || f.asm || f.bm;
+        var userId = f.rsmOnly ? f.rsm : (f.so || f.asm || f.bm);
         if (!CFG.urls.getLeaveTypes || !userId) { fillLeaveTypes(LEAVE_DEFAULT, keep); return $.Deferred().resolve().promise(); }
         $('#ddlLeaveType').html('<option value="">Loading…</option>');
         return apiGet(CFG.urls.getLeaveTypes + '?userId=' + encodeURIComponent(userId)).done(function (res) {
@@ -544,6 +841,7 @@
         var hq = pick(h, 'Head_Qtr');
         if (hq) $('#lblHQTown').text(hq);
         var home = String(pick(h, 'Home_Town') || '').toUpperCase(), homeName = pick(h, 'HomeTown_Name');
+          debugger;
         $('#lblHomeTown').text(home === 'Y' ? ('Y' + (homeName ? ' · ' + homeName : '')) : (home || '—'));
     }
 
@@ -552,12 +850,22 @@
         var seq = ++hqSeq;
         var stateName = f.state ? $.trim($('#ddlState option:selected').text()) : '';
         state.header = null;
-        if (!CFG.urls.getHeadQtr || !stateName) { fillTowns([]); return; }
+        var bm = f.rsmOnly ? null : f.bm;                    // RSM FJP -> the RSM's own header
+        if (!CFG.urls.getHeadQtr || (!stateName && !f.rsm && !bm)) { fillTowns([]); return; }
 
-        var q = 'State=' + encodeURIComponent(stateName) + '&MonthNo=' + f.month + '&YearNo=' + f.year;
-        if (f.bm)  q += '&BM_ID=' + encodeURIComponent(f.bm);
-        if (f.asm) q += '&ASM_ID=' + encodeURIComponent(f.asm);
-        if (f.so)  q += '&SO_ID=' + encodeURIComponent(f.so);
+        var q = 'MonthNo=' + f.month + '&YearNo=' + f.year;
+        if (stateName) {
+            // State picked: State + every level selected
+            q = 'State=' + encodeURIComponent(stateName) + '&' + q;
+            if (f.rsm) q += '&RSM_ID=' + encodeURIComponent(f.rsm);
+            if (bm)    q += '&BM_ID=' + encodeURIComponent(bm);
+            if (f.asm) q += '&ASM_ID=' + encodeURIComponent(f.asm);
+            if (f.so)  q += '&SO_ID=' + encodeURIComponent(f.so);
+        } else if (bm) {
+            q += '&BM_ID=' + encodeURIComponent(bm);         // no State yet: ?BM_ID=&MonthNo=&YearNo=
+        } else {
+            q += '&RSM_ID=' + encodeURIComponent(f.rsm);     // no State / BM yet: ?RSM_ID=&MonthNo=&YearNo=
+        }
 
         apiGet(CFG.urls.getHeadQtr + '?' + q).done(function (res) {
             if (seq !== hqSeq) return;                       // selection changed meanwhile
@@ -813,7 +1121,8 @@
             ? $.map(rows, function (r, i) { return planCard(r, i, false); }).join('')
             : '<div class="fjp-empty"><i class="fa-regular fa-calendar-plus"></i> No plan saved for this date yet.</div>');
 
-        $('#btnAddPlan').toggle(CFG.allowMultiplePerDay || !rows.length);
+        $('#btnAddPlan').toggle(!state.submitted && (CFG.allowMultiplePerDay || !rows.length));   // IsSubmit = 1 -> hidden, like Delete
+        if (state.submitted) $('#fjpPlanForm').prop('hidden', true);
         renderPending();
     }
 
@@ -872,7 +1181,7 @@
     }
 
     function showForm() {
-        if (isLocked()) return;
+        if (isLocked() || state.submitted) return;          // submitted month: no new / edited plans
         $('#fjpPlanForm').prop('hidden', false);
         setTimeout(function () {
             var el = document.getElementById('fjpPlanForm');
@@ -884,7 +1193,19 @@
         var form = document.getElementById('fjpPlanForm');
         if (form) form.reset();
         $.each(TOWN_SELECTS, function (_, id) { $('#' + id).val('').trigger('change.select2'); });   // reset() doesn't redraw Select2
-        $('#ddlSOName').val($('#ddlSO').val() || '').trigger('change.select2');                    // default = SO chosen in filters
+        if (isRSMFJP()) {                                                                           // RSM FJP: pick BM -> State -> ASM, then its SO
+            $('#ddlBMName').val('').trigger('change.select2');
+            if ($('#ddlBMName option').length <= 1) loadBMNames(null);
+            fillIdName($('#ddlStateName'), [], null);
+            fillIdName($('#ddlASMName'), [], null);
+            fillIdName($('#ddlSOName'), [], null);
+        } else if (isBMFJP()) {                                                                     // BM FJP: pick ASM first, then its SO
+            $('#ddlASMName').val('').trigger('change.select2');
+            if ($('#ddlASMName option').length <= 1) loadASMNames(null);
+            fillIdName($('#ddlSOName'), [], null);
+        } else {
+            $('#ddlSOName').val($('#ddlSO').val() || '').trigger('change.select2');                // default = SO chosen in filters
+        }
         loadRDS($('#ddlSOName').val() || null);                                                     // RDS list for that SO (or all, if none)
         state.editingId = null;
         state.lastTADA = null;
@@ -906,6 +1227,8 @@
         var info = PLAN_TYPES[t];
         var tr = !!info && $('#chkTransit').is(':checked');
         var fields = info ? info.fields.concat(tr ? TRANSIT_FIELDS : []) : [];
+        if (!isBMFJP()) fields = $.grep(fields, function (f) { return f !== 'asmName'; });   // ASM Name only for BM / RSM FJP
+        if (!isRSMFJP()) fields = $.grep(fields, function (f) { return f !== 'bmName' && f !== 'stateName'; });   // BM + State only for RSM FJP
         $('#fjpTypePicker .fjp-type-chip').removeClass('active').has('input[value="' + t + '"]').addClass('active');
         $('#fjpTypeHint').toggle(!info);
         $('#fjpTransitToggle').prop('hidden', !info);
@@ -918,6 +1241,7 @@
         if (t === 'market') onRDSChanged(selSubTown()); else toggleSubTown(false);
         // Leave has no TA/DA of its own, but Leave + Transit has the transit fare
         $('#fjpTADA').prop('hidden', !info || (!!info.noTADA && !tr));
+        setFareEditable();                                   // BM FJP -> fares typed in
         $(document).trigger('fjp:plan-type-changed', [t]);   // hook for existing dropdown loaders
     }
 
@@ -940,6 +1264,8 @@
         $('#tdTaxiFare').text(num(v.taxiFare));
         $('#tdTrainFare').text(num(v.trainFare));
         $('#tdOtherFare').text(num(v.otherFare));
+        $('#txtAutoFare').val(num(v.autoFare)); $('#txtBusFare').val(num(v.busFare)); $('#txtTaxiFare').val(num(v.taxiFare));
+        $('#txtTrainFare').val(num(v.trainFare)); $('#txtOtherFare').val(num(v.otherFare));
         $('#txtAirFare').val(num(v.airFare));
         $('#tdTotalFare').text(num(v.totalFare));
         $('#tdTransitFare').text(num(v.transitFare));
@@ -955,6 +1281,8 @@
         $('#fjpPlanForm .fjp-field').removeClass('is-invalid').find('.fjp-err').remove();
         if (!t) { toast('Please select a plan type.', 'error'); return false; }
         $('#fjpFields .fjp-field:not([hidden])').each(function () {
+            // editing an old BM / RSM row: SO already known, so BM / State / ASM aren't needed
+            if (['bmName', 'stateName', 'asmName'].indexOf($(this).data('field')) > -1 && $('#ddlSOName').val()) return;
             var $in = $(this).find('select,input');
             var v = $.trim($in.val() || '');
             var bad = ($in.prop('required') && !v) || ($in.attr('pattern') && v && !new RegExp('^' + $in.attr('pattern') + '$').test(v));
@@ -1006,8 +1334,8 @@
             contactPerson: $('#txtContactPerson').val(),
             contactNo: $('#txtContactNo').val(),
             damDestDate: t === 'market' ? ($('#txtDamDestDate').val() || '') : '',
-            routeCode: tada.routeCode || '',
-            routeName: tada.routeName || '',
+            routeCode: t === 'market' ? ($('#ddlMarketName').val() || '') : (tada.routeCode || ''),
+            routeName: t === 'market' ? selText('ddlMarketName') : (tada.routeName || ''),
             os: $('#ddlOS').val(),
             townType: tada.townType || '',
             distance: num(tada.distance), autoFare: num(tada.autoFare), busFare: num(tada.busFare), taxiFare: num(tada.taxiFare),
@@ -1040,7 +1368,10 @@
             } else if (!rdsKeep) {
                 setByText('ddlRDSName', r.rdsName);
             }
-            if (r.type === 'market') onRDSChanged(r.toTown);  // Super RDS -> load sub towns and select the saved To Town
+            if (r.type === 'market') {
+                onRDSChanged(r.toTown);                                         // Super RDS -> load sub towns and select the saved To Town
+                loadRoutes($s.val(), r.routeCode, r.routeName);                 // Market Name -> select the saved route
+            }
         });
         // Only one set of towns is saved per row, so the transit dropdowns are pre-filled from them
         if (r.hasTransit) { setTown('ddlTransitFrom', r.fromTown); setTown('ddlTransitTo', r.toTown); setTown('ddlTransitNightHalt', r.nightHalt); }
@@ -1062,12 +1393,15 @@
     }
 
     /* ---------- Actions ---------- */
-    // Only the lowest selected level is sent: ISR_ID, else SO_ID, else ASM_ID, else BM_ID
+    // Only the lowest selected level is sent: ISR_ID, else SO_ID, else ASM_ID, else BM_ID, else RSM_ID
     function ownerIdParam(f) {
+        if (f.rsmOnly) return f.rsm ? 'RSM_ID=' + encodeURIComponent(f.rsm) : null;   // RSM FJP ticked -> only RSM_ID
+        if (f.bmOnly) return f.bm ? 'BM_ID=' + encodeURIComponent(f.bm) : null;   // BM FJP ticked -> only BM_ID
         if (f.isr) return 'ISR_ID=' + encodeURIComponent(f.isr);
         if (f.so)  return 'SO_ID=' + encodeURIComponent(f.so);
         if (f.asm) return 'ASM_ID=' + encodeURIComponent(f.asm);
         if (f.bm)  return 'BM_ID=' + encodeURIComponent(f.bm);
+        if (f.rsm) return 'RSM_ID=' + encodeURIComponent(f.rsm);
         return null;
     }
 
@@ -1118,6 +1452,29 @@
 
     var FARE_KEYS = ['autoFare', 'busFare', 'taxiFare', 'trainFare', 'otherFare', 'airFare'];
 
+    /* ---------- BM FJP: Auto / Bus / Taxi / Train / Other fare are entered by hand ----------
+       Get TA & DA still pre-fills them (and D.A, OS, etc.); any edit recalculates Total Fare. */
+    function setFareEditable() {
+        var on = isBMFJP();
+        $('#fjpTADA .fjp-fare-edit').prop('hidden', !on).prop('disabled', !on);
+        $('#tdAutoFare, #tdBusFare, #tdTaxiFare, #tdTrainFare, #tdOtherFare').prop('hidden', on);
+    }
+
+    function onFareEdited() {
+        var v = state.lastTADA = $.extend({}, state.lastTADA || {}), total = 0;
+        $('#fjpTADA .fjp-fare-edit').each(function () {
+            var n = Math.max(0, num(this.value));
+            v[$(this).data('key')] = n;
+            total += n;
+        });
+        v.totalFare = total;
+        v.transitFare = 0;                                  // typed fares replace the API split
+        $('#tdTotalFare').text(total);
+        $('#tdTransitFareBox').prop('hidden', true);
+        $('#tdAutoFare').text(v.autoFare); $('#tdBusFare').text(v.busFare); $('#tdTaxiFare').text(v.taxiFare);
+        $('#tdTrainFare').text(v.trainFare); $('#tdOtherFare').text(v.otherFare);
+    }
+
     // Plan + Transit: the transit fare is ADDED to the plan's fares; D.A, OS, distance etc. stay as per the plan.
     // Leave + Transit (no plan TA/DA): fares from the transit leg, D.A = 0.
     function addTransitFare(base, tv) {
@@ -1140,7 +1497,7 @@
 
         if (CFG.urls.getTADA) {
             var owner = ownerIdParam(getFilters());
-            if (!owner) { toast('Select BM, ASM, SO or ISR first.', 'error'); return; }
+            if (!owner) { toast('Select RSM, BM, ASM, SO or ISR first.', 'error'); return; }
             var hasBase = !PLAN_TYPES[t].noTADA;
             var baseReq = hasBase
                 ? tadaCall(form.fromTown, form.toTown, form.nightHalt, t === 'market' ? $('#ddlRDSName').val() : '', owner)
@@ -1194,11 +1551,13 @@
         if (!rows.length) { toast('Nothing to save. Select a plan type first.', 'error'); return; }
 
         var f = getFilters();
-        if (CFG.urls.savePlans && !(f.isr || f.so || f.asm || f.bm)) { toast('Select BM, ASM, SO or ISR first.', 'error'); return; }
+        var hasOwner = f.rsmOnly ? !!f.rsm : !!(f.isr || f.so || f.asm || f.bm);   // RSM FJP -> the RSM is the owner
+        if (CFG.urls.savePlans && !hasOwner) { toast(f.rsmOnly ? 'Select an RSM for RSM FJP.' : 'Select BM, ASM, SO or ISR first.', 'error'); return; }
 
         var $b = $('#btnSavePlan'); busy($b, true);
         // save-fjp replaces the plan for each date sent (old page: delete by date, then insert), so it also handles an edit
         var url = (isUpdate && CFG.urls.updatePlan) || CFG.urls.savePlans;
+        
         var req = url ? apiPost(url, buildSaveRequest(rows)) : Sample.save(rows, isUpdate);
 
         $.when(req).done(function (res) {
@@ -1217,13 +1576,44 @@
     }
 
     // "Submit FJP" for the month (shown only while period.IsSubmit = 0)
+    // { rsmId (RSM FJP) | bmId | asmId | soId | isrId, monthNo, yearNo } - only the lowest level selected (submit-fjp / unlock-fjp)
+    function ownerMissingMsg() {
+        return $('#chkRSMFJP').is(':checked') ? 'Select an RSM for RSM FJP.' : 'Select BM, ASM, SO or ISR first.';
+    }
+    function ownerMonthBody() {
+        var req = buildSaveRequest([]), body = null;
+        $.each(['isrId', 'soId', 'asmId', 'bmId', 'rsmId'], function (_, k) {
+            if (req[k] && !body) { body = {}; body[k] = req[k]; body.monthNo = req.monthNo; body.yearNo = req.yearNo; }
+        });
+        return body;
+    }
+
+    // POST FJPEntry/unlock-fjp -> month goes back to IsSubmit = 0 (Add / Edit / Delete / Submit available again)
+    function unlockMonth() {
+        if (!state.submitted || !isAdminUser()) return;
+        if (!CFG.urls.unlockMonth) { toast('Unlock API is not configured yet.', 'error'); return; }
+        var body = ownerMonthBody();
+        if (!body) { toast(ownerMissingMsg(), 'error'); return; }
+        confirmBox('Unlock FJP?', 'Plans for ' + MONTHS[state.month - 1] + ' ' + state.year + ' can be added, edited and deleted again until it is re-submitted.', 'Yes, unlock').then(function (yes) {
+            if (!yes) return;
+            var $b = $('#btnUnlockFJP'); busy($b, true);
+            apiPost(CFG.urls.unlockMonth, body).done(function (res) {
+                if (res && (res.success === false || res.Success === false)) { toast(res.message || res.Message || 'Unlock failed.', 'error'); return; }
+                toast((res && (res.message || res.Message)) || 'FJP unlocked.', 'success');
+                loadMonth();
+            }).fail(function (xhr) {
+                var j = xhr && xhr.responseJSON;
+                toast((j && (j.message || j.Message)) || 'Unlock failed.', 'error');
+            }).always(function () { busy($b, false); });
+        });
+    }
+
     function submitMonth() {
         if (!state.monthOpen) return;
         if (!CFG.urls.submitMonth) { toast('Submit API is not configured yet.', 'error'); return; }
         if (!state.records.length) { toast('No FJP saved for this month.', 'error'); return; }
-        var req = buildSaveRequest([]);
-        var body = { bmId: req.bmId, asmId: req.asmId, soId: req.soId, isrId: req.isrId, monthNo: req.monthNo, yearNo: req.yearNo };
-        if (!(body.bmId || body.asmId || body.soId || body.isrId)) { toast('Select BM, ASM, SO or ISR first.', 'error'); return; }
+        var body = ownerMonthBody();   // RSM FJP -> { rsmId, monthNo, yearNo }
+        if (!body) { toast(ownerMissingMsg(), 'error'); return; }
         confirmBox('Submit FJP?', 'After submitting, plans for ' + MONTHS[state.month - 1] + ' ' + state.year + ' can no longer be deleted.', 'Yes, submit').then(function (yes) {
             if (!yes) return;
             var $b = $('#btnSubmitFJP'); busy($b, true);
@@ -1238,10 +1628,11 @@
         });
     }
 
-    // DELETE FJPEntry/delete-fjp-day-plan?fjpDate=&monthNo=&yearNo=&bmId|asmId|soId|isrId= (only the lowest level selected)
+    // DELETE FJPEntry/delete-fjp-day-plan?fjpDate=&monthNo=&yearNo=&rsmId (RSM FJP)|bmId|asmId|soId|isrId= (only the lowest level selected)
     // The API removes the whole day's plan for that employee.
     function deleteUrl(r) {
-        var f = getFilters(), owner = f.isr ? 'isrId=' + encodeURIComponent(f.isr)
+        var f = getFilters(), owner = f.rsmOnly ? (f.rsm ? 'rsmId=' + encodeURIComponent(f.rsm) : null)
+                                    : f.isr ? 'isrId=' + encodeURIComponent(f.isr)
                                     : f.so  ? 'soId='  + encodeURIComponent(f.so)
                                     : f.asm ? 'asmId=' + encodeURIComponent(f.asm)
                                     : f.bm  ? 'bmId='  + encodeURIComponent(f.bm) : null;
@@ -1261,7 +1652,7 @@
     function remove(r) {
         if (!state.monthOpen) return;   // IsSubmit = 1 -> no delete
         var url = CFG.urls.deletePlan ? deleteUrl(r) : '';
-        if (CFG.urls.deletePlan && !url) { toast('Select BM, ASM, SO or ISR first.', 'error'); return; }
+        if (CFG.urls.deletePlan && !url) { toast(ownerMissingMsg(), 'error'); return; }
         confirmBox('Delete this day plan?', 'The plan for ' + r.date.toLocaleDateString('en-GB') + ' (' + r.particular + ') will be removed.').then(function (yes) {
             if (!yes) return;
             var req = url ? apiDelete(url) : Sample.remove(r);
@@ -1343,8 +1734,9 @@
         });
 
         // Print: prints the month list (print CSS hides the calendar and drawer).
-        $('#btnPrint').on('click', function () { window.print(); });
+        $('#btnPrint').on('click', printFJP);
         $('#btnSubmitFJP').on('click', submitMonth);
+        $('#btnUnlockFJP').on('click', unlockMonth);
     }
 
     /* =================================================================
@@ -1454,7 +1846,225 @@
             .catch(function () { if (req === isrReq) setISROptions([]); });
     }
 
+    /* =================================================================
+       Print: Summarised Journey Plan (same columns as the old FJP report)
+       Built as its own A4-landscape document in a hidden iframe, so the
+       page layout (calendar, drawer, filters) never ends up on paper.
+       ================================================================= */
+    var PRINT_CSS = [
+        '@page { size: A4 landscape; margin: 10mm 9mm 12mm; }',
+        '* { box-sizing: border-box; }',
+        'body { margin: 0; font: 10px/1.35 "Segoe UI", Arial, sans-serif; color: #1f2937; -webkit-print-color-adjust: exact; print-color-adjust: exact; }',
+        '.hd { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; border-bottom: 2px solid #b91c1c; }',
+        '.hd img { height: 46px; width: auto; }',
+        '.hd .ttl { flex: 1; }',
+        '.hd h1 { margin: 0; font-size: 15px; letter-spacing: .3px; color: #111827; }',
+        '.hd .sub { color: #6b7280; font-size: 9px; margin-top: 2px; }',
+        '.hd .mo { text-align: right; }',
+        '.hd .mo b { display: block; font-size: 16px; color: #b91c1c; }',
+        '.hd .mo span { font-size: 9px; color: #6b7280; }',
+        '.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 16px; margin: 8px 0; padding: 7px 10px; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 4px; }',
+        '.meta div { display: flex; gap: 6px; min-width: 0; }',
+        '.meta span { color: #6b7280; white-space: nowrap; }',
+        '.meta b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
+        '.sum { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }',
+        '.sum div { flex: 1 1 0; min-width: 78px; border: 1px solid #e5e7eb; border-radius: 4px; padding: 4px 7px; }',
+        '.sum span { display: block; font-size: 8.5px; color: #6b7280; text-transform: uppercase; letter-spacing: .3px; }',
+        '.sum b { font-size: 13px; }',
+        '.sum .warn b { color: #b91c1c; }',
+        'table { width: 100%; border-collapse: collapse; table-layout: fixed; }',
+        'thead { display: table-header-group; }',
+        'tr { page-break-inside: avoid; }',
+        'th { background: #374151; color: #fff; font-weight: 600; font-size: 9px; text-align: left; padding: 5px 4px; border: 1px solid #374151; }',
+        'td { padding: 4px; border: 1px solid #e5e7eb; vertical-align: top; overflow-wrap: anywhere; }',
+        'td.c, th.c { text-align: center; } td.r, th.r { text-align: right; }',
+        'tr.cont td.dt, tr.cont td.dy { color: transparent; border-top-color: transparent; }',
+        'tr.sun td { background: #fef2f2; }',
+        'tr.lv td { background: #fffbeb; }',
+        'tr.np td { color: #9ca3af; font-style: italic; }',
+        '.tag { display: inline-block; padding: 1px 6px; border-radius: 9px; font-size: 8.5px; font-weight: 600; font-style: normal; color: #fff; white-space: nowrap; }',
+        '.t-market { background: #15803d; } .t-leave { background: #d97706; } .t-primary { background: #1d4ed8; }',
+        '.t-mrm { background: #7c3aed; } .t-mmrm { background: #0f766e; } .t-newarea { background: #db2777; } .t-transit { background: #4b5563; }',
+        '.tr-plus { display: inline-block; margin-left: 3px; font-size: 8px; color: #4b5563; border: 1px solid #9ca3af; border-radius: 9px; padding: 0 4px; }',
+        '.muted { color: #9ca3af; }',
+        '.lg { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; font-size: 8.5px; color: #4b5563; align-items: center; }',
+        '.lg i { display: inline-block; width: 10px; height: 10px; border: 1px solid #e5e7eb; vertical-align: -1px; margin-right: 3px; }',
+        '.sig { display: flex; justify-content: space-between; gap: 30px; margin-top: 34px; page-break-inside: avoid; }',
+        '.sig div { flex: 1; border-top: 1px solid #6b7280; padding-top: 4px; text-align: center; color: #4b5563; }',
+        '.ft { margin-top: 10px; font-size: 8px; color: #9ca3af; display: flex; justify-content: space-between; }'
+    ].join('\n');
+
+    function optText(sel) {
+        var $o = $(sel + ' option:selected');
+        return $o.length && $o.val() ? $.trim($o.text()) : '';
+    }
+
+    function dmy(d) { return d ? pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() : ''; }
+
+    function printFJP() {
+        if (!state.records.length) { toast('No FJP saved for this month to print.', 'error'); return; }
+        var f = getFilters();
+        var level = f.isr ? 'ISR' : f.so ? 'SO' : f.asm ? 'ASM' : 'BM';
+        var y = state.year || f.year, m = state.month || f.month;
+
+        // Rows run over the FJP period (else the calendar month), widened to cover every saved plan
+        var start = state.period ? new Date(state.period.from) : new Date(y, m - 1, 1);
+        var end = state.period ? new Date(state.period.to) : new Date(y, m, 0);
+        $.each(state.records, function (_, r) {
+            if (r.date < start) start = new Date(r.date);
+            if (r.date > end) end = new Date(r.date);
+        });
+
+        var body = [], days = 0, planned = 0, noPlan = 0, leaveDays = 0, cnt = {}, rds = {}, routes = {}, dist = 0, fare = 0, da = 0;
+        for (var d = new Date(start.getFullYear(), start.getMonth(), start.getDate()); d <= end; d.setDate(d.getDate() + 1)) {
+            days++;
+            var rows = state.byDate[key(d)] || [], sun = d.getDay() === 0;
+            var dCell = '<td class="dt">' + dmy(d) + '</td><td class="dy">' + WEEKDAYS[d.getDay()].slice(0, 3) + '</td>';
+            if (!rows.length) {
+                noPlan++;
+                body.push('<tr class="np' + (sun ? ' sun' : '') + '">' + dCell + '<td colspan="10">No plan</td></tr>');
+                continue;
+            }
+            planned++;
+            if ($.grep(rows, function (r) { return r.type === 'leave'; }).length) leaveDays++;
+            $.each(rows, function (i, r) {
+                var info = PLAN_TYPES[r.type] || {}, lv = r.type === 'leave';
+                cnt[r.type] = (cnt[r.type] || 0) + 1;
+                if (r.rdsId) rds[r.rdsId] = 1;
+                if (r.routeName) routes[r.routeName.toUpperCase()] = 1;
+                dist += num(r.distance); fare += num(r.totalFare); da += num(r.daAmount);
+                var label = lv ? r.particular.replace(/\+\s*transit/gi, '') : (info.label || r.particular);
+                var act = '<span class="tag t-' + (info.css || 'transit') + '">' + esc(label) + '</span>' +
+                          (r.hasTransit && r.type !== 'transit' ? '<span class="tr-plus">+ Transit</span>' : '');
+                var cls = (i ? 'cont ' : '') + (sun ? 'sun ' : '') + (lv ? 'lv' : '');
+                body.push('<tr class="' + $.trim(cls) + '">' + dCell +
+                    '<td>' + act + '</td>' +
+                    '<td>' + (lv ? '' : esc(r.fromTown)) + '</td>' +
+                    '<td>' + esc(r.rdsName) + '</td>' +
+                    '<td>' + esc(r.contactPerson) + '</td>' +
+                    '<td>' + esc(r.contactNo) + '</td>' +
+                    '<td>' + esc(r.toTown) + '</td>' +
+                    '<td>' + esc(r.routeName) + '</td>' +
+                    '<td>' + esc(r.nightHalt) + '</td>' +
+                    '<td class="c">' + (r.damDestDate ? fmtDMY(r.damDestDate).replace(/-/g, '/') : '') + '</td>' +
+                    '<td class="r">' + (num(r.distance) ? num(r.distance) : '') + '</td></tr>');
+            });
+        }
+
+        function meta(label, val) { return val ? '<div><span>' + label + ':</span><b>' + esc(val) + '</b></div>' : ''; }
+        function box(label, val, warn) { return '<div' + (warn ? ' class="warn"' : '') + '><span>' + label + '</span><b>' + val + '</b></div>'; }
+        var ownerName = level === 'ISR' ? optText('#ddlISR') : level === 'SO' ? optText('#ddlSO') : level === 'ASM' ? optText('#ddlASM') : optText('#ddlBM');
+        var periodTxt = $.trim($('#lblFJPPeriod').text());
+        var levelName = { BM: 'BM', ASM: 'ASM', SO: 'SO', ISR: 'ISR' }[level];
+
+        var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>FJP ' + levelName + ' ' + MONTHS[m - 1] + ' ' + y + '</title>' +
+            '<style>' + PRINT_CSS + '</style></head><body>' +
+            '<div class="hd"><img id="logo" src="' + esc(new URL(CFG.logoUrl || 'assets/Biskfarm_logo.png', location.href).href) + '" alt="Biskfarm"/>' +
+                '<div class="ttl"><h1>' + levelName + ' SUMMARISED JOURNEY PLAN</h1><div class="sub">Field Journey Plan (FJP) · Version 4.0 dtd 06.11.2014</div></div>' +
+                '<div class="mo"><b>' + MONTHS[m - 1] + ' ' + y + '</b><span>' + (periodTxt && periodTxt !== '—' ? 'Period: ' + esc(periodTxt) : '') + '</span></div></div>' +
+            '<div class="meta">' +
+                meta('Name of ' + levelName, ownerName) +
+                (level !== 'BM' ? meta('Name of NSM / BM', optText('#ddlBM')) : '') +
+                (level === 'SO' || level === 'ISR' ? meta('Name of ASM', optText('#ddlASM')) : '') +
+                (level === 'ISR' ? meta('Name of SO', optText('#ddlSO')) : '') +
+                meta('State', optText('#ddlState')) +
+                meta('Head Quarter', $.trim($('#lblHQTown').text()).replace(/^—$/, '')) +
+                meta('Home Town', $.trim($('#lblHomeTown').text()).replace(/^—$/, '')) +
+            '</div>' +
+            '<div class="sum">' +
+                box('Days in plan', days) +
+                box('Days planned', planned) +
+                box('Days without plan', noPlan, noPlan > 0) +
+                box('Market Work', cnt.market || 0) +
+                box('Leave days', leaveDays) +
+                box('Primary / MRM / MMRM', (cnt.primary || 0) + ' / ' + (cnt.mrm || 0) + ' / ' + (cnt.mmrm || 0)) +
+                box('New Area', cnt.newarea || 0) +
+                box('Super / RDS covered', Object.keys(rds).length) +
+                box('Routes covered', Object.keys(routes).length) +
+                box('Total distance', dist + ' km') +
+                box('Total fare', money(fare)) +
+                box('Total D.A', money(da)) +
+            '</div>' +
+            '<table><colgroup>' +
+                '<col style="width:7%"><col style="width:3.6%"><col style="width:10%"><col style="width:8%"><col style="width:19%">' +
+                '<col style="width:8%"><col style="width:7.4%"><col style="width:8%"><col style="width:10%"><col style="width:8%"><col style="width:7%"><col style="width:4%">' +
+            '</colgroup><thead><tr>' +
+                '<th>Date</th><th>Day</th><th>Nature / Particulars of Activity</th><th>From Town</th><th>Name of Super or RDS</th>' +
+                '<th>Contact Person</th><th>Contact No.</th><th>Town</th><th>Route to Work</th><th>Night Halt Town</th>' +
+                '<th class="c">Damage Destruction Date</th><th class="r">Dist (km)</th>' +
+            '</tr></thead><tbody>' + body.join('') + '</tbody></table>' +
+            '<div class="lg"><b>Legend:</b>' +
+                '<span><span class="tag t-market">Market Work</span></span><span><span class="tag t-leave">Leave</span></span>' +
+                '<span><span class="tag t-primary">Primary Closing</span></span><span><span class="tag t-mrm">MRM</span></span>' +
+                '<span><span class="tag t-mmrm">MMRM</span></span><span><span class="tag t-newarea">New Area Explore</span></span>' +
+                '<span><span class="tr-plus">+ Transit</span> transit added</span>' +
+                '<span><i style="background:#fef2f2"></i>Sunday</span><span><i style="background:#fffbeb"></i>Leave</span>' +
+                '<span class="muted"><i></i>No plan</span></div>' +
+            '<div class="sig"><div>Prepared by (' + levelName + ')</div>' +
+                (level !== 'BM' && level !== 'ASM' ? '<div>Checked by (ASM)</div>' : '') +
+                '<div>Approved by (' + (level === 'BM' ? 'NSM' : 'BM') + ')</div></div>' +
+            '<div class="ft"><span>Biskfarm · SST 2.0 · FJP Entry</span><span>Printed on ' + dmy(new Date()) + ' ' +
+                pad(new Date().getHours()) + ':' + pad(new Date().getMinutes()) + '</span></div>' +
+            '</body></html>';
+
+        // Print from a hidden iframe once the logo has loaded (or after 2 s if it can't)
+        $('#fjpPrintFrame').remove();
+        var frame = $('<iframe id="fjpPrintFrame" title="FJP print" aria-hidden="true">')
+            .css({ position: 'fixed', right: 0, bottom: 0, width: 0, height: 0, border: 0, visibility: 'hidden' })
+            .appendTo('body')[0];
+        var doc = frame.contentWindow.document;
+        doc.open(); doc.write(html); doc.close();
+
+        var done = false;
+        function go() {
+            if (done) return; done = true;
+            frame.contentWindow.onafterprint = function () { setTimeout(function () { $(frame).remove(); }, 100); };
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+        }
+        var img = doc.getElementById('logo');
+        if (img && !img.complete) { img.onload = img.onerror = go; setTimeout(go, 2000); }
+        else setTimeout(go, 50);
+    }
+
+    // BM FJP checkbox only for a BM login (USP_GROUP_CODE = BM) or an admin (IS_ADMIN = 1 / true), set by login-auth.js
+    function isAdminUser() {
+        var adm = $.trim(localStorage.getItem('IS_ADMIN') || '').toLowerCase();
+        return adm === '1' || adm === 'true';
+    }
+
+    function canUseBMFJP() {
+        return isBMUser() || isAdminUser();
+    }
+
+    function isBMUser() {
+        return $.trim(localStorage.getItem('USP_GROUP_CODE') || '').toUpperCase() === 'BM';
+    }
+
+    function initBMFJPAccess() {
+        var ok = canUseBMFJP();
+        $('#lblBMFJP').prop('hidden', !ok).css('display', ok ? '' : 'none');
+        $('#chkBMFJP').prop('disabled', !ok);
+        // BM login: BM FJP ticked by default (admins see it unticked)
+        $('#chkBMFJP').prop('checked', ok && isBMUser());
+    }
+
+    // RSM FJP checkbox only for an RSM login (USP_GROUP_CODE = RSM) or an admin
+    function isRSMUser() {
+        return $.trim(localStorage.getItem('USP_GROUP_CODE') || '').toUpperCase() === 'RSM';
+    }
+
+    function initRSMFJPAccess() {
+        var ok = isRSMUser() || isAdminUser();
+        $('#lblRSMFJP').prop('hidden', !ok).css('display', ok ? '' : 'none');
+        $('#chkRSMFJP').prop('disabled', !ok);
+        // RSM login: RSM FJP ticked by default (admins see it unticked)
+        $('#chkRSMFJP').prop('checked', ok && isRSMUser());
+    }
+
     function initHierarchy() {
+        initBMFJPAccess();
+        initRSMFJPAccess();
         if (typeof window.HierarchyDropdowns === 'undefined' || !$.fn.select2) return;
 
         // Any level change reloads the month for the lowest level selected.
@@ -1467,6 +2077,7 @@
         function levelChanged() { $('#lblHQTown').text('—'); resetMonthInfo(); loadISR(); scheduleLoad(); }
 
         HierarchyDropdowns.init({
+            onRSMChange: levelChanged,
             onBMChange: levelChanged,
             onStateChange: levelChanged,
             onASMChange: levelChanged,
@@ -1483,7 +2094,34 @@
             loadRDS($('#ddlSOName').val() || null);   // ISR picked / cleared -> Super-only RDS list on / off
         });
 
+        // BM FJP: plan for the selected BM himself (ASM / SO ignored). Can't be combined with ISR FJP.
+        $('#chkBMFJP').on('change', function () {
+            if (this.checked) {
+                if (!HierarchyDropdowns.get().bm) toast('Select a BM for BM FJP.', 'error');
+                if ($('#chkISR').is(':checked')) $('#chkISR').prop('checked', false);
+                $('#chkRSMFJP').prop('checked', false);
+                $('#isrCol').prop('hidden', true);
+            }
+            resetMonthInfo();
+            scheduleLoad();
+            refreshBMFJPForm();   // Market Work: ASM Name dropdown on / off, SO list source switched
+        });
+
+        // RSM FJP: plan for the selected RSM himself (BM / ASM / SO ignored). Can't be combined with BM FJP or ISR FJP.
+        $('#chkRSMFJP').on('change', function () {
+            if (this.checked) {
+                if (!HierarchyDropdowns.get().rsm) toast('Select an RSM for RSM FJP.', 'error');
+                if ($('#chkISR').is(':checked')) $('#chkISR').prop('checked', false);
+                $('#chkBMFJP').prop('checked', false);
+                $('#isrCol').prop('hidden', true);
+            }
+            resetMonthInfo();
+            scheduleLoad();
+            refreshBMFJPForm();   // Market Work: ASM Name dropdown on / off, SO list source switched
+        });
+
         $('#chkISR').on('change', function () {
+            if (this.checked && isBMFJP()) { $('#chkBMFJP, #chkRSMFJP').prop('checked', false); refreshBMFJPForm(); }
             $('#isrCol').prop('hidden', !this.checked);
             if (this.checked && !HierarchyDropdowns.get().asm && window.iziToast)
                 iziToast.warning({ title: '', message: 'Select an ASM to load ISRs', position: 'topRight' });

@@ -1406,6 +1406,11 @@
         "IsRequired": false
       },
       {
+        "Name": "rsmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
         "Name": "bmId",
         "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
@@ -1438,6 +1443,68 @@
     "Parameters": [
       {
         "Name": "rdsId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetAsmMarketWorkByDate",
+    "RelativePath": "api/FJPEntry/get-asm-market-work-by-date",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "asmId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "fjpDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "monthNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "yearNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetBmMarketWorkByDate",
+    "RelativePath": "api/FJPEntry/get-bm-market-work-by-date",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "bmId",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "fjpDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "monthNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "yearNo",
         "Type": "System.Int32",
         "IsRequired": false
       }
@@ -1503,6 +1570,11 @@
         "IsRequired": false
       },
       {
+        "Name": "RSM_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
         "Name": "ISR_ID",
         "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
@@ -1526,6 +1598,11 @@
       {
         "Name": "YearNo",
         "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "rsmID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       },
       {
@@ -1566,6 +1643,11 @@
       },
       {
         "Name": "BM_ID",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "RSM_ID",
         "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
       },
@@ -1646,6 +1728,63 @@
   },
   {
     "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetMiscExpense",
+    "RelativePath": "api/FJPEntry/get-misc-expense",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "monthNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "yearNo",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "rsmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "bmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "asmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "soId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetMiscellaneousExpensesType",
+    "RelativePath": "api/FJPEntry/get-miscellaneous-expenses-type",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "GroupCode",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
     "Method": "GetRdsSuperBySO",
     "RelativePath": "api/FJPEntry/get-rds-super-byso",
     "HttpMethod": "GET",
@@ -1683,6 +1822,96 @@
   },
   {
     "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "GetTerReport",
+    "RelativePath": "api/FJPEntry/get-ter-report",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "RsmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "BmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "AsmId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "SoId",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "Month",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "Year",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "IsPassed",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "BISKFarm.Contracts.DTOs.Request.Fjp.TerReportResponse",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 400
+      },
+      {
+        "Type": "Microsoft.AspNetCore.Mvc.ProblemDetails",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 404
+      }
+    ]
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "SaveMiscExpense",
+    "RelativePath": "api/FJPEntry/insert-update-delete-submit-MiscExpense",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.FareChart.MiscellaneousEntryRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
     "Method": "SaveFjp",
     "RelativePath": "api/FJPEntry/save-fjp",
     "HttpMethod": "POST",
@@ -1692,6 +1921,38 @@
       {
         "Name": "request",
         "Type": "BISKFarm.Contracts.DTOs.Request.Fjp.SaveFjpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "SubmitFjp",
+    "RelativePath": "api/FJPEntry/submit-fjp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Fjp.SubmitFjpRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "BISKFarm.WebApi.Controllers.FJPEntry.FJPEntryController",
+    "Method": "UnlockFjp",
+    "RelativePath": "api/FJPEntry/unlock-fjp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "BISKFarm.Contracts.DTOs.Request.Fjp.UnlockFjpRequest",
         "IsRequired": true
       }
     ],

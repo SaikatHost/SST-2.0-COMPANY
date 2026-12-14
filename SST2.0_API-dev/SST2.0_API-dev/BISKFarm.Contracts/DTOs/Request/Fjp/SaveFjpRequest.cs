@@ -40,6 +40,7 @@ namespace BISKFarm.Contracts.DTOs.Request.Fjp
     }
     public class SaveFjpRequest
     {
+        public int? RsmId { get; set; }
         public int? BmId { get; set; }
         public int? AsmId { get; set; }
         public int? SoId { get; set; }

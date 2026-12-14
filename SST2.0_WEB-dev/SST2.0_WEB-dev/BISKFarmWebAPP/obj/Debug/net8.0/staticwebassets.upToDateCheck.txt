@@ -18,6 +18,8 @@ wwwroot\css\DsOnboarding\DsOnboardingCreate.css
 wwwroot\css\FareChart\FareChartStyleSheet.css
 wwwroot\css\feed.css
 wwwroot\css\FJPEntry\FJPEntrySheet.css
+wwwroot\css\FJPEntry\MiscellaneousExpensesEntry.css
+wwwroot\css\FJPEntry\TRReportSheet.css
 wwwroot\css\ISR_SIOnboarding\ISR_SIOnboardingCreate.css
 wwwroot\css\Onboarding\DsRouteExchange.css
 wwwroot\css\pop-up.css
@@ -36,6 +38,8 @@ wwwroot\js\Department\Department.js
 wwwroot\js\excel-columns.js
 wwwroot\js\FareChart\FareChartScript.js
 wwwroot\js\FeaturePage\FeaturePage.js
+wwwroot\js\FJPEntry\FjpCalendarScript.js
+wwwroot\js\FJPEntry\MiscellaneousExpensesEntryScript.js
 wwwroot\js\Home\CompanyAnnouncementFeed.js
 wwwroot\js\Login\login-auth.js
 wwwroot\js\new-dropdown.js
@@ -93,4 +97,5 @@ wwwroot\SOP\SOP for Super Stockist - Sub Distributor Strategy.pdf
 wwwroot\SOP\SOP for Ways of Working - 100525.docx
 wwwroot\SOP\SOP of Ageing Stock Liquidation-190425.pdf
 wwwroot\SOP\SOP ON FOCUS SKU Planning-010525.pdf
-wwwroot\js\FJPEntry\FjpCalendarScript.js
+wwwroot\js\FJPEntry\TerPdfReport.js
+wwwroot\js\FJPEntry\TrReportScript.js

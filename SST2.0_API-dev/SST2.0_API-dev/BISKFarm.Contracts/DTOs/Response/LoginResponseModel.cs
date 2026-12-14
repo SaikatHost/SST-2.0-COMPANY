@@ -50,5 +50,9 @@ namespace BISKFarm.Contracts.DTOs.Response
         public string? RoleIds {  get; set; } = string.Empty;
         public int? TokenExpiryInMin { get; set; }
         public int? TokenBuildType { get; set; }
+        public string? USP_GROUP_CODE { get; set; }
+        public string? UspUserId { get; set; }
+
+
     }
 }

@@ -4,6 +4,7 @@
     Usage in a view:
         <partial name="_HierarchyDropdowns" />
         (optional) <partial name="_HierarchyDropdowns" view-data='new ViewDataDictionary(ViewData) { { "HierarchyColClass", "col-12 col-md-3" } }' />
+        (optional) add { "HierarchyShowRSM", true } for an RSM dropdown before BM (RSM -> BM -> State -> ASM -> SO)
 
     In @section Scripts add:
         <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
@@ -13,6 +14,7 @@
 *@
 @{
     var colClass = ViewData["HierarchyColClass"] as string ?? "col-12 col-sm-6 col-lg-3";
+    var showRSM = ViewData["HierarchyShowRSM"] is bool b && b;
 }
 
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
@@ -30,9 +32,65 @@
         .select2-container--default .select2-selection--single .select2-selection__arrow {
             height: 36px !important;
         }
+
+    /* All hierarchy dropdowns on one line, equal width (does not depend on Bootstrap col-* widths) */
+    .row.hierarchy-row {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin: 0;
+    }
+
+        .row.hierarchy-row > div {
+            width: auto;
+            max-width: none;
+            flex: none;
+            padding: 0;
+            margin: 0;
+            min-width: 0;
+        }
+
+        .row.hierarchy-row .form-group { margin-bottom: 0; }
+
+        .row.hierarchy-row .form-label {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .row.hierarchy-row .select2-container {
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+
+        .row.hierarchy-row .select2-selection__rendered {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+    /* Phones: stack */
+    @@media (max-width: 768px) {
+        .row.hierarchy-row {
+            grid-auto-flow: row;
+            grid-template-columns: 1fr;
+        }
+    }
 </style>
 
-<div class="row g-3">
+<div class="row g-3 hierarchy-row">
+    @if (showRSM)
+    {
+        <div class="@colClass" id="colRSM">
+            <div class="form-group">
+                <label class="form-label" for="ddlRSM">Regional Sales Manager (RSM) <span style="color:red">*</span></label>
+                <select id="ddlRSM" class="form-control hierarchy-select2" style="width:100%;">
+                    <option value=""></option>
+                </select>
+            </div>
+        </div>
+    }
     <div class="@colClass">
         <div class="form-group">
             <label class="form-label" for="ddlBM">Business Manager (BM) <span style="color:red">*</span></label>

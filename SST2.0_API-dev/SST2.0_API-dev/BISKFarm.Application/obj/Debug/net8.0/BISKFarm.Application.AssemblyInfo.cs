@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BISKFarm.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e77bb427e896dd7ad5797bb9c60539fc05e5f058")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+10eb7ad3c9be7a66bb330aa96a81db99bb8c23e3")]
 [assembly: System.Reflection.AssemblyProductAttribute("BISKFarm.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BISKFarm.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

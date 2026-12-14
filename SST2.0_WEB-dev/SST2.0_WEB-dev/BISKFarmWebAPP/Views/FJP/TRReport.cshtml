@@ -1,0 +1,177 @@
+﻿
+@{
+    ViewData["Title"] = "TE Report";
+    var monthValue = DateTime.Today.ToString("yyyy-MM");
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<link rel="stylesheet" href="~/css/FJPEntry/TRReportSheet.css" asp-append-version="true" />
+
+<div class="tr-app" id="trApp">
+
+    <!-- ============ Header ============ -->
+    <div class="tr-page-head">
+        <div>
+            <h1 class="tr-title"><i class="fa-solid fa-file-invoice"></i> TE Report</h1>
+            <span class="tr-subtitle">Travel expense reports · choose the team and month, then generate a report</span>
+        </div>
+    </div>
+
+    <!-- ============ Filters ============ -->
+    <section class="tr-card">
+        <div class="tr-card-head">
+            <h2><span class="tr-step">1</span> Team &amp; month</h2>
+            <span class="tr-scope" id="trScope">No team selected</span>
+        </div>
+        <div class="tr-filter-grid">
+            <!-- RSM -> BM -> State -> ASM -> SO (Select2 cascade via Master/GetHierarchy; loaded by TrReportScript.js) -->
+            <div class="tr-field" id="colRSM">
+                <label for="ddlRSM">RSM</label>
+                <select id="ddlRSM" name="RSM" class="tr-select tr-select2"><option value=""></option></select>
+            </div>
+            <div class="tr-field">
+                <label for="ddlBM">BM</label>
+                <select id="ddlBM" name="BM" class="tr-select tr-select2" disabled><option value=""></option></select>
+            </div>
+            <div class="tr-field">
+                <label for="ddlState">State</label>
+                <select id="ddlState" name="State" class="tr-select tr-select2" disabled><option value=""></option></select>
+            </div>
+            <div class="tr-field">
+                <label for="ddlASM">ASM</label>
+                <select id="ddlASM" name="ASM" class="tr-select tr-select2" disabled><option value=""></option></select>
+            </div>
+            <div class="tr-field">
+                <label for="ddlSO">SO</label>
+                <select id="ddlSO" name="SO" class="tr-select tr-select2" disabled><option value=""></option></select>
+            </div>
+            <div class="tr-field">
+                <label for="txtMonthYear">Month / Year <em>*</em></label>
+                <input type="month" id="txtMonthYear" name="MonthYear" class="tr-input" value="@monthValue" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Reports ============ -->
+    <div class="tr-section-title"><span class="tr-step">2</span> Choose a report</div>
+
+    <div class="tr-report-grid">
+
+        <!-- TER reports -->
+        <section class="tr-card tr-report" data-report="ter">
+            <div class="tr-report-head">
+                <span class="tr-report-icon tr-ic-ter">TER</span>
+                <div>
+                    <h3>TER Reports</h3>
+                    <p>Leave all unticked for the standard TER (PDF), or tick one or more reports to generate together.</p>
+                </div>
+            </div>
+         @*    <div class="tr-options">
+                <label class="tr-option">
+                    <input type="checkbox" id="chkTERSummary" name="TERSummary" />
+                    <span><b>TER Summary</b><small>Month total per employee</small></span>
+                </label>
+                <label class="tr-option">
+                    <input type="checkbox" id="chkFareCostKM" name="FareCostKM" />
+                    <span><b>Fare Cost / KM</b><small>Fare spent per kilometre travelled</small></span>
+                </label>
+                <label class="tr-option">
+                    <input type="checkbox" id="chkActualTER" name="ActualTERPassed" />
+                    <span><b>Actual TER (Passed)</b><small>Approved TER amounts only</small></span>
+                </label>
+            </div> *@
+            <div class="tr-report-foot">
+                <button type="button" id="btnGenerate" class="btn btn-primary tr-btn"><i class="fa-solid fa-gears"></i> <span>Generate</span></button>
+            </div>
+        </section>
+
+        <!-- TE Analysis & Bank Statement -->
+   @*      <section class="tr-card tr-report" data-report="bank">
+            <div class="tr-report-head">
+                <span class="tr-report-icon tr-ic-bank">₹</span>
+                <div>
+                    <h3>Bank Statement &amp; TE Analysis</h3>
+                    <p>Pick one output.</p>
+                </div>
+            </div>
+            <div class="tr-options">
+                <label class="tr-option">
+                    <input type="radio" id="rdoTEAnalysis" name="BankReportType" value="TEAnalysis" />
+                    <span><b>TE Analysis</b><small>Choose the level below</small></span>
+                </label>
+                <div class="tr-sub-options" id="trTELevels">
+                    <label class="tr-check"><input type="checkbox" id="chkRSMLevel" name="RSMLevel" disabled /> RSM Level</label>
+                    <label class="tr-check"><input type="checkbox" id="chkManagerLevel" name="ManagerLevel" disabled /> Manager Level</label>
+                </div>
+                <label class="tr-option">
+                    <input type="radio" id="rdoBankExcel" name="BankReportType" value="BankExcel" />
+                    <span><b>Bank Statement</b><small>Excel file <i class="tr-tag tr-tag-xls">XLSX</i></small></span>
+                </label>
+                <label class="tr-option">
+                    <input type="radio" id="rdoBankPdf" name="BankReportType" value="BankPdf" />
+                    <span><b>Bank Statement</b><small>PDF file <i class="tr-tag tr-tag-pdf">PDF</i></small></span>
+                </label>
+            </div>
+            <div class="tr-report-foot">
+                <button type="button" id="btnBankTE" class="btn btn-primary tr-btn"><i class="fa-solid fa-file-arrow-down"></i> <span>Bank Stmt. &amp; TE Analysis</span></button>
+            </div>
+        </section>
+
+        <!-- New TE Analysis -->
+        <section class="tr-card tr-report tr-report-sm" data-report="newte">
+            <div class="tr-report-head">
+                <span class="tr-report-icon tr-ic-new">TE</span>
+                <div>
+                    <h3>New TE Analysis</h3>
+                    <p>The updated TE analysis for the selected team and month.</p>
+                </div>
+            </div>
+            <div class="tr-report-foot">
+                <button type="button" id="btnNewTEAnalysis" class="btn btn-outline tr-btn"><span>Open New TE Analysis</span></button>
+            </div>
+        </section>
+
+        <!-- ISR Statement -->
+        <section class="tr-card tr-report tr-report-sm" data-report="isr">
+            <div class="tr-report-head">
+                <span class="tr-report-icon tr-ic-isr">ISR</span>
+                <div>
+                    <h3>ISR Statement</h3>
+                    <p>Statement for ISRs in the selected team and month.</p>
+                </div>
+            </div>
+            <div class="tr-report-foot">
+                <button type="button" id="btnISRStatement" class="btn btn-outline tr-btn"><span>Open ISR Statement</span></button>
+            </div>
+        </section> *@
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Point each report at your EXISTING action / API route.
+        // mode: 'newtab' opens the report in a new tab, 'download' downloads the file, 'same' opens it in this tab.
+        // Leave url null to preview the design (a message shows the request that would be sent).
+        window.TE_REPORT_CONFIG = {
+            reports: {
+                terSummary: { url: null, mode: 'newtab' },  // e.g. '@Url.Action("TERSummary", "TEReport")'
+                fareCostKM: { url: null, mode: 'newtab' },
+                actualTER: { url: null, mode: 'newtab' },
+                teAnalysis: { url: null, mode: 'newtab' },
+                bankExcel: { url: null, mode: 'download' },
+                bankPdf: { url: null, mode: 'download' },
+                newTEAnalysis: { url: null, mode: 'newtab' },
+                isrStatement: { url: null, mode: 'newtab' }
+            },
+            // which team level must be chosen before any report runs: 'any' | 'RSM' | 'BM'
+            requireLevel: 'any',
+            // logo printed on the standard TER PDF (Generate with no report ticked)
+            logoUrl: '@Url.Content("~/assets/Biskfarm_logo.png")'
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="~/js/FJPEntry/TerPdfReport.js" asp-append-version="true"></script>
+    <script src="~/js/FJPEntry/TrReportScript.js" asp-append-version="true"></script>
+}

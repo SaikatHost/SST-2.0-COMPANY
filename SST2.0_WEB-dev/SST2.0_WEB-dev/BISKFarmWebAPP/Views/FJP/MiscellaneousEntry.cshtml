@@ -1,0 +1,181 @@
+﻿@*
+    Misc. Expense Entry – design layer (ASP.NET Core MVC + jQuery)
+    ---------------------------------------------------------------------------------
+    • Uses the existing _Layout.cshtml. Add your existing  @model ...  line if the old view had one.
+    • RSM/BM/State/ASM/SO dropdowns are defined on this page (no partial view) and loaded by
+      MiscellaneousExpensesEntryScript.js via Master/GetHierarchy.
+    • Connect your existing endpoints in MISC_EXP_CONFIG at the bottom.
+      While a URL is null the page runs on sample data so you can review the design.
+*@
+@{
+    ViewData["Title"] = "Misc. Expense Entry";
+    var monthValue = DateTime.Today.ToString("yyyy-MM");
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+<link rel="stylesheet" href="~/css/FJPEntry/MiscellaneousExpensesEntry.css" asp-append-version="true" />
+
+<div class="mx-app" id="mxApp">
+
+    <!-- ============ Page header ============ -->
+    <div class="mx-page-head">
+        <div>
+            <h1 class="mx-title"><i class="fa-solid fa-receipt"></i> Misc. Expense Entry</h1>
+            <span class="mx-subtitle">Choose the employee and month, enter each allowance, then submit the month</span>
+        </div>
+        <span class="mx-status" id="mxStatus" data-status="none">No month loaded</span>
+    </div>
+
+    <!-- ============ Filters ============ -->
+    <section class="mx-card mx-filters">
+        <!-- RSM -> BM -> State -> ASM -> SO (Select2 cascade via Master/GetHierarchy; loaded by MiscellaneousExpensesEntryScript.js) -->
+        <div class="mx-hier-grid">
+            <div class="mx-field" id="colRSM">
+                <label for="ddlRSM">Regional Sales Manager (RSM) <em>*</em></label>
+                <select id="ddlRSM" name="RSM" class="mx-select2"><option value=""></option></select>
+            </div>
+            <div class="mx-field">
+                <label for="ddlBM">Business Manager (BM) <em>*</em></label>
+                <select id="ddlBM" name="BM" class="mx-select2" disabled><option value=""></option></select>
+            </div>
+            <div class="mx-field">
+                <label for="ddlState">State <em>*</em></label>
+                <select id="ddlState" name="State" class="mx-select2" disabled><option value=""></option></select>
+            </div>
+            <div class="mx-field">
+                <label for="ddlASM">Area Sales Manager (ASM) <em>*</em></label>
+                <select id="ddlASM" name="ASM" class="mx-select2" disabled><option value=""></option></select>
+            </div>
+            <div class="mx-field">
+                <label for="ddlSO">Sales Officer (SO) <em>*</em></label>
+                <select id="ddlSO" name="SO" class="mx-select2" disabled><option value=""></option></select>
+            </div>
+        </div>
+
+        <div class="mx-filter-grid mx-filter-grid-2">
+            <div class="mx-field mx-field-sm">
+                <label for="txtMonthYear">Month / Year</label>
+                <input type="month" id="txtMonthYear" name="MonthYear" class="mx-input" value="@monthValue" />
+            </div>
+            <div class="mx-field mx-field-btn">
+                <button type="button" id="btnShow" class="btn btn-primary mx-btn"><i class="fa-solid fa-magnifying-glass"></i> Show</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Summary ============ -->
+    <section class="mx-summary">
+        <div class="mx-sum-item mx-sum-emp">
+            <span>Employee</span>
+            <strong id="sumEmployee">—</strong>
+        </div>
+        <div class="mx-sum-item">
+            <span>Month</span>
+            <strong id="sumMonth">—</strong>
+        </div>
+        <div class="mx-sum-item">
+            <span>Entries</span>
+            <strong id="sumCount">0</strong>
+        </div>
+        <div class="mx-sum-item mx-sum-total">
+            <span>Total claimed</span>
+            <strong id="sumTotal">₹0</strong>
+        </div>
+    </section>
+
+    <div class="mx-body">
+        <!-- ============ Entry ============ -->
+        <section class="mx-card mx-entry" id="mxEntryCard">
+            <div class="mx-card-head">
+                <h2 id="mxFormTitle">Add expense</h2>
+                <button type="button" class="mx-link" id="btnCancelEdit" hidden>Cancel edit</button>
+            </div>
+
+            <form id="mxForm" autocomplete="off" novalidate>
+                <input type="hidden" id="hdnExpId" name="ExpId" />
+
+                <div class="mx-field">
+                    <label for="ddlExpenseType">Misc. Expense Type <em>*</em></label>
+                    <select id="ddlExpenseType" name="ExpenseType" class="mx-select" required>
+                        <option value="">Select</option>
+                    </select>
+                    <div class="mx-hint" id="mxTypeHint" hidden></div>
+                </div>
+
+                <div class="mx-field">
+                    <label for="txtAmount">Amount <em>*</em></label>
+                    <div class="mx-amount">
+                        <span class="mx-amount-prefix">₹</span>
+                        <input type="number" id="txtAmount" name="Amount" class="mx-input" min="1" step="1" inputmode="numeric" placeholder="0" required />
+                    </div>
+                </div>
+
+                <div class="mx-form-actions">
+                    <button type="button" id="btnSave" class="btn btn-primary mx-btn"><i class="fa-solid fa-floppy-disk"></i> <span>Save</span></button>
+                </div>
+            </form>
+
+            <div class="mx-locked" id="mxLocked" hidden>
+                <i class="fa-solid fa-lock"></i>
+                <div><strong>This month is submitted.</strong> Entries can no longer be changed.</div>
+                <!-- Admin only (IS_ADMIN = 1): reopens the submitted month -->
+                <button type="button" id="btnUnlock" class="btn mx-btn mx-btn-unlock" hidden><i class="fa-solid fa-lock-open"></i> Unlock</button>
+            </div>
+
+            <div class="mx-submit-box" id="mxSubmitBox">
+                <div>
+                    <strong>Done for the month?</strong>
+                    <span>Submit sends all saved entries for approval. You can't edit them after that.</span>
+                </div>
+                <button type="button" id="btnSubmit" class="btn mx-btn mx-btn-submit"><i class="fa-solid fa-paper-plane"></i> Submit</button>
+            </div>
+        </section>
+
+        <!-- ============ Saved entries ============ -->
+        <section class="mx-card mx-list">
+            <div class="mx-card-head">
+                <h2>Saved entries</h2>
+            </div>
+            <div class="mx-table-wrap">
+                <table class="mx-table" id="tblMiscExpense">
+                    <thead>
+                        <tr>
+                            <th>Allowance Type</th>
+                            <th class="num">Amount</th>
+                            <th class="act"><span class="mx-sr">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <td>Total</td>
+                            <td class="num" id="tblTotal">₹0</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="mx-loading" id="mxLoading" hidden><span class="mx-spinner"></span> Loading…</div>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Point these at your EXISTING actions / API routes.
+        // Leave a value null and that call uses sample data (design preview only).
+        window.MISC_EXP_CONFIG = {
+            urls: {
+                getExpenseTypes: 'FJPEntry/get-miscellaneous-expenses-type',   // API GET ?GroupCode=RSM|BM|ASM|SO (lowest level selected) -> ["Conveyance Allowance", ...]
+                getEntries: 'FJPEntry/get-misc-expense',   // API GET ?monthNo=&yearNo=&rsmId|bmId|asmId|soId= -> { isSubmit, rows[{ Acct_Type, Allow_Amt, ... }] }
+                // One API for all writes, POST { action: INSERT|UPDATE|DELETE|SUBMIT, rsmId|bmId|asmId|soId, monthNo, yearNo, acctType?, allowAmt? }
+                saveExpense: 'FJPEntry/insert-update-delete-submit-MiscExpense'
+            },
+            // true  = one amount per allowance type per month (saving the same type again updates it)
+            // false = the same type can be entered more than once
+            oneEntryPerType: true
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script src="~/js/FJPEntry/MiscellaneousExpensesEntryScript.js" asp-append-version="true"></script>
+}

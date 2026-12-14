@@ -18,6 +18,7 @@ namespace BISKFarm.Contracts.DTOs.Request.Fjp
         public int? SO_ID { get; set; }
         public int? ASM_ID { get; set; }
         public int? BM_ID { get; set; }
+        public int? RSM_ID { get; set; }
         public int? ISR_ID { get; set; }
     }
 }

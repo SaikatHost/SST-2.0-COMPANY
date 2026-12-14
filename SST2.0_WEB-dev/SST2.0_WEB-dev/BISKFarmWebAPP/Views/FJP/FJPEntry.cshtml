@@ -23,11 +23,15 @@
 
     <!-- ============ Filters ============ -->
     <section class="fjp-card fjp-filters">
-        <!-- BM -> State -> ASM -> SO (same Select2 cascading dropdowns as Fare Chart) -->
-        <partial name="_HierarchyDropdowns" />
+        <!-- RSM -> BM -> State -> ASM -> SO (Select2 cascade via Master/GetHierarchy, same as DS Onboarding) -->
+        <partial name="_HierarchyDropdowns" view-data='new ViewDataDictionary(ViewData) { { "HierarchyShowRSM", true }, { "HierarchyColClass", "col-12 col-sm-6 col-lg" } }' />
 
         <div class="fjp-filter-grid fjp-filter-grid-2">
             <div class="fjp-field fjp-field-isr-chk">
+                <!-- RSM FJP: shown by JS only for USP_GROUP_CODE = RSM or IS_ADMIN = 1 -->
+                <label class="fjp-check" for="chkRSMFJP" id="lblRSMFJP" hidden style="display:none"><input type="checkbox" id="chkRSMFJP" disabled /> RSM FJP</label>
+                <!-- BM FJP: shown by JS only for USP_GROUP_CODE = BM or IS_ADMIN = 1 -->
+                <label class="fjp-check" for="chkBMFJP" id="lblBMFJP" hidden style="display:none"><input type="checkbox" id="chkBMFJP" disabled /> BM FJP</label>
                 <label class="fjp-check" for="chkISR"><input type="checkbox" id="chkISR" /> ISR FJP</label>
             </div>
             <div class="fjp-field" id="isrCol" hidden>
@@ -60,15 +64,9 @@
         </div>
 
         <div class="fjp-filter-foot">
-            <div class="fjp-report-opts">
-                <span class="fjp-opts-label">Report</span>
-                <label class="fjp-check"><input type="checkbox" id="chkFJPAllSO" name="FJPAllSO" /> FJP for all SO</label>
-                <label class="fjp-check"><input type="radio" name="FJPException" id="rdoExcSO" value="SO" /> Exception (SO)</label>
-                <label class="fjp-check"><input type="radio" name="FJPException" id="rdoExcASM" value="ASM" /> Exception (ASM)</label>
-                <label class="fjp-check"><input type="radio" name="FJPException" id="rdoExcBM" value="BM" /> Exception (BM)</label>
-            </div>
             <button type="button" id="btnSubmitFJP" class="btn btn-primary fjp-btn" hidden style="display:none"><i class="fa-solid fa-paper-plane"></i> Submit FJP</button>
-            <button type="button" id="btnPrint" class="btn btn-outline fjp-btn"><i class="fa-solid fa-print"></i> Print</button>
+            <button type="button" id="btnUnlockFJP" class="btn btn-outline fjp-btn" hidden style="display:none"><i class="fa-solid fa-lock-open"></i> Unlock FJP</button>
+            <button type="button" id="btnPrint"class="btn btn-outline fjp-btn"><i class="fa-solid fa-print"></i> Print</button>
         </div>
 
         <div class="fjp-info-strip">
@@ -209,6 +207,20 @@
                         <label for="ddlClosingTown">MRM / P. Closing Town <em>*</em></label>
                         <select id="ddlClosingTown" name="ClosingTown" class="fjp-select" required><option value="">Select</option></select>
                     </div>
+                    <!-- RSM FJP + Market Work only: BM (under the filter RSM) -> State -> ASM -->
+                    <div class="fjp-field" data-field="bmName" hidden>
+                        <label for="ddlBMName">BM Name <em>*</em></label>
+                        <select id="ddlBMName" name="BMName" class="fjp-select" required disabled><option value="">Select</option></select>
+                    </div>
+                    <div class="fjp-field" data-field="stateName" hidden>
+                        <label for="ddlStateName">State <em>*</em></label>
+                        <select id="ddlStateName" name="StateName" class="fjp-select" required disabled><option value="">Select</option></select>
+                    </div>
+                    <!-- BM FJP / RSM FJP + Market Work only: ASM -> its SOs -> RDS -->
+                    <div class="fjp-field" data-field="asmName" hidden>
+                        <label for="ddlASMName">ASM Name <em>*</em></label>
+                        <select id="ddlASMName" name="ASMName" class="fjp-select" required disabled><option value="">Select</option></select>
+                    </div>
                     <div class="fjp-field" data-field="soName">
                         <label for="ddlSOName">SO Name <em>*</em></label>
                         <select id="ddlSOName" name="SOName" class="fjp-select" required><option value="">Select</option></select>
@@ -286,11 +298,12 @@
                             <input type="hidden" id="ddlOS" name="OS" value="N" />
                         </div>
                         <div><span>Town Type</span><strong id="tdTownType">—</strong></div>
-                        <div><span>Auto Fare</span><strong id="tdAutoFare">0</strong></div>
-                        <div><span>Bus Fare</span><strong id="tdBusFare">0</strong></div>
-                        <div><span>S/Taxi Fare</span><strong id="tdTaxiFare">0</strong></div>
-                        <div><span>Train Fare</span><strong id="tdTrainFare">0</strong></div>
-                        <div><span>Other Fare</span><strong id="tdOtherFare">0</strong></div>
+                        <!-- BM FJP: fares are typed in (inputs shown, read-only values hidden) -->
+                        <div><span>Auto Fare</span><strong id="tdAutoFare">0</strong><input type="number" id="txtAutoFare" data-key="autoFare" class="fjp-input fjp-input-xs fjp-fare-edit" min="0" value="0" hidden /></div>
+                        <div><span>Bus Fare</span><strong id="tdBusFare">0</strong><input type="number" id="txtBusFare" data-key="busFare" class="fjp-input fjp-input-xs fjp-fare-edit" min="0" value="0" hidden /></div>
+                        <div><span>S/Taxi Fare</span><strong id="tdTaxiFare">0</strong><input type="number" id="txtTaxiFare" data-key="taxiFare" class="fjp-input fjp-input-xs fjp-fare-edit" min="0" value="0" hidden /></div>
+                        <div><span>Train Fare</span><strong id="tdTrainFare">0</strong><input type="number" id="txtTrainFare" data-key="trainFare" class="fjp-input fjp-input-xs fjp-fare-edit" min="0" value="0" hidden /></div>
+                        <div><span>Other Fare</span><strong id="tdOtherFare">0</strong><input type="number" id="txtOtherFare" data-key="otherFare" class="fjp-input fjp-input-xs fjp-fare-edit" min="0" value="0" hidden /></div>
                         <div>
                             <span>Air Fare</span>
                             <input type="number" id="txtAirFare" name="AirFare" class="fjp-input fjp-input-xs" min="0" value="0" />
@@ -321,18 +334,24 @@
             urls: {
                 getSuperSubTowns: 'FJPEntry/get-super-sub-town-by-super', // API: ?rdsId= -> [{ RDS_ID, RDS_TOWNSUB, RDS_IDSUB }] (only for Super RDS)
                 getLeaveTypes: 'FJPEntry/get-leave-type-list',  // API: ?userId= (logged-in user) [&asmId=] [&soId=] -> [{ LEAVE_TYPE }]
-                getLastContact: 'FJPEntry/get-last-fjp-contact-by-rds',  // API: ?rdsId=&soId= | &asmId= (BM: rdsId only) -> { cont_person, cont_no }
+                getRoutes: 'FJPEntry/get-active-route-by-rds',
+                getAsmMarketWork:'FJPEntry/get-asm-market-work-by-date',
+                getBmMarketWork: 'FJPEntry/get-bm-market-work-by-date',    // API: ?bmId=&fjpDate=&monthNo=&yearNo= -> { from_town, night_hlt_town, ZONE_STATE, ASM_ID, ASM_NAME, so_id, so_name, rds_id, rds_name, Super_Tag, route_code, route_name, cont_person, cont_no }
+                getLastContact:'FJPEntry/get-last-fjp-contact-by-rds',  // API: ?rdsId=&soId= | &asmId= (BM: rdsId only) -> { cont_person, cont_no }
                 getRDSBySO:    'FJPEntry/get-rds-super-byso',   // API: ?soId= (omitted when no SO) -> [{ RDS_ID, RDS_NAME, SO_ID, RDS_DISPLAY, Super_Tag }]
-                getHeadQtr:    'FJPEntry/get-head-qtr',          // API: ?State=&BM_ID=&ASM_ID=&SO_ID=&MonthNo=&YearNo= -> { header, towns[] } (From / Closing / Night Halt towns)
-                getMonthPlans: 'FJPEntry/get-fjp-month-plans',   // API (via secureApiCall): ?MonthNo=&YearNo=&bmID|asmID|soID|isrID= -> { bikeAllowance, period, plans[] }
-                submitMonth:   null,   // API POST for "Submit FJP": { bmId|asmId|soId|isrId, monthNo, yearNo } -> { success, message }  (URL not given yet)
+                getHeadQtr:    'FJPEntry/get-head-qtr',          // API: ?State=&RSM_ID=&BM_ID=&ASM_ID=&SO_ID=&MonthNo=&YearNo= (no State yet: ?BM_ID= or ?RSM_ID= only) -> { header, towns[] } (From / Closing / Night Halt towns)
+                getMonthPlans: 'FJPEntry/get-fjp-month-plans',   // API (via secureApiCall): ?MonthNo=&YearNo=&rsmID|bmID|asmID|soID|isrID= -> { bikeAllowance, period, plans[] }
+                submitMonth:   'FJPEntry/submit-fjp',
+                unlockMonth:   'FJPEntry/unlock-fjp',   // POST { bmId|asmId|soId|isrId, monthNo, yearNo } -> { success, message } (sets is_submit = 0)   // POST { bmId|asmId|soId|isrId, monthNo, yearNo } -> { success, message }
                 savePlans:     'FJPEntry/save-fjp',   // API POST: { bmId|asmId|soId|isrId, monthNo, yearNo, homeTownName, homeTown, excludeRoutes, rows[] } -> { success, message }
                 updatePlan:    null,   // e.g. '@Url.Action("UpdateFJP", "FJP")'
                 deletePlan:    'FJPEntry/delete-fjp-day-plan',   // API DELETE: ?fjpDate=&monthNo=&yearNo=&bmId|asmId|soId|isrId= -> { success, message }
-                getTADA:       'FJPEntry/get-da-ta-bm-asm-so-isr'   // API: ?FromTown=&ToTown=&NightTown=&RDS_ID=&HomeTownName=&SO_Relocation= + one of SO_ID|ASM_ID|BM_ID|ISR_ID
+                getTADA:       'FJPEntry/get-da-ta-bm-asm-so-isr'   // API: ?FromTown=&ToTown=&NightTown=&RDS_ID=&HomeTownName=&SO_Relocation= + one of SO_ID|ASM_ID|BM_ID|RSM_ID|ISR_ID
             },
             // Business rule from your existing app: can one date hold more than one plan?
-            allowMultiplePerDay: true
+            allowMultiplePerDay: true,
+            // Logo on the printed journey plan (Print button)
+            logoUrl: '@Url.Content("~/assets/Biskfarm_logo.png")'
         };
     </script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>

@@ -1,18 +1,20 @@
-// Shared BM -> State -> ASM -> SO dropdowns for Views/Shared/_HierarchyDropdowns.cshtml
+// Shared [RSM ->] BM -> State -> ASM -> SO dropdowns for Views/Shared/_HierarchyDropdowns.cshtml
 // Same Select2 + Master/GetHierarchy logic as RDS Order Entry.
+// RSM is only used when the partial renders #ddlRSM (ViewData "HierarchyShowRSM" = true).
 //
 // Usage (after this file is loaded):
 //   HierarchyDropdowns.init({
+//       onRSMChange:   function (rsmId) { },
 //       onBMChange:    function (bmId) { },
 //       onStateChange: function (stateName, bmId) { },
 //       onASMChange:   function (asmId) { },
 //       onSOChange:    function (soId, $option) { }   // $option.data("hq") = HQ town, if the API sends it
 //   });
-//   HierarchyDropdowns.get()  -> { bm, state, asm, so }
+//   HierarchyDropdowns.get()  -> { rsm, bm, state, asm, so }
 
 var HierarchyDropdowns = (function () {
     const HIERARCHY_API = "Master/GetHierarchy";
-    const IDS = { bm: "#ddlBM", state: "#ddlState", asm: "#ddlASM", so: "#ddlSO" };
+    const IDS = { rsm: "#ddlRSM", bm: "#ddlBM", state: "#ddlState", asm: "#ddlASM", so: "#ddlSO" };
 
     function esc(str) {
         return String(str == null ? "" : str)
@@ -44,7 +46,8 @@ var HierarchyDropdowns = (function () {
         const $sel = $(sel).empty().append('<option value="">Loading…</option>').prop("disabled", true);
         $sel.trigger("change.select2");
 
-        fetchHierarchy(action, parentId, stateName)
+        // Resolves with the number of rows loaded (0 on failure)
+        return fetchHierarchy(action, parentId, stateName)
             .then(function (list) {
                 $sel.empty().append('<option value=""></option>');
                 list.forEach(function (item) {
@@ -58,10 +61,12 @@ var HierarchyDropdowns = (function () {
                 } else {
                     $sel.prop("disabled", false).trigger("change.select2");
                 }
+                return list.length;
             })
             .catch(function () {
                 $sel.empty().append('<option value="">Failed to load</option>').prop("disabled", true);
                 $sel.trigger("change.select2");
+                return 0;
             });
     }
 
@@ -69,8 +74,11 @@ var HierarchyDropdowns = (function () {
         $(sel).empty().append('<option value=""></option>').prop("disabled", true).val(null).trigger("change");
     }
 
+    function hasRSM() { return $(IDS.rsm).length > 0; }
+
     function get() {
         return {
+            rsm: $(IDS.rsm).val() || null,
             bm: $(IDS.bm).val() || null,
             state: $(IDS.state).val() || null,
             asm: $(IDS.asm).val() || null,
@@ -85,6 +93,15 @@ var HierarchyDropdowns = (function () {
         };
 
         $(".hierarchy-select2").select2({ width: "100%", placeholder: "Select an option" });
+
+        // RSM (only when the partial rendered it): picking an RSM loads that RSM's BMs
+        $(IDS.rsm).on("change", function () {
+            const rsmId = $(this).val();
+            resetSelect(IDS.bm);
+            call(cb.onRSMChange, rsmId || null);
+            if (!rsmId) return;
+            loadSelect(IDS.bm, "BM", parseInt(rsmId, 10), null);
+        });
 
         $(IDS.bm).on("change", function () {
             const bmId = $(this).val();
@@ -119,7 +136,16 @@ var HierarchyDropdowns = (function () {
             call(cb.onSOChange, soId || null, $(this).find("option:selected"));
         });
 
-        loadSelect(IDS.bm, "BM", null, null);
+        if (!hasRSM()) {
+            loadSelect(IDS.bm, "BM", null, null);
+            return;
+        }
+        // Start at RSM. No RSM rows for this user (e.g. BM / ASM login) -> hide RSM and start at BM.
+        loadSelect(IDS.rsm, "RSM", null, null).then(function (count) {
+            if (count > 0) return;
+            $("#colRSM").hide();
+            loadSelect(IDS.bm, "BM", null, null);
+        });
     }
 
     return { init: init, get: get, load: loadSelect, reset: resetSelect };

@@ -8,5 +8,13 @@ namespace BISKFarmWebAPP.Controllers
         {
             return View();
         }
+        public IActionResult MiscellaneousEntry()
+        {
+            return View();
+        }
+        public IActionResult TRReport()
+        {
+            return View();
+        }
     }
 }
